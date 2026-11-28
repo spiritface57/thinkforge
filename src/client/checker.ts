@@ -1,0 +1,63 @@
+// Answer checking for number/short answers, and the self-check score.
+import type { Problem } from "./types";
+
+type Checkable = Pick<Problem, "finalAnswer" | "answerType" | "accept">;
+
+/** Parses "4 2/3", "14/3", "-1.5", "1,250", "$12.50", "−70" (unicode minus). Returns null if not a number. */
+export function parseNum(raw: unknown): number | null {
+  let s = String(raw || "").trim().toLowerCase().replace(/[−–]/g, "-").replace(/,(?=\d{3}\b)/g, "").replace(/[$\s]/g, " ").trim();
+  let m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)/);
+  if (m) {
+    const w = +m[1]!, n = +m[2]!, d = +m[3]!;
+    if (d) return (w < 0 ? -1 : 1) * (Math.abs(w) + n / d);
+  }
+  s = s.replace(/\s+/g, "");
+  m = s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)/);
+  if (m && +m[2]!) return +m[1]! / +m[2]!;
+  m = s.match(/^-?\d*\.?\d+(e-?\d+)?/);
+  if (m && m[0] !== "-") return +m[0];
+  return null;
+}
+
+export const normText = (s: unknown): string =>
+  String(s || "").toLowerCase().replace(/[−–]/g, "-").replace(/[\s'"`.,;:!?()\[\]{}]/g, "");
+
+export function numMatch(given: string, gn: number | null, t: string, tn: number | null): boolean {
+  if (gn === null || tn === null) return false;
+  // relative tolerance only absorbs float error (was 1e-9, which let ±1 through for targets >= 1e9)
+  if (Math.abs(gn - tn) <= 1e-12 * Math.max(1, Math.abs(tn))) return true;
+  // a rounded decimal is fine when the exact answer is a fraction like 14/3 (needs 2+ decimal places)
+  const dec = (String(given).match(/\.(\d+)/) || [])[1];
+  return /\//.test(String(t)) && !!dec && dec.length >= 2 && Math.abs(gn - tn) <= 0.5 * Math.pow(10, -dec.length) + 1e-12;
+}
+
+/** true/false for checkable problems (number/short with a final answer), null otherwise. */
+export function checkFinal(pr: Checkable, ans: unknown): boolean | null {
+  if (!pr.finalAnswer || !(pr.answerType === "number" || pr.answerType === "short")) return null;
+  const given = String(ans || "").trim();
+  if (!given) return false;
+  const targets = [pr.finalAnswer, ...pr.accept];
+  const gn = parseNum(given);
+  for (const t of targets) {
+    const tn = parseNum(t);
+    if (pr.answerType === "number" && numMatch(given, gn, t, tn)) return true;
+    if (normText(t) && normText(t) === normText(given)) return true;
+    if (pr.answerType === "short" && /^-?[\d./\s]+$/.test(String(t).trim()) && numMatch(given, gn, t, tn)) return true;
+  }
+  return false;
+}
+
+export interface ScoreInput {
+  problem: { rubric: string[] };
+  ticks?: boolean[];
+  correct?: boolean | null;
+  tries: number;
+}
+
+export function scoreFor(ss: ScoreInput): number {
+  const pr = ss.problem, ticks = ss.ticks || [], n = pr.rubric.length || 1;
+  const frac = ticks.filter(Boolean).length / n;
+  if (ss.correct === null || ss.correct === undefined) return Math.round(frac * 100);
+  if (!ss.correct) return Math.round(frac * 30);
+  return Math.round((ss.tries > 1 ? 55 : 70) + frac * 30);
+}

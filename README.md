@@ -36,6 +36,8 @@
    - **Project name:** `thinkforge` (باید با `name` در `wrangler.jsonc` یکی باشد)
    - **Build command:** خالی
    - **Deploy command:** `npx wrangler deploy`
+
+   (لازم نیست build command بگذارید: `wrangler deploy` خودش طبق `build` در `wrangler.jsonc` اول `npm run build` را اجرا می‌کند و برنامه را در پوشه `dist/` می‌سازد.)
    - **Production branch:** `main`
 4. **Deploy** را بزنید. از این به بعد هر push به `main` خودکار منتشر می‌شود.
 
@@ -58,6 +60,12 @@
 
 ## اجرای محلی برای تست
 
+یک بار:
+
+```bash
+npm install
+```
+
 ```bash
 cp .dev.vars.example .dev.vars
 ```
@@ -66,11 +74,30 @@ cp .dev.vars.example .dev.vars
 npm run db:init:local
 ```
 
+بعد:
+
 ```bash
 npm run dev
 ```
 
-بعد `http://localhost:8787` را باز کنید. رمزهای تست داخل `.dev.vars` هستند.
+این دستور اول برنامه را می‌سازد (`npm run build`، خروجی در `dist/`) و بعد سایت و API را با `wrangler dev` روی `http://localhost:8787` بالا می‌آورد، با همان هدرهای امنیتی سایت اصلی. با هر تغییر در `src/`، `public/` یا `index.html` دوباره ساخته می‌شود. رمزهای تست داخل `.dev.vars` هستند.
+
+برای کار روی ظاهر سایت با بارگذاری فوری (HMR): `npm run dev` را باز نگه دارید و در ترمینال دیگری `npm run dev:ui` را اجرا کنید، بعد آدرسی را که Vite نشان می‌دهد (معمولاً `http://localhost:5173`) باز کنید. درخواست‌های `/api` به `wrangler dev` روی پورت 8787 فرستاده می‌شوند.
+
+دستورهای دیگر:
+- `npm run typecheck`: چک کردن تایپ‌ها (TypeScript).
+- `npm test`: تست‌ها، از جمله چک کردن جواب همه سؤال‌های ریاضی `public/bank/week-01` با تصحیح‌کننده.
+- `npm run build`: چک تایپ و ساختن نسخه نهایی در `dist/`.
+
+## ساختار پروژه
+
+- `index.html` و `src/client/`: برنامه سایت (React + TypeScript، ساخته‌شده با Vite).
+  - `components/`: صفحه‌ها (ورود، امروز، حل مسئله، مهارت‌ها، دفترچه اصلاح خطا، یادداشت‌های مربی، داشبورد والدین، ...).
+  - `checker.ts`: چک کردن جواب‌های عددی. `bank.ts`: خواندن بانک سؤال. `coach.ts`: یادداشت‌های مربی. `export.ts`: فایل خروجی هفتگی. `styles.css`: ظاهر سایت.
+- `src/worker/index.ts`: سرور (API ورود و ذخیره پیشرفت در D1).
+- `public/`: فایل‌هایی که بدون تغییر در `dist/` کپی می‌شوند: `bank/` (سؤال‌ها)، `feedback/` (بازخوردها)، آیکون‌ها و `_headers` (هدرهای امنیتی).
+- `tests/`: تست‌ها. `tools/validate_bank.py`: چک کردن فایل‌های بانک.
+- `dist/`: خروجی ساخته‌شده؛ در GitHub نمی‌رود.
 
 ## پشتیبان‌گیری
 

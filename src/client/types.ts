@@ -1,0 +1,243 @@
+// Data shapes. Profile, Day, Attempt and Mistake are stored as JSON in D1 by the worker;
+// Problem files live in public/bank, feedback files in public/feedback. Keep keys stable.
+
+export type Subject = "math" | "science" | "english";
+export type BlockId = Subject | "review";
+export type Role = "kid" | "parent";
+export type AnswerType = "number" | "short" | "explain" | "writing";
+
+export interface SkillDef {
+  id: string;
+  s: Subject;
+  name: string;
+  d: string;
+  stretch?: boolean;
+}
+
+export interface SkillState {
+  level: number;
+  n: number;
+  good: number;
+  last: number;
+}
+
+export interface Settings {
+  blocks: Record<BlockId, number>;
+  breakMin: number;
+}
+
+export interface Profile {
+  name: string;
+  interests: string[];
+  xp: number;
+  streak: number;
+  lastDay: string;
+  badges: Record<string, number>;
+  skills: Record<string, SkillState>;
+  stats: { solved: number; nohint: number; fixed: number; writing: number };
+  settings: Settings;
+  boss: { day: string; done: boolean };
+  pin: string;
+  createdAt: number;
+  notesRead?: Record<string, number>;
+  lastExport?: number;
+}
+
+export interface Day {
+  date: string;
+  sec: Record<BlockId, number>;
+  solved: number;
+  xp: number;
+}
+
+export interface Attempt {
+  id: string;
+  ts: number;
+  day: string;
+  problemId: string;
+  week: string;
+  skillId: string;
+  subj: Subject;
+  block: BlockId;
+  diff: number;
+  title: string;
+  final: string;
+  work: string;
+  score: number;
+  correct: boolean | null;
+  missed: string[];
+  misconception: string;
+  hints: number;
+  tries: number;
+  boss: boolean;
+  review: boolean;
+  xp: number;
+  self: boolean;
+  parentScore?: number;
+  coachScore?: number;
+  /** Never written by the client; read by the parent view as in the original app. */
+  prompt?: string;
+}
+
+export interface Mistake {
+  id: string;
+  problemId: string;
+  skillId: string;
+  subj: Subject;
+  title: string;
+  misconception: string;
+  created: number;
+  due: string;
+  stage: number;
+  /** Never written by the client; read by the notebook view as in the original app. */
+  prompt?: string;
+  solution?: string;
+}
+
+/** One entry of a bank file (public/bank/week-NN/*.json), as written by Claude. */
+export interface RawProblem {
+  id?: string;
+  skill?: string;
+  diff?: number | string;
+  boss?: boolean;
+  title?: string;
+  prompt?: unknown;
+  answerType?: string;
+  answerLabel?: string;
+  finalAnswer?: string | number | null;
+  accept?: unknown[];
+  hints?: unknown[];
+  solution?: string;
+  rubric?: string | unknown[];
+  funFact?: string;
+  diagramSvg?: unknown;
+}
+
+export interface BankIndex {
+  weeks?: { id: string; files?: string[] }[];
+}
+
+/** A normalized problem as used by the app. */
+export interface Problem {
+  id: string;
+  week: string;
+  skillId: string;
+  subj: Subject;
+  diff: number;
+  boss: boolean;
+  title: string;
+  prompt: string;
+  answerType: AnswerType;
+  answerLabel: string;
+  finalAnswer: string;
+  accept: string[];
+  solution: string;
+  rubric: string[];
+  hints: string[];
+  svg: string;
+  funFact: string;
+}
+
+/** public/feedback/<date>.json */
+export interface FeedbackDoc {
+  id?: string;
+  date?: string;
+  notes?: { title?: string; text?: string }[];
+  attempts?: {
+    attemptId?: string;
+    problemId?: string;
+    title?: string;
+    strength?: string;
+    feedback?: string;
+    nextStep?: string;
+    misconception?: string;
+    score?: number;
+  }[];
+}
+
+export interface FeedbackIndex {
+  files?: string[];
+}
+
+export interface CoachNote {
+  id: string;
+  kind: "general" | "attempt";
+  title: string;
+  text: string;
+  date: string;
+  attemptId?: string;
+  problemId?: string;
+  strength?: string;
+  nextStep?: string;
+  misconception?: string;
+  coachScore?: number | null;
+}
+
+export interface StateResponse {
+  role: Role;
+  profile: Partial<Profile> | null;
+  days: Record<string, Day>;
+  attempts: Attempt[];
+  mistakes: Record<string, Mistake>;
+}
+
+export type Phase = "pick" | "loading" | "solve" | "retry" | "selfcheck" | "review" | "feedback";
+
+export interface Session {
+  block: BlockId;
+  phase: Phase;
+  answer: { final: string; work: string };
+  tries: number;
+  hintsShown: number;
+  dirty: number;
+  problem?: Problem;
+  skillId?: string;
+  boss?: boolean;
+  mistakeId?: string | null;
+  result?: { score: number } | null;
+  ticks?: boolean[];
+  correct?: boolean | null;
+  xp?: number;
+  focused?: boolean;
+}
+
+export interface ExportAttempt {
+  attemptId: string;
+  day: string;
+  problemId: string;
+  title: string;
+  skill: string;
+  diff: number;
+  answerType: AnswerType | "";
+  question: string;
+  correctAnswer: string;
+  rubric: string[];
+  studentFinal: string;
+  studentWork: string;
+  autoCorrect: boolean | null;
+  selfScore: number;
+  parentScore: number | null;
+  rubricMissed: string[];
+  hints: number;
+  tries: number;
+  review: boolean;
+  boss: boolean;
+}
+
+/** The weekly export file (thinkforge-export-YYYY-MM-DD.json). */
+export interface ExportV1 {
+  format: "thinkforge-export-v1";
+  exportedAt: string;
+  since: string | null;
+  student: { name: string; grade: string; interests: string[]; streak: number };
+  banks: string[];
+  remaining: { math: number; science: number; english: number; boss: number };
+  minutesPerDay: Record<string, number>;
+  skills: Record<string, { level: number; done: number; solved: number }>;
+  openMistakes: { problemId: string; title: string; skill: string; stage: number; due: string; note: string }[];
+  coachNotesAlreadyGiven: string[];
+  attempts: ExportAttempt[];
+  request: string;
+}
+
+export type View = "loading" | "login" | "onboard" | "today" | "session" | "break" | "done" | "skills" | "mistakes" | "notes" | "parent";

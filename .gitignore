@@ -6,3 +6,4 @@ data/
 *.sql.bak
 backup.sql
 thinkforge-export-*.json
+dist/

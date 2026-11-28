@@ -1,10 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "thinkforge",
-  "main": "src/worker.js",
+  "main": "src/worker/index.ts",
   "compatibility_date": "2026-10-01",
+  // Builds the client (typecheck + vite build -> ./dist) before `wrangler dev` / `wrangler deploy`.
+  "build": {
+    "command": "npm run build",
+    "watch_dir": ["src", "public", "index.html"]
+  },
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },

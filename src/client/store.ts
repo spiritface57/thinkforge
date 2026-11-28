@@ -1,0 +1,130 @@
+// App state: one mutable object plus a tiny signal so React re-renders after a change.
+// This mirrors the original app (mutate state, then render()), which keeps the logic port 1:1.
+import { useSyncExternalStore } from "react";
+import { DEFAULT_SETTINGS, SKILLS } from "./content";
+import type { Attempt, Day, Mistake, Profile, Role, Session, StateResponse, View } from "./types";
+import { clone, dayStr } from "./util";
+
+export interface Dictation {
+  start(): void;
+  stop(): void;
+}
+
+export interface AppState {
+  role: Role | null;
+  cap: { dictation?: Dictation | null };
+  profile: Profile | null;
+  attempts: Attempt[];
+  mistakes: Record<string, Mistake>;
+  days: Record<string, Day>;
+  view: View;
+  session: Session | null;
+  notice: string;
+  dictTarget: string | null;
+  dictState: "idle" | "listening";
+  dictOff?: boolean;
+  idle: boolean;
+  loginRole?: Role;
+  loginErr?: string;
+  brk?: { block: Session["block"]; left: number; tip: string } | null;
+  toasts: { id: number; msg: string }[];
+}
+
+export const S: AppState = {
+  role: null, cap: {}, profile: null, attempts: [], mistakes: {}, days: {}, view: "loading", session: null,
+  notice: "", dictTarget: null, dictState: "idle", idle: false, toasts: [],
+};
+
+// ---- signals ----
+function signal() {
+  let v = 0;
+  const ls = new Set<() => void>();
+  return {
+    emit() { v++; ls.forEach((l) => l()); },
+    use() {
+      return useSyncExternalStore((l) => { ls.add(l); return () => { ls.delete(l); }; }, () => v);
+    },
+  };
+}
+const main = signal();
+/** Re-render the whole app (the old `render()`). */
+export const render = (): void => main.emit();
+export const useRender = (): number => main.use();
+/** Once per second while a block timer or break timer runs. */
+export const tick = signal();
+/** HUD minutes (refreshed every 30 s while working, and after saving a result). */
+export const hud = signal();
+
+// ---- toasts (own signal, so a toast does not re-render the page) ----
+export const toastSig = signal();
+let toastId = 0;
+export function toast(msg: string): void {
+  const id = ++toastId;
+  S.toasts = [...S.toasts, { id, msg }];
+  toastSig.emit();
+  setTimeout(() => { S.toasts = S.toasts.filter((t) => t.id !== id); toastSig.emit(); }, 3200);
+}
+
+// ---- server ----
+export interface ApiError { code: string; status: number }
+
+export async function api<T = unknown>(method: string, url: string, body?: unknown): Promise<T> {
+  const r = await fetch(url, {
+    method,
+    headers: body !== undefined ? { "Content-Type": "application/json" } : {},
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+    credentials: "same-origin",
+  });
+  let data: unknown = null;
+  try { data = await r.json(); } catch { /* empty body */ }
+  if (r.status === 401 && !url.endsWith("/login")) { S.role = null; S.view = "login"; render(); }
+  if (!r.ok) throw { code: (data as { code?: string } | null)?.code || "upstream_error", status: r.status } satisfies ApiError;
+  return data as T;
+}
+
+/** Write queue: saves run one after another, in order. */
+export let chain: Promise<unknown> = Promise.resolve();
+export function q(method: string, url: string, body?: unknown): Promise<unknown> {
+  chain = chain.then(() => api(method, url, body)).catch((e: ApiError) => {
+    console.warn("save failed", e);
+    if (e.status !== 401) toast("Could not save progress. Check your connection.");
+  });
+  return chain;
+}
+
+export const store = {
+  profile() { q("PUT", "/api/profile", clone(S.profile)); },
+  day(date: string) { const d = S.days[date]; if (d) q("PUT", "/api/days/" + date, clone(d)); },
+  attempt(a: Attempt) { S.attempts.unshift(a); q("PUT", "/api/attempts/" + a.id, clone(a)); },
+  mistake(m: Mistake) { S.mistakes[m.id] = m; q("PUT", "/api/mistakes/" + m.id, clone(m)); },
+  dropMistake(id: string) { delete S.mistakes[id]; q("DELETE", "/api/mistakes/" + id); },
+};
+let profTimer: ReturnType<typeof setTimeout> | undefined;
+export function saveProfileSoon(): void { clearTimeout(profTimer); profTimer = setTimeout(() => store.profile(), 700); }
+
+export function normalizeProfile(input: Partial<Profile> | null | undefined): Profile {
+  const p = (input || {}) as Profile;
+  p.name = p.name || ""; p.interests = p.interests || []; p.xp = p.xp || 0; p.streak = p.streak || 0; p.lastDay = p.lastDay || "";
+  p.badges = p.badges || {}; p.skills = p.skills || {}; p.stats = Object.assign({ solved: 0, nohint: 0, fixed: 0, writing: 0 }, p.stats || {});
+  p.settings = Object.assign(clone(DEFAULT_SETTINGS), p.settings || {}); p.settings.blocks = Object.assign(clone(DEFAULT_SETTINGS.blocks), p.settings.blocks || {});
+  p.boss = p.boss || { day: "", done: false }; p.pin = p.pin || ""; p.createdAt = p.createdAt || Date.now();
+  SKILLS.forEach((s) => { if (!p.skills[s.id]) p.skills[s.id] = { level: s.stretch ? 1.6 : 2, n: 0, good: 0, last: 0 }; });
+  return p;
+}
+
+export async function loadState(): Promise<void> {
+  const st = await api<StateResponse>("GET", "/api/state");
+  S.role = st.role;
+  S.profile = st.profile ? normalizeProfile(st.profile) : null;
+  S.days = st.days || {}; S.attempts = st.attempts || []; S.mistakes = st.mistakes || {};
+}
+
+/** Today's day record (created on first use). */
+export function today(): Day {
+  const k = dayStr();
+  if (!S.days[k]) S.days[k] = { date: k, sec: { math: 0, science: 0, english: 0, review: 0 }, solved: 0, xp: 0 };
+  return S.days[k];
+}
+
+/** The signed-in profile; views that call this only render once a profile exists. */
+export const prof = (): Profile => S.profile!;
