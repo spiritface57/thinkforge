@@ -12,8 +12,8 @@
     {
       "binding": "DB",
       "database_name": "thinkforge",
-      // Replace with the id printed by: npx wrangler d1 create thinkforge
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+      // D1 database created in the Cloudflare dashboard
+      "database_id": "a9a82447-e43f-4aff-8ef3-26e4d03498ad"
     }
   ]
   // Secrets (set with `npx wrangler secret put NAME`): KID_PASSWORD, PARENT_PASSWORD
