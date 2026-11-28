@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+data/
+*.sql.bak
+backup.sql
+thinkforge-export-*.json

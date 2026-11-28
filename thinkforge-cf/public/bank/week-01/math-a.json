@@ -1,0 +1,842 @@
+[
+  {
+    "id": "w01-ma-01",
+    "skill": "m-number",
+    "diff": 2,
+    "boss": false,
+    "title": "Closest to Half a Million",
+    "prompt": "Yasmin has six digit cards: **3, 0, 7, 5, 1, 9**. She uses all six cards, each exactly once, to make a 6-digit number (it cannot start with 0).\n\nWhat is the 6-digit number she can make that is **closest to 500,000**? Explain how you know no other arrangement is closer.",
+    "answerType": "number",
+    "answerLabel": "The 6-digit number",
+    "finalAnswer": "501379",
+    "accept": [],
+    "hints": [
+      "Which digit would you like in the hundred-thousands place to land near 500,000?",
+      "Try building a number just above 500,000 and a number just below 500,000. There is no 4 card, so what is the biggest number you can make that starts with 3?",
+      "For the number just above 500,000, after the 5, put the remaining digits in the order that makes the number as small as possible."
+    ],
+    "solution": "Step 1: The hundred-thousands digit decides the most. Starting with 5 gets us closest, but we should also check the best number just below 500,000.\n\nStep 2 (just above): Start with 5, then make the rest as small as possible: use 0, 1, 3, 7, 9 in increasing order → 501,379. Distance: 501,379 − 500,000 = 1,379.\n\nStep 3 (just below): There is no 4 card, so the best we can do below 500,000 starts with 3 and uses the rest in decreasing order → 397,510. Distance: 500,000 − 397,510 = 102,490. Much farther.\n\nStep 4: Any other number starting with 5 is larger than 501,379, so it is farther from 500,000. Any number starting with 7 or 9 is more than 200,000 away.\n\nThe closest number is **501379**.",
+    "rubric": [
+      "Puts 5 in the hundred-thousands place and arranges the other digits from smallest to largest",
+      "Checks the best number below 500,000 and compares the distances"
+    ],
+    "funFact": "One million (1,000,000) has exactly 49 different whole-number divisors.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-02",
+    "skill": "m-number",
+    "diff": 2,
+    "boss": false,
+    "title": "Photo Finish on the Slopes",
+    "prompt": "Five skiers raced down a hill at Mont-Tremblant. Their times, in seconds, were:\n\n| Skier | Time (s) |\n|---|---|\n| Darius | 48.305 |\n| Chloe | 48.35 |\n| Parisa | 48.053 |\n| Ben | 48.5 |\n| Mei | 48.035 |\n\nThe **lowest** time wins. How many seconds behind the winner was the skier who finished in **4th place**? Show how you put the times in order.",
+    "answerType": "number",
+    "answerLabel": "Seconds behind the winner",
+    "finalAnswer": "0.315",
+    "accept": [],
+    "hints": [
+      "Which time is the smallest? Be careful: is 48.5 smaller or bigger than 48.305?",
+      "It may help to write every time with three decimal places, like 48.350 and 48.500.",
+      "Once all have three decimal places, compare them digit by digit, then subtract the winner's time from the 4th-place time."
+    ],
+    "solution": "Step 1: Write every time with three decimal places so they are easy to compare:\n- Darius 48.305\n- Chloe 48.350\n- Parisa 48.053\n- Ben 48.500\n- Mei 48.035\n\nStep 2: Order from fastest (smallest) to slowest:\n1. Mei 48.035\n2. Parisa 48.053\n3. Darius 48.305\n4. Chloe 48.350\n5. Ben 48.500\n\nStep 3: 4th place is Chloe. 48.350 − 48.035 = 0.315.\n\nChloe was **0.315** seconds behind the winner.",
+    "rubric": [
+      "Lines up the decimals (adds zeros) before comparing",
+      "Orders all five times correctly",
+      "Subtracts 48.035 from 48.350 correctly"
+    ],
+    "funFact": "At the 2014 Winter Olympics, two skiers tied for gold in the women's downhill, with exactly the same time to the hundredth of a second.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-03",
+    "skill": "m-number",
+    "diff": 3,
+    "boss": false,
+    "title": "A Billion Seconds Old",
+    "prompt": "Roya says: *\"I'll be one billion (1,000,000,000) seconds old before my 30th birthday.\"*\n\n**First estimate** how many years one billion seconds is (use rounded numbers). **Then compute** more carefully.\n\nHow many **complete years** old is a person who has been alive for exactly one billion seconds? Is Roya right? Explain your estimate and your calculation. (You may use 365 days in a year.)",
+    "answerType": "number",
+    "answerLabel": "Complete years",
+    "finalAnswer": "31",
+    "accept": [],
+    "hints": [
+      "About how many seconds are in one day? Can you round it to a friendly number?",
+      "There are 60 × 60 × 24 = 86,400 seconds in a day. About how many seconds are in a year if you round to make the math easy?",
+      "A year has 86,400 × 365 seconds. Divide 1,000,000,000 by that and keep only the whole-number part."
+    ],
+    "solution": "**Estimate:** One day has 60 × 60 × 24 = 86,400 seconds, about 100,000. A year has about 365 days, so about 100,000 × 365 ≈ 36,500,000 seconds. Then 1,000,000,000 ÷ 36,500,000 ≈ 27 years. We rounded the seconds per day *up*, so the real answer is a bit more than 27.\n\n**Compute:** Seconds in a year = 86,400 × 365 = 31,536,000.\n1,000,000,000 ÷ 31,536,000 ≈ 31.7.\n\n(Check: 31 × 31,536,000 = 977,616,000, which is less than one billion. 32 × 31,536,000 = 1,009,152,000, which is more.)\n\nSo a person one billion seconds old is 31 complete years old (about 31 years and 8 months). Even counting leap days the answer is still 31. Roya is **wrong**: she will already be over 30 when she reaches one billion seconds.\n\nAnswer: **31**",
+    "rubric": [
+      "Finds 86,400 seconds in a day and about 31.5 million seconds in a year",
+      "Makes a rounded estimate before calculating",
+      "Divides correctly and explains why Roya is wrong"
+    ],
+    "funFact": "One million seconds is only about 11.6 days, but one billion seconds is about 31.7 years.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-04",
+    "skill": "m-number",
+    "diff": 3,
+    "boss": false,
+    "title": "Locker Sticker Count",
+    "prompt": "A new school in Saskatoon numbers its lockers 1, 2, 3, 4, … in order, with no numbers skipped. Each digit is a separate sticker, so locker 47 needs 2 stickers and locker 120 needs 3 stickers.\n\nThe janitor used **exactly 1,002 digit stickers** to number all the lockers. How many lockers does the school have? Show how you counted.",
+    "answerType": "number",
+    "answerLabel": "Number of lockers",
+    "finalAnswer": "370",
+    "accept": [],
+    "hints": [
+      "How many stickers do the one-digit lockers (1 to 9) use?",
+      "Count the stickers used by lockers 10 to 99 separately. How many stickers are left after that?",
+      "Every locker from 100 onward uses 3 stickers. Divide the leftover stickers by 3, then work out which locker number you finish on."
+    ],
+    "solution": "Step 1: Lockers 1 to 9: 9 lockers × 1 sticker = 9 stickers.\n\nStep 2: Lockers 10 to 99: 90 lockers × 2 stickers = 180 stickers.\n\nSo far: 9 + 180 = 189 stickers for lockers 1 to 99.\n\nStep 3: Stickers left: 1,002 − 189 = 813. Each locker from 100 on uses 3 stickers: 813 ÷ 3 = 271 three-digit lockers.\n\nStep 4: The three-digit lockers are 100, 101, … The 271st one is 100 + 271 − 1 = 370. (Careful: it is not 100 + 271!)\n\nThe school has **370** lockers.",
+    "rubric": [
+      "Counts 1-digit and 2-digit lockers separately (189 stickers)",
+      "Divides the remaining stickers by 3",
+      "Finds the last locker number correctly (100 + 271 − 1)"
+    ],
+    "funFact": "The word \"digit\" comes from the Latin word digitus, which means finger or toe.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-05",
+    "skill": "m-number",
+    "diff": 4,
+    "boss": false,
+    "title": "Only Zeros and Ones",
+    "prompt": "Kian loves numbers that use **only the digits 0 and 1**, like 1, 10, 11, 101 and 110,010.\n\nHe lists **every** whole number from 1 to 1,000,000 (inclusive) that is written using only 0s and 1s, then adds them all up.\n\nWhat is the sum? Look for a shortcut instead of adding them one by one, and explain why your shortcut works.",
+    "answerType": "number",
+    "answerLabel": "The sum",
+    "finalAnswer": "4555552",
+    "accept": [
+      "4,555,552"
+    ],
+    "hints": [
+      "How many of Kian's numbers have at most 6 digits? Think of each of the 6 places as a switch that is either 0 or 1.",
+      "Among all the numbers with up to 6 digits, in how many of them is the ones digit a 1? What about the tens digit?",
+      "Each place value is 1 in exactly half of the 6-digit-or-shorter numbers. Do not forget the number 1,000,000 itself."
+    ],
+    "solution": "Step 1: Think of a number with up to 6 digits as 6 switches (hundred-thousands down to ones), each 0 or 1. There are 2 × 2 × 2 × 2 × 2 × 2 = 64 patterns. One pattern is all zeros (that is 0, not on the list), so 63 of the numbers have at most 6 digits. The only other one is 1,000,000. That is 64 numbers in total.\n\nStep 2: For each place, exactly half of the 64 patterns have a 1 there: 32 of them. So the ones place contributes 32 × 1, the tens place 32 × 10, and so on up to 32 × 100,000.\n\nStep 3: Sum of the numbers up to 6 digits = 32 × (1 + 10 + 100 + 1,000 + 10,000 + 100,000) = 32 × 111,111 = 3,555,552.\n\nStep 4: Add 1,000,000: 3,555,552 + 1,000,000 = 4,555,552.\n\nThe sum is **4555552** (4,555,552).",
+    "rubric": [
+      "Explains that each place is 1 in exactly 32 of the 64 switch patterns",
+      "Computes 32 × 111,111 = 3,555,552",
+      "Remembers to add 1,000,000"
+    ],
+    "funFact": "Computers store everything using only the digits 0 and 1, a system called binary.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-06",
+    "skill": "m-fraction",
+    "diff": 2,
+    "boss": false,
+    "title": "The Vanishing Pizza",
+    "prompt": "After a hockey game, three friends shared a pizza that was cut into equal slices.\n\n- First, Neda ate **1/3** of the whole pizza.\n- Then Liam ate **1/4 of what was left**.\n- Then Sam ate **1/2 of what was left after that**.\n\nNow **3 slices** remain. How many slices was the pizza cut into? Explain your reasoning (working backwards or with fractions).",
+    "answerType": "number",
+    "answerLabel": "Number of slices",
+    "finalAnswer": "12",
+    "accept": [],
+    "hints": [
+      "Can you start from the end? If Sam ate half and 3 slices are left, how many were there before Sam?",
+      "Before Sam there were 6 slices. Liam ate 1/4 of the pizza that was there before him, so those 6 slices are what fraction of it?",
+      "6 slices are 3/4 of what Liam started with. Then that amount is 2/3 of the whole pizza."
+    ],
+    "solution": "**Working backwards:**\n\nStep 1: Sam ate half and left 3 slices, so before Sam there were 3 × 2 = 6 slices.\n\nStep 2: Liam ate 1/4 of what he found, leaving 3/4 of it. 3/4 of it = 6 slices, so 1/4 = 2 slices and Liam found 8 slices.\n\nStep 3: Neda ate 1/3 of the whole pizza, leaving 2/3. 2/3 of the pizza = 8 slices, so 1/3 = 4 slices and the whole pizza had 12 slices.\n\n**Check:** Neda eats 4 (8 left), Liam eats 2 (6 left), Sam eats 3 (3 left). ✓\n\nThe pizza had **12** slices.",
+    "rubric": [
+      "Works backwards (or uses fractions of the remaining amount) at each step",
+      "Realizes each fraction is of what was left, not of the whole pizza",
+      "Checks the answer by running the story forward"
+    ],
+    "funFact": "Hawaiian pizza was invented in Chatham, Ontario, in 1962.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-07",
+    "skill": "m-fraction",
+    "diff": 2,
+    "boss": false,
+    "title": "Up 20, Down 20",
+    "prompt": "A store **raised** the price of a hockey jersey by 20%. A month later, it **lowered** the new price by 20%. The jersey now costs **$96**.\n\nWhat was the price of the jersey **before** both changes, in dollars? Many people guess the price went back to where it started. Explain why it didn't.",
+    "answerType": "number",
+    "answerLabel": "Original price in dollars",
+    "finalAnswer": "100",
+    "accept": [],
+    "hints": [
+      "Is 20% of the higher price the same amount of money as 20% of the original price?",
+      "Try pretending the original price was $100. What happens after each change?",
+      "Raising by 20% multiplies the price by 1.2, and lowering by 20% multiplies by 0.8. What single number is that?"
+    ],
+    "solution": "Step 1: Raising by 20% multiplies the price by 1.20. Lowering by 20% multiplies by 0.80.\n\nStep 2: Together: 1.20 × 0.80 = 0.96. So the final price is 96% of the original.\n\nStep 3: 96% of the original = $96, so 1% = $1 and the original was $100.\n\n**Check:** $100 → up 20% → $120 → down 20% (that is $24) → $96 ✓\n\nIt did not return to the start because the 20% decrease was taken of the *bigger* price ($120), so it removed more money ($24) than the increase added ($20).\n\nThe original price was **100** dollars.",
+    "rubric": [
+      "Shows the price became 96% of the original (1.2 × 0.8 = 0.96)",
+      "Explains that the second 20% is of a larger amount",
+      "Checks by running the changes forward"
+    ],
+    "funFact": "A 50% increase followed by a 50% decrease leaves you with only 75% of what you started with.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-08",
+    "skill": "m-fraction",
+    "diff": 3,
+    "boss": false,
+    "title": "Squeezed Between",
+    "prompt": "Arash is looking for fractions that have **24 as the denominator**, are **in lowest terms** (cannot be simplified), and lie **strictly between 3/8 and 5/6**.\n\nFor example, 11/24 works, but 12/24 does not count because it simplifies to 1/2.\n\nHow many such fractions are there? List them and explain how you know you found them all.",
+    "answerType": "number",
+    "answerLabel": "How many fractions",
+    "finalAnswer": "4",
+    "accept": [
+      "four"
+    ],
+    "hints": [
+      "Can you rewrite 3/8 and 5/6 with denominator 24?",
+      "Which numerators lie strictly between those two new numerators?",
+      "A fraction n/24 can be simplified when n shares a factor with 24. What prime numbers divide 24?"
+    ],
+    "solution": "Step 1: Rewrite the ends with denominator 24: 3/8 = 9/24 and 5/6 = 20/24.\n\nStep 2: The fractions strictly between are 10/24, 11/24, …, 19/24 (numerators 10 to 19).\n\nStep 3: 24 = 2 × 2 × 2 × 3, so n/24 is in lowest terms only when n is **not even** and **not a multiple of 3**.\n- Odd numbers from 10 to 19: 11, 13, 15, 17, 19.\n- Remove 15 (multiple of 3).\n\nStep 4: That leaves 11/24, 13/24, 17/24, 19/24. Every other numerator from 10 to 19 is even or a multiple of 3, so there are no others.\n\nThere are **4** fractions.",
+    "rubric": [
+      "Converts 3/8 and 5/6 to 9/24 and 20/24",
+      "Uses the factors of 24 (2 and 3) to decide which numerators simplify",
+      "Lists 11/24, 13/24, 17/24, 19/24 and explains why no others work"
+    ],
+    "funFact": "Between any two different fractions there are infinitely many other fractions.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-09",
+    "skill": "m-fraction",
+    "diff": 3,
+    "boss": false,
+    "title": "Kian's Garden Mistake",
+    "prompt": "Kian is finding the area of a rectangular garden bed that is **1 3/4 m** wide and **2 2/3 m** long. Here is his work:\n\n> 1 3/4 × 2 2/3\n> = (1 × 2) and (3/4 × 2/3)\n> = 2 and 6/12\n> = 2 1/2 m²\n\n1. Explain what Kian did wrong. (Hint: a quick estimate shows something is off.)\n2. Find the correct area in square metres. Give your answer as a fraction or mixed number.",
+    "answerType": "short",
+    "answerLabel": "Correct area in m²",
+    "finalAnswer": "14/3",
+    "accept": [
+      "4 2/3",
+      "4 and 2/3",
+      "4-2/3",
+      "56/12",
+      "28/6"
+    ],
+    "hints": [
+      "Estimate: about how big is roughly 2 × 3? Is 2 1/2 a believable answer?",
+      "Picture the garden split into pieces: whole metres and leftover parts. Did Kian multiply every part by every other part?",
+      "Change each mixed number into an improper fraction first, then multiply numerators and denominators."
+    ],
+    "solution": "**The error:** Kian multiplied the whole numbers together and the fractions together, but he forgot the \"cross\" parts: 1 × 2/3 and 3/4 × 2. When you multiply (1 + 3/4) × (2 + 2/3) there are **four** pieces, like the four rectangles in an area model. A quick estimate also shows the problem: 1 3/4 × 2 2/3 is a bit less than 2 × 3 = 6 and more than 1 × 2 = 2, but 2 1/2 is way too small, since multiplying 2 2/3 by a number bigger than 1 must give more than 2 2/3.\n\n**Correct method:** Change to improper fractions.\n- 1 3/4 = 7/4\n- 2 2/3 = 8/3\n- 7/4 × 8/3 = 56/12 = 14/3\n\n**Check with the four pieces:** 1 × 2 = 2, 1 × 2/3 = 2/3, 3/4 × 2 = 3/2, 3/4 × 2/3 = 1/2. Total: 2 + 2/3 + 3/2 + 1/2 = 4 2/3 ✓\n\nThe area is **14/3 m² (4 2/3 m²)**.",
+    "rubric": [
+      "Names the error: Kian left out the cross products (1 × 2/3 and 3/4 × 2)",
+      "Uses an estimate or area model to show 2 1/2 is too small",
+      "Converts to improper fractions and gets 14/3 = 4 2/3"
+    ],
+    "funFact": "Multiplying by a number greater than 1 always makes a positive number bigger, so 1 3/4 × 2 2/3 must be more than 2 2/3.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-10",
+    "skill": "m-fraction",
+    "diff": 4,
+    "boss": false,
+    "title": "Splitting a Sixth",
+    "prompt": "In ancient Egypt, people liked to write fractions as sums of **unit fractions** (fractions with numerator 1).\n\nFind **all** the ways to write\n\n**1/6 = 1/a + 1/b**\n\nwhere a and b are whole numbers and **a ≤ b** (so 1/a + 1/b and 1/b + 1/a count as the same way). How many ways are there? List them and explain why there are no others.",
+    "answerType": "number",
+    "answerLabel": "Number of ways",
+    "finalAnswer": "5",
+    "accept": [
+      "five"
+    ],
+    "hints": [
+      "Both 1/a and 1/b are smaller than 1/6. So what is the smallest a can be?",
+      "Since a ≤ b, 1/a is the bigger of the two, so 1/a is at least half of 1/6. What is the largest a can be?",
+      "a must be between 7 and 12. Test each value: is 1/6 − 1/a a unit fraction?"
+    ],
+    "solution": "Step 1: Each of 1/a and 1/b is less than 1/6, so a > 6, meaning a ≥ 7.\n\nStep 2: Since a ≤ b, 1/a ≥ 1/b, so 1/a is at least half of 1/6 = 1/12. That means a ≤ 12.\n\nStep 3: Test a = 7 to 12, computing 1/b = 1/6 − 1/a:\n- a = 7: 7/42 − 6/42 = 1/42 ✓ → b = 42\n- a = 8: 4/24 − 3/24 = 1/24 ✓ → b = 24\n- a = 9: 3/18 − 2/18 = 1/18 ✓ → b = 18\n- a = 10: 5/30 − 3/30 = 2/30 = 1/15 ✓ → b = 15\n- a = 11: 11/66 − 6/66 = 5/66 ✗ (not a unit fraction)\n- a = 12: 2/12 − 1/12 = 1/12 ✓ → b = 12\n\nStep 4: Since a can only be 7 to 12 and we tested them all, these are the only solutions:\n1/7 + 1/42, 1/8 + 1/24, 1/9 + 1/18, 1/10 + 1/15, 1/12 + 1/12.\n\nThere are **5** ways.",
+    "rubric": [
+      "Shows a must be at least 7 (each part is less than 1/6)",
+      "Shows a is at most 12 (the larger part is at least half of 1/6)",
+      "Tests every value from 7 to 12 and lists all 5 solutions"
+    ],
+    "funFact": "The ancient Egyptian Rhind Papyrus, about 3,600 years old, contains a table of fractions written as sums of unit fractions.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-11",
+    "skill": "m-ratio",
+    "diff": 2,
+    "boss": false,
+    "title": "Pancake Breakfast",
+    "prompt": "Shirin's pancake recipe makes **6 pancakes** and uses:\n\n- 1 1/2 cups of flour\n- 2 eggs\n- 1 cup of milk\n\nShe can make any whole number of pancakes by scaling the recipe, but she **cannot use part of an egg**. In the kitchen she has **7 cups of flour, 9 eggs and 5 cups of milk**.\n\nWhat is the **greatest number of pancakes** she can make? Explain which ingredient runs out first.",
+    "answerType": "number",
+    "answerLabel": "Number of pancakes",
+    "finalAnswer": "27",
+    "accept": [],
+    "hints": [
+      "How much of each ingredient does ONE pancake need?",
+      "For each ingredient, how many pancakes would that ingredient alone allow?",
+      "The ingredient that allows the fewest pancakes is the one that limits you. Check that the eggs needed come out to a whole number."
+    ],
+    "solution": "Step 1: Per pancake (divide the recipe by 6):\n- Flour: 1.5 ÷ 6 = 1/4 cup\n- Eggs: 2 ÷ 6 = 1/3 egg\n- Milk: 1 ÷ 6 = 1/6 cup\n\nStep 2: How many pancakes each ingredient allows:\n- Flour: 7 ÷ 1/4 = 28 pancakes\n- Eggs: 9 ÷ 1/3 = 27 pancakes\n- Milk: 5 ÷ 1/6 = 30 pancakes\n\nStep 3: The eggs run out first, so at most 27 pancakes. 27 pancakes need exactly 9 eggs (a whole number), 6 3/4 cups of flour and 4 1/2 cups of milk, all of which she has.\n\nShe can make **27** pancakes.",
+    "rubric": [
+      "Finds the amount of each ingredient per pancake (or uses batches)",
+      "Compares all three ingredients and identifies eggs as the limiting one",
+      "Checks that 27 pancakes uses a whole number of eggs"
+    ],
+    "funFact": "It takes about 40 litres of maple sap to boil down into 1 litre of maple syrup for those pancakes.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-12",
+    "skill": "m-ratio",
+    "diff": 2,
+    "boss": false,
+    "title": "Catching Up on the Trail",
+    "prompt": "Parisa's brother leaves home and **walks** along a straight trail at **6 km/h**. Exactly **20 minutes later**, Parisa leaves home on her **bike** and rides along the same trail at **18 km/h**.\n\nHow many **minutes after Parisa starts** does she catch up to her brother? Explain your reasoning.",
+    "answerType": "number",
+    "answerLabel": "Minutes after Parisa starts",
+    "finalAnswer": "10",
+    "accept": [
+      "ten"
+    ],
+    "hints": [
+      "How far ahead is her brother when Parisa starts?",
+      "Every hour, how much closer does Parisa get to her brother?",
+      "The gap is 2 km and it shrinks by 12 km every hour. How long does it take to shrink to zero?"
+    ],
+    "solution": "Step 1: In 20 minutes (1/3 of an hour) the brother walks 6 × 1/3 = 2 km. That is his head start.\n\nStep 2: Parisa is 18 − 6 = 12 km/h faster, so the gap shrinks by 12 km every hour.\n\nStep 3: Time to close 2 km: 2 ÷ 12 = 1/6 hour = 10 minutes.\n\n**Check:** In 10 minutes Parisa rides 18 × 1/6 = 3 km. Her brother has walked for 30 minutes: 6 × 1/2 = 3 km. Same place ✓\n\nShe catches him **10** minutes after she starts.",
+    "rubric": [
+      "Finds the 2 km head start",
+      "Uses the difference in speeds (12 km/h) as the closing speed",
+      "Converts the time to minutes and checks both distances match"
+    ],
+    "funFact": "A cheetah can sprint at about 100 km/h, but only for short bursts of a few hundred metres.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-13",
+    "skill": "m-ratio",
+    "diff": 3,
+    "boss": false,
+    "title": "Lake on the Map",
+    "prompt": "A hiking map of Algonquin Park has a scale of **1 : 50,000**. That means 1 cm on the map stands for 50,000 cm in real life.\n\nOn the map, a small lake covers an area of **6 cm²**.\n\nWhat is the **real area** of the lake in **square kilometres (km²)**? Explain your steps. Watch out: a common mistake gives an answer that is far too small.",
+    "answerType": "number",
+    "answerLabel": "Real area in km²",
+    "finalAnswer": "1.5",
+    "accept": [
+      "3/2",
+      "1 1/2"
+    ],
+    "hints": [
+      "How many kilometres is 50,000 cm?",
+      "1 cm on the map is 0.5 km in real life. What real area does a 1 cm by 1 cm square on the map stand for?",
+      "A 1 cm × 1 cm map square stands for a 0.5 km × 0.5 km real square. Find that area, then multiply by 6."
+    ],
+    "solution": "Step 1: 50,000 cm = 500 m = 0.5 km. So 1 cm on the map = 0.5 km.\n\nStep 2: A 1 cm × 1 cm square on the map stands for a 0.5 km × 0.5 km square in real life, which has area 0.5 × 0.5 = 0.25 km². So 1 cm² on the map = 0.25 km².\n\nStep 3: 6 cm² on the map = 6 × 0.25 = 1.5 km².\n\n**Common mistake:** multiplying 6 by 0.5 to get 3 km² treats area like length. Areas scale by the length factor **squared**.\n\nThe lake's real area is **1.5** km².",
+    "rubric": [
+      "Converts the scale to 1 cm = 0.5 km",
+      "Squares the scale factor for area (1 cm² = 0.25 km²)",
+      "Multiplies by 6 to get 1.5 km²"
+    ],
+    "funFact": "When the length scale is multiplied by 2, areas are multiplied by 4 and volumes by 8.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-14",
+    "skill": "m-ratio",
+    "diff": 3,
+    "boss": false,
+    "title": "Sticker Swap",
+    "prompt": "Kian and Sara collect animal stickers. At first, the ratio of Kian's stickers to Sara's stickers is **5 : 3**.\n\nThen Kian gives Sara **12** of his stickers. Now the ratio of Kian's stickers to Sara's stickers is **7 : 9**.\n\nHow many stickers did **Kian** have at the start? Show your reasoning.",
+    "answerType": "number",
+    "answerLabel": "Kian's stickers at the start",
+    "finalAnswer": "40",
+    "accept": [],
+    "hints": [
+      "Does the total number of stickers change when Kian gives some to Sara?",
+      "If the first ratio is 5 : 3, the total is a multiple of 8. If the second ratio is 7 : 9, the total is a multiple of 16. Use a box model or let Kian have 5k and Sara 3k.",
+      "Write 5 parts of 8 and 7 parts of 16 for the same total. With 16 equal parts, Kian goes from 10 parts to 7 parts. What is 1 part worth?"
+    ],
+    "solution": "Step 1: The total number of stickers does not change. Before, the total is 5 + 3 = 8 parts. After, it is 7 + 9 = 16 parts.\n\nStep 2: Use the same size of part for both: 5 : 3 = 10 : 6 (16 parts in total).\n\nStep 3: Kian goes from 10 parts to 7 parts, so he gave away 3 parts. 3 parts = 12 stickers, so 1 part = 4 stickers.\n\nStep 4: Kian started with 10 parts = 40 stickers (Sara had 6 parts = 24).\n\n**Check:** 40 : 24 = 5 : 3 ✓. After: Kian 28, Sara 36, and 28 : 36 = 7 : 9 ✓\n\nKian started with **40** stickers.",
+    "rubric": [
+      "Uses the fact that the total stays the same",
+      "Rewrites both ratios with the same total (16 parts) or sets up an equation",
+      "Checks both ratios with the final numbers"
+    ],
+    "funFact": "",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-15",
+    "skill": "m-ratio",
+    "diff": 4,
+    "boss": false,
+    "title": "Up the Hill, Down the Hill",
+    "prompt": "Nima hikes **up** a hill trail at **4 km/h** and then comes back **down the same trail**. He wants his **average speed for the whole round trip** to be **6 km/h**.\n\nHow fast, in km/h, must he hike **down**? Most people guess 8 km/h. Explain why that guess is wrong and find the right speed.",
+    "answerType": "number",
+    "answerLabel": "Speed down in km/h",
+    "finalAnswer": "12",
+    "accept": [],
+    "hints": [
+      "The trail length is not given. Can you pick a friendly length to make the math easy?",
+      "Average speed is total distance divided by total time, not the average of the two speeds. Try a trail 12 km long.",
+      "With a 12 km trail, going up takes 3 hours. To average 6 km/h over 24 km, how long can the whole trip take? How much time is left for coming down?"
+    ],
+    "solution": "Step 1: Pick a friendly trail length, say 12 km (any length gives the same answer).\n\nStep 2: Going up at 4 km/h takes 12 ÷ 4 = 3 hours.\n\nStep 3: The whole trip is 24 km. To average 6 km/h, the whole trip must take 24 ÷ 6 = 4 hours.\n\nStep 4: That leaves 4 − 3 = 1 hour to come down 12 km, so he must go 12 km/h.\n\n**Why 8 is wrong:** Average speed is total distance ÷ total time. Nima spends more time going slowly uphill, so the slow speed counts for more. At 8 km/h down, the trip would take 3 + 1.5 = 4.5 hours, for an average of 24 ÷ 4.5 ≈ 5.3 km/h.\n\nHe must hike down at **12** km/h.",
+    "rubric": [
+      "Uses total distance ÷ total time (not the average of the speeds)",
+      "Picks a trail length or uses fractions to find the time left for the descent",
+      "Explains why 8 km/h gives an average below 6 km/h"
+    ],
+    "funFact": "If Nima wanted to average 8 km/h for the round trip, no downhill speed would be fast enough, not even an infinitely fast one!",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-16",
+    "skill": "m-integer",
+    "diff": 2,
+    "boss": false,
+    "title": "A Yellowknife Day",
+    "prompt": "On a winter day in Yellowknife, the temperature at **6 a.m.** was **−23°C**.\n\n- From 6 a.m. to **noon**, the temperature **rose 4°C every hour**.\n- From noon to **9 p.m.**, it **fell 3°C every hour**.\n\nWhat was the **difference** between the warmest and the coldest temperature between 6 a.m. and 9 p.m.? Show the temperatures at the key times.",
+    "answerType": "number",
+    "answerLabel": "Difference in °C",
+    "finalAnswer": "27",
+    "accept": [],
+    "hints": [
+      "How many hours are there from 6 a.m. to noon, and from noon to 9 p.m.?",
+      "Find the temperature at noon, then at 9 p.m. Was 9 p.m. colder than 6 a.m.?",
+      "The difference between a positive and a negative temperature is the distance between them on a number line."
+    ],
+    "solution": "Step 1: 6 a.m. to noon is 6 hours. Rise: 6 × 4 = 24°C. Noon temperature: −23 + 24 = 1°C.\n\nStep 2: Noon to 9 p.m. is 9 hours. Fall: 9 × 3 = 27°C. 9 p.m. temperature: 1 − 27 = −26°C.\n\nStep 3: Warmest: 1°C (at noon). Coldest: −26°C (at 9 p.m.), which is colder than the 6 a.m. temperature of −23°C.\n\nStep 4: Difference: 1 − (−26) = 1 + 26 = 27°C.\n\nThe difference is **27**°C.",
+    "rubric": [
+      "Finds 1°C at noon and −26°C at 9 p.m.",
+      "Notices that 9 p.m. (−26°C) is colder than 6 a.m. (−23°C)",
+      "Subtracts a negative correctly: 1 − (−26) = 27"
+    ],
+    "funFact": "The coldest temperature ever recorded in Canada was −63°C, in Snag, Yukon, in 1947.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-17",
+    "skill": "m-integer",
+    "diff": 2,
+    "boss": false,
+    "title": "Bracket Dive",
+    "prompt": "Here is an expression:\n\n**50 − 6 × 3 + 2 × 4**\n\nYou may add **exactly one pair of brackets** ( ) around any part that starts and ends with a number (for example 50 − (6 × 3 + 2) × 4).\n\nWhere should you put the brackets to make the value **as small as possible**? What is that smallest value? Explain why your choice beats the others.",
+    "answerType": "number",
+    "answerLabel": "Smallest value",
+    "finalAnswer": "-70",
+    "accept": [
+      "−70"
+    ],
+    "hints": [
+      "To make the answer small, what do you want to subtract from 50: something small or something big?",
+      "The 6 is being subtracted. How can brackets make the amount multiplied with 6 as big as possible?",
+      "Compare 50 − (6 × 3 + 2) × 4, 50 − 6 × (3 + 2 × 4) and 50 − 6 × (3 + 2) × 4."
+    ],
+    "solution": "Step 1: Without brackets: 50 − 18 + 8 = 40.\n\nStep 2: To get the smallest value, we want to subtract the biggest possible amount from 50. Everything after the minus sign that gets multiplied together is subtracted.\n\nStep 3: Try the main options:\n- 50 − (6 × 3 + 2) × 4 = 50 − 20 × 4 = 50 − 80 = −30\n- 50 − 6 × (3 + 2 × 4) = 50 − 6 × 11 = 50 − 66 = −16\n- 50 − 6 × (3 + 2) × 4 = 50 − 6 × 5 × 4 = 50 − 120 = **−70**\n- Brackets like (50 − 6) × … make the result bigger, not smaller.\n\nStep 4: Bracketing (3 + 2) turns the + into part of one big product 6 × 5 × 4 = 120 that is all subtracted. No other placement subtracts more.\n\nThe smallest value is **−70**.",
+    "rubric": [
+      "Follows order of operations correctly inside and outside brackets",
+      "Explains the goal: make the subtracted product as big as possible",
+      "Compares several placements and finds 50 − 6 × (3 + 2) × 4 = −70"
+    ],
+    "funFact": "A simple calculator that works left to right and a scientific calculator can give different answers for the same keys, because only one follows order of operations.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-18",
+    "skill": "m-integer",
+    "diff": 3,
+    "boss": false,
+    "title": "Last Digit Race",
+    "prompt": "Without a calculator, find the **last digit (ones digit)** of\n\n**2²⁰²⁶ + 3²⁰²⁶**\n\nExplain the pattern you used.",
+    "answerType": "number",
+    "answerLabel": "Last digit",
+    "finalAnswer": "3",
+    "accept": [
+      "three"
+    ],
+    "hints": [
+      "Write out the last digits of 2¹, 2², 2³, 2⁴, 2⁵, … Do you see a repeat?",
+      "The last digits of powers of 2 repeat every 4, and so do the last digits of powers of 3. Where does 2026 land in a cycle of 4?",
+      "2026 = 4 × 506 + 2. So 2²⁰²⁶ ends like 2², and 3²⁰²⁶ ends like 3². Add the last digits."
+    ],
+    "solution": "Step 1: Last digits of powers of 2: 2, 4, 8, 6, 2, 4, 8, 6, … (repeats every 4, because only the last digit matters when we multiply by 2 again).\n\nStep 2: Last digits of powers of 3: 3, 9, 7, 1, 3, 9, 7, 1, … (also repeats every 4).\n\nStep 3: 2026 ÷ 4 = 506 remainder 2, so the exponent 2026 is in position 2 of each cycle.\n- 2²⁰²⁶ ends in 4 (like 2² = 4)\n- 3²⁰²⁶ ends in 9 (like 3² = 9)\n\nStep 4: 4 + 9 = 13, so the sum ends in 3.\n\nThe last digit is **3**.",
+    "rubric": [
+      "Finds the repeating cycle of last digits for powers of 2 and of 3",
+      "Uses the remainder of 2026 ÷ 4 to find the position in the cycle",
+      "Adds the last digits and keeps only the ones digit"
+    ],
+    "funFact": "Any whole number raised to the 5th power ends in the same digit as the number itself, for example 7⁵ = 16,807.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-19",
+    "skill": "m-integer",
+    "diff": 3,
+    "boss": false,
+    "title": "The Two-Button Elevator",
+    "prompt": "A strange elevator in a tower has only two buttons:\n\n- **UP 7**: goes up 7 floors\n- **DOWN 5**: goes down 5 floors\n\nThe tower's floors are numbered from **−6** (the lowest basement) up to **10** (the top). Floor 0 is the lobby. The elevator **can never go below −6 or above 10**.\n\nAyla starts at the lobby (floor 0) and wants to reach the parking level, floor **−1**. What is the **fewest button presses** she needs? Give the order of presses and explain why fewer presses cannot work.",
+    "answerType": "number",
+    "answerLabel": "Fewest button presses",
+    "finalAnswer": "5",
+    "accept": [
+      "five"
+    ],
+    "hints": [
+      "If Ayla presses UP 7 some number of times and DOWN 5 some number of times, what is her final floor?",
+      "You need 7 × (ups) − 5 × (downs) = −1. Try small numbers of ups: 0, 1, 2, …",
+      "Once you know how many of each button, find an order that never leaves floors −6 to 10."
+    ],
+    "solution": "Step 1: The order doesn't change the final floor. If she presses UP u times and DOWN d times, she ends at 7u − 5d. We need 7u − 5d = −1.\n\nStep 2: Try small u:\n- u = 0: −5d = −1, no\n- u = 1: 5d = 8, no\n- u = 2: 5d = 15, d = 3 ✓ (total 5 presses)\n\nAny other solution needs u ≥ 7 (the next one is u = 7, d = 10), which is far more presses. So 5 presses is the minimum.\n\nStep 3: Find a safe order (stay between −6 and 10):\n0 → UP → 7 → DOWN → 2 → DOWN → −3 → UP → 4 → DOWN → −1 ✓\n\nThe fewest presses is **5**.",
+    "rubric": [
+      "Writes the goal as 7 × ups − 5 × downs = −1",
+      "Shows smaller numbers of ups (0 or 1) cannot work",
+      "Gives an order of presses that stays between −6 and 10"
+    ],
+    "funFact": "With buttons +7 and −5 and no top or bottom, you could reach every whole-number floor, because 7 and 5 share no common factor except 1.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-20",
+    "skill": "m-integer",
+    "diff": 4,
+    "boss": false,
+    "title": "Fifteen in a Row",
+    "prompt": "Some lists of **consecutive integers** add up to 15. For example:\n\n- 7 + 8 = 15\n- 15 (a list with just one number counts)\n\nThe integers are allowed to be **negative or zero**, too.\n\nHow many different lists of consecutive integers have a sum of exactly 15? List them all and explain how you know there are no more.",
+    "answerType": "number",
+    "answerLabel": "Number of lists",
+    "finalAnswer": "8",
+    "accept": [
+      "eight"
+    ],
+    "hints": [
+      "First find all the lists that use only positive integers. How many are there?",
+      "Look at a list like 4 + 5 + 6. If you add on 0, and then −1, −2, −3 at the start, what happens to the sum?",
+      "Every positive list can be 'extended' backwards with zero and negatives that cancel. Does that give a brand-new list each time?"
+    ],
+    "solution": "Step 1: Lists of positive integers summing to 15:\n- 15\n- 7 + 8\n- 4 + 5 + 6\n- 1 + 2 + 3 + 4 + 5\n\n(Why no others: the sum is (number of terms) × (average). For an odd number of terms the average is the middle number; for an even number it ends in .5. Length 1: average 15. Length 2: average 7.5. Length 3: average 5. Length 4: average 3.75, impossible. Length 5: average 3. Length 6: average 2.5, which is 0 + 1 + … + 5, so it contains 0 and is counted in Step 2. Seven or more positive numbers add to at least 1 + 2 + … + 7 = 28, too big.)\n\nStep 2: Every list that includes 0 or negatives: the negatives cancel matching positives. For example, −3 + −2 + −1 + 0 + 1 + 2 + 3 + 4 + 5 + 6 = 4 + 5 + 6 = 15. So each positive list a + … + b has a partner list from −(a − 1) up to b:\n- −14 + … + 15\n- −6 + … + 8\n- −3 + … + 6\n- 0 + 1 + 2 + 3 + 4 + 5\n\nStep 3: Any list with a non-positive start must cancel back to one of the positive lists, so these are all of them: 4 + 4 = 8 lists.\n\nThere are **8** lists.",
+    "rubric": [
+      "Finds all 4 lists of positive integers",
+      "Explains how adding 0 and matching negatives creates a partner list with the same sum",
+      "Argues that every list is one of the 4 positive lists or its partner"
+    ],
+    "funFact": "The number of ways to write a positive whole number as a sum of consecutive positive integers equals the number of its odd divisors (15 has 4: 1, 3, 5 and 15).",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-21",
+    "skill": "m-algebra",
+    "diff": 2,
+    "boss": false,
+    "title": "Plus-Sign Towers",
+    "prompt": "In a block-building game, Omid builds flat plus-sign shapes out of cubes:\n\n- **Figure 1**: a centre cube with 1 cube attached on each of its 4 sides (5 cubes).\n- **Figure 2**: a centre cube with arms 2 cubes long in each of the 4 directions (9 cubes).\n- **Figure 3**: arms 3 cubes long (13 cubes).\n\nThe pattern continues. Write a rule for the number of cubes in Figure n, and find **which figure uses exactly 101 cubes**. Explain your rule using the shape.",
+    "answerType": "number",
+    "answerLabel": "Figure number",
+    "finalAnswer": "25",
+    "accept": [],
+    "hints": [
+      "How many cubes are added each time you go to the next figure? Where do they go?",
+      "Figure n has a centre cube plus 4 arms. How many cubes are in each arm?",
+      "The rule is (number of arms × arm length) + the centre. Set it equal to 101 and solve."
+    ],
+    "solution": "Step 1: Each figure has 1 centre cube and 4 arms. In Figure n, each arm has n cubes.\n\nStep 2: Rule: cubes = 4n + 1. Check: Figure 1: 5 ✓, Figure 2: 9 ✓, Figure 3: 13 ✓.\n\nStep 3: Solve 4n + 1 = 101 → 4n = 100 → n = 25.\n\nFigure **25** uses 101 cubes.",
+    "rubric": [
+      "Writes the rule 4n + 1 (or equivalent)",
+      "Explains the rule using the shape: 4 arms of n cubes plus the centre",
+      "Solves 4n + 1 = 101 correctly"
+    ],
+    "funFact": "",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-22",
+    "skill": "m-algebra",
+    "diff": 2,
+    "boss": false,
+    "title": "Market Stall Mystery",
+    "prompt": "At a farm stand in a video game, prices are in coins. Each **pumpkin** costs the same, each **melon** costs the same, and each **apple** costs the same.\n\n- 2 pumpkins and 1 melon cost **18** coins.\n- 1 melon and 1 apple cost **12** coins.\n- 1 pumpkin and 1 apple cost **9** coins.\n\nHow many coins does it cost to buy **one pumpkin, one melon and one apple** together? Explain your reasoning.",
+    "answerType": "number",
+    "answerLabel": "Coins for one of each",
+    "finalAnswer": "17",
+    "accept": [],
+    "hints": [
+      "Compare the second and third clues. Both include one apple. What does that tell you about a melon versus a pumpkin?",
+      "A melon costs 3 coins more than a pumpkin. Use that in the first clue.",
+      "In the first clue, replace the melon with 'a pumpkin plus 3 coins'. How much is 3 pumpkins?"
+    ],
+    "solution": "Step 1: Clues 2 and 3 both have one apple. Melon + apple = 12 and pumpkin + apple = 9, so a melon costs 12 − 9 = 3 coins more than a pumpkin.\n\nStep 2: Clue 1: 2 pumpkins + 1 melon = 18. Replace the melon with (pumpkin + 3): 3 pumpkins + 3 = 18, so 3 pumpkins = 15 and a pumpkin costs 5 coins.\n\nStep 3: Melon = 5 + 3 = 8 coins. Apple = 9 − 5 = 4 coins.\n\nStep 4: Check all clues: 2(5) + 8 = 18 ✓, 8 + 4 = 12 ✓, 5 + 4 = 9 ✓.\n\nOne of each costs 5 + 8 + 4 = **17** coins.",
+    "rubric": [
+      "Compares two clues to find that a melon costs 3 more than a pumpkin",
+      "Finds the price of each item (5, 8, 4)",
+      "Checks all three clues"
+    ],
+    "funFact": "",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-23",
+    "skill": "m-algebra",
+    "diff": 3,
+    "boss": false,
+    "title": "Kayak Showdown",
+    "prompt": "Two shops on Lake Muskoka rent kayaks by the **whole hour**:\n\n- **Shop A**: $15 to start, plus **$6.00** per hour\n- **Shop B**: $30 to start, plus **$3.50** per hour\n\nWhat is the **smallest whole number of hours** for which Shop B is **strictly cheaper** than Shop A? Write an inequality and explain your answer.",
+    "answerType": "number",
+    "answerLabel": "Number of hours",
+    "finalAnswer": "7",
+    "accept": [
+      "seven"
+    ],
+    "hints": [
+      "Which shop is cheaper for a very short rental? Which one for a very long rental?",
+      "Write the cost of each shop for h hours. When is 30 + 3.5h less than 15 + 6h?",
+      "Shop B starts $15 more expensive but saves $2.50 every hour. How many hours until the savings are MORE than $15?"
+    ],
+    "solution": "Step 1: Costs for h hours: Shop A = 15 + 6h, Shop B = 30 + 3.5h.\n\nStep 2: We want B < A:\n30 + 3.5h < 15 + 6h\n15 < 2.5h\nh > 6\n\nStep 3: At exactly 6 hours they cost the same: A = 15 + 36 = $51 and B = 30 + 21 = $51. So B is not yet strictly cheaper.\n\nStep 4: At 7 hours: A = 15 + 42 = $57 and B = 30 + 24.50 = $54.50. B is cheaper ✓\n\nThe smallest number of hours is **7**.",
+    "rubric": [
+      "Writes a cost expression for each shop",
+      "Sets up and solves the inequality to get h > 6",
+      "Checks that 6 hours is a tie and 7 hours makes B cheaper"
+    ],
+    "funFact": "",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-24",
+    "skill": "m-algebra",
+    "diff": 3,
+    "boss": false,
+    "title": "Tiled Border Garden",
+    "prompt": "A rectangular garden is **3 times as long as it is wide**, and both side lengths are whole numbers of metres. It is surrounded by a border made of **1 m × 1 m square tiles**, one tile wide, going all the way around (including the corners).\n\nThe border uses exactly **68 tiles**. What is the **area of the garden** (not including the border) in square metres? Explain how you counted the border tiles.",
+    "answerType": "number",
+    "answerLabel": "Garden area in m²",
+    "finalAnswer": "192",
+    "accept": [],
+    "hints": [
+      "Try a small garden, like 2 m wide and 6 m long. How many tiles does its border need? Draw it!",
+      "The border has tiles along each of the 4 sides, plus 4 corner tiles. If the width is w, what is the length?",
+      "Border tiles = 2 × (width + length) + 4. With length = 3w, that is 8w + 4."
+    ],
+    "solution": "Step 1: Let the width be w metres. Then the length is 3w metres.\n\nStep 2: Border tiles: along the two long sides, 3w each; along the two short sides, w each; plus 4 corner tiles. Total = 3w + 3w + w + w + 4 = 8w + 4.\n\n(Check with w = 2: garden 2 × 6, border = 16 + 4 = 20 tiles. Drawing it: two rows of 8 above and below, plus 2 on each end = 16 + 4 = 20 ✓)\n\nStep 3: 8w + 4 = 68 → 8w = 64 → w = 8. Length = 24.\n\nStep 4: Area = 8 × 24 = 192 m².\n\nThe garden's area is **192** m².",
+    "rubric": [
+      "Writes the border count as 8w + 4 (or 2(w + 3w) + 4), including the 4 corners",
+      "Solves for w = 8 and length = 24",
+      "Finds the area of the garden only (not the border)"
+    ],
+    "funFact": "",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-25",
+    "skill": "m-algebra",
+    "diff": 4,
+    "boss": false,
+    "title": "Coin Combo Count",
+    "prompt": "In a video game, a **bronze coin** is worth **3 points** and a **gold coin** is worth **5 points**. Leila finished a level with **exactly 100 points**, and she collected **at least one of each** kind of coin.\n\nHow many different combinations (number of bronze, number of gold) could she have collected? Find all of them and explain how you know there are no others.",
+    "answerType": "number",
+    "answerLabel": "Number of combinations",
+    "finalAnswer": "6",
+    "accept": [
+      "six"
+    ],
+    "hints": [
+      "If you know the number of gold coins, how many points must come from bronze coins? What must be true about that number?",
+      "100 − 5 × (gold) must be a positive multiple of 3. Try gold = 1, 2, 3, …",
+      "Once you find one combination that works, notice that trading 5 bronze coins for 3 gold coins keeps the total the same."
+    ],
+    "solution": "Step 1: Let g = gold coins and b = bronze coins. Then 3b + 5g = 100, with b ≥ 1 and g ≥ 1.\n\nStep 2: For each g, 100 − 5g must be a positive multiple of 3. Try g = 1, 2, 3, …:\n- g = 1: 95 ✗, g = 2: 90 ✓ (b = 30)\n- The next working values come every 3 gold coins, because swapping 3 gold (15 points) for 5 bronze (15 points) keeps 100.\n\nStep 3: All solutions:\n| Gold g | Bronze b |\n|---|---|\n| 2 | 30 |\n| 5 | 25 |\n| 8 | 20 |\n| 11 | 15 |\n| 14 | 10 |\n| 17 | 5 |\n\nStep 4: g = 20 would give b = 0 (not allowed), and the values of g between these don't make 100 − 5g a multiple of 3. So there are no others.\n\nThere are **6** combinations.",
+    "rubric": [
+      "Writes the equation 3b + 5g = 100",
+      "Explains why the solutions step by 3 gold / 5 bronze",
+      "Lists all 6 and rules out b = 0 (g = 20)"
+    ],
+    "funFact": "The Canadian one-dollar coin is called the \"loonie\" because it shows a common loon.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-26",
+    "skill": "m-finance",
+    "diff": 2,
+    "boss": false,
+    "title": "Maple Syrup Showdown",
+    "prompt": "A sugar shack in Quebec sells maple syrup in three sizes:\n\n| Size | Price |\n|---|---|\n| 250 mL | $6.49 |\n| 540 mL | $12.99 |\n| 1 L | $25.50 |\n\nWhich size is the **best buy** (lowest price per mL)? Give your answer as the size in **mL**, and explain how you compared them. A smart first step is to estimate.",
+    "answerType": "number",
+    "answerLabel": "Best size in mL",
+    "finalAnswer": "540",
+    "accept": [
+      "540 mL"
+    ],
+    "hints": [
+      "Is the biggest bottle always the best deal? How can you compare fairly?",
+      "Find the price for the same amount of syrup each time, for example the price per 100 mL.",
+      "1 L = 1000 mL. Divide each price by the number of hundreds of mL."
+    ],
+    "solution": "Step 1: Compare the price for 100 mL.\n- 250 mL: $6.49 ÷ 2.5 ≈ $2.60 per 100 mL\n- 540 mL: $12.99 ÷ 5.4 ≈ $2.41 per 100 mL\n- 1 L = 1000 mL: $25.50 ÷ 10 = $2.55 per 100 mL\n\nStep 2: Quick estimate check: two 540 mL bottles (1080 mL) cost $25.98, only about 50 cents more than the 1 L bottle, but give 80 mL extra, so the 540 mL size is better than the 1 L.\n\nStep 3: The lowest price per 100 mL is about $2.41.\n\nThe best buy is the **540** mL bottle. (The biggest bottle is not always the best deal!)",
+    "rubric": [
+      "Compares prices for the same amount (unit price)",
+      "Converts 1 L to 1000 mL",
+      "Concludes the 540 mL bottle is cheapest per mL"
+    ],
+    "funFact": "Canada produces about 70% of the world's maple syrup, and most of it comes from Quebec.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-27",
+    "skill": "m-finance",
+    "diff": 2,
+    "boss": false,
+    "title": "Bike Sale with HST",
+    "prompt": "A bike in Thunder Bay has a price tag of **$240**. It is on sale for **15% off**. Then **13% HST** is added to the sale price.\n\n1. What is the total Arman pays, in dollars?\n2. His friend says: *\"If you add the tax first and then take 15% off, it's cheaper.\"* Is the friend right? Explain.",
+    "answerType": "number",
+    "answerLabel": "Total cost in dollars",
+    "finalAnswer": "230.52",
+    "accept": [],
+    "hints": [
+      "What is 15% of $240? What is the sale price?",
+      "To add 13% HST, you can multiply the sale price by 1.13.",
+      "For the friend's claim: multiplying by 0.85 and then by 1.13 versus by 1.13 and then 0.85. Does the order of multiplication matter?"
+    ],
+    "solution": "Step 1: 15% of $240 = 0.15 × 240 = $36. Sale price: 240 − 36 = $204. (Or 240 × 0.85 = 204.)\n\nStep 2: HST: 13% of $204 = 0.13 × 204 = $26.52. Total: 204 + 26.52 = $230.52. (Or 204 × 1.13 = 230.52.)\n\nStep 3: The friend is **wrong**. Tax first then discount is 240 × 1.13 × 0.85, and discount first then tax is 240 × 0.85 × 1.13. Multiplying in a different order gives the same answer, so both ways cost $230.52.\n\nArman pays **230.52** dollars.",
+    "rubric": [
+      "Finds the sale price $204",
+      "Adds 13% HST to the sale price to get $230.52",
+      "Explains that the order does not matter because multiplication can be done in any order"
+    ],
+    "funFact": "Ontario's 13% HST combines the 5% federal GST and an 8% provincial portion.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-28",
+    "skill": "m-finance",
+    "diff": 3,
+    "boss": false,
+    "title": "Saving Race",
+    "prompt": "On the same day, two siblings each open a savings account that pays **simple interest** (interest is paid only on the original deposit, once a year).\n\n- **Shirin** deposits **$900** at **4%** per year.\n- **Babak** deposits **$1,000** at **2%** per year.\n\nNeither adds or takes out any money. After how many **complete years** will Shirin's balance be **greater than** Babak's for the first time? Show your work.",
+    "answerType": "number",
+    "answerLabel": "Number of years",
+    "finalAnswer": "7",
+    "accept": [
+      "seven"
+    ],
+    "hints": [
+      "How many dollars of interest does each sibling earn every year?",
+      "Shirin starts $100 behind. How much does she catch up each year?",
+      "Shirin catches up $16 a year. After how many whole years has she caught up MORE than $100?"
+    ],
+    "solution": "Step 1: Yearly interest:\n- Shirin: 4% of $900 = $36 per year\n- Babak: 2% of $1,000 = $20 per year\n\nStep 2: Shirin starts $100 behind but gains $36 − $20 = $16 on Babak each year.\n\nStep 3: She needs to gain more than $100: 100 ÷ 16 = 6.25, so after 6 years she is still behind and after 7 years she is ahead.\n\n**Check:**\n- After 6 years: Shirin 900 + 216 = $1,116, Babak 1,000 + 120 = $1,120 (Shirin still behind)\n- After 7 years: Shirin 900 + 252 = $1,152, Babak 1,000 + 140 = $1,140 ✓\n\nShirin is ahead after **7** years.",
+    "rubric": [
+      "Finds yearly interest for each ($36 and $20)",
+      "Uses the $16 per year gain to close the $100 gap",
+      "Checks years 6 and 7 to confirm the first year she is ahead"
+    ],
+    "funFact": "With simple interest you earn the same amount every year, but with compound interest you also earn interest on your interest.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-29",
+    "skill": "m-finance",
+    "diff": 3,
+    "boss": false,
+    "title": "Receipt Detective",
+    "prompt": "Mahsa bought a pair of skates. The skates were **20% off**, and then **13% HST** was added to the sale price. Her receipt says the total was **$67.80**.\n\nWhat was the **original price** of the skates (before the discount and tax), in dollars?\n\nHer brother tried: *\"$67.80 − 13% = about $59, then + 20% = about $71.\"* Explain why his method is wrong, then find the correct price.",
+    "answerType": "number",
+    "answerLabel": "Original price in dollars",
+    "finalAnswer": "75",
+    "accept": [],
+    "hints": [
+      "Working backwards, which change happened last? Undo that one first.",
+      "The total is 113% of the sale price. How do you undo multiplying by 1.13?",
+      "After undoing the tax you get the sale price, which is 80% of the original. Divide by 0.80."
+    ],
+    "solution": "Step 1: The total is the sale price × 1.13. Undo it: 67.80 ÷ 1.13 = $60.00 (sale price).\n\nStep 2: The sale price is 80% of the original. Undo it: 60 ÷ 0.80 = $75.\n\n**Check:** 20% off $75 is $60. 13% HST on $60 is $7.80. Total: $67.80 ✓\n\n**Brother's error:** Taking 13% off the total is not the same as undoing a 13% increase, because the 13% was calculated on the smaller sale price, not on $67.80. The same problem happens when he adds 20%: the discount was 20% of the original price, not of the sale price. To undo a percent change, divide by the multiplier (1.13 and 0.80).\n\nThe original price was **75** dollars.",
+    "rubric": [
+      "Undoes the changes in reverse order (tax first, then discount)",
+      "Divides by 1.13 and by 0.80 instead of subtracting/adding percents",
+      "Explains the brother's error (percents taken of different amounts)"
+    ],
+    "funFact": "",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-30",
+    "skill": "m-finance",
+    "diff": 4,
+    "boss": false,
+    "title": "The Two-Scooter Sale",
+    "prompt": "Ms. Tehrani runs a small used-scooter shop. One day she sells **two scooters for $300 each**.\n\n- On the first scooter she made a **25% profit** (based on what she paid for it).\n- On the second scooter she had a **25% loss** (based on what she paid for it).\n\nHer helper says, *\"25% up and 25% down cancel out, so you broke even.\"*\n\nWhat was her **overall profit** in dollars on the two scooters? Use a negative number for a loss. Explain why the helper is wrong.",
+    "answerType": "number",
+    "answerLabel": "Overall profit in dollars (negative = loss)",
+    "finalAnswer": "-40",
+    "accept": [
+      "−40",
+      "-40.00"
+    ],
+    "hints": [
+      "What did she pay for each scooter? For the first one, $300 is 125% of what she paid.",
+      "For the second one, $300 is 75% of what she paid.",
+      "Add up what she paid for both, and compare it with the $600 she received."
+    ],
+    "solution": "Step 1: First scooter: selling price = 125% of cost. Cost = 300 ÷ 1.25 = $240. Profit = $60.\n\nStep 2: Second scooter: selling price = 75% of cost. Cost = 300 ÷ 0.75 = $400. Loss = $100.\n\nStep 3: Total cost = 240 + 400 = $640. Total received = $600. Overall: 600 − 640 = −$40, a loss of $40.\n\n**Why the helper is wrong:** The two 25%s are percents of *different* amounts. 25% of $400 (the loss) is more money than 25% of $240 (the profit), so they do not cancel.\n\nHer overall profit was **−40** dollars (a $40 loss).",
+    "rubric": [
+      "Finds each cost by dividing (300 ÷ 1.25 and 300 ÷ 0.75)",
+      "Compares total cost $640 with total sales $600",
+      "Explains that the percents are of different amounts, so they do not cancel"
+    ],
+    "funFact": "",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-31",
+    "skill": "m-fraction",
+    "diff": 5,
+    "boss": true,
+    "title": "The Melting Snowman",
+    "prompt": "In Ottawa, a giant snowman starts to melt.\n\n- On **day 2**, it loses **1/4** of its volume.\n- On **day 3**, it loses **1/9** of the volume it has left.\n- On **day 4**, it loses **1/16** of what it has left.\n- In general, on **day n** it loses **1/n²** of what it has left.\n\nThis continues up to and including **day 100**. What **fraction** of the original snowman is left after day 100? Look for a shortcut (multiplying 99 fractions one by one is not the way!) and explain it.",
+    "answerType": "short",
+    "answerLabel": "Fraction remaining",
+    "finalAnswer": "101/200",
+    "accept": [
+      "0.505",
+      "50.5%"
+    ],
+    "hints": [
+      "After day n, the snowman keeps (1 − 1/n²) of what it had. Can you write 1 − 1/4, 1 − 1/9, 1 − 1/16 as single fractions?",
+      "1 − 1/n² = (n² − 1)/n². Can n² − 1 be split into two whole-number factors? Try n = 4: 15 = 3 × 5.",
+      "Write each factor as ((n − 1)/n) × ((n + 1)/n). Line all of these up and watch what cancels."
+    ],
+    "solution": "Step 1: On day n the snowman keeps 1 − 1/n² of what it had. The amount left after day 100 is\n(1 − 1/4)(1 − 1/9)(1 − 1/16) × … × (1 − 1/10000).\n\nStep 2: Each factor is (n² − 1)/n² = (n − 1)(n + 1)/(n × n) = (n − 1)/n × (n + 1)/n.\nFor example 1 − 1/4 = 3/4 = 1/2 × 3/2, and 1 − 1/9 = 8/9 = 2/3 × 4/3.\n\nStep 3: Split the product into two chains:\n- Chain 1: 1/2 × 2/3 × 3/4 × … × 99/100. Everything cancels except 1/100.\n- Chain 2: 3/2 × 4/3 × 5/4 × … × 101/100. Everything cancels except 101/2.\n\nStep 4: Multiply: 1/100 × 101/2 = 101/200.\n\n**Check with small cases:** after day 2: 3/4 = (2 + 1)/(2 × 2) ✓; after day 3: 3/4 × 8/9 = 2/3 = 4/6 = (3 + 1)/(2 × 3) ✓. The pattern is (n + 1)/(2n), and for n = 100 that is 101/200.\n\nAfter day 100, **101/200** of the snowman is left, just over half!",
+    "rubric": [
+      "Rewrites 1 − 1/n² as (n − 1)/n × (n + 1)/n",
+      "Shows the telescoping cancellation in both chains",
+      "Gets 1/100 × 101/2 = 101/200, or finds the pattern (n + 1)/(2n) and checks small cases"
+    ],
+    "funFact": "If the snowman kept melting this way forever, it would never shrink below exactly half of its original size.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-ma-32",
+    "skill": "m-integer",
+    "diff": 5,
+    "boss": true,
+    "title": "Plus or Minus Ten",
+    "prompt": "Darya writes\n\n**□1 □2 □3 □4 □5 □6 □7 □8 □9 □10**\n\nand fills **every** box with either a **+** or a **−** sign (the box in front of 1 can be + or − too). Then she works out the value. For example, +1 + 2 − 3 + 4 − 5 + 6 + 7 − 8 + 9 − 10 = 3.\n\nThere are 1,024 ways to choose the signs, but many give the same value. How many **different values** can she get? Explain why no other values are possible, and why every value on your list really can be made.",
+    "answerType": "number",
+    "answerLabel": "Number of different values",
+    "finalAnswer": "56",
+    "accept": [
+      "fifty-six"
+    ],
+    "hints": [
+      "What are the largest and smallest possible values?",
+      "Start with all plus signs (55). When you change the sign of one number k from + to −, how much does the total change? Is it always odd or even?",
+      "Every value is 55 − 2 × (sum of the numbers you made negative). Which sums can a group of numbers from 1 to 10 make?"
+    ],
+    "solution": "Step 1: With all + signs the value is 1 + 2 + … + 10 = 55. With all − signs it is −55.\n\nStep 2: Switching a number k from + to − lowers the total by 2k. So if the numbers with − signs add up to S, the value is 55 − 2S. Since 55 is odd and 2S is even, **every value is odd**.\n\nStep 3: Which S are possible? S is the sum of some group of numbers from 1 to 10. Every whole number from 0 to 55 can be made: 0 (no numbers), 1 to 10 (one number), and for bigger S, take 10, then 9, then 8, … and finish with one smaller number. For example S = 23 = 10 + 9 + 4. So S can be any of 0, 1, 2, …, 55: that is 56 choices.\n\nStep 4: Different S give different values 55 − 2S, so the values are exactly the odd numbers 55, 53, 51, …, −53, −55.\n\nStep 5: Count the odd numbers from −55 to 55: from 1 to 55 there are 28, and from −1 to −55 there are 28, giving 56.\n\nShe can get **56** different values.",
+    "rubric": [
+      "Shows every value equals 55 − 2 × (sum of the negative numbers), so all values are odd",
+      "Explains that every sum from 0 to 55 can be made from numbers 1 to 10",
+      "Counts the odd numbers from −55 to 55 correctly (56)"
+    ],
+    "funFact": "Choosing + and − signs to make a total of zero is a famous puzzle called the partition problem, and for huge lists it is hard even for supercomputers.",
+    "diagramSvg": ""
+  }
+]

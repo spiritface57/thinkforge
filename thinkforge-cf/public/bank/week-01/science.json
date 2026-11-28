@@ -1,0 +1,885 @@
+[
+  {
+    "id": "w01-sc-01",
+    "skill": "s-inquiry",
+    "diff": 2,
+    "boss": false,
+    "title": "Do Plants Like Music?",
+    "prompt": "Darius reads online that **\"plants grow better when you play music to them.\"** He has a packet of bean seeds, some pots and a speaker, and he wants to find out for himself.\n\n1. Rewrite his idea as a **testable question**.\n2. Name the **independent variable**, the **dependent variable** (and how he would measure it), and **three controlled variables**.\n3. Why should Darius grow **several plants** in each group instead of just one with music and one without?",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "What will Darius change on purpose, and what will he measure?",
+      "A testable question often looks like \"How does ___ affect ___?\", and the thing you measure needs a tool and a unit.",
+      "List everything else that affects how a plant grows. Then imagine one of the seeds was simply a weak seed: what would that do to a one-plant test?"
+    ],
+    "solution": "1. A testable question: *\"Does playing music for 3 hours a day change how tall bean plants grow in 3 weeks?\"* It names what is changed (music or no music) and what is measured (height after 3 weeks).\n\n2. - **Independent variable:** whether the plants hear music (music vs. no music).\n   - **Dependent variable:** plant growth, measured as height in cm with a ruler (or mass in grams at the end).\n   - **Controlled variables (any three):** same kind of bean seed, same soil, same pot size, same amount of water at the same times, same amount of light, same temperature, same planting date. Because the music group needs to be in a different room (so the other plants don't hear it), he must make sure both rooms have the same light and temperature.\n\n3. Individual plants vary naturally: one seed might be weak or damaged, so with only one plant per group a difference could be pure chance. Using several plants (for example 6 per group) and comparing the **averages** makes the result much more trustworthy. This is the same idea as doing repeated trials.",
+    "rubric": [
+      "Writes a testable question naming what is changed and what is measured",
+      "Independent variable = music vs. no music; dependent variable = a measurable growth amount (e.g. height in cm)",
+      "Lists at least three sensible controlled variables",
+      "Explains that several plants reduce the effect of natural variation or chance"
+    ],
+    "funFact": "Some plants can sense vibrations: in one experiment, plants that \"heard\" recordings of caterpillars chewing made more defensive chemicals when they were later attacked.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-02",
+    "skill": "s-inquiry",
+    "diff": 3,
+    "boss": false,
+    "title": "Helicopter Timing Trouble",
+    "prompt": "Mina and Owen drop paper helicopters from a height of 2.0 m and time the fall with a phone stopwatch. They test two rotor (wing) lengths.\n\n| Rotor length | Trial 1 (s) | Trial 2 (s) | Trial 3 (s) | Trial 4 (s) |\n|---|---|---|---|---|\n| 6 cm | 1.42 | 1.51 | 1.38 | 1.47 |\n| 10 cm | 1.95 | 2.04 | 1.12 | 1.99 |\n\n1. Which result looks like a mistake? Give a possible cause and say what they should do about it.\n2. Even for the same helicopter, the times vary by about 0.1 s. Name a likely **source of error** and give **two ways** to reduce its effect.\n3. What can they conclude about rotor length and fall time? Support it with averages.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Is there one number that doesn't fit with the others in its row?",
+      "Think about the person holding the stopwatch: can anyone press a button at exactly the right instant?",
+      "For improvements, think about how to make the error a smaller part of the total time, and how to make the timing less dependent on a human finger."
+    ],
+    "solution": "1. **1.12 s** for the 10 cm helicopter is an outlier: it is far below the other three (about 2.0 s) and even faster than the shorter-rotor helicopter. Possible causes: the helicopter didn't start spinning and dropped like a stone, it was released from lower than 2.0 m, or the stopwatch was stopped too early. They should **repeat that trial** and leave the outlier out of the average (and note that they did so).\n\n2. The main source of error is **human reaction time** in starting and stopping the stopwatch (also: slightly different release heights or a breeze). Ways to reduce it:\n   - Drop from higher (e.g. 4 m down a stairwell) so the reaction-time error is a smaller fraction of the total time.\n   - Do more trials and average them.\n   - Film the drop (slow-motion video with a timer in view) instead of using a finger on a stopwatch.\n   - Have the same person time every trial, and use a fixed release mark.\n\n3. Averages: 6 cm → (1.42 + 1.51 + 1.38 + 1.47) ÷ 4 ≈ **1.45 s**. 10 cm (without the outlier) → (1.95 + 2.04 + 1.99) ÷ 3 ≈ **1.99 s**. The longer-rotor helicopter falls more slowly (takes about 0.5 s longer), so **longer rotors increase fall time**. The difference (0.5 s) is much bigger than the trial-to-trial spread (0.1 s), so the result is believable.",
+    "rubric": [
+      "Identifies 1.12 s as the outlier, gives a plausible cause, and says to repeat or exclude it",
+      "Names reaction time (or another realistic random error) as a source of error",
+      "Gives two valid improvements (e.g. higher drop, more trials, video timing)",
+      "Concludes longer rotors fall more slowly, using averages of about 1.45 s and 1.99 s"
+    ],
+    "funFact": "Maple keys (samaras) spin like paper helicopters as they fall, which slows them down so the wind can carry the seeds farther from the parent tree.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-03",
+    "skill": "s-inquiry",
+    "diff": 3,
+    "boss": false,
+    "title": "The Seed Size Mix-Up",
+    "prompt": "Parisa's hypothesis: **\"Bigger seeds grow into taller plants.\"**\n\nShe plants 5 large kidney bean seeds in pots on a sunny classroom windowsill and 5 small radish seeds in pots on a shelf in the hallway. After 3 weeks, the bean plants average **18 cm** tall and the radish plants average **9 cm**. She says her hypothesis is proven.\n\n1. Identify **two variables other than seed size** that were different between her groups.\n2. Explain why her results cannot support (or reject) her hypothesis.\n3. Redesign the experiment so that seed size is the only thing that differs.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Besides size, what else is different about a bean seed and a radish seed?",
+      "Look at where each group of pots was placed. Would a plant in the hallway get the same conditions?",
+      "Can you find big and small seeds that are otherwise the same kind of plant? How could you measure \"big\" exactly?"
+    ],
+    "solution": "1. Two other variables changed:\n   - **Type of plant (species):** beans and radishes grow differently. Bean plants naturally grow tall stems, while radishes put much of their energy into a fat root and stay low.\n   - **Location:** the beans got sunlight on the windowsill; the radishes were in a dimmer hallway (possibly different temperature too).\n\n2. When more than one variable changes at once, the variables are **confounded**: the beans might be taller because of their size, their species, or the extra light, and there is no way to tell which. So the result says nothing reliable about seed size.\n\n3. Better design: take seeds from **one packet of one variety** (e.g. kidney beans), weigh them, and pick the 10 heaviest and the 10 lightest. Plant them in identical pots with the same soil, the same water and the same spot (mixed together randomly on one windowsill). After 3 weeks, measure the heights and compare the averages. Repeat if possible.",
+    "rubric": [
+      "Identifies plant species/type as a second changed variable",
+      "Identifies location (light or temperature) as another changed variable",
+      "Explains that with several variables changed, the cause of the height difference cannot be known",
+      "Redesigns using big and small seeds of the same species (sized by mass) in identical conditions"
+    ],
+    "funFact": "The coco de mer palm of the Seychelles has the largest seed of any plant, and a single seed can weigh more than 15 kg.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-04",
+    "skill": "s-inquiry",
+    "diff": 4,
+    "boss": false,
+    "title": "The Lucky Tape Test",
+    "prompt": "A company claims its new **SnipeGrip** hockey stick tape makes shots more accurate. Coach Ramin tests it with his team:\n\n- **Monday:** each player takes 20 shots at a target with their old tape. Team accuracy: **42%**.\n- During the week, the team practises every day.\n- **Friday:** players re-tape their sticks with SnipeGrip (they're excited to try it) and take 20 shots each. Accuracy: **55%**.\n\nRamin says: \"Proof! SnipeGrip works.\"\n\n1. Give **at least three** reasons the improvement might *not* be caused by the tape.\n2. Redesign the test so the tape is the only reasonable explanation for any difference. Explain how you would deal with players' expectations.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "What else changed between Monday and Friday besides the tape?",
+      "Could knowing that you have the \"special\" tape change how hard you try or how confident you feel?",
+      "Real medical tests use a trick so that nobody knows who got the real treatment. How could you make two tapes look identical, and how could you stop 'the day' from mattering?"
+    ],
+    "solution": "1. Reasons the result may not be due to the tape:\n   - **Practice effect:** the players practised all week, so they may simply have improved.\n   - **Expectation (placebo) effect:** the players knew they had the new tape and were excited, so they may have concentrated harder or felt more confident.\n   - **Different conditions:** Monday and Friday could have different ice quality, tiredness, pucks or lighting.\n   - **Chance:** one session each is a small sample; accuracy goes up and down naturally from day to day.\n\n2. Better design:\n   - Test **both tapes on the same day** under the same conditions (same target, distance, pucks, ice).\n   - **Blind the players:** have a helper tape sticks with tapes that look identical (same colour, labels removed), so players don't know which tape they have. Ideally the person counting hits doesn't know either (**double-blind**).\n   - **Counterbalance / randomize:** half the players use SnipeGrip first and half use the old tape first (or alternate sticks in random order), so warming up or getting tired doesn't favour one tape.\n   - Use **many shots** and repeat over several sessions, then compare average accuracy. Only a consistent difference much bigger than the normal day-to-day variation would support the claim.",
+    "rubric": [
+      "Identifies the week of practice (time/order) as a confounding factor",
+      "Identifies that players knowing which tape they had could change their performance (expectation/placebo)",
+      "Proposes a blind test where players cannot tell which tape they are using",
+      "Proposes same-day testing with randomized or balanced order and many shots/repeated sessions"
+    ],
+    "funFact": "In good medical trials, neither the patients nor the doctors know who got the real medicine and who got a look-alike, because expectations alone can make people feel and perform better.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-05",
+    "skill": "s-bio",
+    "diff": 2,
+    "boss": false,
+    "title": "Is a Bat a Bird?",
+    "prompt": "Nima makes two claims during a nature walk at Rondeau Provincial Park:\n\n> \"Bats are birds, because they have wings and they fly. And penguins aren't really birds, because they can't fly.\"\n\n1. Explain what is wrong with **how** Nima is classifying animals.\n2. Give **two features** that show a bat is a mammal and **two features** that show a penguin is a bird.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Do scientists classify animals by one thing they can do, or by many body features they share?",
+      "Think about what a bat's body is covered with and how it feeds its babies. Then do the same for a penguin.",
+      "Remember that insects fly too. Does that make them birds?"
+    ],
+    "solution": "1. Nima is classifying by **one ability (flying)**. Scientists classify living things by **many shared body features**, which reflect which groups are related. Flying has evolved separately in several unrelated groups (insects, birds, bats, and the extinct pterosaurs), so it's a poor way to group animals. A bat's wing is actually skin stretched over very long finger bones, built differently from a bird's feathered wing.\n\n2. - **Bat = mammal:** it has fur (hair); it gives birth to live young and feeds them milk; it has teeth.\n   - **Penguin = bird:** it has feathers; it has a beak with no teeth; it lays hard-shelled eggs; its wings are just changed into flippers for \"flying\" underwater.",
+    "rubric": [
+      "States that classification uses many shared physical features, not a single ability like flying",
+      "Gives two correct mammal features for bats (e.g. fur, milk, live birth, teeth)",
+      "Gives two correct bird features for penguins (e.g. feathers, beak, hard-shelled eggs)"
+    ],
+    "funFact": "Bats make up roughly one in every five species of mammal on Earth.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-06",
+    "skill": "s-bio",
+    "diff": 3,
+    "boss": false,
+    "title": "Crystal-Clear Trouble",
+    "prompt": "Zebra and quagga mussels are small invasive shellfish that reached the Great Lakes in the late 1980s, carried in the ballast water of ships. Each mussel can filter about **1 litre of water a day**, eating the tiny floating algae (**phytoplankton**).\n\nLeila's family has a cottage on Lake Erie. She says: *\"The water is so much clearer now. The lake must be healthier!\"*\n\nA simplified food chain in the lake: **phytoplankton → zooplankton (tiny animals) → small fish → large fish (e.g. walleye)**\n\n1. Mussels don't eat fish. Explain how they could still reduce the number of fish.\n2. Clearer water lets sunlight reach deeper. Predict one change on the **lake bottom**.\n3. Give one reason invasive species like these mussels often spread so quickly in a new place.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Start at the bottom of the food chain: what happens to the phytoplankton when billions of mussels are filtering?",
+      "Follow the energy up the chain one step at a time. Who depended on the thing that got removed?",
+      "Plants and algae need light to grow. Back home in Europe, what kept these mussels in check that the Great Lakes might not have?"
+    ],
+    "solution": "1. The mussels remove huge amounts of phytoplankton. With less phytoplankton, there is **less food for zooplankton**, so zooplankton numbers drop. Young fish and small fish that eat zooplankton then have **less food**, so fewer survive. That means fewer small fish for large fish like walleye to eat. The mussels affect fish through the food web, even though they never eat a fish. So clearer water does **not** mean a healthier lake: the water is clear partly because the base of the food chain has been stripped out.\n\n2. Sunlight now reaches deeper, so **more algae and plants grow on the lake bottom** (for example, thick mats of bottom algae that can wash up and rot on beaches).\n\n3. In a new ecosystem the invader has **no natural predators, parasites or competitors** that evolved to control it, and these mussels **reproduce very fast** (a female can release up to about a million eggs a year) and can attach to almost any hard surface, including boats that move them to new lakes.",
+    "rubric": [
+      "Traces the effect step by step: less phytoplankton → less zooplankton → less food for fish",
+      "Explains that clearer water is not a sign of a healthier lake here",
+      "Predicts more bottom plants or algae because more light reaches the bottom",
+      "Gives a valid reason for fast spread (no natural predators/competitors, fast reproduction, carried by boats)"
+    ],
+    "funFact": "Zebra mussels have attached in such large numbers that they have clogged the water-intake pipes of power plants and city water systems around the Great Lakes.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-07",
+    "skill": "s-bio",
+    "diff": 3,
+    "boss": false,
+    "title": "White Hare, Brown Ground",
+    "prompt": "Snowshoe hares in northern Ontario moult (change their fur) from brown in summer to white in winter. Scientists have found that the moult is triggered mainly by **day length**, not by snow. Because of climate change, in many places snow now arrives later in the fall and melts earlier in the spring.\n\n1. Explain how white winter fur helps a snowshoe hare survive.\n2. Predict what happens to hares in years when they turn white before the snow arrives, and explain why being triggered by day length is now a problem.\n3. If this mismatch keeps happening for many generations, how might the hare population change? Explain using the idea that individuals **vary**.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Who is trying to find and eat a snowshoe hare in winter?",
+      "Does the length of the day in October change when the climate gets warmer?",
+      "Not every hare moults on exactly the same date. Which hares would be more likely to survive and have babies?"
+    ],
+    "solution": "1. White fur is **camouflage** against snow. Predators such as lynx, foxes, coyotes, owls and hawks have a harder time spotting a white hare on white snow, so more hares survive.\n\n2. A white hare on brown ground **stands out**, so it is more likely to be spotted and eaten. The problem is that day length in the fall and spring stays the same every year, but the snow is arriving later and melting earlier. The hare's \"calendar\" (day length) no longer matches the real conditions, so it changes colour at the wrong time.\n\n3. Hares naturally **vary** in when they moult; some change a little later or earlier than others. In years with late snow, hares whose timing better matches the snow are less likely to be eaten, so they survive and have more young, passing on their timing to their offspring. Over many generations the population could shift toward a later fall moult and earlier spring moult (**natural selection**). Individual hares don't choose to change; the population changes because of who survives. If the climate changes faster than this can happen, hare numbers may drop.",
+    "rubric": [
+      "Explains white fur as camouflage that hides hares from predators",
+      "Explains that mismatched (white on brown) hares are more visible and more likely to be eaten",
+      "Explains that day length does not change with climate, so the timing no longer matches the snow",
+      "Explains population change through variation and survival/reproduction (natural selection), not individuals deciding to change"
+    ],
+    "funFact": "In some mild coastal areas of the Pacific Northwest, snowshoe hares stay brown all winter.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-08",
+    "skill": "s-bio",
+    "diff": 4,
+    "boss": false,
+    "title": "The Lynx Lag",
+    "prompt": "Researchers counted snowshoe hares and Canada lynx in a study area in northern Ontario for 10 years.\n\n| Year | Hares counted | Lynx counted |\n|---|---|---|\n| 1 | 20 | 4 |\n| 2 | 45 | 5 |\n| 3 | 80 | 8 |\n| 4 | 110 | 14 |\n| 5 | 70 | 20 |\n| 6 | 30 | 17 |\n| 7 | 12 | 9 |\n| 8 | 10 | 5 |\n| 9 | 25 | 4 |\n| 10 | 55 | 5 |\n\n1. Describe the pattern. Which population peaks first, and by how much?\n2. Explain **why** the lynx peak comes after the hare peak, and why the lynx then decline.\n3. Lynx are not the only reason hares crash. Suggest one other cause of the hare crash.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Find the year where each column is at its highest.",
+      "Lynx eat mostly hares. Can a lynx population grow instantly when food becomes plentiful, or does it take time to raise kittens?",
+      "Hundreds of hares eating all winter: what might they run short of?"
+    ],
+    "solution": "1. Both populations rise and fall in a cycle. Hares peak in **year 4** (110); lynx peak in **year 5** (20), about **one year later**. Hares also start recovering first (year 9 to 10) while lynx are still low.\n\n2. When hares are plentiful, lynx have lots of food: more lynx kittens survive and more adults breed. But lynx can only raise young once a year, so their numbers **lag** behind the hare numbers. By the time many lynx are around, they eat so many hares that the hare population crashes. Then the large lynx population has too little food: fewer kittens survive and some adults starve or leave, so lynx numbers fall a year or so after the hares. With few lynx left, hares can increase again, and the cycle repeats.\n\n3. Other causes of the hare crash: **running out of food** (in winter hares eat twigs and bark of shrubs, and a huge population can strip them), **other predators** (coyotes, owls, goshawks), disease, or stress from constant danger lowering how many babies hares have. Scientists have found that food supply and predators together drive the cycle.",
+    "rubric": [
+      "Identifies hare peak in year 4 and lynx peak in year 5 (lynx lag about one year)",
+      "Explains lynx increase because of plentiful food, with a delay because breeding takes time",
+      "Explains lynx decline because hares (their food) crashed",
+      "Gives a non-lynx cause of hare decline (e.g. food shortage, other predators, disease)"
+    ],
+    "funFact": "Records of lynx and hare furs traded to the Hudson's Bay Company over about a century were among the first data to reveal this roughly 10-year boom-and-bust cycle.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-09",
+    "skill": "s-flight",
+    "diff": 2,
+    "boss": false,
+    "title": "Cruise Control Forces",
+    "prompt": "A passenger jet flies from Toronto to Vancouver. For most of the trip it travels in a straight line at a **steady 900 km/h** and a **constant height**.\n\nKian says: *\"The thrust must be bigger than the drag, or the plane would slow down and stop. And the lift must be bigger than the weight, or it would fall.\"*\n\n1. Explain what is wrong with Kian's thinking. How do the four forces (lift, weight, thrust, drag) compare during this steady flight?\n2. During the **takeoff run** down the runway, the plane speeds up. Which pair of forces is unbalanced, and which force is bigger?",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Is the plane's speed or height changing during cruise?",
+      "What do balanced forces do to an object that is already moving?",
+      "When something speeds up, the force pushing it forward must compare to the force holding it back in what way?"
+    ],
+    "solution": "1. Kian thinks a moving object needs an unbalanced force to keep moving. Actually, **balanced forces keep an object moving at a constant speed in a straight line**; they don't make it stop. Since the jet's speed and height are not changing:\n   - **thrust = drag** (forward and backward forces balance, so the speed stays steady)\n   - **lift = weight** (up and down forces balance, so the height stays steady)\n\n   If thrust were bigger than drag, the plane would speed up. If lift were bigger than weight, it would climb.\n\n2. On the takeoff run, **thrust is bigger than drag**, so the forces along the runway are unbalanced and the plane speeds up. (At first lift is smaller than weight; once the plane is fast enough, the wings make enough lift to raise it off the ground.)",
+    "rubric": [
+      "States thrust = drag and lift = weight during steady, level flight",
+      "Explains that balanced forces mean constant speed (not stopping)",
+      "States that thrust is greater than drag during the takeoff run, so the plane speeds up"
+    ],
+    "funFact": "Jet airliners cruise about 10 to 12 km up, where the air is thin enough to cut drag a lot, so they burn less fuel.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-10",
+    "skill": "s-flight",
+    "diff": 3,
+    "boss": false,
+    "title": "The Catch-Up Myth",
+    "prompt": "Ava's science poster explains lift like this:\n\n> \"A wing is curved on top, so the air going over the top has a longer path. The air on top and the air underneath must meet up again at the back of the wing at the same moment, so the top air has to go faster. That creates lift.\"\n\nThis \"equal transit time\" explanation appears in some books, but it is wrong.\n\n1. Give **two pieces of evidence** that show this explanation can't be right.\n2. Give a better explanation of how a wing produces lift.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Is there any law of nature that says two bits of air that split apart must meet again?",
+      "Think about a paper airplane with perfectly flat wings, or a stunt plane flying upside down.",
+      "Look at the air *behind* a wing: which way has it been pushed? Then remember: for every push there is an equal push back."
+    ],
+    "solution": "1. Evidence against the \"catch-up\" idea (any two):\n   - Nothing forces the two streams of air to meet again. Wind-tunnel experiments with smoke show the air over the top actually reaches the back edge **much earlier** than the air underneath.\n   - **Flat wings** (like many paper airplanes, or a flat sheet of balsa) make lift even though both paths are the same length.\n   - Planes can **fly upside down**, with the curved side facing the ground.\n   - If you calculate the speed difference from the small difference in path length, the lift would be far too small to hold up a real plane.\n\n2. A wing meets the air tilted slightly upward (the **angle of attack**), and its curved shape guides the air. Together these **turn the airflow downward** behind the wing (downwash). The wing pushes air down, so the air pushes the wing **up** (Newton's third law). Another way to describe the same thing: the air pressure on top of the wing becomes **lower** than the pressure underneath, and that pressure difference pushes the wing upward. The air over the top really does move faster, but not because it has to \"catch up\".",
+    "rubric": [
+      "Gives two valid pieces of evidence (e.g. top air arrives first, flat wings fly, planes fly upside down)",
+      "Explains that the wing deflects air downward and the air pushes the wing up (Newton's third law)",
+      "Mentions angle of attack and/or lower pressure above the wing than below"
+    ],
+    "funFact": "Smoke experiments in wind tunnels show that the air flowing over the top of a wing reaches the back edge well before the air flowing underneath.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-11",
+    "skill": "s-flight",
+    "diff": 3,
+    "boss": false,
+    "title": "Glide to the Airstrip",
+    "prompt": "A glider (sailplane) has no engine. Farah's glider has a **glide ratio of 35 : 1**, which means that in still air it travels **35 m forward for every 1 m it sinks**.\n\nFarah is **1,200 m** above flat farmland in Ontario. There is no wind and no rising warm air.\n\nHow far forward, in **kilometres**, can she glide before she reaches the ground?",
+    "answerType": "number",
+    "answerLabel": "Glide distance (km)",
+    "finalAnswer": "42",
+    "accept": [
+      "42 km",
+      "42.0"
+    ],
+    "hints": [
+      "What does the 35 : 1 ratio tell you about each single metre of height?",
+      "Each metre of height \"buys\" a certain forward distance. How many metres of height does Farah have to spend?",
+      "Find the distance in metres first, then remember that 1 km = 1,000 m."
+    ],
+    "solution": "Each metre of height lets the glider travel 35 m forward.\n\nDistance = 1,200 m × 35 = **42,000 m = 42 km**.\n\nSo if the airstrip were 50 km away, Farah could **not** reach it without finding rising air. A glider keeps moving by trading height (gravitational potential energy) for forward motion: gravity pulls it along a gently sloping path, which acts like its \"thrust\". A headwind would not change the distance through the air, but the air itself would be moving backward, so she would cover **less ground**.",
+    "rubric": [
+      "Multiplies height by the glide ratio: 1,200 × 35 = 42,000 m",
+      "Converts correctly to 42 km",
+      "Recognizes that the glider trades height (potential energy) for forward distance"
+    ],
+    "funFact": "The best modern competition gliders have glide ratios of 60 : 1 or more, so from 1 km up they could glide over 60 km in still air.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-12",
+    "skill": "s-flight",
+    "diff": 4,
+    "boss": false,
+    "title": "High and Hot Takeoff",
+    "prompt": "Calgary's airport is about **1,100 m** above sea level. Toronto Pearson is only about **170 m** above sea level.\n\nPilots know that on a **35 °C summer afternoon in Calgary**, the same jet with the same load needs a **much longer runway** to take off than on a **−10 °C winter day in Toronto**.\n\n1. Use the **particle theory** to explain how the air is different in hot Calgary versus cold Toronto.\n2. Explain why this difference makes the plane need a longer runway. Think about **lift** and also about the **engines**.\n3. Suggest one thing an airline could do to take off safely on a hot day at a high airport.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "How do air particles behave when they are hotter? And how much air is piled above you at a high-altitude place compared with near sea level?",
+      "A wing makes lift by pushing air downward. If there are fewer air particles in each cubic metre, what must the plane do to push the same amount of air?",
+      "Jet engines also take in air and shove it backward. What happens to their push if each gulp of air contains fewer particles?"
+    ],
+    "solution": "1. Hot air particles move faster and spread farther apart, so hot air is **less dense** (fewer particles in each cubic metre). At a high altitude there is less air above pressing down, so the air is also thinner. Hot + high = much **less dense air** in Calgary than in cold, low Toronto.\n\n2. **Lift:** a wing makes lift by deflecting air downward. In thin air, fewer particles pass over the wing each second at a given speed, so the wing makes **less lift at the same speed**. The plane must reach a **higher speed** before lift equals its weight, so it needs more runway.\n   **Engines:** jet engines take in air, use it to burn fuel and push it backward. Less dense air means less air per gulp, so the engines make **less thrust**. With less thrust the plane **speeds up more slowly**, so it takes even more runway to reach that higher takeoff speed.\n\n3. Possible strategies: carry less weight (fewer passengers, less cargo or fuel), take off in the cool early morning, use more flap to increase lift at low speed, or use a longer runway.",
+    "rubric": [
+      "Explains that hot and high-altitude air is less dense, using particles (faster, more spread out, fewer per volume)",
+      "Explains that thinner air gives less lift at the same speed, so a higher takeoff speed is needed",
+      "Explains that engines make less thrust in thin air, so the plane speeds up more slowly",
+      "Gives one valid strategy (less weight, cooler time of day, flaps, longer runway)"
+    ],
+    "funFact": "Calgary's airport opened a 4.3 km runway in 2014, one of the longest in Canada, partly because planes need extra distance in its high, sometimes hot air.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-13",
+    "skill": "s-elec",
+    "diff": 2,
+    "boss": false,
+    "title": "Pencil Power",
+    "prompt": "Fatemeh builds a **conductivity tester**: a battery, a small bulb and two wires with a gap between their ends. She touches both wire ends to different objects.\n\n| Object tested | Bulb |\n|---|---|\n| Steel paper clip | Bright |\n| Aluminum foil | Bright |\n| Plastic ruler | Off |\n| Dry wooden craft stick | Off |\n| Pencil \"lead\" (sharpened at both ends) | Dim glow |\n| Rubber eraser | Off |\n\n1. Sort the objects into **conductors** and **insulators**, and explain why the bulb only lights for some.\n2. Pencil \"lead\" is actually **graphite**, a form of carbon, which is not a metal. What does its dim glow tell you?\n3. Use these results to explain why electricians' screwdrivers have plastic or rubber handles.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "What has to happen in the circuit for current to flow through the bulb?",
+      "A dim bulb is different from an off bulb. What does \"dim\" say about how much current is flowing?",
+      "Which part of the screwdriver does the electrician's hand touch, and where would the current go if it could?"
+    ],
+    "solution": "1. **Conductors:** steel paper clip, aluminum foil, pencil graphite. **Insulators:** plastic ruler, wooden stick, rubber eraser. The bulb lights only when the object completes the circuit by letting electric current flow through it; an insulator blocks the current, leaving a break in the circuit.\n\n2. Graphite **does conduct electricity**, even though it's not a metal, but it **resists** the current more than the metals do, so less current flows and the bulb glows dimly. Materials aren't just \"conductors\" or \"insulators\"; they range from very good to poor conductors. (Pencil \"lead\" is graphite mixed with clay.)\n\n3. Plastic and rubber are insulators. If the metal tip touches a live wire, the handle stops current from flowing through the electrician's hand and body, protecting them from a shock.",
+    "rubric": [
+      "Correctly sorts the metals and graphite as conductors and the plastic, wood and rubber as insulators",
+      "Explains that the bulb lights only when the material completes the circuit so current can flow",
+      "Explains that graphite conducts but less well (more resistance, less current), so the bulb is dim",
+      "Explains that insulating handles stop current from flowing through the electrician's body"
+    ],
+    "funFact": "There is no lead in a pencil: the \"lead\" is graphite mixed with clay, and more clay makes a harder, lighter pencil.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-14",
+    "skill": "s-elec",
+    "diff": 3,
+    "boss": false,
+    "title": "Series vs Parallel Showdown",
+    "prompt": "Arash has three identical new batteries and several identical bulbs. He builds:\n\n- **Circuit A (series):** one battery and **two bulbs** connected one after another in a single loop.\n- **Circuit B (parallel):** one battery and **two bulbs**, each bulb on its own separate branch connected across the battery.\n- **Circuit C:** one battery and **one bulb**, for comparison.\n\n1. **Predict** how bright the bulbs in A and in B are compared with the bulb in C. Explain.\n2. He unscrews **one bulb** in A and one bulb in B. What happens to the **other** bulb in each circuit? Why?\n3. Which battery will run down first, A's or B's? Explain.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "In circuit A, how many paths can the current take? In B?",
+      "In A, the battery's \"push\" has to get current through two bulbs in a row. In B, does each bulb get the battery's full push?",
+      "Brighter bulbs use energy faster. Add up how much energy per second each circuit's bulbs are using."
+    ],
+    "solution": "1. - **A (series):** both bulbs are **dimmer** than C. The battery's push (voltage) is shared between the two bulbs, and the current must pass through both one after another, so less current flows.\n   - **B (parallel):** each bulb is about **as bright as C**. Each bulb is connected directly across the battery, so each gets the full voltage and its own current. (Real batteries make them very slightly dimmer.)\n\n2. - **A:** the other bulb **goes out**. There is only one path, so unscrewing a bulb breaks the whole loop and no current flows.\n   - **B:** the other bulb **stays lit** at the same brightness, because its branch is still a complete path to the battery.\n\n3. **B's battery runs down first.** Its two bulbs each draw as much current as the single bulb in C, so the battery supplies about twice the current of C and delivers energy fastest. A's battery supplies the least current (even less than C), so it lasts longest. Energy is conserved: brighter light for longer needs more stored energy.",
+    "rubric": [
+      "Predicts series bulbs dimmer and parallel bulbs about as bright as a single bulb, with reasons",
+      "Explains the series bulb goes out (one path broken) while the parallel bulb stays lit (own complete path)",
+      "Explains B's battery runs down first because it supplies more current/energy per second"
+    ],
+    "funFact": "Old-style holiday light strings were wired in series, so one burnt-out bulb made the whole string go dark and you had to test bulbs one by one.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-15",
+    "skill": "s-elec",
+    "diff": 3,
+    "boss": false,
+    "title": "Winter Zap",
+    "prompt": "In January in Sudbury, Arman shuffles across the carpet in wool socks, reaches for a metal doorknob and **zap!** He feels a shock and sometimes sees a tiny spark. In July, the same thing rarely happens.\n\n1. Explain what happens to **electric charges** (a) as Arman shuffles across the carpet and (b) when his hand gets close to the doorknob.\n2. Why does this happen much more in winter? (Hint: think about the indoor air.)\n3. Is the zap an example of **static electricity** or **current electricity**? Explain the difference.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "When two materials rub together, which tiny charged particles can move from one to the other?",
+      "Cold winter air holds very little water vapour, and heating it indoors makes it feel even drier. How might a thin film of moisture on surfaces affect built-up charge?",
+      "Static means \"staying still\". Does the charge stay still during the zap itself?"
+    ],
+    "solution": "1. (a) Rubbing the socks on the carpet moves **electrons** from one material to the other, so Arman's body ends up with an **imbalance of charge** (more or fewer electrons than protons). The charge stays on him because the socks, carpet and dry air are insulators. (b) The metal doorknob is a **conductor**. When his hand gets very close, the charge suddenly **jumps across the small air gap** as a spark, flowing until the imbalance is gone. That quick flow is the shock.\n\n2. Cold winter air holds very little water vapour, and when it's heated indoors it becomes **very dry**. In humid summer air, a thin film of moisture on skin and surfaces lets extra charge **leak away gradually**, so it never builds up enough to spark. In dry winter air the charge can't leak away, so it builds up.\n\n3. Both! The **build-up** of charge on Arman's body is **static electricity**: charge collected in one place, not flowing. The spark is a very brief **current** as that charge rushes to the doorknob. **Current electricity** usually means a steady, continuous flow of charge around a complete circuit, like in a flashlight.",
+    "rubric": [
+      "Explains that rubbing transfers electrons, leaving Arman with a charge imbalance",
+      "Explains that near the conductor the charge suddenly flows/jumps (the spark), removing the imbalance",
+      "Explains that dry winter air stops charge leaking away, so more builds up",
+      "Distinguishes static (built-up charge that stays put) from current (continuous flow), noting the spark is a brief flow"
+    ],
+    "funFact": "A static shock you can feel usually involves a few thousand volts, but it's harmless because only a tiny amount of charge flows, for a tiny fraction of a second.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-16",
+    "skill": "s-elec",
+    "diff": 4,
+    "boss": false,
+    "title": "The Stubborn Crank",
+    "prompt": "Sina connects a **hand-crank generator** to a bulb through a switch.\n\n- **Switch open:** the crank spins easily.\n- **Switch closed:** the bulb lights, and the crank suddenly becomes **much harder** to turn.\n- He swaps the old incandescent bulb for an **LED** that gives the **same amount of light**. Now cranking is easier than with the old bulb, but still harder than with the switch open.\n\n1. Use the idea of **energy conservation** to explain why the crank gets harder when the switch is closed.\n2. Why is the LED easier to crank for the same brightness?\n3. Sina's friend says: *\"If we use the generator to run a motor that turns the crank, it will keep going forever!\"* Explain why this can't work.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "With the switch open, is any current flowing? Is any electrical energy being delivered anywhere?",
+      "When the bulb is lit, energy is leaving the circuit every second as light and heat. Where must that energy come from?",
+      "Old bulbs get very hot. In every energy change, does all of the energy end up where you want it?"
+    ],
+    "solution": "1. The generator changes the **kinetic energy** of the turning crank (supplied by Sina's muscles) into **electrical energy**. With the switch open there is no complete circuit, so **no current flows** and no electrical energy is delivered; Sina only has to overcome a little friction. With the switch closed, current flows and the bulb gives off energy as light and heat every second. Energy can't be created, so that energy must come from **Sina's work**: the generator pushes back against the crank (a magnetic force), and he has to push harder.\n\n2. An incandescent bulb wastes most of its electrical energy (about 90%) as **heat**. An LED turns a much bigger share into **light**. For the same light, the LED needs much less electrical energy per second, so Sina does less work per second and the crank is easier.\n\n3. In every step (motor, generator, gears, wires) some energy is **lost as heat and sound** because of friction and resistance. The generator always produces less energy than the motor needs to turn it, so the system would slow down and stop. A machine can't give out more energy than is put in: a \"perpetual motion machine\" breaks the law of conservation of energy.",
+    "rubric": [
+      "Explains no current flows with the switch open, so no electrical energy is delivered and cranking is easy",
+      "Explains that the bulb's energy must come from Sina's cranking work (energy cannot be created)",
+      "Explains that the LED wastes less energy as heat, so the same light needs less energy per second",
+      "Explains that energy losses (heat from friction and resistance) make a self-powering loop impossible"
+    ],
+    "funFact": "The giant generators at Niagara Falls work like Sina's crank, except falling water does the cranking.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-17",
+    "skill": "s-space",
+    "diff": 2,
+    "boss": false,
+    "title": "Shadow Phases?",
+    "prompt": "Sophie explains moon phases to her little brother:\n\n> \"The Moon has phases because Earth's shadow covers part of it. When we see a thin crescent, Earth's shadow is covering most of the Moon.\"\n\n1. Explain what **really** causes the phases of the Moon.\n2. Earth's shadow always points **directly away from the Sun**. Use this fact to show that Sophie's explanation can't be right for a crescent Moon.\n3. When **does** Earth's shadow fall on the Moon?",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "How much of the Moon is lit by the Sun at any moment, whether we can see it or not?",
+      "To be inside Earth's shadow, would the Moon need to be on the same side of Earth as the Sun, or the opposite side?",
+      "A crescent Moon is seen in the sky not far from the Sun (near sunset or sunrise). Which way is Earth's shadow pointing then?"
+    ],
+    "solution": "1. The Sun always lights **half** of the Moon. As the Moon orbits Earth (one cycle of phases takes about 29.5 days), we see that lit half from different angles. When the Moon is between Earth and the Sun we see its dark side (new moon); when it is on the far side of Earth from the Sun we see the whole lit half (full moon); in between we see part of the lit half (crescents, quarters, gibbous).\n\n2. Earth's shadow points away from the Sun, so to be in it the Moon would have to be on the **opposite side of Earth from the Sun**, which is exactly where the Moon is at **full moon**, when we see it fully lit. A crescent Moon appears in the sky close to the Sun's direction, while Earth's shadow points the other way into space. So Earth's shadow can't be what darkens a crescent.\n\n3. Earth's shadow falls on the Moon only during a **lunar eclipse**, which can only happen at **full moon**, when the Sun, Earth and Moon line up almost exactly. (Usually the Moon passes a little above or below the shadow, so it doesn't happen every month.)",
+    "rubric": [
+      "States that half the Moon is always lit and phases come from seeing that half from different angles as the Moon orbits",
+      "Uses the shadow direction to show the Moon is only behind Earth at full moon, not at crescent",
+      "States that Earth's shadow falls on the Moon only during a lunar eclipse, at full moon"
+    ],
+    "funFact": "During a total lunar eclipse the Moon often turns coppery red, because sunlight bent through Earth's atmosphere, the light of all Earth's sunrises and sunsets, still reaches it.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-18",
+    "skill": "s-space",
+    "diff": 3,
+    "boss": false,
+    "title": "Closer in January?",
+    "prompt": "Earth's orbit is very slightly oval. Earth is **closest** to the Sun in early **January** (about 147 million km) and **farthest** in early **July** (about 152 million km).\n\nArya, who lives in Thunder Bay, says: *\"That can't be right. It's freezing here in January!\"*\n\n1. Explain why being closest to the Sun doesn't make January warm in Canada. What really causes the seasons?\n2. Give one piece of evidence from another part of the world that shows **distance is not** the main cause of seasons.\n3. What would seasons be like if Earth's axis had **no tilt** at all?",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "How big is a 5-million-km change compared with 150 million km?",
+      "In January, is the northern half of Earth tilted toward the Sun or away from it? How high does the Sun get at noon, and how long are the days?",
+      "Think about what month it is summer in Australia."
+    ],
+    "solution": "1. Earth's axis is tilted about **23.5°**. In January the Northern Hemisphere is tilted **away** from the Sun, so:\n   - the Sun is **low in the sky**, and its light hits the ground at a slant, spreading the same energy over a bigger area (less heating per square metre);\n   - the **days are short**, so there are fewer hours of heating and longer nights to cool off.\n\n   The distance change is only about 3% (5 out of 150 million km), changing the sunlight's strength by only about 7%, much less than the effect of the tilt.\n\n2. When it's winter in Canada (January), it is **summer in Australia, Argentina and South Africa**. If distance caused the seasons, the whole Earth would have summer at the same time.\n\n3. With no tilt, there would be almost **no seasons**: every place would have about 12 hours of daylight every day and the Sun would reach the same noon height all year. Places near the equator would always be hot, and places near the poles always cold. (The small distance change would cause only a tiny yearly variation.)",
+    "rubric": [
+      "Explains the 23.5° tilt: in January the Northern Hemisphere tilts away, giving a lower Sun (spread-out light) and shorter days",
+      "Notes the change in distance is small compared with the effect of tilt",
+      "Uses opposite seasons in the Southern Hemisphere as evidence against the distance idea",
+      "Predicts that with no tilt there would be almost no seasons (about 12-hour days all year)"
+    ],
+    "funFact": "Earth moves fastest in its orbit when it's closest to the Sun, which is one reason northern winter is a few days shorter than northern summer.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-19",
+    "skill": "s-space",
+    "diff": 3,
+    "boss": false,
+    "title": "Tide Time Shift",
+    "prompt": "Darya is visiting the **Bay of Fundy** in New Brunswick. On Monday morning the high tide is at **9:00 a.m.** Most coasts get two high tides a day, and each day the high tides come about **50 minutes later** than the day before.\n\nUse these facts:\n- Tides are caused mainly by the **Moon's gravity**, so high tides keep roughly the same position relative to the Moon.\n- Earth spins once a day, turning **15° per hour** relative to the Sun.\n- The Moon orbits Earth in the **same direction** that Earth spins. Each day it moves about **12°** farther along its orbit (compared with the direction of the Sun).\n\n1. Explain why the high tide comes about 50 minutes later each day. Show how the numbers above give roughly 50 minutes.\n2. Predict roughly when the **morning** high tide will be on **Thursday**.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "After one full day, Earth has turned all the way around. Is the Moon still in the same place it was the day before?",
+      "Earth must turn a little extra to \"catch up\" with the Moon. How long does it take Earth to turn 12° if it turns 15° each hour?",
+      "Count how many days there are from Monday to Thursday, and add the delay once for each day."
+    ],
+    "solution": "1. After 24 hours, Earth has spun back to the same position relative to the Sun, but the Moon has moved about **12°** farther along its orbit in the same direction. So Earth has to turn an **extra 12°** to bring the Bay of Fundy back to the same position relative to the Moon. Earth turns 15° per hour, so 12° takes 12 ÷ 15 = 0.8 hours ≈ **48 minutes**, about 50 minutes. That's why the tides (and moonrise) come roughly 50 minutes later each day.\n\n2. Monday → Thursday is 3 days: 3 × 50 min = 150 min = 2 h 30 min later. Thursday morning's high tide ≈ 9:00 + 2:30 = **about 11:30 a.m.**",
+    "rubric": [
+      "Explains that the Moon moves along its orbit, so Earth must rotate extra to catch up",
+      "Calculates the extra time from 12° ÷ 15° per hour ≈ 0.8 h ≈ 48–50 minutes",
+      "Predicts Thursday's morning high tide at about 11:30 a.m."
+    ],
+    "funFact": "The Bay of Fundy has the highest tides in the world: the difference between high and low tide can reach about 16 m, higher than a four-storey building.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-20",
+    "skill": "s-space",
+    "diff": 4,
+    "boss": false,
+    "title": "Weightless? Not Really",
+    "prompt": "Canadian astronaut **David Saint-Jacques** lived on the International Space Station (ISS) for 204 days in 2018–2019. The ISS orbits about **400 km** above Earth's surface. Earth's radius is about **6,400 km**.\n\nLiam says: *\"Astronauts float because there's no gravity up in space.\"*\n\n1. Gravity gets weaker with distance from **Earth's centre**: at twice the distance, the pull is ¼ as strong (it follows the rule \"1 ÷ distance²\"). Estimate what **fraction** of surface gravity acts on the ISS. Show your reasoning.\n2. If gravity is still strong there, why do astronauts float?\n3. Why doesn't the ISS crash into Earth?",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "How far is the ISS from Earth's centre, not from the surface?",
+      "Work out the ratio (6,400 ÷ distance from the centre) and then square it.",
+      "Imagine an elevator whose cable snaps: you and the elevator fall together. Now imagine also moving sideways extremely fast."
+    ],
+    "solution": "1. Distance from Earth's centre: 6,400 + 400 = **6,800 km**. Gravity fraction = (6,400 ÷ 6,800)² ≈ (0.94)² ≈ **0.89**. So gravity on the ISS is about **89–90%** as strong as on the ground. Liam is wrong: there is plenty of gravity.\n\n2. The ISS and everything inside it are **falling together** (free fall). Because the astronauts and the station fall with the same acceleration, the floor doesn't push up on the astronauts, so they feel weightless and float relative to the station. It's like the moment at the top of a drop ride when you lift off your seat.\n\n3. The ISS is also moving **sideways** extremely fast (about 28,000 km/h). As it falls toward Earth, Earth's curved surface curves away beneath it, so it keeps **falling around** Earth without hitting it. That's what an orbit is. If there really were no gravity, the ISS would fly off in a straight line into space.",
+    "rubric": [
+      "Uses 6,800 km from the centre and gets about 89–90% of surface gravity",
+      "Explains floating as free fall: astronauts and station fall together",
+      "Explains orbit: high sideways speed means the ISS keeps falling around Earth instead of into it"
+    ],
+    "funFact": "Canadarm2, a robotic arm built in Canada, helped assemble the ISS and is still used to grab visiting cargo spacecraft.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-21",
+    "skill": "s-matter",
+    "diff": 2,
+    "boss": false,
+    "title": "The Shrinking Balloon",
+    "prompt": "Ali blows up a balloon indoors at **22 °C** and ties it shut. He takes it outside on a **−30 °C** Winnipeg morning. After 10 minutes, the balloon is noticeably **smaller** and a bit wrinkly. When he brings it back inside, it grows back to its original size.\n\n1. Use the **particle theory of matter** to explain why the balloon shrank.\n2. Did the **mass** of air inside the balloon change? Explain.\n3. Predict what would happen to an empty plastic water bottle, with its cap screwed on tight indoors, that is left outside on the same morning.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "What happens to how fast gas particles move when they get colder?",
+      "Do the particles themselves get smaller, or does something else change? Was anything able to get in or out of the tied balloon?",
+      "The air outside the bottle keeps pushing on it. What happens if the air inside pushes back less?"
+    ],
+    "solution": "1. Air is made of tiny particles that are always moving and bumping into the inside of the balloon. When the air cools, the particles **slow down**, so they hit the balloon wall **less often and less hard**. The outside air and the stretchy rubber now push in more than the inside air pushes out, so the balloon shrinks until the pushes balance. The particles themselves don't shrink; the **spaces between them** get smaller. Warming them inside speeds them up again, and the balloon expands.\n\n2. **No.** The balloon is tied, so the same particles are still inside; none were added or removed. Only their speed and spacing changed, not their mass.\n\n3. The bottle would **dent or crumple inward**. The air inside cools, its particles slow down and push less on the walls, so the outside air pushes the bottle's sides in.",
+    "rubric": [
+      "Explains that cooling slows the particles so they hit the balloon wall less often and less hard",
+      "States that the spaces between particles shrink, not the particles themselves",
+      "States the mass stays the same because no particles entered or left",
+      "Predicts the capped bottle dents/crumples inward"
+    ],
+    "funFact": "If you dip a balloon in liquid nitrogen (−196 °C), it collapses almost flat, then reinflates as it warms back up.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-22",
+    "skill": "s-matter",
+    "diff": 3,
+    "boss": false,
+    "title": "Sugar Shack Science",
+    "prompt": "At a sugar shack in March, maple sap is boiled down into syrup.\n\n- **Sap:** about 2% sugar, clear like water, with almost no taste.\n- **Syrup:** about 66% sugar, golden-brown, with a rich \"maple-caramel\" flavour.\n- It takes about **40 litres of sap** to make **1 litre of syrup**.\n\nKian says: *\"Making maple syrup is just a physical change. You're only boiling off water.\"*\n\n1. Which part of Kian's claim is **correct**?\n2. What evidence suggests a **chemical change** is also happening?\n3. Design a simple test to check whether the colour and flavour come from **heating** or would appear anyway as the water leaves. Say what you would compare.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "What happens to the water when it boils away? Is it still water?",
+      "Look at the list: did the sap already have the colour and flavour before boiling? What do new colours and smells sometimes mean?",
+      "Is there a way to remove water from sap *without* heating it to boiling? Compare that to the boiled version."
+    ],
+    "solution": "1. Boiling off the water **is a physical change**: the water turns to steam but is still water, and the sugar that stays behind is still sugar. Making the syrup more concentrated by removing water doesn't create new substances.\n\n2. The syrup has a **new colour** (golden-brown) and a **new flavour and smell** that the sap didn't have, even though sap is just sugar and water with tiny amounts of other substances. These suggest **new substances** have formed. When sugars (and small amounts of other natural compounds in the sap) are heated for a long time, they react to form brown, flavourful compounds, the same kind of reaction as caramelizing sugar or browning toast. So making syrup involves **both** physical and chemical changes. (A colour change alone isn't always proof of a chemical change, which is why a test is useful.)\n\n3. Test: take two equal samples of the same sap. **Boil** one down. Let the other lose its water **without heating**, for example in a shallow dish left in a warm room for many days (or by freezing and removing the ice). Compare colour, smell and taste. If only the boiled sample turns brown and maple-flavoured, the heating caused a chemical change. Keep everything else the same (same sap, same amount, same container type).",
+    "rubric": [
+      "States that evaporating water is a physical change (water and sugar are not changed into new substances)",
+      "Identifies the new colour and flavour as evidence of new substances forming (chemical change)",
+      "Links the browning to heating the sugars (like caramelizing)",
+      "Designs a comparison of heated vs. unheated water removal with other variables kept the same"
+    ],
+    "funFact": "Canada produces around 70% of the world's maple syrup, and most of it comes from Quebec.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-23",
+    "skill": "s-matter",
+    "diff": 3,
+    "boss": false,
+    "title": "Sink or Float Pop",
+    "prompt": "At a cottage on Georgian Bay, Nasrin puts two unopened **355 mL cans** into a cooler full of icy water: one **regular cola** and one **diet cola**. The cans are the same size and made of the same aluminum.\n\nThe **regular** can **sinks**. The **diet** can **floats**.\n\n1. Explain the result using **density**.\n2. A regular cola contains about **39 g of dissolved sugar**; diet cola has only a tiny amount of sweetener. Explain why this makes the difference even though the cans look identical.\n3. Predict what would happen if Nasrin put the regular can into a bucket of **very salty water**. Explain.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Whether something floats depends on its density compared with the liquid's density. What is density?",
+      "When sugar dissolves, the volume of the drink hardly changes. What happens to the mass?",
+      "Does adding lots of salt make water more or less dense?"
+    ],
+    "solution": "1. An object floats if its overall density (mass ÷ volume) is **less than** the liquid's density, and sinks if it is **greater**. Water's density is about 1 g/cm³. The whole diet can (drink + aluminum + the small air space at the top) is **slightly less dense** than water, so it floats. The whole regular can is **slightly denser** than water, so it sinks.\n\n2. Both cans have the **same volume**. Dissolving 39 g of sugar adds a lot of **mass** but barely changes the volume, because the sugar particles spread out between the water particles. More mass in the same volume means **higher density**, enough to push the regular can just over the density of water. Diet cola's sweetener is so strong that only a tiny mass is needed, so it hardly changes the density.\n\n3. The regular can would probably **float**. Dissolving lots of salt makes water **denser** (very salty water can be about 1.2 g/cm³), so the can's density would now be **less than** the liquid's density.",
+    "rubric": [
+      "Compares the density of each whole can with the density of water (less dense floats, denser sinks)",
+      "Explains the sugar adds mass without much extra volume, raising the regular can's density",
+      "Predicts the regular can floats in very salty water because salt water is denser"
+    ],
+    "funFact": "The Dead Sea is so salty (about 1.24 g/cm³) that people float on its surface without even trying.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-24",
+    "skill": "s-matter",
+    "diff": 4,
+    "boss": false,
+    "title": "The Missing Grams Mystery",
+    "prompt": "Arezoo mixes **baking soda** and **vinegar** in three different setups. Each time she puts **everything** (container, both chemicals, cap or balloon) on an electronic balance before and after the fizzing stops. The reaction produces **carbon dioxide gas**.\n\n| Setup | Mass before (g) | Mass after (g) |\n|---|---|---|\n| A: open beaker | 300.0 | 297.7 |\n| B: rigid plastic bottle, cap screwed on tight | 300.0 | 300.0 |\n| C: flask with a balloon stretched tightly over the mouth (no leaks); the balloon inflates to about **1.3 litres** | 300.0 | 298.5 |\n\n1. Explain the result for **A**.\n2. What does **B** show about mass in a chemical reaction?\n3. In **C**, no gas escaped, yet the reading dropped by 1.5 g. Explain why. (Useful fact: 1 litre of air has a mass of about **1.2 g**.)",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "In A, where could some of the matter have gone?",
+      "In B nothing could get in or out. What does that tell you about the atoms in a reaction?",
+      "Why does a helium balloon float up? An inflated balloon of any gas pushes aside the surrounding air. Does the air push back on it?"
+    ],
+    "solution": "1. **A:** the carbon dioxide gas escaped into the room. The products still exist, but about 2.3 g of gas left the beaker, so the balance reads less.\n\n2. **B:** in a closed container nothing could escape, and the mass stayed exactly the same. This shows the **law of conservation of mass**: in a chemical reaction, atoms are rearranged into new substances, but none are created or destroyed, so the total mass stays the same.\n\n3. **C:** the inflated balloon **pushes aside about 1.3 L of the surrounding air**. Just like water pushes up on a boat, the air pushes up on the balloon with a **buoyant force** equal to the weight of the air it pushed aside: about 1.3 L × 1.2 g/L ≈ **1.6 g**. That upward push makes the balance read about 1.5 g less, even though the **mass inside is still 300.0 g**. A balance actually measures how hard something presses down, not its mass directly, and buoyancy from the air reduces that push. (The small difference between 1.6 g and 1.5 g is within measuring error.)",
+    "rubric": [
+      "Explains A: carbon dioxide gas escaped, so the measured mass dropped",
+      "Explains B: closed system shows mass is conserved because atoms are rearranged, not created or destroyed",
+      "Explains C: the inflated balloon displaces about 1.3 L of air, causing an upward buoyant force of about 1.6 g",
+      "Recognizes the actual mass in C is unchanged; only the balance reading dropped"
+    ],
+    "funFact": "In the 1770s and 1780s, Antoine Lavoisier showed that mass is conserved by carefully weighing chemical reactions inside sealed containers.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-25",
+    "skill": "s-energy",
+    "diff": 2,
+    "boss": false,
+    "title": "Toboggan Hill Energy",
+    "prompt": "Mehdi toboggans at a park in Ottawa. He starts **sitting still** at the top of the hill (**A**), slides down to the bottom (**B**), goes over a small bump (**C**) about half as tall as the hill, and then glides along a long flat stretch (**D**) until he stops.\n\n1. Where does Mehdi have the most **gravitational potential energy**? Where does he have the most **kinetic energy**? Describe the energy changes from A to D.\n2. Mehdi says: *\"If the bump were taller than the hill I started on, I could still get over it if the snow is really slippery.\"* Is he right? Explain.\n3. On the flat part, he slows down and stops. Where did his energy go?",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Potential energy depends on height; kinetic energy depends on speed. Where is he highest? Where is he fastest?",
+      "Could he ever have more energy than he started with, if nobody pushes him?",
+      "When you rub your hands together they get warm. What is rubbing on the toboggan?"
+    ],
+    "solution": "1. **Most potential energy at A** (the highest point). **Most kinetic energy at B** (the lowest point, where he's fastest). From A to B, potential energy changes into kinetic energy. Going up the bump C, some kinetic energy changes back into potential energy, so he slows; coming down the far side he speeds up again. On the flat D, his kinetic energy is gradually changed into heat and sound.\n\n2. **No.** Starting from rest, all of his energy comes from the potential energy he had at the top of A. To get over a bump taller than A, he would need **more** potential energy than he started with, and energy can't be created. Even on perfect, frictionless snow he could only reach the height of A; with real friction he can't even get that high. (Only an extra push at the start would give him more energy.)\n\n3. **Friction** between the toboggan and the snow (and air resistance) changed his kinetic energy into **thermal energy** (slightly warming the snow, toboggan and air) and some **sound**. The energy wasn't destroyed; it was transformed and spread out.",
+    "rubric": [
+      "Identifies most potential energy at the top (A) and most kinetic energy at the bottom (B), with potential changing into kinetic",
+      "Explains he cannot climb higher than his starting height because energy cannot be created",
+      "Explains friction/air resistance transforms kinetic energy into thermal energy and sound (energy is conserved)"
+    ],
+    "funFact": "The word \"toboggan\" comes from a Mi'kmaq word, and Indigenous peoples used toboggans to haul loads across snow long before they were used for fun.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-26",
+    "skill": "s-energy",
+    "diff": 3,
+    "boss": false,
+    "title": "Ramp Reality",
+    "prompt": "Shirin needs to load a **60 kg** box of camping gear onto a truck bed **1.0 m** high. Lifting it straight up takes a force of about **600 N** (using 10 N for each kg).\n\nInstead, she pushes the box up a smooth ramp **4.0 m** long.\n\nUse this rule: **work (energy, in joules) = force (N) × distance moved in the direction of the force (m)**.\n\n1. If the ramp had **no friction**, about how much force would Shirin need to push the box up the ramp? Show your reasoning.\n2. Her brother says: *\"Ramps save energy.\"* Is he right? Explain.\n3. A real ramp has friction. How does that change the force and the energy needed?",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "How much energy does the box gain by being raised 1.0 m, whatever route it takes?",
+      "If she must supply the same energy, but spreads it over 4.0 m of pushing instead of 1.0 m of lifting, what happens to the force?",
+      "Friction always works against motion. Where does the energy used against friction end up?"
+    ],
+    "solution": "1. Lifting straight up: work = 600 N × 1.0 m = **600 J**. That is the energy the box gains by being raised 1.0 m. With a frictionless ramp, Shirin must give the box the same 600 J, but she pushes over 4.0 m:\n   force × 4.0 m = 600 J → force = 600 ÷ 4.0 = **150 N**.\n\n2. **No.** The ramp **reduces the force** (150 N instead of 600 N) but **increases the distance** (4.0 m instead of 1.0 m). The energy needed stays the same: 600 J. A ramp makes the job **easier**, not less energy-costly. This trade of less force for more distance is true of all simple machines.\n\n3. With friction, she needs **more than 150 N**, and the total work is **more than 600 J**. The extra energy becomes **heat** (thermal energy) in the box and ramp. So a real ramp actually uses a bit **more** energy than lifting straight up, though it still needs a much smaller force.",
+    "rubric": [
+      "Calculates the frictionless ramp force as 150 N (600 J ÷ 4.0 m)",
+      "Explains the ramp trades less force for more distance",
+      "States the energy needed is the same (600 J), so the brother is wrong",
+      "Explains friction increases the force and energy needed, with the extra becoming heat"
+    ],
+    "funFact": "Archaeologists think ancient Egyptians moved huge pyramid stones using ramps and sledges, and wetting the sand in front of a sledge cut the pulling force a lot.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-27",
+    "skill": "s-energy",
+    "diff": 3,
+    "boss": false,
+    "title": "The Bench Paradox",
+    "prompt": "On a **−5 °C** morning in Toronto, Yasmin waits at a bus stop that has a **metal bench** and a **wooden bench**. Both have been outside all night. When she sits on the metal bench, it feels **much colder** than the wooden one.\n\nShe says: *\"The metal bench is colder than the wooden bench.\"*\n\n1. Is she right? What would a thermometer show for each bench?\n2. Explain why the metal bench **feels** colder, using ideas about heat transfer.\n3. In a Finnish sauna the air can be about **80 °C**. Predict why sauna benches are made of **wood**, not metal.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "After a whole night outside, what temperature would each bench end up at?",
+      "Heat flows from warmer things to colder things. Does heat flow out of your body faster into some materials than others?",
+      "Your skin doesn't measure an object's temperature directly. What does it really sense?"
+    ],
+    "solution": "1. **She's not right.** After a whole night outside, both benches are at the **same temperature** as the air: about **−5 °C**. A thermometer would show the same reading for both.\n\n2. Heat flows from Yasmin's warm body into the cold bench. **Metal is a good conductor**: it carries heat away from her skin very quickly and spreads it through the bench, so her skin cools down fast. **Wood is a poor conductor (an insulator)**: heat leaves her skin slowly and the thin layer of wood touching her warms up, so her skin stays warmer. Our skin senses how fast heat is leaving it (and how cold our skin gets), not the actual temperature of the object, so the metal feels colder.\n\n3. At 80 °C, a metal bench would conduct heat **into** your skin very quickly and could **burn** you, even though the wood and metal would be at the same temperature. Wood transfers heat slowly, so it just feels warm.",
+    "rubric": [
+      "States both benches are at the same temperature (about −5 °C)",
+      "Explains metal conducts heat away from skin much faster than wood",
+      "Explains that skin senses the rate of heat flow (or skin temperature change), not the object's temperature",
+      "Predicts metal in a sauna would feel much hotter or burn, while wood feels comfortable"
+    ],
+    "funFact": "Never lick a metal pole in winter: the metal pulls heat out of your tongue so fast that the moisture on it freezes solid and sticks.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-28",
+    "skill": "s-energy",
+    "diff": 4,
+    "boss": false,
+    "title": "Braking Distance",
+    "prompt": "Rosa is riding her bike on a dry path at **10 km/h**. She brakes hard and stops in **2.0 m**.\n\nLater she rides at **30 km/h** on the same dry path and brakes with **exactly the same braking force**.\n\nFacts:\n- The brakes stop her by turning her **kinetic energy** into heat. The energy removed = braking force × stopping distance.\n- Kinetic energy depends on **speed × speed** (speed squared).\n\nHow many **metres** does she need to stop from 30 km/h? (Ignore reaction time.)",
+    "answerType": "number",
+    "answerLabel": "Stopping distance (m)",
+    "finalAnswer": "18",
+    "accept": [
+      "18 m",
+      "18.0"
+    ],
+    "hints": [
+      "If speed triples, does kinetic energy also just triple?",
+      "Work out how many times bigger the kinetic energy is at the higher speed, using speed × speed.",
+      "The braking force is the same, so the stopping distance grows by the same factor as the energy that must be removed."
+    ],
+    "solution": "The speed goes from 10 km/h to 30 km/h: **3 times** faster.\n\nKinetic energy depends on speed squared, so it becomes 3 × 3 = **9 times** bigger.\n\nThe brakes remove energy at the same rate per metre (same force), so removing 9 times as much energy takes 9 times the distance:\n\nstopping distance = 9 × 2.0 m = **18 m**.\n\nThis is why speed limits near schools are so important: going a little faster makes stopping distance grow much more than you'd expect.",
+    "rubric": [
+      "States kinetic energy depends on speed squared, so tripling speed gives 9 times the energy",
+      "Reasons that with the same braking force, distance is proportional to energy removed",
+      "Calculates 9 × 2.0 m = 18 m"
+    ],
+    "funFact": "A car at 50 km/h travels about 14 m during a typical one-second reaction time, before the driver even touches the brakes.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-29",
+    "skill": "s-data",
+    "diff": 2,
+    "boss": false,
+    "title": "Cooling Cocoa",
+    "prompt": "Leyla pours a mug of hot chocolate and measures its temperature as it sits on the kitchen table.\n\n| Time (min) | Temperature (°C) |\n|---|---|\n| 0 | 80 |\n| 2 | 68 |\n| 4 | 58 |\n| 6 | 51 |\n| 8 | 45 |\n| 10 | 40 |\n| 20 | 27 |\n| 30 | 23 |\n| 40 | 22 |\n\n1. In which 2-minute interval does the cocoa cool **fastest**? Suggest why.\n2. Estimate the **room temperature**, and predict the cocoa's temperature after **60 minutes**. Explain.\n3. Would the cocoa cool faster or slower with a lid on the mug? Why?",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Subtract to find the temperature drop in each 2-minute interval.",
+      "Is the cocoa cooling faster when it's much hotter than the room, or when it's only a little hotter?",
+      "The curve is levelling off. Can the cocoa get colder than the air around it?"
+    ],
+    "solution": "1. Temperature drops in each 2-minute interval: 12, 10, 7, 6, 5 °C. The **fastest** cooling is from **0 to 2 minutes** (12 °C). Heat flows faster when the **temperature difference** between the cocoa and the room is larger. At the start the cocoa is much hotter than the room, so it loses heat quickly; as it gets closer to room temperature, it cools more slowly. (Lots of steam/evaporation at the start also carries heat away.)\n\n2. The temperatures are levelling off just above 22 °C, so the room is about **21 °C** (about 21–22 °C). After 60 minutes the cocoa will be at about **room temperature, ~21 °C**. It cannot cool below the room's temperature, because heat only flows from warmer to colder things.\n\n3. **Slower.** A lid traps the warm air and steam, reducing heat loss by **evaporation** and **convection** (warm air rising away from the surface).",
+    "rubric": [
+      "Identifies 0–2 minutes as the fastest cooling, because the temperature difference with the room is largest",
+      "Estimates room temperature at about 21–22 °C",
+      "Predicts about room temperature after 60 minutes and explains it can't cool below the room",
+      "States a lid slows cooling by reducing evaporation/convection"
+    ],
+    "funFact": "A large share of a hot drink's heat loss is from evaporation at its surface, which is why a lid makes such a big difference.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-30",
+    "skill": "s-data",
+    "diff": 3,
+    "boss": false,
+    "title": "Pucks on the Ice",
+    "prompt": "**Fermi estimate:** About how many hockey pucks, laid flat and side by side, would it take to cover the entire ice surface of an NHL rink?\n\nUseful information:\n- An NHL rink is about **61 m long** and **26 m wide** (with rounded corners).\n- A puck is about **7.6 cm** across.\n\nShow your steps and state your assumptions. Then say whether the **rounded corners** make the true number a bit **higher or lower** than your estimate, and why.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Could you treat each puck as if it takes up a small square of ice?",
+      "How many pucks fit along the length? Along the width? Watch your units: cm and m.",
+      "Multiply the number per row by the number of rows. Then think about the bits of the rectangle the rounded corners cut off."
+    ],
+    "solution": "**Assumptions:** treat the rink as a 61 m × 26 m rectangle, and lay pucks in a simple square grid, so each puck takes up a 7.6 cm × 7.6 cm square (0.076 m × 0.076 m).\n\n- Pucks along the length: 61 ÷ 0.076 ≈ **800**\n- Pucks along the width: 26 ÷ 0.076 ≈ **340**\n- Total ≈ 800 × 340 ≈ **270,000 pucks**\n\n(Area method: rink ≈ 1,600 m²; each puck square ≈ 0.0058 m²; 1,600 ÷ 0.0058 ≈ 270,000.)\n\nSo the answer is **a few hundred thousand pucks** (anything from about 200,000 to 300,000 is a good estimate).\n\n**Corners:** the rounded corners mean the real rink has a bit **less** area than a full rectangle, so the true number is a little **lower** (a few percent). On the other hand, if you nested the pucks in a honeycomb pattern instead of a square grid, you could squeeze in about 15% more.",
+    "rubric": [
+      "Uses consistent units (converts 7.6 cm to 0.076 m or the rink to cm)",
+      "Uses rows × columns or rink area ÷ puck area with assumptions stated",
+      "Reaches an answer of a few hundred thousand (about 200,000–300,000)",
+      "Explains rounded corners make the true number slightly lower"
+    ],
+    "funFact": "NHL pucks are frozen before games so they slide faster and bounce less on the ice.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-31",
+    "skill": "s-data",
+    "diff": 3,
+    "boss": false,
+    "title": "Battery Bar Trick",
+    "prompt": "An advertisement shows a bar graph with the headline **\"PowerMax lasts TWICE AS LONG!\"** The PowerMax bar is twice as tall as the ZapCell bar. In tiny print:\n\n- The **vertical axis starts at 10 hours**, not 0.\n- PowerMax lasted **10.6 h**; ZapCell lasted **10.3 h** (one battery of each was tested).\n\nKaveh tests 5 batteries of each brand in identical flashlights:\n\n| Trial | PowerMax (h) | ZapCell (h) |\n|---|---|---|\n| 1 | 10.6 | 10.3 |\n| 2 | 10.1 | 10.7 |\n| 3 | 10.4 | 10.5 |\n| 4 | 10.8 | 10.2 |\n| 5 | 10.3 | 10.6 |\n\n1. Explain how the graph is misleading. About what **percent** longer did PowerMax really last in the ad's test?\n2. Calculate the **average** for each brand in Kaveh's test. What can he conclude?\n3. Why was testing just one battery of each brand not enough?",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Measure the bars from 10 hours, not from 0. What does that do to a small difference?",
+      "For the percent, divide the difference by ZapCell's time.",
+      "Compare the difference between the two averages with how much the results jump around from trial to trial for the same brand."
+    ],
+    "solution": "1. Because the axis starts at 10 h, the bars only show the part above 10 h: 0.6 h vs 0.3 h, so one looks twice as tall. The real difference is only 10.6 − 10.3 = 0.3 h, and 0.3 ÷ 10.3 ≈ **3%** longer, nowhere near \"twice as long\".\n\n2. PowerMax average = (10.6 + 10.1 + 10.4 + 10.8 + 10.3) ÷ 5 = 52.2 ÷ 5 = **10.44 h**.\n   ZapCell average = (10.3 + 10.7 + 10.5 + 10.2 + 10.6) ÷ 5 = 52.3 ÷ 5 = **10.46 h**.\n   The averages are almost identical (0.02 h apart), and each brand's results vary by about 0.7 h from trial to trial. **There is no real difference** between the brands.\n\n3. Individual batteries vary. With one battery each, a 0.3 h difference could easily be luck: Kaveh's data shows the same brand ranging from 10.1 h to 10.8 h. You need **repeated trials** and averages to tell whether a difference is real.",
+    "rubric": [
+      "Explains the axis starting at 10 h exaggerates the difference, which is really about 3%",
+      "Calculates averages of 10.44 h (PowerMax) and 10.46 h (ZapCell)",
+      "Concludes there is no real difference because the gap is much smaller than the trial-to-trial spread",
+      "Explains a single trial can't separate a real difference from natural variation"
+    ],
+    "funFact": "Alessandro Volta built the first electric battery around 1800 from a stack of zinc and copper discs separated by cloth soaked in salt water.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-32",
+    "skill": "s-data",
+    "diff": 4,
+    "boss": false,
+    "title": "Beach Ball Sun",
+    "prompt": "Your class is building a scale model of the Sun and Earth on a long field. The **Sun** is a beach ball **1.4 m** across.\n\nReal measurements (approximate):\n- Sun's diameter: **1,390,000 km**\n- Earth's diameter: **12,700 km**\n- Distance from Earth to Sun: **150,000,000 km**\n\nOn this scale, how far from the beach ball should you place the model Earth? Give your answer in **metres**, rounded to the **nearest 10 m**.",
+    "answerType": "number",
+    "answerLabel": "Distance to model Earth (m)",
+    "finalAnswer": "150",
+    "accept": [
+      "150 m",
+      "151"
+    ],
+    "hints": [
+      "Every real length must be shrunk by the same factor. How many \"Sun diameters\" fit into the Earth–Sun distance?",
+      "Divide the real distance by the Sun's real diameter. Then multiply by the model Sun's size.",
+      "Keep the units the same when dividing (km by km), and only switch to metres at the end."
+    ],
+    "solution": "Use a ratio. The Earth–Sun distance compared with the Sun's diameter:\n\n150,000,000 km ÷ 1,390,000 km ≈ **108** Sun-diameters.\n\nIn the model, one Sun-diameter is 1.4 m, so:\n\ndistance ≈ 108 × 1.4 m ≈ **151 m → 150 m** (nearest 10 m).\n\nCheck the Earth's size too: 12,700 ÷ 1,390,000 × 1.4 m ≈ 0.013 m ≈ **1.3 cm**, about the size of a large blueberry. So the model is a beach ball and a blueberry about one and a half football fields apart, which shows how much empty space there is in the solar system.",
+    "rubric": [
+      "Sets up a consistent scale (e.g. distance ÷ Sun's diameter ≈ 108, or a shrink factor of about 1 billion)",
+      "Applies the same scale to get about 150 m",
+      "Keeps units consistent and converts to metres correctly"
+    ],
+    "funFact": "On this same scale, the nearest star, Proxima Centauri, would be about 40,000 km away, roughly the distance all the way around the real Earth.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-33",
+    "skill": "s-space",
+    "diff": 5,
+    "boss": true,
+    "title": "Eclipse Over Ontario",
+    "prompt": "On **April 8, 2024**, a total solar eclipse passed over southern Ontario. In Niagara Falls and Kingston, the Moon completely covered the Sun for a few minutes and the sky went dark.\n\nA **new moon** happens about every 29.5 days, when the Moon is roughly between Earth and the Sun.\n\n1. The Moon's orbit is tilted about **5°** compared with Earth's orbit around the Sun. Explain why we **don't** get a solar eclipse at every new moon.\n2. The Sun's diameter is about **400 times** the Moon's, and the Sun is also about **400 times farther** from Earth. Explain why this makes **total** eclipses possible.\n3. The Moon is slowly moving away from Earth, about **3.8 cm per year**. Predict how solar eclipses will be different hundreds of millions of years from now, and explain.",
+    "answerType": "explain",
+    "answerLabel": "",
+    "finalAnswer": "",
+    "accept": [],
+    "hints": [
+      "Picture the Moon's orbit as a hoop slightly tipped compared with Earth's path. At most new moons, does the Moon pass exactly in front of the Sun?",
+      "If one object is 400 times bigger but also 400 times farther away, how big does it look compared with the other?",
+      "If the Moon gets farther away, does it look bigger or smaller in our sky? Could it still cover the whole Sun?"
+    ],
+    "solution": "1. Because of the 5° tilt, at most new moons the Moon passes slightly **above or below** the Sun in our sky, so its shadow misses Earth. A solar eclipse can only happen when a new moon occurs **near one of the two points where the Moon's tilted orbit crosses the plane of Earth's orbit**. The Sun, Moon and Earth only line up there around two \"eclipse seasons\" a year, so solar eclipses happen only a few times a year at most (and each one is only seen from a narrow region).\n\n2. How big something looks depends on its **size compared with its distance**. The Sun is 400 times wider but also 400 times farther away, so the Sun and Moon **look almost exactly the same size** in our sky. That lets the Moon just barely cover the Sun's bright disk, while the Sun's faint outer atmosphere (the **corona**) still glows around the edge. It's a lucky coincidence: no rule of nature requires these ratios to match.\n\n3. As the Moon drifts farther away, it will **look smaller** in our sky. Eventually it will be too small to cover the whole Sun, so **total solar eclipses will no longer happen**; there will only be **annular (\"ring of fire\") eclipses**, with a bright ring of Sun showing around the Moon. (Even today, because the Moon's orbit is slightly oval, some eclipses are annular when the Moon is farther away.)",
+    "rubric": [
+      "Explains that due to the 5° tilt the Moon usually passes above or below the Sun, so its shadow misses Earth",
+      "States eclipses happen only when a new moon occurs near where the two orbits cross",
+      "Explains that equal size-to-distance ratios make the Sun and Moon look the same size, so the Moon can just cover the Sun",
+      "Predicts the Moon will look smaller so total eclipses will stop and only annular eclipses will occur"
+    ],
+    "funFact": "During totality you can see the Sun's corona, its outer atmosphere, which is over a million degrees Celsius.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-sc-34",
+    "skill": "s-energy",
+    "diff": 5,
+    "boss": true,
+    "title": "Cookie Climb",
+    "prompt": "Roya eats a big chocolate chip cookie containing **200 food Calories**. She wonders: *\"How high would I have to climb up stairs to use up the energy from this cookie?\"*\n\nUse these facts:\n- 1 food Calorie ≈ **4,200 joules (J)**.\n- Roya's mass is **40 kg**. Raising 1 kg by 1 m takes **10 J** of energy (gravitational potential energy).\n- Muscles are only about **25% efficient**: only one quarter of the food energy she uses becomes potential energy from climbing. The rest becomes heat.\n\nHow many **metres** of vertical height would Roya need to climb to use all the cookie's energy?",
+    "answerType": "number",
+    "answerLabel": "Height climbed (m)",
+    "finalAnswer": "525",
+    "accept": [
+      "525 m",
+      "525.0"
+    ],
+    "hints": [
+      "Start by finding the total energy in the cookie in joules.",
+      "Only a quarter of that energy goes into lifting her body. How many joules is that?",
+      "How many joules does it take to raise all 40 kg of Roya by 1 m? How many of those \"1-metre lifts\" can the useful energy pay for?"
+    ],
+    "solution": "**Step 1: cookie energy.** 200 Calories × 4,200 J = **840,000 J**.\n\n**Step 2: useful energy for climbing.** 25% of 840,000 J = 840,000 ÷ 4 = **210,000 J**. The other 630,000 J becomes heat, which is why climbing makes you hot and sweaty.\n\n**Step 3: energy per metre.** Raising 40 kg by 1 m takes 40 × 10 J = **400 J**.\n\n**Step 4: height.** 210,000 J ÷ 400 J per metre = **525 m**.\n\nThat's almost the full height of the CN Tower (about 553 m), all for one cookie! Real bodies also use energy just to stay alive (breathing, heartbeat, keeping warm), so this is a simplified estimate.",
+    "rubric": [
+      "Calculates the cookie's energy as 840,000 J",
+      "Takes 25% to get 210,000 J of useful climbing energy",
+      "Divides by 400 J per metre (40 kg × 10 J) to get 525 m"
+    ],
+    "funFact": "Even sitting still, your body gives off heat at roughly the rate of a 100-watt incandescent light bulb.",
+    "diagramSvg": ""
+  }
+]

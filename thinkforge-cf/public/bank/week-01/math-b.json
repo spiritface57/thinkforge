@@ -1,0 +1,707 @@
+[
+  {
+    "id": "w01-mb-01",
+    "skill": "m-geometry",
+    "diff": 2,
+    "boss": false,
+    "title": "The Trapezoid Lawn",
+    "prompt": "The Moradi family is putting new sod (rolls of grass) on their backyard. The yard is a **trapezoid**:\n- the two parallel sides are 6 m and 10 m long,\n- the distance between the parallel sides (the height) is 4 m.\n\nInside the yard there is a **triangular** fish pond with a base of 3 m and a height of 2 m. The pond does **not** get sod.\n\nSod costs **$4 per square metre**. How much will the sod cost, in dollars? Show how you found the area that needs sod.",
+    "answerType": "number",
+    "answerLabel": "Cost in dollars",
+    "finalAnswer": "116",
+    "accept": [
+      "$116",
+      "116.00"
+    ],
+    "hints": [
+      "What two shapes do you need areas for, and should you add or subtract them?",
+      "A trapezoid's area is the average of the two parallel sides times the height. A triangle's area is half of base times height.",
+      "Find the trapezoid area, take away the pond's area, then multiply what's left by the cost of one square metre."
+    ],
+    "solution": "**Step 1: Trapezoid area.** Average of the parallel sides = (6 + 10) ÷ 2 = 8 m. Area = 8 × 4 = 32 m².\n\n**Step 2: Pond area.** Triangle = (3 × 2) ÷ 2 = 3 m².\n\n**Step 3: Area that needs sod.** 32 − 3 = 29 m².\n\n**Step 4: Cost.** 29 × $4 = $116.\n\nThe sod costs **$116**.",
+    "rubric": [
+      "Found the trapezoid area correctly (32 m²)",
+      "Subtracted the triangular pond (3 m²) to get 29 m²",
+      "Multiplied by $4 to get the cost"
+    ],
+    "funFact": "In the UK, the shape Canadians call a trapezoid is called a 'trapezium'.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-02",
+    "skill": "m-geometry",
+    "diff": 2,
+    "boss": false,
+    "title": "Clock Hands at 4:40",
+    "prompt": "Shirin's analog clock in her kitchen shows **4:40**.\n\n1. **Estimate first:** without exact calculation, is the smaller angle between the hour hand and the minute hand closer to 60°, 100° or 140°? Write down your guess.\n2. Now find the **exact** size of the smaller angle between the two hands, in degrees.\n\nCareful: the hour hand does **not** point exactly at the 4! Explain how far each hand has turned.",
+    "answerType": "number",
+    "answerLabel": "Angle in degrees",
+    "finalAnswer": "100",
+    "accept": [
+      "100°",
+      "100 degrees"
+    ],
+    "hints": [
+      "How many degrees are between two neighbouring numbers on a clock face?",
+      "The minute hand moves 6° per minute. The hour hand moves 30° per hour, which is 0.5° per minute.",
+      "Measure both hands from the 12. The hour hand has moved 4 full hours plus 40 minutes' worth of extra turning."
+    ],
+    "solution": "A full circle is 360°, and there are 12 numbers, so each gap between numbers is 360 ÷ 12 = 30°.\n\n**Minute hand:** at 40 minutes it points at the 8. Measured clockwise from 12: 8 × 30° = 240°.\n\n**Hour hand:** it moves 30° every hour, so 0.5° every minute. At 4:40 it has gone 4 × 30° = 120°, plus 40 × 0.5° = 20° more. So it is at 140° (two-thirds of the way from 4 to 5).\n\n**Angle between them:** 240° − 140° = 100°. This is less than 180°, so it is the smaller angle.\n\nThe angle is **100°**.",
+    "rubric": [
+      "Noticed the hour hand moves between the 4 and 5 (0.5° per minute)",
+      "Found both hand positions measured from 12 (140° and 240°)",
+      "Subtracted to get the smaller angle"
+    ],
+    "funFact": "The hands of a clock lie exactly on top of each other only 22 times in 24 hours, not 24.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-03",
+    "skill": "m-geometry",
+    "diff": 3,
+    "boss": false,
+    "title": "Painting the Block Staircase",
+    "prompt": "Arash builds a staircase in a Minecraft-style world out of 1 × 1 × 1 blocks, all in one straight row on the ground:\n- column 1 is 1 block tall, column 2 is 2 blocks tall, column 3 is 3 blocks tall, and so on.\n\nHe paints **every face that is showing**, except the faces touching the ground. (Faces where two blocks touch each other are not painted.)\n\nA 4-step staircase (columns 1, 2, 3, 4 tall) is a good place to start. But Arash's real staircase has **10 steps** (columns 1 to 10 tall).\n\nHow many square faces does he paint on the 10-step staircase? Find a pattern that works for any number of steps and explain it.",
+    "answerType": "number",
+    "answerLabel": "Painted faces",
+    "finalAnswer": "140",
+    "accept": [],
+    "hints": [
+      "Instead of counting block by block, what would you see if you looked at the staircase from the front? From above? From each side?",
+      "The front view and back view each show every block once. How many blocks are in a 10-step staircase?",
+      "From the top you see one face per column. From the left end you see the 'steps', and from the right end you see one tall column. Count each view, then add."
+    ],
+    "solution": "Count the painted faces by **looking from each direction** (each painted face faces exactly one direction, and no face is hidden behind a gap because the staircase has no holes).\n\n**Front and back:** every block shows one face to the front and one to the back. A 10-step staircase has 1 + 2 + … + 10 = 55 blocks, so front + back = 55 + 55 = 110 faces.\n\n**Top:** each column has one top face showing: 10 faces.\n\n**Left end (short side):** you see the risers of the steps. Each column sticks up 1 block higher than the one before it, so each step shows 1 face: 10 faces in total.\n\n**Right end (tall side):** the last column is 10 blocks tall: 10 faces.\n\n**Bottom:** not painted.\n\nTotal = 110 + 10 + 10 + 10 = 140.\n\nPattern: for n steps, painted faces = n(n + 1) + 3n. Check with 4 steps: 4 × 5 + 12 = 32 ✓ (front/back 20, top 4, left 4, right 4).\n\nHe paints **140** faces.",
+    "rubric": [
+      "Used views from each direction (or another organized count) rather than guessing",
+      "Counted front and back as twice the number of blocks (2 × 55 = 110)",
+      "Counted top, left and right faces as 10 each",
+      "Stated or tested a general pattern for n steps"
+    ],
+    "funFact": "The numbers of blocks in these staircases, 1, 3, 6, 10, 15, …, are called triangular numbers.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-04",
+    "skill": "m-geometry",
+    "diff": 3,
+    "boss": false,
+    "title": "Three Fourth Corners",
+    "prompt": "On a coordinate grid, Darya marks three points: **A(1, 2)**, **B(7, 2)** and **C(9, 6)**.\n\nShe wants to add a fourth point D so that A, B, C and D are the four corners of a **parallelogram**. She discovers there is more than one place D could go!\n\n1. Find **all** the possible positions of D. (There are exactly three. Explain how you know each one works.)\n2. The three possible D points form a big triangle. What is the **area** of that big triangle, in square units?",
+    "answerType": "number",
+    "answerLabel": "Area of big triangle",
+    "finalAnswer": "48",
+    "accept": [],
+    "hints": [
+      "In a parallelogram, how do you get from one corner to the next? Could a 'slide' (translation) help?",
+      "Any one of A, B or C could be the corner opposite D. For example, if D is opposite B, then going from B to A is the same slide as going from C to D.",
+      "Once you have the three D points, look for a side that is horizontal so you can use base × height ÷ 2, or draw a rectangle around the triangle and subtract."
+    ],
+    "solution": "In a parallelogram, opposite sides are equal and parallel, so the same 'slide' takes one side onto the other.\n\n**D opposite B** (parallelogram ABCD): slide from B to A is (−6, 0). Apply it to C(9, 6): D = (3, 6).\n**D opposite C** (parallelogram ACBD): slide from C to A is (−8, −4). Apply it to B(7, 2): D = (−1, −2).\n**D opposite A** (parallelogram ABDC): slide from A to B is (+6, 0). Apply it to C(9, 6): D = (15, 6).\n\nSo D can be (3, 6), (−1, −2) or (15, 6).\n\n**Area of the big triangle:** two corners, (3, 6) and (15, 6), are on the line y = 6, so the base is 15 − 3 = 12. The third corner (−1, −2) is 6 − (−2) = 8 units below that line, so the height is 8.\nArea = 12 × 8 ÷ 2 = 48.\n\nCool check: triangle ABC has area 6 × 4 ÷ 2 = 12, and the big triangle is exactly 4 times as big. (Triangle ABC is the 'middle' triangle of the big one!)\n\nThe area is **48** square units.",
+    "rubric": [
+      "Found all three positions of D: (3, 6), (−1, −2), (15, 6)",
+      "Explained why each one makes a parallelogram (equal, parallel opposite sides / same slide)",
+      "Computed the big triangle's area correctly using base and height"
+    ],
+    "funFact": "The triangle made by the three possible fourth corners is always exactly 4 times the area of the original triangle, no matter which three points you start with.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-05",
+    "skill": "m-geometry",
+    "diff": 4,
+    "boss": false,
+    "title": "Trapezoid Diagonal Secret",
+    "prompt": "Trapezoid ABCD has **AB parallel to DC**, with AB the longer side (see the figure). Its diagonals AC and BD cross at point O, cutting the trapezoid into four triangles.\n\n- Triangle DOC (the top triangle) has an area of **4 cm²**.\n- Triangle AOB (the bottom triangle) has an area of **25 cm²**.\n\nWhat is the area of the whole trapezoid? Explain how you found the areas of the two side triangles, AOD and BOC.",
+    "answerType": "number",
+    "answerLabel": "Area in cm²",
+    "finalAnswer": "49",
+    "accept": [
+      "49 cm²"
+    ],
+    "hints": [
+      "Triangles DOC and AOB have the same shape (they are similar). How do their side lengths compare if their areas are 4 and 25?",
+      "If the sides of the small triangle are 2 parts and the big one 5 parts, then OD : OB = 2 : 5. Triangles AOD and AOB share the same height from A down to line BD.",
+      "Triangles with the same height have areas in the same ratio as their bases. Also, triangles ABD and ABC have the same base AB and the same height, which tells you something about AOD and BOC."
+    ],
+    "solution": "**Step 1: Compare the top and bottom triangles.** Because DC ∥ AB, triangles DOC and BOA have the same angles, so they are the same shape (similar). Their areas are 4 and 25, and 4 = 2 × 2, 25 = 5 × 5, so their side lengths are in the ratio **2 : 5**. In particular OD : OB = 2 : 5.\n\n**Step 2: Triangle AOD.** Triangles AOD and AOB both have their tip at A and their bases (OD and OB) on the same line BD, so they have the same height. Their areas are in the ratio of their bases, 2 : 5.\nArea AOD = 25 × 2/5 = 10 cm².\n\n**Step 3: Triangle BOC.** Triangles ABD and ABC share base AB and have the same height (the trapezoid's height), so they have equal areas. Take away triangle AOB from both: area AOD = area BOC = 10 cm².\n\n(Check: DOC and BOC share the height from C, and OD : OB = 2 : 5, so 4 : 10 = 2 : 5 ✓.)\n\n**Step 4: Add.** 4 + 25 + 10 + 10 = 49 cm².\n\nThe trapezoid's area is **49 cm²**.",
+    "rubric": [
+      "Used the 4 : 25 area ratio to get the 2 : 5 side ratio",
+      "Found triangle AOD = 10 using triangles with the same height",
+      "Explained why the two side triangles have equal area",
+      "Added all four parts to get 49"
+    ],
+    "funFact": "In every trapezoid, the two side triangles made by the diagonals have exactly equal areas, and each one's area is the square root of (top triangle × bottom triangle): √(4 × 25) = 10.",
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 200\" width=\"240\" height=\"200\"><polygon points=\"20,180 220,180 170,40 90,40\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><line x1=\"20\" y1=\"180\" x2=\"170\" y2=\"40\" stroke=\"black\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"180\" x2=\"90\" y2=\"40\" stroke=\"black\" stroke-width=\"1.5\"/><text x=\"8\" y=\"195\" font-size=\"14\">A</text><text x=\"222\" y=\"195\" font-size=\"14\">B</text><text x=\"172\" y=\"36\" font-size=\"14\">C</text><text x=\"78\" y=\"36\" font-size=\"14\">D</text><text x=\"124\" y=\"74\" font-size=\"12\">O</text><text x=\"124\" y=\"58\" font-size=\"13\" text-anchor=\"middle\">4</text><text x=\"122\" y=\"155\" font-size=\"13\" text-anchor=\"middle\">25</text></svg>"
+  },
+  {
+    "id": "w01-mb-06",
+    "skill": "m-data",
+    "diff": 2,
+    "boss": false,
+    "title": "Shirin's Quiz Comeback",
+    "prompt": "Shirin keeps track of her math quiz scores (out of 100).\n- After her first **4** quizzes, her mean (average) score was **82**.\n- After the **5th** quiz, her mean went up to **84**.\n- After the **6th** quiz, her mean went up to **85**.\n\nWhat did Shirin score on her **6th** quiz? Explain why you can't just say \"the mean went up 1, so she scored 1 more\".",
+    "answerType": "number",
+    "answerLabel": "Score on quiz 6",
+    "finalAnswer": "90",
+    "accept": [],
+    "hints": [
+      "If you know the mean and how many quizzes, how can you find the total of all the scores?",
+      "Total after 4 quizzes = 4 × 82. Find the totals after 5 and after 6 quizzes the same way.",
+      "The 6th score is the difference between the total after 6 quizzes and the total after 5 quizzes."
+    ],
+    "solution": "The key idea: **total = mean × number of quizzes**.\n\n- After 4 quizzes: 4 × 82 = 328 points.\n- After 5 quizzes: 5 × 84 = 420 points. So quiz 5 was 420 − 328 = 92.\n- After 6 quizzes: 6 × 85 = 510 points. So quiz 6 was 510 − 420 = **90**.\n\nNotice quiz 6 (90) was actually *lower* than quiz 5 (92), yet the mean still went up, because 90 is higher than the old mean of 84. A new score raises the mean whenever it's above the current mean.\n\nShirin scored **90** on quiz 6.",
+    "rubric": [
+      "Turned each mean into a total (mean × count)",
+      "Subtracted totals to find each new score",
+      "Explained that a score above the current mean raises the mean"
+    ],
+    "funFact": "One very high or very low score can pull a mean a lot but barely moves the median, which is why house prices are usually reported using medians.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-07",
+    "skill": "m-data",
+    "diff": 2,
+    "boss": false,
+    "title": "The Sneaky Bar Graph",
+    "prompt": "A pizza shop in Winnipeg posts this ad:\n\n> **\"Our sales DOUBLED from January to February!\"**\n\nNext to it is a bar graph. The vertical axis starts at **120 pizzas** (not at 0) and goes up to 200. The January bar reaches **150**, and the February bar reaches **180**.\n\n1. Explain why the February bar *looks* twice as tall as the January bar.\n2. By what **percent** did sales really increase from January to February?",
+    "answerType": "number",
+    "answerLabel": "Percent increase",
+    "finalAnswer": "20",
+    "accept": [
+      "20%",
+      "20 percent"
+    ],
+    "hints": [
+      "Where do the bars start? How tall is each bar above the bottom of the graph?",
+      "Measured from the 120 line, the January bar is 30 tall and the February bar is 60 tall. What happens if the axis started at 0?",
+      "Percent increase = (increase ÷ starting amount) × 100. The starting amount is January's real sales."
+    ],
+    "solution": "**Why it looks doubled:** the bars start at 120, so on the picture the January bar is 150 − 120 = 30 units tall and the February bar is 180 − 120 = 60 units tall. 60 is twice 30, so February's bar *looks* twice as tall, even though the real sales did not double.\n\n**Real change:** sales went from 150 to 180, an increase of 30 pizzas.\nPercent increase = 30 ÷ 150 × 100% = 0.2 × 100% = 20%.\n\n(To truly double, February would need 300 pizzas.)\n\nSales really increased by **20%**.",
+    "rubric": [
+      "Explained that the axis starting at 120 makes the bar heights 30 and 60",
+      "Used the real values 150 and 180, not the bar heights",
+      "Computed 30 ÷ 150 = 20%"
+    ],
+    "funFact": "Starting a bar graph's axis above zero is one of the most common ways graphs mislead, which is why bar graphs are normally drawn starting at zero.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-08",
+    "skill": "m-data",
+    "diff": 3,
+    "boss": false,
+    "title": "Five Mystery Numbers",
+    "prompt": "Kian is thinking of **five positive whole numbers** (repeats are allowed). He tells you:\n- their **mean** is 6,\n- their **median** is 7,\n- their **mode** is 8, and 8 is the **only** mode (no other number appears as often as 8).\n\nHow many different sets of five numbers fit all the clues? (Order doesn't matter: 1, 6, 7, 8, 8 and 8, 7, 6, 8, 1 count as the same set.) List them all and explain why there are no others.",
+    "answerType": "number",
+    "answerLabel": "Number of sets",
+    "finalAnswer": "3",
+    "accept": [],
+    "hints": [
+      "Write the five numbers in order from smallest to largest: _ _ _ _ _. Which position does the median tell you about?",
+      "The sum must be 5 × 6 = 30. Where can the 8s go if the middle number is 7?",
+      "The two 8s must be the two largest numbers. What must the two smallest numbers add to, and why can't they be equal to each other or to 7?"
+    ],
+    "solution": "Put the numbers in order: a ≤ b ≤ c ≤ d ≤ e.\n\n**Median 7:** the middle number c = 7.\n**Mean 6:** the total is 5 × 6 = 30.\n**Mode 8:** 8 must appear at least twice. It can't be in positions a, b (they're at most 7), so d = e = 8. 8 can't appear 3 times because c = 7.\n\nSo a + b + 7 + 8 + 8 = 30, which gives **a + b = 7**.\n\nSince 8 appears exactly twice and must be the *only* mode, no other number may appear twice:\n- a ≠ b (otherwise a would tie with 8),\n- b ≠ 7 (otherwise 7 would appear twice and tie).\nSo a < b < 7, and a ≥ 1.\n\nPairs with a + b = 7 and a < b: (1, 6), (2, 5), (3, 4). All have b < 7 ✓.\n\nThe sets are {1, 6, 7, 8, 8}, {2, 5, 7, 8, 8}, {3, 4, 7, 8, 8}.\n\nThere are **3** sets.",
+    "rubric": [
+      "Used median to fix the middle number as 7 and the sum as 30",
+      "Explained why the two largest numbers are 8 and 8, so a + b = 7",
+      "Ruled out a = b and b = 7 because 8 must be the only mode",
+      "Listed all 3 sets"
+    ],
+    "funFact": "The word 'median' comes from the Latin word medianus, meaning 'in the middle'.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-09",
+    "skill": "m-data",
+    "diff": 3,
+    "boss": false,
+    "title": "Prime Time Dice",
+    "prompt": "In the board game *Prime Time*, you roll two ordinary six-sided dice and add them. If the sum is a **prime number**, you get a bonus.\n\nKian plays a lot and rolls the two dice **180 times**. He gets a bonus 81 times.\n\n1. What is the **theoretical probability** of getting a prime sum on one roll? (Show your sample space.)\n2. How many bonuses would you **expect** in 180 rolls?\n\nGive the expected number as your final answer. Then say whether Kian's 81 bonuses is surprising and why.",
+    "answerType": "number",
+    "answerLabel": "Expected bonuses",
+    "finalAnswer": "75",
+    "accept": [],
+    "hints": [
+      "How many equally likely outcomes are there when you roll two dice? A 6 × 6 table can help.",
+      "The possible prime sums are 2, 3, 5, 7 and 11. Count how many outcomes give each one.",
+      "Expected number = probability × number of rolls."
+    ],
+    "solution": "Two dice give 6 × 6 = **36** equally likely outcomes (count (1, 2) and (2, 1) as different).\n\nPrime sums between 2 and 12: 2, 3, 5, 7, 11.\n- Sum 2: (1,1) → 1 way\n- Sum 3: (1,2), (2,1) → 2 ways\n- Sum 5: (1,4), (2,3), (3,2), (4,1) → 4 ways\n- Sum 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → 6 ways\n- Sum 11: (5,6), (6,5) → 2 ways\n\nTotal: 1 + 2 + 4 + 6 + 2 = 15 ways. Probability = 15/36 = 5/12.\n\nExpected bonuses in 180 rolls: 180 × 5/12 = 15 × 5 = 75.\n\nKian's 81 is a bit more than 75, but experimental results usually wobble around the expected value, so 81 is not surprising. It doesn't prove the dice are unfair.\n\nExpected number: **75**.",
+    "rubric": [
+      "Used 36 equally likely ordered outcomes",
+      "Found all prime sums and counted 15 outcomes (probability 5/12)",
+      "Multiplied by 180 to get 75",
+      "Explained that experimental results vary from theoretical"
+    ],
+    "funFact": "7 is the most likely sum with two dice: it comes up about 1 time in every 6 rolls.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-10",
+    "skill": "m-data",
+    "diff": 4,
+    "boss": false,
+    "title": "Six Before Odd",
+    "prompt": "Leila invents a dice game called **Six or Bust**. She rolls one fair six-sided die over and over:\n- If she rolls a **6**, she **wins** and the game ends.\n- If she rolls an **odd number** (1, 3 or 5), she **loses** and the game ends.\n- If she rolls a **2 or 4**, nothing happens and she rolls again.\n\nWhat is the probability that Leila wins? Give your answer as a fraction in lowest terms and explain your reasoning. (Hint: there's a shortcut that avoids adding up lots of cases.)",
+    "answerType": "short",
+    "answerLabel": "Probability (fraction)",
+    "finalAnswer": "1/4",
+    "accept": [
+      "0.25",
+      "25%",
+      "1 / 4"
+    ],
+    "hints": [
+      "Do the rolls of 2 and 4 actually change who wins, or do they just delay the game?",
+      "Think only about the roll that ends the game. What numbers can that final roll be?",
+      "The final roll is equally likely to be any of the numbers that end the game. How many of them make Leila win?"
+    ],
+    "solution": "**The shortcut:** rolling a 2 or 4 changes nothing; the game just continues exactly as before. So only the **last roll**, the one that ends the game, matters.\n\nThe game ends on a 1, 3, 5 or 6. Because the die is fair, each of these four numbers is equally likely to be the one that ends the game. Only one of them (6) is a win.\n\nSo P(win) = 1/4.\n\n**Check the long way:** P(win on roll 1) = 1/6. P(win on roll 2) = (2/6) × (1/6), because roll 1 had to be 2 or 4. Continuing: 1/6 + (1/3)(1/6) + (1/3)²(1/6) + … Each term is 1/3 of the one before, and this sum equals (1/6) ÷ (1 − 1/3) = (1/6) ÷ (2/3) = 1/4 ✓.\n\nThe probability Leila wins is **1/4**.",
+    "rubric": [
+      "Recognized that 2s and 4s don't affect the outcome",
+      "Reasoned that the game-ending roll is equally likely to be 1, 3, 5 or 6",
+      "Concluded the probability is 1/4"
+    ],
+    "funFact": "On a standard die, opposite faces always add up to 7.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-11",
+    "skill": "m-numtheory",
+    "diff": 2,
+    "boss": false,
+    "title": "Missing Digit Locker Code",
+    "prompt": "Navid's locker code is a 4-digit number that looks like **6 _ 4 _**. The two blanks are digits (they might be the same digit or different digits).\n\nHe remembers that the code is divisible by **3**, by **4** and by **5**.\n\nHow many different codes are possible? List them and explain how each divisibility rule helped.",
+    "answerType": "number",
+    "answerLabel": "Number of possible codes",
+    "finalAnswer": "3",
+    "accept": [],
+    "hints": [
+      "Which divisibility rule tells you the most about the last digit?",
+      "Divisible by 5 means the last digit is 0 or 5. Divisible by 4 means the number is even. What does that force?",
+      "With the last digit fixed, use the rule for 3: the sum of the digits must be a multiple of 3. Which digits can go in the second blank?"
+    ],
+    "solution": "Call the code 6 a 4 b.\n\n**Divisible by 5:** the last digit b is 0 or 5.\n**Divisible by 4:** the number must be even, so b can't be 5. So b = 0. Check: a number is divisible by 4 when its last two digits are, and 40 ÷ 4 = 10 ✓.\n**Divisible by 3:** the digit sum 6 + a + 4 + 0 = 10 + a must be a multiple of 3. Since a is a digit (0 to 9), 10 + a can be 12, 15 or 18, so a = 2, 5 or 8.\n\nThe codes are **6240, 6540, 6840**. (Each is 60 × 104, 60 × 109, 60 × 114 ✓.)\n\nThere are **3** possible codes.",
+    "rubric": [
+      "Used divisibility by 5 and 4 together to show the last digit is 0",
+      "Used the digit-sum rule for 3 to find a = 2, 5 or 8",
+      "Listed all three codes"
+    ],
+    "funFact": "The ancient Babylonians counted in groups of 60, which is why there are 60 minutes in an hour and 60 seconds in a minute.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-12",
+    "skill": "m-numtheory",
+    "diff": 2,
+    "boss": false,
+    "title": "Nowruz Cookie Boxes",
+    "prompt": "For Nowruz (Persian New Year), Leila baked a big batch of cookies, **fewer than 100**. When she tried packing them:\n- in boxes of **4**, there were **3** cookies left over,\n- in boxes of **5**, there were **4** left over,\n- in boxes of **6**, there were **5** left over.\n\nHow many cookies did she bake? Explain the clever trick that makes this quick, and show there is only one answer under 100.",
+    "answerType": "number",
+    "answerLabel": "Number of cookies",
+    "finalAnswer": "59",
+    "accept": [],
+    "hints": [
+      "Notice the leftovers are always one less than the box size. What if Leila baked just one more cookie?",
+      "With one extra cookie, every packing would come out perfectly with nothing left over. What kind of number would that be?",
+      "Find the smallest number that is a multiple of 4, 5 and 6 (the LCM). Then subtract 1."
+    ],
+    "solution": "**The trick:** each leftover is one less than the box size. If Leila had baked **one more** cookie, every packing would come out even:\n- 3 + 1 = 4 fills a box of 4,\n- 4 + 1 = 5 fills a box of 5,\n- 5 + 1 = 6 fills a box of 6.\n\nSo (cookies + 1) is a common multiple of 4, 5 and 6.\n\nLCM of 4, 5, 6: 4 = 2², 5 = 5, 6 = 2 × 3, so LCM = 2² × 3 × 5 = 60.\nCommon multiples are 60, 120, … So cookies + 1 = 60, 120, … and cookies = 59, 119, …\n\nOnly 59 is under 100. Check: 59 = 4 × 14 + 3 ✓, 59 = 5 × 11 + 4 ✓, 59 = 6 × 9 + 5 ✓.\n\nLeila baked **59** cookies.",
+    "rubric": [
+      "Noticed that adding 1 makes all the remainders 0",
+      "Found LCM(4, 5, 6) = 60",
+      "Subtracted 1, checked 59, and explained that the next option (119) is too big"
+    ],
+    "funFact": "Remainder puzzles like this appear in the Chinese book Sunzi Suanjing, written more than 1,500 years ago.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-13",
+    "skill": "m-numtheory",
+    "diff": 3,
+    "boss": false,
+    "title": "Cookie Rectangles",
+    "prompt": "A bakery in Montréal arranges cookies on a tray in a **perfect rectangle** (every row has the same number of cookies, no gaps). For example, 6 cookies can be arranged in **4** different ways: 1 row of 6, 2 rows of 3, 3 rows of 2, and 6 rows of 1. (2 rows of 3 and 3 rows of 2 count as different.)\n\nWhat is the **smallest** number of cookies that can be arranged in **exactly 10** different ways? Explain why no smaller number works.",
+    "answerType": "number",
+    "answerLabel": "Number of cookies",
+    "finalAnswer": "48",
+    "accept": [],
+    "hints": [
+      "How is the number of rectangle arrangements related to the factors of the number?",
+      "Each arrangement 'r rows of c' matches a factor r of the number. So you need a number with exactly 10 factors.",
+      "Write the number as a product of primes. If n = 2ᵃ × 3ᵇ, the number of factors is (a + 1) × (b + 1). How can you make 10?"
+    ],
+    "solution": "**Arrangements = factors.** Each arrangement is 'r rows', where r divides the number evenly. So we need the smallest number with **exactly 10 factors**.\n\n**Counting factors with primes:** if n = 2ᵃ × 3ᵇ × 5ᶜ × …, every factor picks an exponent of 2 from 0 to a (a + 1 choices), of 3 from 0 to b (b + 1 choices), and so on. So the number of factors is (a + 1)(b + 1)(c + 1)…\n\n**Making 10:** 10 = 10 or 10 = 2 × 5.\n- 10 = 10: one prime to the 9th power. Smallest: 2⁹ = 512.\n- 10 = 5 × 2: one prime to the 4th power times another prime. Put the big exponent on the smallest prime: 2⁴ × 3 = 48. (Other choices like 3⁴ × 2 = 162 or 2⁴ × 5 = 80 are bigger.)\n\nSmallest is 48. Its factors: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48 (exactly 10) ✓.\n\nThe answer is **48**.",
+    "rubric": [
+      "Connected rectangle arrangements to factors",
+      "Used prime factorization (or a careful search) to find numbers with exactly 10 factors",
+      "Explained why 48 is the smallest (compared 512, 48, 80, 162 or checked smaller numbers)"
+    ],
+    "funFact": "48 is a 'highly composite number': it has more factors than any smaller positive whole number.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-14",
+    "skill": "m-numtheory",
+    "diff": 3,
+    "boss": false,
+    "title": "Three Lighthouses",
+    "prompt": "Three lighthouses on the Nova Scotia coast flash on a regular schedule:\n- the **North** light flashes every **12** seconds,\n- the **East** light flashes every **18** seconds,\n- the **South** light flashes every **30** seconds.\n\nAt exactly 8:00:00 p.m. all three flash at the same moment. Count every flash moment from 8:00:00 p.m. up to **and including** 9:00:00 p.m.\n\nAt how many of these moments do **at least two** lighthouses flash at the same time? Show your reasoning carefully: be sure not to count any moment twice.",
+    "answerType": "number",
+    "answerLabel": "Number of moments",
+    "finalAnswer": "161",
+    "accept": [],
+    "hints": [
+      "When do North and East flash together? (Hint: least common multiple.)",
+      "Find the LCM for each pair, and also the LCM for all three. One hour is 3600 seconds.",
+      "Count the moments for each pair. A moment where all three flash gets counted in all three pair-lists, but it should only be counted once."
+    ],
+    "solution": "Measure time in seconds after 8:00:00, so we look at times 0 to 3600 (one hour), including both ends.\n\n**Pairs flash together at multiples of their LCM:**\n- North & East: LCM(12, 18) = 36 s. Multiples of 36 from 0 to 3600: 3600 ÷ 36 = 100, plus the one at time 0 → **101** moments.\n- North & South: LCM(12, 30) = 60 s → 3600 ÷ 60 = 60, plus 1 → **61**.\n- East & South: LCM(18, 30) = 90 s → 3600 ÷ 90 = 40, plus 1 → **41**.\n- All three: LCM(12, 18, 30) = 180 s → 3600 ÷ 180 = 20, plus 1 → **21**.\n\n**Avoid double counting:** a moment when all three flash appears in all three pair-lists, so it was counted 3 times instead of once. Remove 2 extra copies of each:\n\n101 + 61 + 41 − 2 × 21 = 203 − 42 = 161.\n\n(Every other moment on the lists has exactly two lights flashing and is counted once.)\n\nAt least two lighthouses flash together at **161** moments.",
+    "rubric": [
+      "Found the pair LCMs 36, 60, 90 and the triple LCM 180",
+      "Counted multiples including both 0 and 3600",
+      "Corrected for the all-three moments being counted three times"
+    ],
+    "funFact": "The Sambro Island Lighthouse near Halifax, first lit in 1758, is the oldest surviving lighthouse in the Americas.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-15",
+    "skill": "m-numtheory",
+    "diff": 4,
+    "boss": false,
+    "title": "Robot Zara's Number",
+    "prompt": "Robot Zara says: *\"I am thinking of a 3-digit number. My number is exactly **11 times the sum of its own digits**.\"*\n\nFind Zara's number. Then prove it is the **only** 3-digit number with this property. (Guess-and-check can help you find it, but you need an argument that there are no others.)",
+    "answerType": "number",
+    "answerLabel": "Zara's number",
+    "finalAnswer": "198",
+    "accept": [],
+    "hints": [
+      "Call the digits a, b, c. How can you write the number itself using a, b and c?",
+      "The number is 100a + 10b + c, and it must equal 11(a + b + c). Simplify by subtracting the same things from both sides.",
+      "You should get 89a = b + 10c. How big can b + 10c possibly be if b and c are single digits? What does that tell you about a?"
+    ],
+    "solution": "Let the number have digits a, b, c (a is the hundreds digit, so a is 1 to 9). The number equals 100a + 10b + c.\n\nThe condition says: 100a + 10b + c = 11(a + b + c) = 11a + 11b + 11c.\n\nSubtract 11a + 10b + c from both sides:\n89a = b + 10c.\n\nNow b + 10c is at most 9 + 10 × 9 = 99. Since 89a ≤ 99 and a ≥ 1, the only option is **a = 1**. Then b + 10c = 89.\n\nb is a single digit, so 10c must be 89 − b, a multiple of 10 between 80 and 89. That means 10c = 80, c = 8, b = 9.\n\nSo the number is 198, and there were no choices along the way, so it's the only one.\n\nCheck: 1 + 9 + 8 = 18, and 11 × 18 = 198 ✓.\n\nZara's number is **198**.",
+    "rubric": [
+      "Wrote the number as 100a + 10b + c and set it equal to 11(a + b + c)",
+      "Simplified to 89a = b + 10c",
+      "Used digit limits to show a = 1, c = 8, b = 9 is forced (uniqueness)"
+    ],
+    "funFact": "Every number whose digits add up to a multiple of 9 is itself a multiple of 9, and 198 (digit sum 18) is one of them.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-16",
+    "skill": "m-counting",
+    "diff": 2,
+    "boss": false,
+    "title": "Build-a-Sandwich",
+    "prompt": "The school cafeteria in Saskatoon lets you build your own sandwich:\n- choose exactly **1 bread** from 3 kinds (white, whole wheat, bagel),\n- choose exactly **1 filling** from 4 kinds (turkey, falafel, egg, cheese),\n- then choose **any** of 3 extras: lettuce, tomato, pickles. You can take none of them, some of them, or all three (each extra at most once).\n\nHow many different sandwiches can be made? Explain how you counted the extras, since that's the tricky part.",
+    "answerType": "number",
+    "answerLabel": "Number of sandwiches",
+    "finalAnswer": "96",
+    "accept": [],
+    "hints": [
+      "How many ways are there to choose the bread and the filling together?",
+      "For the extras, think about each one separately: lettuce, yes or no? Tomato, yes or no?",
+      "Each extra has 2 choices (yes/no). Multiply all the independent choices together."
+    ],
+    "solution": "**Bread and filling:** 3 × 4 = 12 combinations.\n\n**Extras:** for each of the 3 extras you decide yes or no, so there are 2 × 2 × 2 = 8 ways. (Check by listing: none; L; T; P; LT; LP; TP; LTP = 8 ✓. Notice 'none' counts!)\n\n**Total:** 12 × 8 = 96.\n\nThere are **96** different sandwiches.",
+    "rubric": [
+      "Multiplied bread choices by filling choices",
+      "Counted 8 ways to pick extras, including 'no extras'",
+      "Multiplied all choices to get 96"
+    ],
+    "funFact": "With 10 yes-or-no toppings there would be 2¹⁰ = 1024 topping combinations.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-17",
+    "skill": "m-counting",
+    "diff": 2,
+    "boss": false,
+    "title": "Handshakes and Fist Bumps",
+    "prompt": "After a hockey game, two teams of **6 players** each line up:\n- every player **shakes hands** with every player on the **other** team, once,\n- every player also **fist-bumps** each of their **own** teammates, once.\n\nHow many greetings (handshakes + fist bumps) happen in total? Then explain why the answer equals the number of ways to choose 2 people from all 12 players.",
+    "answerType": "number",
+    "answerLabel": "Total greetings",
+    "finalAnswer": "66",
+    "accept": [],
+    "hints": [
+      "Count handshakes first: how many players on the other team does each player meet?",
+      "Handshakes: 6 × 6. For fist bumps on one team, each of 6 players bumps 5 teammates, but each bump involves two people.",
+      "Fist bumps per team = 6 × 5 ÷ 2. Don't forget there are two teams."
+    ],
+    "solution": "**Handshakes:** each of the 6 players on Team A shakes hands with each of the 6 on Team B: 6 × 6 = 36.\n\n**Fist bumps on one team:** each of 6 players bumps 5 teammates: 6 × 5 = 30, but that counts every bump twice (once for each person), so 30 ÷ 2 = 15. Two teams: 15 × 2 = 30.\n\n**Total:** 36 + 30 = 66.\n\n**Why it equals choosing 2 of 12:** every pair of players greets exactly once: by a handshake if they're on different teams, by a fist bump if they're on the same team. So the total is the number of pairs among 12 people: 12 × 11 ÷ 2 = 66 ✓.\n\nTotal greetings: **66**.",
+    "rubric": [
+      "Counted handshakes as 6 × 6 = 36",
+      "Counted fist bumps as 15 per team (divided by 2 for double counting)",
+      "Explained that every pair of the 12 players greets exactly once"
+    ],
+    "funFact": "A tournament where every team plays every other team exactly once is called a 'round robin'.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-18",
+    "skill": "m-counting",
+    "diff": 3,
+    "boss": false,
+    "title": "Avoid the Lava",
+    "prompt": "In a block world, Steve walks along the grid lines of a city map. He starts at corner **(0, 0)** and wants to reach corner **(4, 3)**. Each step he moves **1 unit east** (x goes up by 1) or **1 unit north** (y goes up by 1), never west or south.\n\nThere is lava at the corner **(2, 1)**, so Steve can **never** step on that corner.\n\nHow many different routes can Steve take? Show your method (a labelled grid is a great idea).",
+    "answerType": "number",
+    "answerLabel": "Number of routes",
+    "finalAnswer": "17",
+    "accept": [],
+    "hints": [
+      "How many ways are there to reach each corner close to the start? Could you build up from there?",
+      "The number of ways to reach a corner = ways to reach the corner just west of it + ways to reach the corner just south of it. The lava corner gets 0.",
+      "Alternatively: count all routes with no lava, then subtract the routes that pass through (2, 1)."
+    ],
+    "solution": "**Method 1: label the grid.** Write the number of ways to reach each corner. Corners along the bottom row and left column have 1 way. Every other corner = (number from the west) + (number from the south). The lava corner (2, 1) gets 0.\n\n| y \\ x | 0 | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|---|\n| 3 | 1 | 4 | 7 | 11 | 17 |\n| 2 | 1 | 3 | 3 | 4 | 6 |\n| 1 | 1 | 2 | 0 (lava) | 1 | 2 |\n| 0 | 1 | 1 | 1 | 1 | 1 |\n\nFor example, (3, 1) = 0 (from the lava) + 1 = 1, and (4, 3) = 11 + 6 = 17.\n\nSo there are 17 routes.\n\n**Method 2: subtract.** With no lava, a route is 7 steps with 4 east and 3 north: 35 routes (choose which 3 of 7 steps are north). Routes through (2, 1): 3 ways to get there (2 E, 1 N) times 6 ways to go from (2, 1) to (4, 3) (2 E, 2 N) = 18. So 35 − 18 = 17 ✓.\n\nSteve has **17** routes.",
+    "rubric": [
+      "Used an organized method (labelled grid or total minus bad routes)",
+      "Set the lava corner to 0 or subtracted the 18 routes through it",
+      "Got 17 and checked it"
+    ],
+    "funFact": "The numbers that appear when you count grid routes like this are the numbers in Pascal's triangle.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-19",
+    "skill": "m-counting",
+    "diff": 3,
+    "boss": false,
+    "title": "Sports Survey Venn",
+    "prompt": "Every student in a Grade 6 class of 40 in Ottawa filled out a sports survey:\n- **22** play hockey,\n- **15** play soccer,\n- **10** play basketball,\n- **6** play both hockey and soccer,\n- **4** play both hockey and basketball,\n- **3** play both soccer and basketball,\n- **2** play all three sports.\n\n(Each 'both' number includes the students who play all three.)\n\nHow many students play **exactly one** of these sports? Draw a three-circle Venn diagram and explain how you filled in each region.",
+    "answerType": "number",
+    "answerLabel": "Exactly one sport",
+    "finalAnswer": "27",
+    "accept": [],
+    "hints": [
+      "Which region of the Venn diagram should you fill in first?",
+      "Start with the centre (all three = 2). Then, for example, 'hockey and soccer but NOT basketball' = 6 − 2.",
+      "Once the overlaps are filled in, 'hockey only' = 22 minus everything else inside the hockey circle."
+    ],
+    "solution": "Fill the Venn diagram from the **inside out**.\n\n**Centre (all three):** 2.\n\n**Exactly two sports:**\n- Hockey & soccer only: 6 − 2 = 4\n- Hockey & basketball only: 4 − 2 = 2\n- Soccer & basketball only: 3 − 2 = 1\n\n**Exactly one sport:**\n- Hockey only: 22 − 4 − 2 − 2 = 14\n- Soccer only: 15 − 4 − 1 − 2 = 8\n- Basketball only: 10 − 2 − 1 − 2 = 5\n\nExactly one sport: 14 + 8 + 5 = 27.\n\n(Bonus check: students in at least one sport = 27 + 7 + 2 = 36, so 4 students play none of these.)\n\n**27** students play exactly one sport.",
+    "rubric": [
+      "Started with the centre region (2) and worked outward",
+      "Subtracted the centre from each 'both' number before using it",
+      "Found 14, 8 and 5 for the single-sport regions and added them"
+    ],
+    "funFact": "Overlapping-circle diagrams are named after John Venn, an English logician who popularized them in 1880.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-20",
+    "skill": "m-counting",
+    "diff": 4,
+    "boss": false,
+    "title": "Picky Seating",
+    "prompt": "Five friends, **Arash, Bita, Chloe, Dev and Emma**, sit in a row of 5 seats at the movies. Every arrangement of the five friends in the five seats counts as different.\n\n- Arash and Bita just had an argument, so they **refuse to sit next to each other**.\n- Chloe is sharing popcorn and must sit **somewhere to the left of** Dev (not necessarily right beside him).\n\nHow many seating arrangements satisfy both rules? Look for a shortcut for the Chloe-and-Dev rule and explain why it works.",
+    "answerType": "number",
+    "answerLabel": "Number of arrangements",
+    "finalAnswer": "36",
+    "accept": [],
+    "hints": [
+      "How many arrangements are there with no rules at all? How many have Arash and Bita side by side?",
+      "Glue Arash and Bita into one 'block'. The block plus the other 3 friends can be arranged, and inside the block they can swap.",
+      "For the Chloe/Dev rule: in any allowed arrangement, swapping Chloe and Dev gives another allowed arrangement. What fraction have Chloe on the left?"
+    ],
+    "solution": "**Step 1: No rules.** 5 × 4 × 3 × 2 × 1 = 120 arrangements.\n\n**Step 2: Arash next to Bita.** Treat them as one block. Now arrange 4 things (block, C, D, E): 4 × 3 × 2 × 1 = 24 ways, and inside the block they can be AB or BA: 24 × 2 = 48.\nSo **not** next to each other: 120 − 48 = 72.\n\n**Step 3: Chloe left of Dev.** Pair up the 72 arrangements: swap Chloe and Dev in each one. Swapping them doesn't move Arash or Bita, so the new arrangement still keeps Arash and Bita apart. In each pair, exactly one arrangement has Chloe on the left. So exactly half work: 72 ÷ 2 = 36.\n\nThere are **36** arrangements.",
+    "rubric": [
+      "Found 120 total and 48 with Arash and Bita together (block method)",
+      "Got 72 arrangements with Arash and Bita apart",
+      "Explained the swap/symmetry argument for dividing by 2"
+    ],
+    "funFact": "5 people can sit in a row in 120 ways, but 10 people can sit in 3,628,800 ways.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-21",
+    "skill": "m-logic",
+    "diff": 2,
+    "boss": false,
+    "title": "Pets Across Canada",
+    "prompt": "Four friends, **Parisa, Liam, Noah and Sara**, each have a different pet (a cat, a dog, a parrot or a turtle) and each lives in a different city (Toronto, Ottawa, Halifax or Calgary).\n\n1. The dog owner lives in Ottawa.\n2. Parisa lives in neither Ottawa nor Calgary, and she does not own the parrot.\n3. Liam lives in Halifax.\n4. Sara owns the turtle.\n\n**Who owns the parrot?** Explain each step of your reasoning (a logic grid is a great tool).",
+    "answerType": "short",
+    "answerLabel": "Name of the parrot owner",
+    "finalAnswer": "Liam",
+    "accept": [
+      "liam",
+      "LIAM"
+    ],
+    "hints": [
+      "Which clue tells you a person's city right away? Can you then find Parisa's city?",
+      "Parisa can't be in Ottawa, Calgary or Halifax (Liam's there). Now think about who could live in Ottawa with the dog.",
+      "The dog owner isn't Parisa (not in Ottawa), isn't Liam (Halifax) and isn't Sara (turtle). Then use clue 2 to decide Parisa's pet."
+    ],
+    "solution": "- Clue 3: **Liam lives in Halifax.**\n- Clue 2: Parisa isn't in Ottawa or Calgary, and Halifax is taken, so **Parisa lives in Toronto.**\n- Clue 1: the dog owner lives in Ottawa. That can't be Parisa (Toronto), Liam (Halifax) or Sara (she has the turtle, clue 4). So **Noah owns the dog and lives in Ottawa.** That leaves **Sara in Calgary**.\n- Pets left for Parisa and Liam: cat and parrot. Clue 2 says Parisa doesn't own the parrot, so **Parisa owns the cat** and **Liam owns the parrot**.\n\nFull solution: Parisa (cat, Toronto), Liam (parrot, Halifax), Noah (dog, Ottawa), Sara (turtle, Calgary).\n\nThe parrot owner is **Liam**.",
+    "rubric": [
+      "Placed Liam in Halifax and deduced Parisa lives in Toronto",
+      "Eliminated the others to show Noah owns the dog",
+      "Used clue 2 to give Parisa the cat, leaving the parrot for Liam"
+    ],
+    "funFact": "Halifax, the capital of Nova Scotia, has one of the deepest natural harbours in the world.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-22",
+    "skill": "m-logic",
+    "diff": 2,
+    "boss": false,
+    "title": "Island of Truth and Lies",
+    "prompt": "On Riddle Island, every person is either a **truth-teller** (always tells the truth) or a **liar** (always lies). You meet three islanders: **Darya, Ben and Cyrus**.\n\n- Darya says: \"Ben is a liar.\"\n- Ben says: \"Cyrus and Darya are both liars.\"\n- Cyrus says: \"Ben is a truth-teller.\"\n\nWho is a truth-teller? (There could be one, two, three or none.) Test the possibilities and explain why only one works.",
+    "answerType": "short",
+    "answerLabel": "Truth-teller(s)",
+    "finalAnswer": "Darya",
+    "accept": [
+      "darya",
+      "Only Darya",
+      "only Darya",
+      "DARYA"
+    ],
+    "hints": [
+      "Start by assuming something about Darya. If she tells the truth, what does that tell you about Ben?",
+      "Try both cases: Darya truthful, and Darya lying. In each case follow the chain of statements.",
+      "If Darya lies, then Ben tells the truth, so Cyrus and Darya are liars. Is Cyrus's statement then consistent with Cyrus being a liar?"
+    ],
+    "solution": "Try both possibilities for Darya.\n\n**Case 1: Darya is a liar.** Then her statement is false, so Ben is a truth-teller. Ben's statement is true, so Cyrus and Darya are both liars. But Cyrus says 'Ben is a truth-teller', which would be **true**, and a liar can't say something true. Contradiction! So Case 1 is impossible.\n\n**Case 2: Darya is a truth-teller.** Then Ben is a liar. Cyrus says 'Ben is a truth-teller', which is false, so Cyrus is a liar. Check Ben: he says 'Cyrus and Darya are both liars'. Darya is not a liar, so this is false ✓ (liars say false things). Everything is consistent.\n\nSo the only truth-teller is **Darya**.",
+    "rubric": [
+      "Considered both cases (Darya truthful / Darya lying)",
+      "Found the contradiction in the case where Darya lies",
+      "Checked every statement in the working case: only Darya tells the truth"
+    ],
+    "funFact": "Puzzles about truth-tellers and liars were made famous by the American logician and magician Raymond Smullyan.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-23",
+    "skill": "m-logic",
+    "diff": 3,
+    "boss": false,
+    "title": "Three Weighings",
+    "prompt": "A jeweller has a pile of identical-looking gems. Exactly **one** gem is fake, and the fake is **lighter** than the real ones (all real gems weigh the same). She has a **balance scale** with two pans, which only tells her whether the left side is heavier, the right side is heavier, or the two sides balance.\n\nWhat is the **largest** number of gems she could start with and still be **guaranteed** to find the fake using at most **3 weighings**?\n\nExplain a strategy that works for that number, and explain why one more gem would make it impossible to guarantee.",
+    "answerType": "number",
+    "answerLabel": "Largest number of gems",
+    "finalAnswer": "27",
+    "accept": [],
+    "hints": [
+      "How many different results can one weighing have? Don't forget 'balanced'.",
+      "With 9 gems, split them into 3 groups of 3. Put two groups on the scale. What does each result tell you?",
+      "Each weighing has 3 outcomes, so 3 weighings give at most 3 × 3 × 3 different result patterns. Each gem being fake needs its own pattern."
+    ],
+    "solution": "**Key idea:** a weighing has **3** possible outcomes: left lighter, right lighter, or balanced. Using the 'balanced' outcome is what makes a balance scale powerful.\n\n**Strategy for 27 gems:**\n1. Split into 3 groups of 9. Weigh group A against group B. If one side is lighter, the fake is in it; if they balance, the fake is in group C. Now 9 suspects.\n2. Split the 9 into 3 groups of 3 and do the same. Now 3 suspects.\n3. Weigh 1 gem against 1 gem. The lighter one is fake; if they balance, it's the third gem.\n\n**Why 28 can't be guaranteed:** after 3 weighings there are only 3 × 3 × 3 = 27 possible patterns of results. If there were 28 gems, there are 28 possibilities for which gem is fake, so two different gems would have to give the same pattern of results, and you couldn't tell them apart. (Same reasoning: after the first weighing, some group of possibilities has at least 10 gems, and 2 weighings can only separate 9.)\n\nThe largest number is **27**.",
+    "rubric": [
+      "Recognized that each weighing has 3 outcomes (including balanced)",
+      "Gave a working strategy: 27 → 9 → 3 → 1",
+      "Explained why more than 27 is impossible (only 27 result patterns)"
+    ],
+    "funFact": "With 4 weighings, the same method can find a lighter fake among as many as 81 gems.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-24",
+    "skill": "m-logic",
+    "diff": 3,
+    "boss": false,
+    "title": "The Shrinking Whiteboard",
+    "prompt": "Ms. Ahmadi writes the numbers **1, 2, 3, …, 20** on the whiteboard. A move is:\n\n> Erase any two numbers a and b, and write the single number **a + b − 1** in their place.\n\nStudents take turns making moves in any order they like, until only **one** number is left.\n\nWhat is the final number? Explain why it is **always** the same, no matter which pairs are chosen.",
+    "answerType": "number",
+    "answerLabel": "Final number",
+    "finalAnswer": "191",
+    "accept": [],
+    "hints": [
+      "Try it with just 1, 2, 3, 4. Do you get the same answer with different choices?",
+      "Look at the total of all the numbers on the board. How does it change after each move?",
+      "Each move lowers the total by exactly 1. How many moves happen before one number is left?"
+    ],
+    "solution": "**Watch the total of all the numbers on the board.**\n\nStart: 1 + 2 + … + 20 = (1 + 20) × 20 ÷ 2 = 210.\n\nA move removes a and b (total goes down by a + b) and adds a + b − 1. So the total goes down by **exactly 1**, whatever a and b are. Something that changes in a perfectly predictable way like this is called an **invariant** idea.\n\nEach move turns two numbers into one, so the count of numbers drops by 1. Going from 20 numbers to 1 takes **19 moves**.\n\nFinal total = 210 − 19 = 191. Since only one number is left, it is 191.\n\nThe choices never matter because every move changes the total by the same amount.\n\nThe final number is **191**.",
+    "rubric": [
+      "Found the starting sum 210",
+      "Showed each move lowers the total by exactly 1",
+      "Counted 19 moves and explained why the order doesn't matter"
+    ],
+    "funFact": "Legend says young Carl Friedrich Gauss added 1 to 100 in moments by pairing numbers (1 + 100, 2 + 99, …) to get 5050.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-25",
+    "skill": "m-logic",
+    "diff": 4,
+    "boss": false,
+    "title": "Stone Pile Showdown",
+    "prompt": "Shahin and Maya play a game with a pile of stones. They take turns, **Shahin going first**. On each turn, a player must remove **1, 2 or 4** stones (no other amounts, and never more than are left). The player who takes the **last stone wins**.\n\nFor some starting pile sizes, Maya (the second player) can always win no matter what Shahin does.\n\nFor how many starting pile sizes from **1 to 50** (inclusive) can Maya guarantee a win? Explain the pattern, and describe Maya's strategy.",
+    "answerType": "number",
+    "answerLabel": "Number of pile sizes",
+    "finalAnswer": "16",
+    "accept": [],
+    "hints": [
+      "Work out small piles first: with 1, 2, 3, 4, 5, 6 stones, who wins if both play perfectly?",
+      "A pile is a losing position for the player about to move if every move leads to a winning position for the other player. 3 is the first losing pile. What's next?",
+      "Look at the remainders when you divide 1, 2 and 4 by 3. Can a player ever move from a multiple of 3 to another multiple of 3?"
+    ],
+    "solution": "Call a pile size **losing** if the player about to move will lose against perfect play.\n\n**Small cases:** 1, 2, 4: take everything and win. 3: you can only take 1 or 2, leaving 2 or 1, and your opponent wins. So 3 is losing. 5: take 2 → leave 3 (win). 6: you can leave 5, 4 or 2, all winning for the opponent, so 6 is losing.\n\n**Pattern:** the losing piles are the **multiples of 3**. Why:\n- From a multiple of 3, taking 1, 2 or 4 leaves 1 more or 2 more than a multiple of 3 (since 4 = 3 + 1). So you can never move to another multiple of 3.\n- From a non-multiple of 3, you can always move to a multiple of 3: if the remainder is 1, take 1 (or 4); if it is 2, take 2.\n\n**Maya's strategy:** if the pile starts at a multiple of 3, whatever Shahin takes, Maya takes enough to make the pile a multiple of 3 again (if Shahin takes 1 she takes 2; if he takes 2 she takes 1; if he takes 4 she takes 2). Eventually the pile is 0 on Maya's move, meaning she took the last stone.\n\n**Counting:** multiples of 3 from 1 to 50: 3, 6, …, 48, which is 48 ÷ 3 = 16 numbers.\n\nMaya can guarantee a win for **16** starting sizes.",
+    "rubric": [
+      "Worked out small cases to find the losing positions",
+      "Explained why multiples of 3 are exactly the losing positions (including the move of 4 ≡ 1)",
+      "Described Maya's strategy of restoring a multiple of 3",
+      "Counted 16 multiples of 3 up to 50"
+    ],
+    "funFact": "In any two-player game with no luck, no hidden information and no draws that must end, one of the players always has a perfect winning strategy.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-26",
+    "skill": "m-counting",
+    "diff": 5,
+    "boss": true,
+    "title": "Every Square on the Board",
+    "prompt": "Roya has a **5 × 5 grid of dots** (25 dots, evenly spaced 1 cm apart, like a geoboard). She makes squares by stretching an elastic band around 4 dots.\n\nSquares can be **any size** and can be **tilted** at any angle, as long as all 4 corners are dots of the grid. Two squares are different if they don't use exactly the same 4 corner dots.\n\nHow many different squares can Roya make? Explain a way of counting that makes sure you don't miss any tilted squares or count any twice.",
+    "answerType": "number",
+    "answerLabel": "Number of squares",
+    "finalAnswer": "50",
+    "accept": [],
+    "hints": [
+      "First count only the 'straight' squares (sides horizontal and vertical). How many of each size are there?",
+      "A tilted square always fits snugly inside a straight square that just surrounds it, with one corner on each side of the straight square. How many squares are snug inside a 2 × 2 straight square?",
+      "Inside a straight k × k square there are exactly k squares that touch all four of its sides (the straight one plus k − 1 tilted ones). Count how many k × k straight 'frames' there are, for each k."
+    ],
+    "solution": "**The big idea:** every square on the grid, straight or tilted, sits snugly inside exactly one **straight 'frame' square**: the smallest straight square that surrounds it. Its four corners lie one on each side of the frame.\n\n**How many squares fit in one frame of side k?** Start one corner at the frame's bottom-left corner (that's the straight square itself), or slide that corner 1, 2, …, k − 1 units along the bottom side; the other three corners slide the same amount around the frame, making a tilted square. That gives exactly **k** squares per frame. (For example, a 2 × 2 frame holds the straight 2 × 2 square and one tilted square through the midpoints of its sides.)\n\n**How many frames of each size?** In a 5 × 5 dot grid:\n- side 1: 4 × 4 = 16 frames, each holding 1 square → 16\n- side 2: 3 × 3 = 9 frames, each holding 2 squares → 18\n- side 3: 2 × 2 = 4 frames, each holding 3 squares → 12\n- side 4: 1 × 1 = 1 frame, holding 4 squares → 4\n\n**Total:** 16 + 18 + 12 + 4 = 50.\n\n(Only 30 of these are straight squares, so 20 are tilted!)\n\nRoya can make **50** squares.",
+    "rubric": [
+      "Counted straight squares by size (16, 9, 4, 1)",
+      "Explained that each square fits inside exactly one straight frame, with one corner on each side",
+      "Showed a k × k frame holds exactly k squares",
+      "Combined to get 16 + 18 + 12 + 4 = 50"
+    ],
+    "funFact": "On an n × n grid of dots, the total number of squares (tilted ones included) is always (n⁴ − n²) ÷ 12; for n = 5 that's (625 − 25) ÷ 12 = 50.",
+    "diagramSvg": ""
+  },
+  {
+    "id": "w01-mb-27",
+    "skill": "m-numtheory",
+    "diff": 5,
+    "boss": true,
+    "title": "Squares and Cubes Mosaic",
+    "prompt": "Kaveh has a box of identical small tiles. He notices two amazing things about how many tiles there are:\n- He can split them into **2 equal piles**, and each pile can be laid out as a **perfect square** (like 5 rows of 5).\n- He can also split them into **3 equal piles**, and each pile can be stacked into a **solid cube** (like 4 × 4 × 4).\n\nWhat is the **smallest** possible number of tiles Kaveh could have (more than 0)? Explain why your answer works and why nothing smaller can.",
+    "answerType": "number",
+    "answerLabel": "Number of tiles",
+    "finalAnswer": "648",
+    "accept": [],
+    "hints": [
+      "Write N = 2 × (a square) and N = 3 × (a cube). Which primes must appear in N?",
+      "Try N = 2ˣ × 3ʸ. For N ÷ 2 to be a perfect square, every exponent in N ÷ 2 must be even. For N ÷ 3 to be a perfect cube, every exponent in N ÷ 3 must be a multiple of 3.",
+      "So x − 1 must be even and x must be a multiple of 3; y must be even and y − 1 must be a multiple of 3. Find the smallest x and y."
+    ],
+    "solution": "Let N be the number of tiles. We need N ÷ 2 to be a perfect square and N ÷ 3 to be a perfect cube.\n\n**Which primes?** N is divisible by 2 and by 3. Any other prime would have to appear in N with an exponent that is both even and a multiple of 3 (at least 6), which only makes N bigger, so the smallest N uses only 2s and 3s: N = 2ˣ × 3ʸ.\n\n**Perfect square:** a number is a perfect square exactly when every prime exponent is even.\nN ÷ 2 = 2^(x−1) × 3^y, so **x − 1 is even** (x is odd) and **y is even**.\n\n**Perfect cube:** a number is a perfect cube exactly when every prime exponent is a multiple of 3.\nN ÷ 3 = 2^x × 3^(y−1), so **x is a multiple of 3** and **y − 1 is a multiple of 3**.\n\n**Smallest x:** odd and a multiple of 3 → x = 3.\n**Smallest y:** even, and one more than a multiple of 3 (1, 4, 7, …) → y = 4.\n\nN = 2³ × 3⁴ = 8 × 81 = 648.\n\n**Check:** 648 ÷ 2 = 324 = 18 × 18 ✓. 648 ÷ 3 = 216 = 6 × 6 × 6 ✓.\n\nSince x = 3 and y = 4 were the smallest possible exponents, nothing smaller works.\n\nKaveh has at least **648** tiles.",
+    "rubric": [
+      "Set up N ÷ 2 = square and N ÷ 3 = cube",
+      "Used prime exponents: even for squares, multiples of 3 for cubes",
+      "Found the smallest exponents x = 3 and y = 4 with reasons",
+      "Checked 648 ÷ 2 = 18² and 648 ÷ 3 = 6³"
+    ],
+    "funFact": "648 = 2 × 18² = 3 × 6³, and the same exponent trick can build a number that is simultaneously 2 times a square, 3 times a cube and 5 times a fifth power.",
+    "diagramSvg": ""
+  }
+]

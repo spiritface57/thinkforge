@@ -1,0 +1,5 @@
+{
+  "weeks": [
+    { "id": "week-01", "files": ["math-a.json", "math-b.json", "science.json", "english.json"] }
+  ]
+}
