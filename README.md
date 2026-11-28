@@ -34,7 +34,6 @@
 2. حساب GitHub را وصل کنید و مخزن `thinkforge` را انتخاب کنید.
 3. تنظیمات:
    - **Project name:** `thinkforge` (باید با `name` در `wrangler.jsonc` یکی باشد)
-   - **Root directory:** `thinkforge-cf`
    - **Build command:** خالی
    - **Deploy command:** `npx wrangler deploy`
    - **Production branch:** `main`
