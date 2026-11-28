@@ -1,3 +1,4 @@
+import { BANK } from "../bank";
 import { SK } from "../content";
 import { reviewNow } from "../logic";
 import { S } from "../store";
@@ -13,7 +14,7 @@ export function Mistakes() {
         <div key={m.id} className="card stack">
           <div className="row"><span className={`chip ${m.subj}`}>{SK[m.skillId]?.name || ""}</span><span className={`chip ${m.due <= t ? "bad" : ""}`}>{m.due <= t ? "Due now" : "Due " + m.due}</span><span className="chip">{m.stage}/3 fixed</span></div>
           <h3>{m.title}</h3>{m.misconception ? <p><strong>The trap:</strong> {m.misconception}</p> : null}
-          <details className="sol"><summary>Original problem and solution</summary><Prompt src={m.prompt} /><hr style={{ border: 0, borderTop: "1px solid var(--line)" }} /><Prompt src={m.solution} /></details>
+          <details className="sol"><summary>Original problem and solution</summary><Prompt src={m.prompt || BANK.byId[m.problemId]?.prompt} /><hr style={{ border: 0, borderTop: "1px solid var(--line)" }} /><Prompt src={m.solution || BANK.byId[m.problemId]?.solution} /></details>
           {m.due <= t ? <div className="row"><button className="btn primary" onClick={() => reviewNow(m.id)}>Fix it now</button></div> : null}
         </div>
       )) : <div className="card"><h3>Nothing here yet.</h3><p className="muted">When a problem goes wrong, it lands here so you can beat it later.</p></div>}

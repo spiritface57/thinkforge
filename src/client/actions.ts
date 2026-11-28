@@ -4,11 +4,13 @@ import { COACH, applyCoach, loadCoach, unreadNotes } from "./coach";
 import { BLOCK_ORDER, SKILLS } from "./content";
 import { setupDictation } from "./dictation";
 import { S, api, chain, loadState, normalizeProfile, prof, q, render, saveProfileSoon, store, toast, type ApiError } from "./store";
+import { restoreDrafts } from "./logic";
 import type { BlockId, Role, Subject, View } from "./types";
 import { clone } from "./util";
 
 export function nav(v: View): void {
   if (v === "session" && !S.session) S.view = "today"; else S.view = v;
+  if (v !== "session" && S.session && !S.session.problem) S.session = null;
   render(); window.scrollTo(0, 0);
   if (v === "notes" && S.role !== "parent" && unreadNotes().length) {
     // Marked read after this render, like the original: the notes keep their "New" chip until the next re-render.
@@ -19,11 +21,11 @@ export function nav(v: View): void {
 
 export async function logout(): Promise<void> {
   try { await chain; await api("POST", "/api/logout", {}); } catch { /* signed out anyway */ }
-  S.role = null; S.session = null; S.view = "login"; render();
+  S.role = null; S.session = null; S.sessions = {}; S.confirm = null; S.view = "login"; render();
 }
 export async function parentLogin(): Promise<void> {
   try { await chain; await api("POST", "/api/logout", {}); } catch { /* signed out anyway */ }
-  S.role = null; S.session = null; S.loginRole = "parent"; S.view = "login"; render();
+  S.role = null; S.session = null; S.sessions = {}; S.confirm = null; S.loginRole = "parent"; S.view = "login"; render();
 }
 
 export async function login(role: Role, password: string): Promise<boolean> {
@@ -69,6 +71,7 @@ export async function copySummary(t: HTMLTextAreaElement | null): Promise<void> 
 export async function enter(): Promise<void> {
   await Promise.all([loadState(), BANK.loaded ? null : loadBank(), COACH.loaded ? null : loadCoach().then(() => { COACH.loaded = true; })]);
   applyCoach();
+  restoreDrafts();
   S.view = S.profile ? (S.role === "parent" && S.view === "parent" ? "parent" : "today") : "onboard";
 }
 

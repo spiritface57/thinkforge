@@ -22,7 +22,7 @@ export function Header() {
     <header className="top"><div className="top-in">
       <div className="brand"><Logo /><span>Thinkforge</span></div>
       <nav className="tabs" aria-label="Sections">
-        {tab("today", "Today")}{tab("skills", "Skills")}
+        {tab("today", "Today")}{tab("history", "My problems")}{tab("skills", "Skills")}
         {tab("notes", "Coach notes", unread ? <span className="badge-n">{unread}</span> : null)}
         {tab("mistakes", "Fix-it Notebook", nm ? <span className="badge-n">{nm}</span> : null)}
         {tab("parent", "Parent")}

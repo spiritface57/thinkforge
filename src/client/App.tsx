@@ -1,5 +1,7 @@
 import { dismissIdle } from "./activity";
 import { Break, Done } from "./components/Break";
+import { ConfirmDialog } from "./components/Confirm";
+import { History } from "./components/History";
 import { Header } from "./components/Header";
 import { Loading } from "./components/Html";
 import { Login } from "./components/Login";
@@ -37,6 +39,7 @@ function Body() {
     case "mistakes": return <Mistakes />;
     case "notes": return <Notes />;
     case "parent": return <Parent />;
+    case "history": return <History />;
   }
 }
 
@@ -48,6 +51,7 @@ export function App() {
       {bare || !S.profile ? null : <Header />}
       <Body key={S.view} />
       {S.idle ? <IdleOverlay /> : null}
+      <ConfirmDialog />
       <Toasts />
     </>
   );

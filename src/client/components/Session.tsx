@@ -4,9 +4,10 @@ import { LEVEL_NAME, SK, SKILLS, SUBJ } from "../content";
 import { inline } from "../format";
 import { Bulb, Mic } from "../icons";
 import {
-  afterProblem, boss, chooseQuest, dueMistakes, giveUp, lvl, questOptions, redo, review, saveResult, submitAnswer, surprise,
+  afterProblem, boss, chooseQuest, dueMistakes, giveUp, lvl, questOptions, redo, review, saveResult, submitAnswer, surprise, syncDraft,
 } from "../logic";
-import { S, prof, render, tick, today } from "../store";
+import { scoreFor } from "../checker";
+import { S, ask, prof, render, tick, today } from "../store";
 import type { BlockId, Session as SessionT } from "../types";
 import { dayStr, fmt, pick } from "../util";
 import { LevelBar, Loading, Prompt } from "./Html";
@@ -20,6 +21,29 @@ function BlockTimer({ block }: { block: BlockId }) {
 }
 
 /** Focus the answer field after React has committed the new phase. */
+/** Ask before submitting: say what happens next, since it can't be undone. */
+function confirmSubmit(ss: SessionT): void {
+  const a = ss.answer;
+  if (!(a.final || "").trim() && !(a.work || "").trim()) { submitAnswer(); return; } // shows "write something first"
+  const pr = ss.problem!, checkable = pr.answerType === "number" || pr.answerType === "short";
+  const last = ss.tries >= 1;
+  ask(checkable
+    ? last
+      ? { title: "Submit your last try?", text: "This is your second try. After it, you'll see the full solution and can't change your answer.", ok: "Yes, submit", onOk: submitAnswer }
+      : { title: "Check this answer?", text: "If it isn't right, you get one more try.", ok: "Yes, check it", onOk: submitAnswer }
+    : last
+      ? { title: "Submit your improved answer?", text: "After this you'll see the model answer and can't change your answer.", ok: "Yes, submit", onOk: submitAnswer }
+      : { title: "Submit your answer?", text: "Next you'll check it against a checklist. You can improve it once before you see the model answer.", ok: "Yes, submit", onOk: submitAnswer });
+}
+function confirmGiveUp(): void {
+  ask({ title: "Show the solution?", text: "Once you see the solution, you can't change your answer for this problem.", ok: "Show the solution", onOk: giveUp });
+}
+function confirmSave(ss: SessionT): void {
+  const ticks = ss.problem!.rubric.map((_, i) => !!(ss.ticks || [])[i]);
+  const n = ticks.filter(Boolean).length, score = scoreFor({ problem: ss.problem!, ticks, correct: ss.correct, tries: ss.tries });
+  ask({ title: "Save your result?", text: `You ticked ${n} of ${ticks.length} checklist points, so your score will be ${score}/100. You can't change it after saving.`, ok: "Yes, save it", onOk: saveResult });
+}
+
 const focusAnswer = () => setTimeout(() => { const w = document.getElementById("ansFinal") || document.getElementById("ansWork"); if (w) w.focus(); }, 0);
 
 export function Session() {
@@ -28,10 +52,11 @@ export function Session() {
   return (
     <main>
       <div className="session-top">
-        <button className="btn ghost" onClick={() => nav("today")}>← Mission</button>
-        <span className={`chip ${b}`}>{SUBJ[b].name}</span>
+        <button className="btn ghost" onClick={() => nav(ss.practice ? "history" : "today")}>{ss.practice ? "← My problems" : "← Mission"}</button>
+        <span className={`chip ${ss.practice && ss.problem ? ss.problem.subj : b}`}>{SUBJ[ss.practice && ss.problem ? ss.problem.subj : b].name}</span>
         {ss.boss ? <span className="chip warn">Boss Puzzle</span> : null}
         {ss.mistakeId ? <span className="chip review">Fix-it review</span> : null}
+        {ss.practice ? <span className="chip">Practice · no XP</span> : null}
         <span className="spacer"></span>
         <BlockTimer block={b} />
       </div>
@@ -85,8 +110,8 @@ function ProblemCard({ ss }: { ss: SessionT }) {
   const checkable = pr.answerType === "number" || pr.answerType === "short";
   const workLabel = pr.answerType === "writing" ? "Your writing" : pr.answerType === "explain" ? "Your answer (explain your thinking)" : "Show your thinking (how did you get it?)";
   const words = (a.work || "").trim().split(/\s+/).filter(Boolean).length;
-  const onKey = (e: React.KeyboardEvent) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && ss.phase === "solve") { e.preventDefault(); submitAnswer(); } };
-  const hint = () => { ss.hintsShown = Math.min(pr.hints.length, ss.hintsShown + 1); render(); };
+  const onKey = (e: React.KeyboardEvent) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && ss.phase === "solve") { e.preventDefault(); confirmSubmit(ss); } };
+  const hint = () => { ss.hintsShown = Math.min(pr.hints.length, ss.hintsShown + 1); syncDraft(ss); render(); };
   const mic = () => {
     const d = S.cap.dictation; if (!d) return;
     if (S.dictState === "listening") { d.stop(); return; }
@@ -102,11 +127,11 @@ function ProblemCard({ ss }: { ss: SessionT }) {
       <div className="answer">
         {checkable ? (
           <div className="field"><label htmlFor="ansFinal">{pr.answerLabel || "Final answer"}</label>
-            <input id="ansFinal" type="text" autoComplete="off" value={a.final} disabled={locked} onKeyDown={onKey} onChange={(e) => { a.final = e.target.value; render(); }} /></div>
+            <input id="ansFinal" type="text" autoComplete="off" value={a.final} disabled={locked} onKeyDown={onKey} onChange={(e) => { a.final = e.target.value; syncDraft(ss); render(); }} /></div>
         ) : null}
         <div className="field"><label htmlFor="ansWork">{workLabel}</label>
           <div className="ta-wrap">
-            <textarea id="ansWork" className={pr.answerType === "writing" ? "big" : ""} disabled={locked} value={a.work} onKeyDown={onKey} onChange={(e) => { a.work = e.target.value; render(); }}
+            <textarea id="ansWork" className={pr.answerType === "writing" ? "big" : ""} disabled={locked} value={a.work} onKeyDown={onKey} onChange={(e) => { a.work = e.target.value; syncDraft(ss); render(); }}
               placeholder={pr.answerType === "writing" ? "Write here…" : "Write your steps, a table, or your reasoning in sentences…"} />
             <button type="button" className={`mic ${S.dictState === "listening" ? "on" : ""}`} hidden={!S.cap.dictation || !!S.dictOff} onClick={mic} title="Speak your answer" aria-label="Speak your answer"><Mic /></button>
           </div>
@@ -115,10 +140,10 @@ function ProblemCard({ ss }: { ss: SessionT }) {
       </div>
       {ss.phase === "solve" ? (
         <div className="row">
-          <button className="btn primary" onClick={submitAnswer}>{ss.tries ? "Submit again" : "Check my answer"}</button>
+          <button className="btn primary" onClick={() => confirmSubmit(ss)}>{ss.tries ? "Submit again" : "Check my answer"}</button>
           {ss.hintsShown < pr.hints.length ? <button className="btn" onClick={hint}><Bulb /> Hint {ss.hintsShown + 1} of {pr.hints.length}</button> : null}
           <span className="spacer"></span>
-          <button className="btn ghost" onClick={giveUp}>Show me how</button>
+          <button className="btn ghost" onClick={confirmGiveUp}>Show me how</button>
         </div>
       ) : <Feedback ss={ss} />}
     </article>
@@ -130,7 +155,7 @@ function RubricBoxes({ ss, editable }: { ss: SessionT; editable: boolean }) {
   return (
     <div className="stack" role="group" aria-label="Checklist">{ss.problem!.rubric.map((r, i) => (
       <label key={i} className="row" style={{ gap: 10, alignItems: "flex-start", cursor: editable ? "pointer" : "default" }}>
-        <input type="checkbox" id={"rb" + i} checked={!!ticks[i]} disabled={!editable} onChange={(e) => { ticks[i] = e.target.checked; render(); }} style={{ width: 20, height: 20, marginTop: 2 }} />
+        <input type="checkbox" id={"rb" + i} checked={!!ticks[i]} disabled={!editable} onChange={(e) => { ticks[i] = e.target.checked; syncDraft(ss); render(); }} style={{ width: 20, height: 20, marginTop: 2 }} />
         <span dangerouslySetInnerHTML={{ __html: inline(r) }} />
       </label>
     ))}</div>
@@ -139,20 +164,20 @@ function RubricBoxes({ ss, editable }: { ss: SessionT; editable: boolean }) {
 
 function Feedback({ ss }: { ss: SessionT }) {
   const pr = ss.problem!;
-  const tryAgain = () => { ss.phase = "solve"; render(); focusAnswer(); };
+  const tryAgain = () => { ss.phase = "solve"; syncDraft(ss); render(); focusAnswer(); };
   if (ss.phase === "retry") {
     const more = ss.hintsShown < pr.hints.length;
-    const hintRetry = () => { ss.hintsShown = Math.min(pr.hints.length, ss.hintsShown + 1); ss.phase = "solve"; render(); };
+    const hintRetry = () => { ss.hintsShown = Math.min(pr.hints.length, ss.hintsShown + 1); ss.phase = "solve"; syncDraft(ss); render(); };
     return (
       <div className="feedback bad"><h3>Not quite yet</h3><p>Your final answer doesn't match. Re-read the question: did you answer exactly what it asks? Check each step of your work.{more ? " A hint might help." : ""}</p>
-        <div className="row"><button className="btn primary" onClick={tryAgain}>Try again</button>{more ? <button className="btn" onClick={hintRetry}><Bulb /> Show hint {ss.hintsShown + 1}</button> : null}<button className="btn ghost" onClick={giveUp}>Show me the solution</button></div></div>
+        <div className="row"><button className="btn primary" onClick={tryAgain}>Try again</button>{more ? <button className="btn" onClick={hintRetry}><Bulb /> Show hint {ss.hintsShown + 1}</button> : null}<button className="btn ghost" onClick={confirmGiveUp}>Show me the solution</button></div></div>
     );
   }
   if (ss.phase === "selfcheck") {
     return (
       <div className="feedback partial"><h3>Check your own work first</h3><p>A full-marks answer does all of these. Does yours? You can improve it once before you see the model answer.</p>
         <ul>{pr.rubric.map((r, i) => <li key={i} dangerouslySetInnerHTML={{ __html: inline(r) }} />)}</ul>
-        <div className="row"><button className="btn primary" onClick={tryAgain}>Improve my answer</button><button className="btn" onClick={() => { ss.phase = "review"; render(); }}>It's final, show the model answer</button></div></div>
+        <div className="row"><button className="btn primary" onClick={tryAgain}>Improve my answer</button><button className="btn" onClick={() => ask({ title: "Is your answer final?", text: "You'll see the model answer and can't change your answer after that.", ok: "Yes, it's final", onOk: () => { ss.phase = "review"; syncDraft(ss); render(); } })}>It's final, show the model answer</button></div></div>
     );
   }
   if (ss.phase === "review") {
@@ -164,7 +189,7 @@ function Feedback({ ss }: { ss: SessionT }) {
           : null}
         <details className="sol" open><summary>{pr.answerType === "writing" ? "Model piece" : "Model solution"}</summary><Prompt src={pr.solution} /></details>
         <div className="feedback partial"><h3>Be honest: what did YOUR answer include?</h3><p className="small">Tick only what your own answer really did. This is how the app picks your next problems.</p><RubricBoxes ss={ss} editable />
-          <div className="row"><button className="btn primary" onClick={saveResult}>Save my result</button></div></div>
+          <div className="row"><button className="btn primary" onClick={() => confirmSave(ss)}>Save my result</button></div></div>
       </>
     );
   }
@@ -174,10 +199,10 @@ function Feedback({ ss }: { ss: SessionT }) {
   return (
     <>
       <div className={`feedback ${cls}`}><div className="row"><h3>{sc >= 85 ? "Excellent work" : sc >= 50 ? "Good progress" : "You learned something hard today"}</h3><span className="spacer"></span><span className="xp-pop">+{ss.xp || 0} XP</span></div>
-        <p>Score: <strong className="mono">{sc}/100</strong>.{sc < 60 ? " This problem goes into your Fix-it Notebook and comes back tomorrow." : ""}</p></div>
+        <p>Score: <strong className="mono">{sc}/100</strong>.{ss.practice ? " Practice round: no XP, and your level stays the same." : sc < 60 ? " This problem goes into your Fix-it Notebook and comes back tomorrow." : ""}</p></div>
       <details className="sol"><summary>Model solution</summary><Prompt src={pr.solution} /></details>
       {pr.funFact ? <p className="fact"><span className="label">Did you know?</span><br />{pr.funFact}</p> : null}
-      <div className="row"><button className="btn primary" onClick={() => { afterProblem(); }}>{ss.mistakeId || ss.boss ? "Back to Fix-it" : "Next problem"}</button>{!ss.mistakeId && !ss.boss ? <button className="btn" onClick={backPick}>Change quest</button> : null}</div>
+      <div className="row"><button className="btn primary" onClick={() => { afterProblem(); }}>{ss.practice ? "Back to My problems" : ss.mistakeId || ss.boss ? "Back to Fix-it" : "Next problem"}</button>{!ss.mistakeId && !ss.boss && !ss.practice ? <button className="btn" onClick={backPick}>Change quest</button> : null}</div>
     </>
   );
 }

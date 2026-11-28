@@ -19,6 +19,9 @@ export interface AppState {
   days: Record<string, Day>;
   view: View;
   session: Session | null;
+  /** Every open session by key, so leaving a problem never loses it. */
+  sessions: Record<string, Session>;
+  confirm: Confirm | null;
   notice: string;
   dictTarget: string | null;
   dictState: "idle" | "listening";
@@ -30,8 +33,15 @@ export interface AppState {
   toasts: { id: number; msg: string }[];
 }
 
+export interface Confirm {
+  title: string;
+  text: string;
+  ok: string;
+  onOk: () => void;
+}
+
 export const S: AppState = {
-  role: null, cap: {}, profile: null, attempts: [], mistakes: {}, days: {}, view: "loading", session: null,
+  role: null, cap: {}, profile: null, attempts: [], mistakes: {}, days: {}, view: "loading", session: null, sessions: {}, confirm: null,
   notice: "", dictTarget: null, dictState: "idle", idle: false, toasts: [],
 };
 
@@ -54,6 +64,9 @@ export const useRender = (): number => main.use();
 export const tick = signal();
 /** HUD minutes (refreshed every 30 s while working, and after saving a result). */
 export const hud = signal();
+
+/** Ask "are you sure?" before an action that can't be undone. */
+export function ask(c: Confirm): void { S.confirm = c; render(); }
 
 // ---- toasts (own signal, so a toast does not re-render the page) ----
 export const toastSig = signal();

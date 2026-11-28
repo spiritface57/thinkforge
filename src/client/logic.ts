@@ -2,8 +2,8 @@
 import { BANK, pickProblem, redoProblem, unseen } from "./bank";
 import { checkFinal, scoreFor } from "./checker";
 import { BADGES, BLOCK_ORDER, BREAK_TIPS, RANKS, SKILLS, SK } from "./content";
-import { S, hud, prof, render, saveProfileSoon, store, tick, toast, today } from "./store";
-import type { BlockId, Problem, Session, SkillDef } from "./types";
+import { S, ask, hud, prof, render, saveProfileSoon, store, tick, toast, today } from "./store";
+import type { BlockId, Draft, Phase, Problem, Session, SkillDef } from "./types";
 import { addDays, clamp, dayStr, pick, uid } from "./util";
 
 export function lvl(skillId: string): number { return prof().skills[skillId]!.level; }
@@ -33,6 +33,16 @@ function touchStreak(): void {
 
 export function recordResult(ss: Session, res: { score: number }): number {
   const p = prof(), pr = ss.problem!, k = p.skills[pr.skillId]!, s = res.score / 100, h = ss.hintsShown;
+  if (ss.practice) {
+    // Try-again from My problems: kept in the history, but no XP, level, streak or notebook changes.
+    const missedP = pr.rubric.filter((_, i) => !(ss.ticks || [])[i]);
+    store.attempt({
+      id: uid(), ts: Date.now(), day: dayStr(), problemId: pr.id, week: pr.week, skillId: pr.skillId, subj: pr.subj, block: ss.block, diff: pr.diff, title: pr.title,
+      final: (ss.answer.final || "").slice(0, 300), work: (ss.answer.work || "").slice(0, 6000), score: res.score, correct: ss.correct ?? null,
+      missed: missedP, misconception: "", hints: h, tries: ss.tries, boss: false, review: true, practice: true, xp: 0, self: true,
+    });
+    return 0;
+  }
   let delta: number;
   if (s >= 0.85 && ss.tries === 1) delta = h === 0 ? 0.4 : h === 1 ? 0.2 : 0.05;
   else if (s >= 0.85) delta = 0.1; else if (s >= 0.5) delta = 0; else delta = -0.3;
@@ -77,18 +87,59 @@ export function todaySec(): number { const s = today().sec; return BLOCK_ORDER.r
 
 /* ============ session flow ============ */
 const top = () => window.scrollTo(0, 0);
-const newSession = (b: BlockId): Session => ({ block: b, phase: "pick", answer: { final: "", work: "" }, tries: 0, hintsShown: 0, dirty: 0 });
+const newSession = (b: BlockId, key: string = b): Session => ({ key, block: b, phase: "pick", answer: { final: "", work: "" }, tries: 0, hintsShown: 0, dirty: 0 });
+
+const ACTIVE: Phase[] = ["solve", "retry", "selfcheck", "review"];
+/** True while a problem is open and not yet saved. */
+export const inProgress = (ss: Session | null | undefined): boolean => !!ss && !!ss.problem && ACTIVE.includes(ss.phase);
+
+/** Save the unfinished problem (or forget it once it's done) so it survives reloads and other devices. */
+export function syncDraft(ss: Session): void {
+  const p = prof(); p.drafts = p.drafts || {};
+  if (inProgress(ss)) {
+    const d: Draft = {
+      key: ss.key, block: ss.block, problemId: ss.problem!.id, boss: !!ss.boss, mistakeId: ss.mistakeId || null, practice: !!ss.practice,
+      phase: ss.phase, answer: { final: ss.answer.final.slice(0, 300), work: ss.answer.work.slice(0, 6000) }, tries: ss.tries, hintsShown: ss.hintsShown,
+      ticks: (ss.ticks || []).map(Boolean), correct: ss.correct ?? null, ts: Date.now(),
+    };
+    p.drafts[ss.key] = d;
+  } else if (p.drafts[ss.key]) delete p.drafts[ss.key];
+  else return;
+  saveProfileSoon();
+}
+
+/** Rebuild open sessions from saved drafts after sign-in. */
+export function restoreDrafts(): void {
+  S.sessions = {}; S.session = null;
+  const drafts = S.profile?.drafts || {};
+  for (const d of Object.values(drafts)) {
+    const pr = BANK.byId[d.problemId]; if (!pr) continue;
+    S.sessions[d.key] = {
+      key: d.key, block: d.block, practice: d.practice, phase: ACTIVE.includes(d.phase) ? d.phase : "solve", problem: pr, skillId: pr.skillId,
+      boss: d.boss, mistakeId: d.mistakeId && S.mistakes[d.mistakeId] ? d.mistakeId : null, answer: { ...d.answer }, tries: d.tries,
+      hintsShown: d.hintsShown, ticks: [...d.ticks], correct: d.correct, result: null, xp: 0, dirty: 0,
+    };
+  }
+}
+
+/** Open sessions with an unfinished problem, newest first. */
+export function openProblems(): Session[] { return Object.values(S.sessions).filter(inProgress); }
+
+/** Leave the current session; it stays in S.sessions to come back to. */
+export function openSession(key: string): void {
+  const ss = S.sessions[key]; if (!ss) return;
+  S.session = ss; S.view = "session"; render(); top();
+}
 
 export function startBlock(b: BlockId): void {
-  if (S.session && S.session.block === b && S.session.phase !== "pick") { S.view = "session"; render(); return; }
-  S.session = newSession(b);
+  S.session = S.sessions[b] || (S.sessions[b] = newSession(b));
   S.view = "session"; render(); top();
 }
 export function beginProblem(pr: Problem | null, opts: { boss?: boolean; mistakeId?: string } = {}): void {
   const ss = S.session!;
   if (!pr) { toast("No problem available for that one right now."); ss.phase = "pick"; render(); return; }
   Object.assign(ss, { phase: "solve", problem: pr, skillId: pr.skillId, boss: !!opts.boss, mistakeId: opts.mistakeId || null, answer: { final: "", work: "" }, tries: 0, hintsShown: 0, result: null, ticks: [], correct: null, xp: 0 });
-  render(); top();
+  syncDraft(ss); render(); top();
 }
 export function submitAnswer(): void {
   const ss = S.session!, pr = ss.problem!;
@@ -99,23 +150,24 @@ export function submitAnswer(): void {
   if (ok === null) { ss.correct = null; ss.phase = ss.tries < 2 ? "selfcheck" : "review"; }
   else if (ok) { ss.correct = true; ss.phase = "review"; }
   else { ss.correct = false; ss.phase = ss.tries < 2 ? "retry" : "review"; }
-  render();
+  syncDraft(ss); render();
 }
 export function saveResult(): void {
   const ss = S.session!;
   ss.ticks = ss.problem!.rubric.map((_, i) => !!(ss.ticks || [])[i]);
   const score = scoreFor({ problem: ss.problem!, ticks: ss.ticks, correct: ss.correct, tries: ss.tries });
   ss.result = { score }; ss.phase = "feedback"; ss.xp = recordResult(ss, ss.result);
-  hud.emit();
+  syncDraft(ss); hud.emit();
   render();
 }
 export function giveUp(): void {
   const ss = S.session!, pr = ss.problem!; ss.tries = Math.max(ss.tries, 2); ss.hintsShown = pr.hints.length;
   const ok = checkFinal(pr, ss.answer.final); ss.correct = ok === null ? null : ok;
-  ss.phase = "review"; render();
+  ss.phase = "review"; syncDraft(ss); render();
 }
 export function afterProblem(): void {
   const ss = S.session!;
+  if (ss.practice) { delete S.sessions[ss.key]; S.session = null; S.view = "history"; render(); top(); return; }
   if (blockDone(ss.block)) { startBreak(ss.block); return; }
   if (ss.mistakeId || ss.boss || ss.block === "review") { ss.phase = "pick"; render(); return; }
   const next = pickProblem(ss.skillId!, diffFor(ss.skillId!));
@@ -124,7 +176,7 @@ export function afterProblem(): void {
 
 let breakInt: ReturnType<typeof setInterval> | undefined;
 export function startBreak(block: BlockId): void {
-  S.session = null;
+  delete S.sessions[block]; S.session = null;
   const all = BLOCK_ORDER.every(blockDone);
   if (all) { award("mission"); saveProfileSoon(); S.view = "done"; render(); return; }
   S.brk = { block, left: prof().settings.breakMin * 60, tip: pick(BREAK_TIPS) }; S.view = "break"; render();
@@ -156,6 +208,31 @@ export function review(id: string): void {
   const m = S.mistakes[id]; if (!m || !BANK.byId[m.problemId]) return;
   beginProblem(BANK.byId[m.problemId]!, { mistakeId: m.id });
 }
-export function reviewNow(id: string): void { S.session = newSession("review"); S.view = "session"; review(id); }
+export function reviewNow(id: string): void {
+  const cur = S.sessions.review;
+  const go = () => { S.session = S.sessions.review = newSession("review"); S.view = "session"; review(id); };
+  if (inProgress(cur) && cur!.mistakeId !== id) { ask(replaceAsk(cur!, go)); return; }
+  if (inProgress(cur)) { openSession("review"); return; }
+  go();
+}
+
+const replaceAsk = (cur: Session, go: () => void) => ({
+  title: "Leave your unfinished problem?",
+  text: `You haven't finished "${cur.problem!.title}" yet. If you start this one, that answer will be lost.`,
+  ok: "Start this one", onOk: go,
+});
+
+/** Try a problem again from My problems (practice: no XP or level change). */
+export function practice(problemId: string): void {
+  const pr = BANK.byId[problemId]; if (!pr) { toast("That problem isn't in the bank anymore."); return; }
+  const cur = S.sessions.practice;
+  if (inProgress(cur) && cur!.problem!.id === problemId) { openSession("practice"); return; }
+  const go = () => {
+    const ss = newSession("review", "practice"); ss.practice = true;
+    S.sessions.practice = S.session = ss; S.view = "session"; beginProblem(pr);
+  };
+  if (inProgress(cur)) { ask(replaceAsk(cur!, go)); return; }
+  go();
+}
 export function redo(): void { const p = redoProblem(S.session!.block); if (p) beginProblem(p); }
 

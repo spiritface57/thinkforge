@@ -2,7 +2,7 @@ import { nav } from "../actions";
 import { unreadNotes } from "../coach";
 import { BADGES, BLOCK_ORDER, SKILLS, SUBJ } from "../content";
 import { Check, Star } from "../icons";
-import { blockDone, dueMistakes, missionMin, startBlock, todaySec } from "../logic";
+import { blockDone, dueMistakes, missionMin, openProblems, openSession, startBlock, todaySec } from "../logic";
 import { S, prof, today } from "../store";
 import { clamp } from "../util";
 import { cvar } from "./Html";
@@ -28,9 +28,9 @@ export function Today() {
   return (
     <main>
       {S.notice ? <div className="notice">{S.notice}</div> : null}
-      {S.session && S.session.phase !== "pick" ? (
-        <div className="notice row"><span>You have a problem in progress in {SUBJ[S.session.block].name}.</span><span className="spacer"></span><button className="btn primary" onClick={() => nav("session")}>Back to it</button></div>
-      ) : null}
+      {openProblems().map((ss) => (
+        <div key={ss.key} className="notice row"><span>Unfinished {ss.practice ? "practice" : SUBJ[ss.block].name} problem: <strong>{ss.problem!.title}</strong></span><span className="spacer"></span><button className="btn primary" onClick={() => openSession(ss.key)}>Continue</button></div>
+      ))}
       {unread ? (
         <div className="notice row"><span>You have {unread} new coach note{unread > 1 ? "s" : ""}.</span><span className="spacer"></span><button className="btn primary" onClick={() => nav("notes")}>Read them</button></div>
       ) : null}

@@ -41,6 +41,25 @@ export interface Profile {
   createdAt: number;
   notesRead?: Record<string, number>;
   lastExport?: number;
+  /** Unfinished problems, keyed by session key (block id or "practice"), so they survive reloads and devices. */
+  drafts?: Record<string, Draft>;
+}
+
+/** A saved, unfinished problem. */
+export interface Draft {
+  key: string;
+  block: BlockId;
+  problemId: string;
+  boss: boolean;
+  mistakeId: string | null;
+  practice: boolean;
+  phase: Phase;
+  answer: { final: string; work: string };
+  tries: number;
+  hintsShown: number;
+  ticks: boolean[];
+  correct: boolean | null;
+  ts: number;
 }
 
 export interface Day {
@@ -73,6 +92,8 @@ export interface Attempt {
   review: boolean;
   xp: number;
   self: boolean;
+  /** A "try again" from My problems: no XP, no level change. */
+  practice?: boolean;
   parentScore?: number;
   coachScore?: number;
   /** Never written by the client; read by the parent view as in the original app. */
@@ -184,7 +205,10 @@ export interface StateResponse {
 export type Phase = "pick" | "loading" | "solve" | "retry" | "selfcheck" | "review" | "feedback";
 
 export interface Session {
+  /** Where this session is kept: its block id, or "practice" for a try-again from My problems. */
+  key: string;
   block: BlockId;
+  practice?: boolean;
   phase: Phase;
   answer: { final: string; work: string };
   tries: number;
@@ -240,4 +264,4 @@ export interface ExportV1 {
   request: string;
 }
 
-export type View = "loading" | "login" | "onboard" | "today" | "session" | "break" | "done" | "skills" | "mistakes" | "notes" | "parent";
+export type View = "loading" | "login" | "onboard" | "today" | "session" | "break" | "done" | "skills" | "mistakes" | "notes" | "parent" | "history";
