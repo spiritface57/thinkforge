@@ -74,7 +74,7 @@ async function handleApi(req, env, url) {
     if (fresh && f.n >= 8) return json({ code: "too_many_attempts" }, 429);
     const body = (await readBody(req)) || {};
     const expected = body.role === "parent" ? env.PARENT_PASSWORD : body.role === "kid" ? env.KID_PASSWORD : null;
-    if (!expected || typeof body.password !== "string" || !(await safeEqual(body.password, expected))) {
+    if (!expected || typeof body.password !== "string" || !(await safeEqual(body.password.trim(), String(expected).trim()))) {
       if (fresh) await DB.prepare("UPDATE login_failures SET n = n + 1 WHERE ip = ?").bind(ip).run();
       else await DB.prepare("INSERT INTO login_failures (ip, n, first) VALUES (?, 1, ?) ON CONFLICT(ip) DO UPDATE SET n = 1, first = excluded.first").bind(ip, Date.now()).run();
       return json({ code: "bad_credentials" }, 401);
