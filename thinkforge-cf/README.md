@@ -13,64 +13,47 @@
 3. **نوشتن بانک و بازخورد:** Claude دو چیز اضافه می‌کند:
    - `public/bank/week-NN/` و یک خط در `public/bank/index.json`: سؤال‌های هفته بعد، متمرکز روی ضعف‌ها، با سختی بالاتر در مهارت‌هایی که خوب بوده.
    - `public/feedback/YYYY-MM-DD.json` و یک خط در `public/feedback/index.json`: بازخورد اختصاصی روی توضیح‌ها و نوشته‌هایش.
-4. **انتشار:**
-
-   ```bash
-   npm run deploy
-   ```
+4. **انتشار:** تغییرها push می‌شوند به GitHub (`git push`). Cloudflare خودش آن را می‌بیند و در حدود یک دقیقه سایت را دوباره منتشر می‌کند.
 
    پسرتان بازخوردها را در تب **Coach notes** می‌بیند و سؤال‌های جدید هم فوراً در دسترس‌اند. سؤال‌های هفته‌های قبل که حل نکرده هم سر جایشان می‌مانند.
 
 ---
 
-## راه‌اندازی اولیه (یک بار)
+## راه‌اندازی اولیه (یک بار، همه از داشبورد Cloudflare)
 
-### ۱. پیش‌نیاز
-- Node.js نسخه ۲۰ یا بالاتر.
-- دامنه‌ای که در Cloudflare اضافه شده.
+نیازی به نصب چیزی روی کامپیوتر نیست. همه چیز از داشبورد Cloudflare (dash.cloudflare.com) انجام می‌شود و در پلن رایگان است.
 
-### ۲. نصب و ورود
-داخل پوشه `thinkforge-cf`:
+### ۱. ساختن دیتابیس D1
+1. **Storage & Databases** ← **D1 SQL Database** ← **Create** ← اسم: `thinkforge` ← **Create**.
+2. در صفحه دیتابیس، **Database ID** را کپی کنید. این شناسه رمز نیست و می‌تواند در GitHub باشد.
+3. تب **Console** را باز کنید، کل محتوای فایل `schema.sql` را paste کنید و **Execute** را بزنید. جدول‌ها ساخته می‌شوند.
+4. Database ID را در `wrangler.jsonc` جای `REPLACE_WITH_YOUR_D1_DATABASE_ID` بگذارید (یا به Claude بدهید تا بگذارد) و push کنید.
 
-```bash
-npm install
-```
+### ۲. وصل کردن GitHub به Cloudflare (انتشار خودکار)
+1. **Workers & Pages** ← **Create** ← **Import a repository**.
+2. حساب GitHub را وصل کنید و مخزن `thinkforge` را انتخاب کنید.
+3. تنظیمات:
+   - **Project name:** `thinkforge` (باید با `name` در `wrangler.jsonc` یکی باشد)
+   - **Root directory:** `thinkforge-cf`
+   - **Build command:** خالی
+   - **Deploy command:** `npx wrangler deploy`
+   - **Production branch:** `main`
+4. **Deploy** را بزنید. از این به بعد هر push به `main` خودکار منتشر می‌شود.
 
-```bash
-npx wrangler login
-```
+### ۳. رمزها
+**Workers & Pages** ← **thinkforge** ← **Settings** ← **Variables and Secrets** ← **Add**، نوع **Secret**:
+- `KID_PASSWORD`: رمز پسرتان
+- `PARENT_PASSWORD`: رمز شما (باید با رمز پسرتان فرق داشته باشد)
 
-### ۳. ساختن دیتابیس
+رمزها هرگز در GitHub نمی‌روند و با هر انتشار هم پاک نمی‌شوند.
 
-```bash
-npx wrangler d1 create thinkforge
-```
+### ۴. وصل کردن دامنه
+**Workers & Pages** ← **thinkforge** ← **Settings** ← **Domains & Routes** ← **Add** ← **Custom domain**، و مثلاً `learn.yourdomain.com` را وارد کنید. Cloudflare خودش DNS و گواهی HTTPS را می‌سازد.
 
-`database_id` چاپ‌شده را در فایل `wrangler.jsonc` جای `REPLACE_WITH_YOUR_D1_DATABASE_ID` بگذارید. بعد:
-
-```bash
-npm run db:init
-```
-
-### ۴. رمزها
-هر دستور مقدار را از شما می‌پرسد. دو رمز باید با هم فرق داشته باشند.
-
-```bash
-npx wrangler secret put KID_PASSWORD
-```
-
-```bash
-npx wrangler secret put PARENT_PASSWORD
-```
-
-### ۵. انتشار
-
-```bash
-npm run deploy
-```
-
-### ۶. وصل کردن دامنه
-در داشبورد Cloudflare بروید به: **Workers & Pages** ← **thinkforge** ← **Settings** ← **Domains & Routes** ← **Add** ← **Custom domain**، و مثلاً `learn.yourdomain.com` را وارد کنید. Cloudflare خودش DNS و گواهی HTTPS را می‌سازد.
+### سهمیه رایگان (برای یک دانش‌آموز خیلی بیشتر از نیاز)
+- Workers: روزی ۱۰۰ هزار درخواست.
+- D1: تا ۵ گیگابایت فضا، روزی ۵ میلیون خواندن و ۱۰۰ هزار نوشتن ردیف.
+- Workers Builds (انتشار خودکار از GitHub): در پلن رایگان هم هست.
 
 ---
 
