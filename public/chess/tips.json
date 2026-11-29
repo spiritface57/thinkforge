@@ -1,0 +1,178 @@
+[
+  {
+    "id": "t01",
+    "title": "How to calculate: forcing moves first",
+    "level": "intermediate",
+    "category": "Calculation",
+    "body": "Strong players do not look at every move. They follow a routine that finds the dangerous moves first and then checks that their own choice is safe.\n\n#### Step 1: forcing moves\nLook at every **check**, then every **capture**, then every **threat** (a move that attacks something or threatens mate). Do this for both sides. Forcing moves come first because the opponent has few answers to them, so you can calculate them to the end.\n\n#### Step 2: candidate moves\nPick two or three moves worth calculating. Write them down in your head before you start: \"Bxh7+, Qe4, or Rd3\". If you only ever look at one move, you will play the first idea you see, and the first idea is often not the best one.\n\n#### Step 3: calculate each candidate\nFor each candidate, find the opponent's **best** reply, not the one you hope for. Ask \"what would I play if I were them?\" Then keep going until the position is quiet, which means no more checks or captures.\n\n#### Step 4: the blunder check\nBefore you touch a piece, look at the position after your move and ask:\n- Which of my pieces are undefended or attacked?\n- What checks and captures does my opponent have now?\n- Did my move stop defending something?\n\nMost lost games are lost by one move that skipped this ten-second check.\n\n**Habit to build:** say \"checks, captures, threats\" in your head every time it is your move, for both colours.",
+    "example": {
+      "fen": "r4rk1/pp2nppp/2pq4/8/8/3B4/PPP1QPPP/R2R2K1 w - - 0 1",
+      "caption": "Start with checks: Bxh7+ is the only one, and it uncovers the rook on d1 against the queen on d6. After Kxh7, Rxd6 wins the queen."
+    }
+  },
+  {
+    "id": "t02",
+    "title": "Reading a position: the six-point checklist",
+    "level": "intermediate",
+    "category": "Strategy",
+    "body": "When nothing is happening, you still need a plan. To find one, you first need to know who stands better and why. Run through this checklist in order.\n\n1. **Material.** Count the pieces (pawn 1, knight and bishop 3, rook 5, queen 9). Is someone ahead? Does someone have the bishop pair?\n2. **King safety.** Is either king still in the centre? Are the pawns in front of the castled king moved forward or missing? Are enemy pieces aimed at it?\n3. **Piece activity.** Which pieces have good squares and which are stuck? A rook on an open file and a knight in the centre are active. A bishop blocked by its own pawns is passive.\n4. **Pawn structure.** Look for isolated, doubled, backward and passed pawns, and for open or half-open files.\n5. **Space.** Whose pawns are further up the board? More space means more room to move your pieces.\n6. **Initiative.** Who is making threats and who is answering them? The side with the initiative chooses where the game is played.\n\n#### Turning the checklist into a plan\n- If you are better in one area, play there: attack the weak king, put a rook on the open file, aim pieces at the weak pawn.\n- If you are worse in one area, fix it or trade it off: swap your bad piece for a good one, or get your king to safety.\n\nYou do not need to calculate to do this. It takes about a minute and it stops you from moving pieces around without a purpose.",
+    "example": {
+      "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 w - - 0 9",
+      "caption": "Material is equal and both kings are safe. White has the isolated d4 pawn: it gives space and active pieces (good for attacking), but it can become a target in an endgame."
+    }
+  },
+  {
+    "id": "t03",
+    "title": "Critical moments: when to slow down",
+    "level": "advanced",
+    "category": "Practical",
+    "body": "You cannot calculate deeply on every move. You would run out of time. The skill is to recognise the moves where the game is decided and spend your time there.\n\n#### Signs that this is a critical moment\n- **A capture that cannot be taken back,** such as an exchange of queens, or going into a pawn endgame. After it, the position is a different kind of game.\n- **A pawn move,** especially near your king or one that opens a file. Pawns never move backward.\n- **Your opponent just did something surprising,** like leaving a piece hanging or sacrificing material. Ask why before you grab.\n- **The position is sharp:** kings castled on opposite sides, many checks available, or pieces attacking each other.\n- **You are about to choose a plan,** for example which side of the board to play on.\n\n#### What to do at a critical moment\n1. Sit on your hands. Do not play the first move you like.\n2. List all forcing moves for both sides.\n3. Calculate your two best candidates to the end of the forcing line.\n4. Imagine the position after the exchange or pawn move. Do you like it?\n\n#### When you can play faster\nRecaptures that are obvious, moves in a well-known opening, and quiet positions where you already have a plan can be played more quickly. Bank that time for the moments that matter.",
+    "example": {
+      "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "caption": "Black just played ...Nd4 and left e5 hanging. Nxe5 looks free, but after ...Qg5 Black attacks the knight and g2 at once. A free pawn is a signal to slow down."
+    }
+  },
+  {
+    "id": "t04",
+    "title": "Seeing four moves ahead",
+    "level": "advanced",
+    "category": "Calculation",
+    "body": "Calculating four moves deep means holding about eight changing positions in your head. That is hard for everyone. Like any skill, it gets easier with the right method and regular practice.\n\n#### Technique\n- **Name the squares.** Say each move in notation in your head (\"queen to b8, knight takes b8\"). Words are easier to remember than pictures.\n- **Update the picture.** After each move, ask which squares the moved piece now controls and what it no longer defends. Most mistakes come from \"ghost\" pieces, still imagined on the square they just left.\n- **Stop at quiet positions.** A line ends when there are no more checks, captures or threats. Then judge the position with a short verdict: \"I am a piece up\" or \"mate\".\n- **Check the opponent's best defence** at every step, not just the reply you expect.\n\n#### Practice drill (10 minutes a day)\n1. Set up a position from a puzzle on a real board.\n2. Without touching the pieces, play through the solution in your head, saying each move aloud.\n3. At the end, describe the final position: where is every piece that moved?\n4. Now play the moves on the board and compare.\n\nStart with mate-in-two puzzles. When you can do five in a row without mistakes, move to three-movers, then four. Another good drill is to read through a short master game from a book without a board for the first ten moves, then set up the position and check.\n\n**Tip:** blindfold work feels slow at first. It is the gym for your calculation.",
+    "example": {
+      "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+      "caption": "Drill: without moving pieces, play 1.Qb8+ Nxb8 2.Rd8# in your head. Which pieces cover e7 and d8 at the end?"
+    }
+  },
+  {
+    "id": "t05",
+    "title": "Outposts: homes for your knights",
+    "level": "intermediate",
+    "category": "Strategy",
+    "body": "An **outpost** is a square in or near the enemy half of the board that no enemy pawn can ever attack. A piece standing there can only be driven away by being exchanged.\n\n#### How to recognise one\nLook at a square, then look at the enemy pawns on the two files next to it. If those pawns have already moved past the square, or are gone, the square is an outpost. If one of your own pawns also guards the square, it is even better: the piece is protected too.\n\n#### Why knights love outposts\nA knight has short range, so it needs a forward base. On a central outpost such as d5 or e5 (or d4 and e4 for Black) a knight attacks eight squares deep in the enemy camp. Bishops and rooks are long-range pieces and need open lines more than outposts.\n\n#### How to use the idea\n- **Create outposts** by inviting pawn moves that leave holes, for example ...e5 for Black, which gives up the d5 square.\n- **Occupy them** with a knight, and support it with a pawn if possible.\n- **Remove the defenders.** If the opponent has one piece that can exchange your knight (often a knight or a bishop of the right colour), consider trading that piece first.\n- **Defend against outposts** by keeping a pawn able to cover the key square and by not making pawn moves that cannot be undone.\n\nA knight on a strong outpost is often worth more than a rook that has nothing to do.",
+    "example": {
+      "fen": "r2q1rk1/pp2bppp/3p1n2/3Np3/4P3/8/PPP1BPPP/R2Q1RK1 w - - 0 12",
+      "caption": "The knight on d5 can never be attacked by a pawn: Black's c-pawn is gone and the e-pawn has passed by. Black's only way to remove it is to give up the f6 knight."
+    }
+  },
+  {
+    "id": "t06",
+    "title": "Open files and the seventh rank",
+    "level": "intermediate",
+    "category": "Strategy",
+    "body": "Rooks are the last pieces to join the game, and they need open lines to be useful.\n\n#### Open and half-open files\n- An **open file** has no pawns on it. A rook there can reach the far side of the board.\n- A **half-open file** has only an enemy pawn on it. Your rook puts pressure on that pawn.\n\nPut your rooks on open files before your opponent does. If there is one open file, the side that controls it often wins the battle for it by **doubling rooks** (one behind the other) so the opponent cannot challenge without losing material.\n\n#### The seventh rank\nWhen a rook reaches the seventh rank (the second rank for Black), it usually attacks a row of pawns that have not moved and it traps the enemy king on the back rank. Two rooks on the seventh are often decisive: they can create mating threats and win pawns at the same time.\n\n#### Practical rules\n1. Connect your rooks early by castling and developing your minor pieces.\n2. Look for files that will open after a pawn exchange, and put a rook there in advance.\n3. Use the open file to enter the seventh or eighth rank, not just to sit on it.\n4. Before your rook goes deep, check that your own back rank is safe. Making luft (h3 or g3) is cheap insurance.\n\nWhen you are defending, you often need to give up an open file with a rook trade rather than let the enemy rook reach your seventh rank.",
+    "example": {
+      "fen": "3r2k1/ppR2ppp/4p3/8/8/4P3/PP3PPP/6K1 b - - 0 1",
+      "caption": "The white rook on c7 attacks b7 and f7 and keeps the black king on the back rank. Black's own rook is reduced to defending."
+    }
+  },
+  {
+    "id": "t07",
+    "title": "Good bishop, bad bishop",
+    "level": "intermediate",
+    "category": "Strategy",
+    "body": "A bishop moves on only one colour, so the pawns around it matter a lot.\n\n- A **bad bishop** has many of its own pawns fixed on its colour. They block its diagonals and it ends up defending pawns instead of attacking.\n- A **good bishop** has its own pawns on the other colour, so its diagonals are open.\n\nA bad bishop is not always a weak piece. If it is outside the pawn chain and active, it can still do useful work. But in an endgame a bad bishop is often a serious problem.\n\n#### What to do about it\n- **Put your pawns on the opposite colour of your bishop,** especially in the endgame. If you have a light-squared bishop, place pawns on dark squares.\n- **Trade your bad bishop** for the opponent's good minor piece if you can.\n- **Get the bishop out in front of its pawns** before you lock the pawn chain, as in the French Defence when Black plays ...b6 and ...Ba6.\n- If your opponent has a bad bishop, **fix their pawns on its colour** and keep the position closed so it never gets a target.\n\n#### Knight against bad bishop\nA strong knight against a bad bishop is a classic winning endgame. The knight can attack the pawns stuck on the bishop's colour, while the bishop cannot touch the pawns on the other colour.",
+    "example": {
+      "fen": "2b3k1/5p2/4p1p1/3pP3/3N1P2/6P1/6KP/8 w - - 0 1",
+      "caption": "Black's bishop on c8 is bad: the d5, e6, f7 and g6 pawns all stand on light squares. The knight on d4 is untouchable and eyes e6 and the light squares around it."
+    }
+  },
+  {
+    "id": "t08",
+    "title": "Pawn weaknesses: isolated, doubled, backward, passed",
+    "level": "intermediate",
+    "category": "Strategy",
+    "body": "Pawns cannot move backward, so pawn weaknesses are permanent. Learn to spot them for both sides.\n\n- **Isolated pawn:** no friendly pawns on the files next to it. No pawn can defend it, so pieces must. The square in front of it is a great outpost for the enemy.\n- **Doubled pawns:** two pawns of the same colour on one file. The front one blocks the back one, and they are hard to use for making a passed pawn. They often come with an open file next to them, which can be an advantage.\n- **Backward pawn:** a pawn that has fallen behind its neighbours and cannot safely advance, because the square in front is controlled by an enemy pawn. It usually sits on a half-open file where enemy rooks can attack it.\n- **Passed pawn:** no enemy pawns in front of it on its own file or the two next to it. A passed pawn is a strength: it threatens to promote and ties enemy pieces down. A protected or outside passed pawn is especially strong.\n\n#### How to play against weaknesses\n1. **Fix** the weak pawn so it cannot move, often by putting a piece on the square in front of it.\n2. **Attack** it with more pieces than it can be defended by.\n3. **Do not hurry.** A weak pawn does not run away. Improve your other pieces first.\n\nWhen you have a passed pawn, push it when it is safe to do so. When your opponent has one, blockade it with a piece, ideally a knight.",
+    "example": {
+      "fen": "3r4/5p1p/3p2k1/4p3/P3P3/2P5/2P2PPP/3R2K1 w - - 0 1",
+      "caption": "White's a4 is a passed pawn and the c-pawns are doubled. Black's d6 is backward on the half-open d-file (d5 is covered by e4), and h7 is isolated."
+    }
+  },
+  {
+    "id": "t09",
+    "title": "Prophylaxis: what does my opponent want?",
+    "level": "advanced",
+    "category": "Strategy",
+    "body": "**Prophylaxis** means preventing your opponent's plan before it happens. It comes from one question you should ask on every move:\n\n**What would my opponent play if it were their move now?**\n\nImagine it is their turn and find their best move, exactly as you would for yourself.\n\n#### Why it works\nMost players only think about their own plans. If you also see your opponent's idea, you can often stop it with one quiet move. Then they have no good plan, and their pieces drift.\n\n#### Typical prophylactic moves\n- **h3 (or ...h6)** to stop a bishop or knight from coming to g4 (or g5).\n- **a3 (or ...a6)** to keep a piece off b4.\n- **Moving the king off a diagonal or file** before the opponent opens it.\n- **Putting a rook on a file** where the opponent wants to make a pawn break.\n- **Over-protecting a key square** like an outpost or a central pawn.\n\n#### How to practise\n1. Before you choose your move, spend a few seconds on the question above.\n2. If the answer is a strong threat, deal with it.\n3. If the answer is a good plan, ask whether one move stops it without spoiling your position.\n4. If the answer is \"nothing much\", carry on with your own plan.\n\nDo not overdo it. Not every enemy idea needs to be stopped, and too many defensive moves waste time. Use prophylaxis when the opponent's idea is their best plan.",
+    "example": {
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w - - 2 7",
+      "caption": "Ask what Black wants: ...Bg4 pinning the f3 knight, or ...Na5 chasing the c4 bishop. Moves like h3 or Bb3 deal with these ideas before they happen."
+    }
+  },
+  {
+    "id": "t10",
+    "title": "Attacking the castled king",
+    "level": "advanced",
+    "category": "Strategy",
+    "body": "An attack on the king needs preparation. If you attack too early with too few pieces, the defender simply repels you and you are left with a weakened position.\n\n#### Before you attack, count\nCompare the number of your pieces that can reach the king's area with the number of defenders. You usually need at least one more attacker than there are defenders. Pieces far away, like a knight on b1, do not count.\n\n#### Signs that the king is weak\n- Pawns in front of the king have moved (for example ...h6 or ...g6), creating holes.\n- The knight on f6 (or f3), the best defender, is gone or can be driven away.\n- The centre is closed or under control, so the defender cannot counter-attack there.\n- Your pieces are already aimed at h7, g7 or f7.\n\n#### Common methods\n- **Bring more pieces** to the kingside: a rook lift (Re1-e3-h3), a queen to h5 or g4, a knight to g5.\n- **Use pawns as battering rams** when the kings are castled on opposite sides: g4-g5 and h4-h5.\n- **Remove the defender:** exchange or capture the knight on f6.\n- **Sacrifice to open lines,** like the Greek gift (Bxh7+) or a sacrifice on g7 or f7. Calculate the defender's best replies first.\n\n#### For the defender\nKeep a knight near the king, avoid unnecessary pawn moves in front of it, and counter-attack in the centre. An attack on the wing is best answered by action in the middle.",
+    "example": {
+      "fen": "rnbq1rk1/ppp1bppp/4p3/3pP3/3P3P/2PB1N2/PP3PP1/R1BQK2R w KQ - 0 1",
+      "caption": "Bishop on d3 aimed at h7, knight ready for g5, queen able to reach h5, and the h-pawn supporting g5: the classic setup for a Greek gift sacrifice."
+    }
+  },
+  {
+    "id": "t11",
+    "title": "Converting an advantage",
+    "level": "advanced",
+    "category": "Practical",
+    "body": "Winning a piece is only half the job. Many games are drawn or lost after the winning combination because the player relaxed.\n\n#### Principles for the side that is ahead\n1. **Trade pieces, not pawns.** With fewer pieces on the board your extra material counts for more, and the opponent has fewer tricks. Pawns are what you will promote, so keep them.\n2. **Remove all counterplay first.** Before you start pushing, make sure your king is safe, your pieces are protected and the opponent's passed pawns are stopped.\n3. **Improve your worst piece.** Often the fastest way to win is slow: activate the rook or king that is not doing anything yet.\n4. **Make a passed pawn.** In the endgame, extra material usually wins by creating a passed pawn and escorting it.\n5. **Avoid unnecessary risk.** When two moves both win, choose the simpler one. You do not need the most beautiful line, just a safe one.\n\n#### Watch out for\n- **Back-rank mates** and **forks** while you are grabbing pawns.\n- **Stalemate** when the opponent has only a king left: always check that the enemy king has a move.\n- **Opposite-coloured bishops,** which are often drawn even with an extra pawn or two.\n\n#### For the side that is behind\nDo the opposite: keep pieces on, create complications, and look for counterplay or a fortress.",
+    "example": {
+      "fen": "8/5pk1/6p1/7p/1P5P/6P1/r4PK1/1R6 w - - 0 1",
+      "caption": "White is a pawn up with an outside passed b-pawn. The plan: rook behind the pawn, push it, bring the king over once the black pieces are tied to stopping it."
+    }
+  },
+  {
+    "id": "t12",
+    "title": "King activity in the endgame",
+    "level": "intermediate",
+    "category": "Endgame",
+    "body": "In the middlegame the king hides. In the endgame, once the queens are off, the king becomes a strong fighting piece worth roughly a minor piece. Players who keep their king at home in the endgame often lose to opponents who use theirs.\n\n#### Why the king matters\n- It can attack and defend pawns on its own.\n- It escorts passed pawns to promotion.\n- It blockades enemy passed pawns.\n- It is the only piece that can win the opposition in pawn endgames.\n\n#### How to use it\n1. **Centralise early.** As soon as the queens come off and there is no mating danger, march the king toward the centre (e2, e3, d4).\n2. **Go where the pawns are.** The king should head for the side of the board where the important pawns stand, either to win them or to support your own.\n3. **Count tempi.** In pawn endgames, count how many moves each king needs to reach its target. One tempo often decides the game.\n4. **Combine king and rook.** A rook cuts off the enemy king along a rank or file while your king walks in.\n\n#### A rule of thumb\nWhen you are unsure what to do in an endgame, ask whether your king is on its best square. Very often the right move is a king move.\n\nKeep one eye open for tactics: with few pieces left, a check that forks the king and another piece is common, so do not put your king on squares where it can be forked.",
+    "example": {
+      "fen": "8/1p3pk1/p1p3p1/8/4K3/P5P1/1PP4P/8 w - - 0 1",
+      "caption": "White's king is already in the centre and can go to d4, e5 or d6, while Black's king on g7 is a long way from the queenside pawns."
+    }
+  },
+  {
+    "id": "t13",
+    "title": "Opposition and key squares",
+    "level": "intermediate",
+    "category": "Endgame",
+    "body": "In king and pawn against king, the result depends on whether the stronger king can reach the right squares.\n\n#### Key squares\nEvery pawn has **key squares**. If the attacking king reaches one of them, the pawn promotes no matter whose move it is. For a pawn on its 2nd, 3rd or 4th rank (counting from its own side), the key squares are the three squares **two ranks in front of it**. For a pawn on d2 these are c4, d4 and e4. Once the pawn has crossed the middle of the board (5th or 6th rank), the key squares are the three squares directly in front of it **and** the three next to them, one rank further (for a pawn on d5: c6, d6, e6 and c7, d7, e7). Rook pawns are special: they are often drawn.\n\n#### The opposition\nTwo kings stand in **opposition** when they are on the same file (or rank) with one square between them. The side that does **not** have to move \"has the opposition\", because the other king must step aside and let it through.\n\n- When attacking, try to take the opposition so the enemy king must give way, then walk to a key square.\n- When defending, take the opposition so the attacking king cannot pass.\n- A **spare pawn move** can win the opposition: if you have a pawn move available, you can pass the move to your opponent.\n\n#### Practical method\n1. Find the key squares of the pawn.\n2. Count whether your king can get there.\n3. If the kings meet, check who has the opposition.\n\nLearn this well: every king and pawn endgame you ever play will use it.",
+    "example": {
+      "fen": "8/8/8/3k4/8/3K4/3P4/8 w - - 0 1",
+      "caption": "The key squares of the d2 pawn are c4, d4 and e4. The kings face each other and White is to move, so Black has the opposition and holds them for now."
+    }
+  },
+  {
+    "id": "t14",
+    "title": "Lucena and Philidor: the two rook endgames to know",
+    "level": "advanced",
+    "category": "Endgame",
+    "body": "Rook and pawn against rook is the most common endgame in chess. Two positions tell you most of what you need.\n\n#### Lucena: how to win\nThe attacking king stands on the promotion square in front of its pawn on the 7th rank, the defending king is cut off by at least one file, and the enemy rook checks from the side. The winning method is called **building a bridge**:\n1. Check the enemy king one more file away if needed.\n2. Put your rook on the **4th rank** (from your side).\n3. Step out with the king. When the checks come, walk the king down toward your rook.\n4. Block the last check by putting the rook in between. The checks run out and the pawn promotes.\n\n#### Philidor: how to draw\nThe defending king stands on the pawn's promotion square, and the attacking pawn has not yet reached the 6th rank. The defence:\n1. Put your rook on your **3rd rank** (the 6th rank for White's pawns going up) to keep the enemy king out.\n2. Wait there with the rook, moving along the rank.\n3. As soon as the pawn advances to that rank, the enemy king has no shelter. Swing your rook to the **back of the board** and check from behind. The king cannot escape the checks without leaving the pawn.\n\n#### Remember\n- In both positions, **activity** of the rook decides everything.\n- The attacker wants the defending king cut off; the defender wants his king in front of the pawn.",
+    "example": {
+      "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+      "caption": "A Lucena position: White wins with 1.Rd1+ Ke7 2.Rd4!, then Kc7 and, after the checks, block with the rook on the b-file."
+    }
+  },
+  {
+    "id": "t15",
+    "title": "Opening principles beyond the basics",
+    "level": "intermediate",
+    "category": "Opening",
+    "body": "You already know to control the centre, develop your pieces and castle. Here are the next layer of ideas that strong players use.\n\n#### Have a pawn break in mind\nEvery opening leads to a pawn structure. Ask which pawn move will open the position in your favour, such as d4 in the Ruy Lopez, ...c5 or ...e5 against a d4 centre, or f4 in many e4 openings. Place your pieces to support that break.\n\n#### Every move should do something\n- Do not move the same piece twice without a reason.\n- Do not grab a pawn if it costs several tempi and your king is still in the centre.\n- Prefer developing moves that also make a threat.\n\n#### Fight for the centre in different ways\nYou can occupy it with pawns (e4 and d4), pressure it from the side with pieces (a fianchettoed bishop on g2), or challenge it later with pawn breaks. All three are valid; just do not ignore it.\n\n#### Think about your bad pieces early\nPlan how your worst piece will get developed. In the French, for example, the light-squared bishop needs a route (...b6 and ...Ba6, or ...Bd7-e8-h5).\n\n#### Small moves that matter\n- h3 or a3 to stop pins and annoying pieces (see prophylaxis).\n- Castling to the side where your king will be safe, not always the shortest.\n- Connecting your rooks before starting action.\n\n#### Learn ideas, not just moves\nWhen you study an opening, learn the typical plans and pawn structures, not only the first ten moves. If your opponent leaves the book, you will still know what to do.",
+    "example": {
+      "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9",
+      "caption": "A Ruy Lopez: White has prepared the d4 break with c3 and will often play h3 first to stop ...Bg4 from pinning the knight that supports it."
+    }
+  },
+  {
+    "id": "t16",
+    "title": "Practical play: the clock and bad positions",
+    "level": "advanced",
+    "category": "Practical",
+    "body": "Chess is played against a person and a clock. Good practical decisions win many points.\n\n#### Using your time\n- **Spend time early on the critical moments** and play obvious moves quickly.\n- Keep a reserve of time for the end. Avoid getting into a position where you have one minute for twenty moves.\n- If two moves seem about equal, do not spend ten minutes choosing. Pick one, then use your time on the next important decision.\n- In time trouble, play safe moves: keep pieces protected, keep your king safe, and avoid complications you cannot calculate.\n\n#### Handling a worse position\nEveryone gets bad positions. The best players are very hard to beat in them.\n1. **Stay calm and stay at the board.** Your opponent still has to find the win.\n2. **Make it complicated** or **make it solid,** depending on the situation. If you are losing slowly, create threats and tactical chances. If the position is only a bit worse, build a fortress and remove the opponent's targets.\n3. **Activate your pieces,** even at the cost of a pawn. A passive defence usually loses in the end.\n4. **Trade the opponent's best attacking pieces,** and keep your pawns when you are behind in material.\n5. **Look for drawing ideas:** perpetual check, stalemate tricks, opposite-coloured bishops, or the rook endgames that are known to be drawn.\n\n#### After the game\nFind the moment where things went wrong. It is usually one decision, made too fast.",
+    "example": {
+      "fen": "R7/P4pk1/6p1/7p/7P/6P1/r4PK1/8 b - - 0 1",
+      "caption": "Black is a pawn down, but with the rook behind the a-pawn and the king near g7 this rook endgame is a well-known draw. Active defence, not panic."
+    }
+  }
+]

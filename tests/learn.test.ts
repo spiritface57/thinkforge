@@ -39,7 +39,7 @@ describe("chess", () => {
       expect(p.moves.length % 2, "odd number of plies").toBe(1);
       expect(Math.ceil(p.moves.length / 2), "level matches solver moves").toBe(Math.min(p.level, 4));
       for (const m of p.moves) g.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] });
-      if (/mate/i.test(p.goal)) expect(g.isCheckmate(), "line ends in mate").toBe(true);
+      if (/\bmate\b/i.test(p.goal)) expect(g.isCheckmate(), "line ends in mate").toBe(true);
       expect(p.hints.length).toBe(3);
       expect(p.keyIdea && p.explanation && p.title && p.theme).toBeTruthy();
     });
