@@ -11,7 +11,7 @@ const FILTERS: { id: Subject | "all"; label: string }[] = [
 ];
 const PAGE = 40;
 
-function AttemptCard({ a }: { a: Attempt }) {
+export function AttemptCard({ a }: { a: Attempt }) {
   const pr = BANK.byId[a.problemId];
   const sc = a.parentScore ?? a.score, cls = sc >= 85 ? "ok" : sc >= 50 ? "warn" : "bad";
   const when = new Date(a.ts).toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric" });

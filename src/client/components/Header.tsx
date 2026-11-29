@@ -63,7 +63,7 @@ export function Header() {
     { id: "today", label: "Today", short: "Today", Icon: IcToday },
     { id: "history", label: "My problems", short: "Problems", Icon: IcProblems },
     { id: "learn", label: "Learn", short: "Learn", Icon: IcLearn },
-    { id: "skills", label: "Skills", short: "Skills", Icon: IcSkills },
+    { id: "skills", label: "Topics", short: "Topics", Icon: IcSkills },
     { id: "notes", label: "Coach notes", short: "Notes", Icon: IcNotes, badge: unread },
     { id: "mistakes", label: "Fix-it", short: "Fix-it", Icon: IcFix, badge: nm },
   ];

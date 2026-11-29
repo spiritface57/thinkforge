@@ -337,3 +337,7 @@ details.sol[open] summary{margin-bottom:8px}
 .lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
 @media (max-width:700px){.lab-grid{grid-template-columns:minmax(0,1fr)}}
 .lab label{display:grid;gap:4px}
+.topic-head{display:flex;gap:14px;align-items:center;width:100%;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+.topic-head .meter{width:120px;flex:none}
+.chev{transition:transform .15s;color:var(--ink-2)}.chev.open{transform:rotate(180deg)}
+@media (max-width:640px){.topic-head .meter{display:none}}
