@@ -1,10 +1,17 @@
 // Learning logic (levels, XP, badges, spaced review) and the session flow.
 import { BANK, pickProblem, redoProblem, unseen } from "./bank";
-import { checkFinal, scoreFor } from "./checker";
+import { checkAnswer, scoreFor } from "./checker";
+import { visualSummary } from "./visual/check";
 import { BADGES, BLOCK_ORDER, BREAK_TIPS, RANKS, SKILLS, SK } from "./content";
 import { S, ask, hud, prof, render, saveProfileSoon, store, tick, toast, today } from "./store";
 import type { BlockId, Draft, Phase, Problem, Session, SkillDef } from "./types";
 import { addDays, clamp, dayStr, pick, uid } from "./util";
+
+/** The answer as text: the typed final answer, or a summary of what was built with a visual tool. */
+const finalText = (ss: Session): string => {
+  const pr = ss.problem!; const v = pr.visual && pr.answerType === "visual" ? visualSummary(pr.visual, ss.answer.vis) : "";
+  return (v || ss.answer.final || "").slice(0, 300);
+};
 
 export function lvl(skillId: string): number { return prof().skills[skillId]!.level; }
 export function diffFor(skillId: string, boss?: boolean): number { return clamp(Math.round(lvl(skillId)) + (boss ? 1 : 0), 1, 5); }
@@ -38,7 +45,7 @@ export function recordResult(ss: Session, res: { score: number }): number {
     const missedP = pr.rubric.filter((_, i) => !(ss.ticks || [])[i]);
     store.attempt({
       id: uid(), ts: Date.now(), day: dayStr(), problemId: pr.id, week: pr.week, skillId: pr.skillId, subj: pr.subj, block: ss.block, diff: pr.diff, title: pr.title,
-      final: (ss.answer.final || "").slice(0, 300), work: (ss.answer.work || "").slice(0, 6000), score: res.score, correct: ss.correct ?? null,
+      final: finalText(ss), work: (ss.answer.work || "").slice(0, 6000), score: res.score, correct: ss.correct ?? null,
       missed: missedP, misconception: "", hints: h, tries: ss.tries, boss: false, review: true, practice: true, xp: 0, self: true,
     });
     return 0;
@@ -73,7 +80,7 @@ export function recordResult(ss: Session, res: { score: number }): number {
   }
   store.attempt({
     id: uid(), ts: Date.now(), day: dayStr(), problemId: pr.id, week: pr.week, skillId: pr.skillId, subj: pr.subj, block: ss.block, diff: pr.diff, title: pr.title,
-    final: (ss.answer.final || "").slice(0, 300), work: (ss.answer.work || "").slice(0, 6000), score: res.score, correct: ss.correct ?? null,
+    final: finalText(ss), work: (ss.answer.work || "").slice(0, 6000), score: res.score, correct: ss.correct ?? null,
     missed, misconception, hints: h, tries: ss.tries, boss: !!ss.boss, review: !!ss.mistakeId, xp, self: true,
   });
   store.day(dayStr()); saveProfileSoon();
@@ -99,7 +106,7 @@ export function syncDraft(ss: Session): void {
   if (inProgress(ss)) {
     const d: Draft = {
       key: ss.key, block: ss.block, problemId: ss.problem!.id, boss: !!ss.boss, mistakeId: ss.mistakeId || null, practice: !!ss.practice,
-      phase: ss.phase, answer: { final: ss.answer.final.slice(0, 300), work: ss.answer.work.slice(0, 6000) }, tries: ss.tries, hintsShown: ss.hintsShown,
+      phase: ss.phase, answer: { final: ss.answer.final.slice(0, 300), work: ss.answer.work.slice(0, 6000), vis: ss.answer.vis ?? null }, tries: ss.tries, hintsShown: ss.hintsShown,
       ticks: (ss.ticks || []).map(Boolean), correct: ss.correct ?? null, ts: Date.now(),
     };
     p.drafts[ss.key] = d;
@@ -144,9 +151,10 @@ export function beginProblem(pr: Problem | null, opts: { boss?: boolean; mistake
 export function submitAnswer(): void {
   const ss = S.session!, pr = ss.problem!;
   const a = ss.answer;
-  if (!(a.final || "").trim() && !(a.work || "").trim()) { toast("Write something first. Even a first idea counts."); return; }
+  const built = pr.answerType === "visual" && a.vis !== undefined && a.vis !== null;
+  if (!built && !(a.final || "").trim() && !(a.work || "").trim()) { toast(pr.answerType === "visual" ? "Use the tool first, then check." : "Write something first. Even a first idea counts."); return; }
   ss.tries++;
-  const ok = checkFinal(pr, a.final);
+  const ok = checkAnswer(pr, a);
   if (ok === null) { ss.correct = null; ss.phase = ss.tries < 2 ? "selfcheck" : "review"; }
   else if (ok) { ss.correct = true; ss.phase = "review"; }
   else { ss.correct = false; ss.phase = ss.tries < 2 ? "retry" : "review"; }
@@ -162,7 +170,7 @@ export function saveResult(): void {
 }
 export function giveUp(): void {
   const ss = S.session!, pr = ss.problem!; ss.tries = Math.max(ss.tries, 2); ss.hintsShown = pr.hints.length;
-  const ok = checkFinal(pr, ss.answer.final); ss.correct = ok === null ? null : ok;
+  const ok = checkAnswer(pr, ss.answer); ss.correct = ok === null ? null : ok;
   ss.phase = "review"; syncDraft(ss); render();
 }
 export function afterProblem(): void {

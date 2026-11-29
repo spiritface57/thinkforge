@@ -79,7 +79,12 @@ export async function enter(): Promise<void> {
 export async function boot(): Promise<void> {
   render();
   S.cap = { dictation: setupDictation() };
-  try { await enter(); }
+  try {
+    await enter();
+    // Local development only: ?preview=<problem id> opens that problem as practice (for testing new bank questions).
+    const pv = new URLSearchParams(location.search).get("preview");
+    if (pv && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && S.profile) { const { practice } = await import("./logic"); practice(pv); }
+  }
   catch (e) {
     if ((e as ApiError).status !== 401) { S.view = "login"; S.loginErr = "Could not reach the server. Check your connection and reload."; }
     else S.view = "login";

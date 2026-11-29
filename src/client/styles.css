@@ -308,3 +308,32 @@ details.sol[open] summary{margin-bottom:8px}
 .movelist .linkish{background:none;border:0;padding:0 4px;border-radius:6px;cursor:pointer;font:inherit;color:inherit}
 .movelist .linkish:hover{background:var(--card-2)}
 .movelist .linkish.cur{background:var(--card-2);outline:1px solid var(--accent)}
+
+/* ---------- visual question tools ---------- */
+.vtool{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card-2)}
+.vt-svg{width:100%;height:auto;display:block;user-select:none}
+.vt-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vt-axis{stroke:var(--ink-2);stroke-width:2}
+.vt-tick{stroke:var(--ink-2);stroke-width:1}
+.vt-grid{stroke:var(--line);stroke-width:1}
+.vt-label{font-size:13px;fill:var(--ink-2);font-family:var(--f-mono)}
+.vt-label.sm{font-size:11px}.vt-label.strong{fill:var(--ink);font-weight:700}.vt-label.ok{fill:var(--ok);font-weight:700}
+.vt-marker circle{fill:var(--eng);stroke:var(--card);stroke-width:2}.vt-marker text{fill:var(--ink);font-weight:700;font-size:13px}
+.vt-answer{fill:none;stroke:var(--ok);stroke-width:3;stroke-dasharray:4 3}
+.vt-answer-poly{fill:none;stroke:var(--ok);stroke-width:2.5;stroke-dasharray:6 4}
+.vt-answer-line{stroke:var(--ok);stroke-width:3;stroke-dasharray:5 3}
+.vt-pick{fill:var(--eng);stroke:var(--card);stroke-width:2}
+.vt-pick-poly{fill:rgba(200,70,15,.18);stroke:var(--eng);stroke-width:2.5}
+.vt-cell{fill:var(--card);stroke:var(--line);stroke-width:1.5;transition:fill .12s}
+.vt-cell.on{fill:var(--rev);stroke:var(--rev)}
+.vt-bar-fixed{fill:var(--math);opacity:.75}.vt-bar-free{fill:var(--eng)}
+.vt-wire{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;cursor:pointer}.vt-wire:hover{stroke:var(--bad)}
+.vt-lead{stroke:var(--ink-2);stroke-width:3;fill:none}
+.vt-batt{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.vt-bulb{fill:var(--card);stroke:var(--ink-2);stroke-width:2.5}.vt-bulb.lit{fill:#FFD23F;stroke:#B98A00}.vt-bulb.out{stroke-dasharray:4 3;opacity:.5}
+.vt-switch{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.vt-term{fill:var(--accent);stroke:var(--card);stroke-width:2}.vt-term.sel{fill:var(--eng)}
+.vt-bob{fill:var(--rev)}.vt-ramp{fill:var(--card);stroke:var(--ink-2);stroke-width:2}.vt-car{fill:var(--eng)}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media (max-width:700px){.lab-grid{grid-template-columns:minmax(0,1fr)}}
+.lab label{display:grid;gap:4px}

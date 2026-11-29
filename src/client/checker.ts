@@ -1,7 +1,9 @@
 // Answer checking for number/short answers, and the self-check score.
+import { checkVisual } from "./visual/check";
+import type { VisualAnswer } from "./types";
 import type { Problem } from "./types";
 
-type Checkable = Pick<Problem, "finalAnswer" | "answerType" | "accept">;
+type Checkable = Pick<Problem, "finalAnswer" | "answerType" | "accept"> & { tolerance?: number };
 
 /** Parses "4 2/3", "14/3", "-1.5", "1,250", "$12.50", "−70" (unicode minus). Returns null if not a number. */
 export function parseNum(raw: unknown): number | null {
@@ -41,6 +43,7 @@ export function checkFinal(pr: Checkable, ans: unknown): boolean | null {
   for (const t of targets) {
     const tn = parseNum(t);
     if (pr.answerType === "number" && numMatch(given, gn, t, tn)) return true;
+    if (pr.answerType === "number" && pr.tolerance && gn !== null && tn !== null && Math.abs(gn - tn) <= pr.tolerance + 1e-9) return true;
     if (normText(t) && normText(t) === normText(given)) return true;
     if (pr.answerType === "short" && /^-?[\d./\s]+$/.test(String(t).trim()) && numMatch(given, gn, t, tn)) return true;
   }
@@ -60,4 +63,10 @@ export function scoreFor(ss: ScoreInput): number {
   if (ss.correct === null || ss.correct === undefined) return Math.round(frac * 100);
   if (!ss.correct) return Math.round(frac * 30);
   return Math.round((ss.tries > 1 ? 55 : 70) + frac * 30);
+}
+
+/** Checks a problem's answer: the visual tool when it is the answer, otherwise the final answer. */
+export function checkAnswer(pr: Problem, a: { final: string; vis?: VisualAnswer }): boolean | null {
+  if (pr.answerType === "visual" && pr.visual) return checkVisual(pr.visual, a.vis);
+  return checkFinal(pr, a.final);
 }

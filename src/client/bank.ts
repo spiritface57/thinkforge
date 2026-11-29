@@ -1,4 +1,5 @@
 // Problems come from weekly JSON files in /bank (see /bank/index.json). No AI at runtime.
+import { validateVisual } from "./visual/check";
 import { SEED, SK } from "./content";
 import { S } from "./store";
 import type { AnswerType, BankIndex, Problem, RawProblem, Subject } from "./types";
@@ -13,7 +14,7 @@ export function rubricList(r: unknown): string[] {
   return String(r || "").split("\n").map((x) => x.replace(/^\s*[-*•]\s*/, "").trim()).filter(Boolean).slice(0, 6);
 }
 
-const TYPES: AnswerType[] = ["number", "short", "explain", "writing"];
+const TYPES: AnswerType[] = ["number", "short", "explain", "writing", "visual"];
 
 /** Validates one bank entry. Diagrams must be a plain <svg> with no scripts, event handlers or links. */
 /** A plain <svg> with no scripts, event handlers or links; anything else becomes "". */
@@ -26,14 +27,17 @@ export function normalizeProblem(o: RawProblem | null | undefined, week?: string
   if (!o || typeof o !== "object" || typeof o.prompt !== "string" || !o.prompt.trim() || !SK[o.skill as string]) return null;
   const svg = safeSvg(o.diagramSvg);
   const skill = SK[o.skill as string]!;
+  const visual = validateVisual(o.visual);
+  const type = TYPES.includes(o.answerType as AnswerType) ? (o.answerType as AnswerType) : "explain";
   return {
     id: String(o.id || uid()), week: week || "", skillId: skill.id, subj: skill.s, diff: clamp(Math.round(Number(o.diff) || 2), 1, 5), boss: !!o.boss,
     title: String(o.title || skill.name).slice(0, 80), prompt: o.prompt,
-    answerType: TYPES.includes(o.answerType as AnswerType) ? (o.answerType as AnswerType) : "explain",
+    answerType: type === "visual" && !visual ? "explain" : type,
     answerLabel: String(o.answerLabel || "Final answer").slice(0, 80),
     finalAnswer: String(o.finalAnswer ?? ""), accept: (Array.isArray(o.accept) ? o.accept : []).map(String),
     solution: String(o.solution || ""), rubric: rubricList(o.rubric),
     hints: (Array.isArray(o.hints) ? o.hints : []).map(String).slice(0, 3), svg, funFact: String(o.funFact || ""),
+    visual, tolerance: Number(o.tolerance) > 0 ? Number(o.tolerance) : undefined,
   };
 }
 

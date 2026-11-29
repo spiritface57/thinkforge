@@ -7,11 +7,13 @@ import {
   afterProblem, boss, chooseQuest, dueMistakes, giveUp, lvl, questOptions, redo, review, saveResult, submitAnswer, surprise, syncDraft,
 } from "../logic";
 import { scoreFor } from "../checker";
+import { checkCircuit } from "../visual/check";
 import { loadLearn } from "../learn";
 import { S, ask, prof, render, tick, today } from "../store";
 import type { BlockId, Session as SessionT } from "../types";
 import { dayStr, fmt, pick } from "../util";
 import { LevelBar, Loading, Prompt } from "./Html";
+import { VisualTool } from "./visual/VisualTool";
 import { Today } from "./Today";
 
 const timerText = (sec: number, mins: number) => { const left = mins * 60 - sec; return left >= 0 ? fmt(left) + " left" : "+" + fmt(-left) + " bonus"; };
@@ -26,7 +28,7 @@ function BlockTimer({ block }: { block: BlockId }) {
 function confirmSubmit(ss: SessionT): void {
   const a = ss.answer;
   if (!(a.final || "").trim() && !(a.work || "").trim()) { submitAnswer(); return; } // shows "write something first"
-  const pr = ss.problem!, checkable = pr.answerType === "number" || pr.answerType === "short";
+  const pr = ss.problem!, checkable = pr.answerType === "number" || pr.answerType === "short" || pr.answerType === "visual";
   const last = ss.tries >= 1;
   ask(checkable
     ? last
@@ -115,7 +117,9 @@ function Pick({ ss }: { ss: SessionT }) {
 function ProblemCard({ ss }: { ss: SessionT }) {
   const pr = ss.problem!, a = ss.answer, locked = ss.phase !== "solve";
   const checkable = pr.answerType === "number" || pr.answerType === "short";
-  const workLabel = pr.answerType === "writing" ? "Your writing" : pr.answerType === "explain" ? "Your answer (explain your thinking)" : "Show your thinking (how did you get it?)";
+  const isVisual = pr.answerType === "visual";
+  const reveal = (ss.phase === "review" || ss.phase === "feedback") && ss.correct === false;
+  const workLabel = isVisual ? "Explain how you know (optional, but it helps your score)" : pr.answerType === "writing" ? "Your writing" : pr.answerType === "explain" ? "Your answer (explain your thinking)" : "Show your thinking (how did you get it?)";
   const words = (a.work || "").trim().split(/\s+/).filter(Boolean).length;
   const onKey = (e: React.KeyboardEvent) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && ss.phase === "solve") { e.preventDefault(); confirmSubmit(ss); } };
   const hint = () => { ss.hintsShown = Math.min(pr.hints.length, ss.hintsShown + 1); syncDraft(ss); render(); };
@@ -131,6 +135,8 @@ function ProblemCard({ ss }: { ss: SessionT }) {
       <Prompt src={pr.prompt} />
       {pr.svg ? <img className="diagram" alt="Diagram for the problem" src={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(pr.svg)} /> : null}
       {pr.hints.slice(0, ss.hintsShown).map((h, i) => <div key={i} className="hint" dangerouslySetInnerHTML={{ __html: `<b>Hint ${i + 1}:</b> ${inline(h)}` }} />)}
+      {pr.visual ? <VisualTool v={pr.visual} value={a.vis} locked={locked && pr.visual.kind !== "lab"} reveal={reveal}
+        onChange={(nv) => { a.vis = nv; syncDraft(ss); render(); }} /> : null}
       <div className="answer">
         {checkable ? (
           <div className="field"><label htmlFor="ansFinal">{pr.answerLabel || "Final answer"}</label>
@@ -174,9 +180,11 @@ function Feedback({ ss }: { ss: SessionT }) {
   const tryAgain = () => { ss.phase = "solve"; syncDraft(ss); render(); focusAnswer(); };
   if (ss.phase === "retry") {
     const more = ss.hintsShown < pr.hints.length;
+    const cv = pr.visual?.kind === "circuit" && ss.answer.vis && typeof ss.answer.vis === "object" && !Array.isArray(ss.answer.vis) ? ss.answer.vis : null;
+    const why = cv && pr.visual?.kind === "circuit" ? checkCircuit(pr.visual, cv.wires, cv.closed).why : "";
     const hintRetry = () => { ss.hintsShown = Math.min(pr.hints.length, ss.hintsShown + 1); ss.phase = "solve"; syncDraft(ss); render(); };
     return (
-      <div className="feedback bad"><h3>Not quite yet</h3><p>Your final answer doesn't match. Re-read the question: did you answer exactly what it asks? Check each step of your work.{more ? " A hint might help." : ""}</p>
+      <div className="feedback bad"><h3>Not quite yet</h3><p>{pr.answerType === "visual" ? "That's not it yet. Re-read the question and look at the tool again: what exactly does it ask you to show?" : "Your final answer doesn't match. Re-read the question: did you answer exactly what it asks? Check each step of your work."}{more ? " A hint might help." : ""}</p>{why ? <p><strong>What the circuit tester found:</strong> {why}</p> : null}
         <div className="row"><button className="btn primary" onClick={tryAgain}>Try again</button>{more ? <button className="btn" onClick={hintRetry}><Bulb /> Show hint {ss.hintsShown + 1}</button> : null}<button className="btn ghost" onClick={confirmGiveUp}>Show me the solution</button></div></div>
     );
   }
@@ -191,8 +199,10 @@ function Feedback({ ss }: { ss: SessionT }) {
     const c = ss.correct;
     return (
       <>
-        {c === true ? <div className="feedback ok"><h3><span className="stamp" style={{ color: "var(--ok)" }}>CORRECT</span></h3><p>Your final answer is right. Now check your reasoning against the model solution.</p></div>
-          : c === false ? <div className="feedback bad"><h3>Here's how it works</h3><p>Your final answer was <strong>{ss.answer.final || "(blank)"}</strong>. The correct answer is <strong>{pr.finalAnswer}</strong>. Study the solution, then find exactly where your work went a different way.</p></div>
+        {c === true ? <div className="feedback ok"><h3><span className="stamp" style={{ color: "var(--ok)" }}>CORRECT</span></h3><p>{pr.answerType === "visual" ? "That's right." : "Your final answer is right."} Now check your reasoning against the model solution.</p></div>
+          : c === false ? <div className="feedback bad"><h3>Here's how it works</h3>{pr.answerType === "visual"
+            ? <p>Not quite. The green dashed marks on the tool show the correct answer{pr.finalAnswer ? <> (<strong>{pr.finalAnswer}</strong>)</> : null}. Study the solution, then find exactly where your thinking went a different way.</p>
+            : <p>Your final answer was <strong>{ss.answer.final || "(blank)"}</strong>. The correct answer is <strong>{pr.finalAnswer}</strong>. Study the solution, then find exactly where your work went a different way.</p>}</div>
           : null}
         <details className="sol" open><summary>{pr.answerType === "writing" ? "Model piece" : "Model solution"}</summary><Prompt src={pr.solution} /></details>
         <div className="feedback partial"><h3>Be honest: what did YOUR answer include?</h3><p className="small">Tick only what your own answer really did. This is how the app picks your next problems.</p><RubricBoxes ss={ss} editable />

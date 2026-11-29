@@ -4,7 +4,20 @@
 export type Subject = "math" | "science" | "english";
 export type BlockId = Subject | "review";
 export type Role = "kid" | "parent";
-export type AnswerType = "number" | "short" | "explain" | "writing";
+export type AnswerType = "number" | "short" | "explain" | "writing" | "visual";
+
+/** Interactive question tools. Each one carries its own correct answer, checked by visual/check.ts. */
+export type Visual =
+  | { kind: "numberline"; min: number; max: number; step: number; labels?: number[]; target: number; tol?: number; marker?: string }
+  | { kind: "grid"; min: number; max: number; shapes?: { points: [number, number][]; labels?: string[]; color?: string }[]; pick: number; answer: [number, number][]; connect?: boolean }
+  | { kind: "shade"; rows: number; cols: number; target: number | number[]; given?: number[] }
+  | { kind: "bars"; labels: string[]; values: (number | null)[]; max: number; step: number; unit?: string; answer: number[]; tol?: number }
+  | { kind: "circuit"; parts: CircuitPart[]; goal: CircuitGoal }
+  | { kind: "lab"; sim: "pendulum" | "ramp" };
+export interface CircuitPart { id: string; type: "battery" | "bulb" | "switch"; x: number; y: number }
+export interface CircuitGoal { lit?: string[]; dark?: string[]; parallel?: boolean; series?: boolean; controls?: { sw: string; bulbs: string[] } }
+/** What the student built: a number, picked points, shaded cells, bar values, or wires + switch states. */
+export type VisualAnswer = number | [number, number][] | number[] | { wires: [string, string][]; closed: Record<string, boolean> } | null;
 
 export interface SkillDef {
   id: string;
@@ -58,7 +71,7 @@ export interface Draft {
   mistakeId: string | null;
   practice: boolean;
   phase: Phase;
-  answer: { final: string; work: string };
+  answer: { final: string; work: string; vis?: VisualAnswer };
   tries: number;
   hintsShown: number;
   ticks: boolean[];
@@ -136,6 +149,8 @@ export interface RawProblem {
   rubric?: string | unknown[];
   funFact?: string;
   diagramSvg?: unknown;
+  visual?: unknown;
+  tolerance?: number | string;
 }
 
 export interface BankIndex {
@@ -161,6 +176,9 @@ export interface Problem {
   hints: string[];
   svg: string;
   funFact: string;
+  visual?: Visual;
+  /** Allowed difference for number answers (labs and measurements). */
+  tolerance?: number;
 }
 
 /** public/feedback/<date>.json */
@@ -214,7 +232,7 @@ export interface Session {
   block: BlockId;
   practice?: boolean;
   phase: Phase;
-  answer: { final: string; work: string };
+  answer: { final: string; work: string; vis?: VisualAnswer };
   tries: number;
   hintsShown: number;
   dirty: number;
