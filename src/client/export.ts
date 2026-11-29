@@ -21,7 +21,7 @@ export function buildExport(): ExportV1 {
   });
   return {
     format: "thinkforge-export-v1", exportedAt: new Date().toISOString(), since: since ? new Date(since).toISOString() : null,
-    student: { name: p.name, grade: "6 (Ontario)", interests: p.interests, streak: p.streak },
+    student: { name: p.name, username: studentUsername(), grade: "6 (Ontario)", interests: p.interests, streak: p.streak },
     banks: BANK.weeks, remaining: { math: remaining("math"), science: remaining("science"), english: remaining("english"), boss: unseen((x) => x.boss).length },
     minutesPerDay: Object.fromEntries([...Array(14)].map((_, i) => dayStr(i - 13)).map((k) => [k, Math.round(daySum(k) / 60)])),
     skills: Object.fromEntries(SKILLS.map((s) => [s.id, { level: p.skills[s.id]!.level, done: p.skills[s.id]!.n, solved: p.skills[s.id]!.good }])),
@@ -61,6 +61,11 @@ export function doExport(all: boolean): void {
   const data = buildExport(); if (all) p.lastExport = keep;
   const blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
   const url = URL.createObjectURL(blob); const a = document.createElement("a");
-  a.href = url; a.download = `thinkforge-export-${dayStr()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  a.href = url; a.download = `thinkforge-export-${studentUsername() || "student"}-${dayStr()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
   p.lastExport = Date.now(); store.profile(); toast("File downloaded"); render();
+}
+
+/** Username of the student being exported (the coach-note files use it to target that student). */
+function studentUsername(): string {
+  return (S.role === "parent" ? S.family.find((m) => m.id === S.as)?.username : S.user?.username) || "";
 }

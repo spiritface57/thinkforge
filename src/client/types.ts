@@ -4,6 +4,8 @@
 export type Subject = "math" | "science" | "english";
 export type BlockId = Subject | "review";
 export type Role = "kid" | "parent";
+/** A signed-in account (role "student" maps to the app role "kid"). */
+export interface Member { id: string; username: string; display: string; role: "student" | "parent" }
 export type AnswerType = "number" | "short" | "explain" | "writing" | "visual";
 
 /** Interactive question tools. Each one carries its own correct answer, checked by visual/check.ts. */
@@ -184,6 +186,8 @@ export interface Problem {
 /** public/feedback/<date>.json */
 export interface FeedbackDoc {
   id?: string;
+  /** Username this feedback is for; files without it show to every student. */
+  student?: string;
   date?: string;
   notes?: { title?: string; text?: string }[];
   attempts?: {
@@ -275,7 +279,7 @@ export interface ExportV1 {
   format: "thinkforge-export-v1";
   exportedAt: string;
   since: string | null;
-  student: { name: string; grade: string; interests: string[]; streak: number };
+  student: { name: string; username?: string; grade: string; interests: string[]; streak: number };
   banks: string[];
   remaining: { math: number; science: number; english: number; boss: number };
   minutesPerDay: Record<string, number>;

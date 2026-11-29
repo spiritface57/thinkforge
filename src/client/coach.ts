@@ -5,14 +5,16 @@ import { clamp } from "./util";
 
 export const COACH: { notes: CoachNote[]; byAttempt: Record<string, CoachNote>; loaded?: boolean } = { notes: [], byAttempt: {} };
 
-export async function loadCoach(): Promise<void> {
+/** Loads coach notes for one student: files with a "student" field only show to that username. */
+export async function loadCoach(username: string): Promise<void> {
+  COACH.notes = []; COACH.byAttempt = {};
   try {
     const idx = await fetch("/feedback/index.json", { cache: "no-cache" }).then((r) => (r.ok ? (r.json() as Promise<FeedbackIndex>) : { files: [] }));
     const all = await Promise.all((idx.files || []).map((f) =>
       fetch("/feedback/" + encodeURIComponent(f), { cache: "no-cache" })
         .then((r) => (r.ok ? (r.json() as Promise<FeedbackDoc>) : null))
         .catch(() => null)));
-    all.filter((d): d is FeedbackDoc => !!d).forEach((doc) => {
+    all.filter((d): d is FeedbackDoc => !!d && (!d.student || d.student.toLowerCase() === username.toLowerCase())).forEach((doc) => {
       const general = Array.isArray(doc.notes) ? doc.notes : [];
       general.forEach((n, i) => COACH.notes.push({ id: (doc.id || "fb") + "-g" + i, kind: "general", title: String(n.title || "A note from your coach"), text: String(n.text || ""), date: String(doc.date || "") }));
       (Array.isArray(doc.attempts) ? doc.attempts : []).forEach((f) => {
@@ -26,6 +28,7 @@ export async function loadCoach(): Promise<void> {
       });
     });
   } catch (e) { console.warn("coach notes failed", e); }
+  COACH.loaded = true;
 }
 
 export function unreadNotes(): CoachNote[] { const r = (S.profile && S.profile.notesRead) || {}; return COACH.notes.filter((n) => !r[n.id]); }

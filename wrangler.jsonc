@@ -21,5 +21,5 @@
       "database_id": "a9a82447-e43f-4aff-8ef3-26e4d03498ad"
     }
   ]
-  // Secrets (set with `npx wrangler secret put NAME`): KID_PASSWORD, PARENT_PASSWORD
+  // Secret (set with `npx wrangler secret put PARENT_PASSWORD`): only used once, to create the first parent account
 }

@@ -1,6 +1,7 @@
 import { dismissIdle } from "./activity";
 import { Break, Done } from "./components/Break";
 import { ConfirmDialog } from "./components/Confirm";
+import { PasswordDialog } from "./components/PasswordDialog";
 import { History } from "./components/History";
 import { Learn } from "./components/Learn";
 import { ThemeSwitch } from "./components/ThemeSwitch";
@@ -55,6 +56,7 @@ export function App() {
       <Body key={S.view} />
       {S.idle ? <IdleOverlay /> : null}
       <ConfirmDialog />
+      <PasswordDialog />
       <Toasts />
     </>
   );

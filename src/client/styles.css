@@ -341,3 +341,4 @@ details.sol[open] summary{margin-bottom:8px}
 .topic-head .meter{width:120px;flex:none}
 .chev{transition:transform .15s;color:var(--ink-2)}.chev.open{transform:rotate(180deg)}
 @media (max-width:640px){.topic-head .meter{display:none}}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}

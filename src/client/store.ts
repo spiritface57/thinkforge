@@ -2,7 +2,7 @@
 // This mirrors the original app (mutate state, then render()), which keeps the logic port 1:1.
 import { useSyncExternalStore } from "react";
 import { DEFAULT_SETTINGS, SKILLS } from "./content";
-import type { Attempt, Day, Mistake, Profile, Role, Session, StateResponse, View } from "./types";
+import type { Attempt, Day, Member, Mistake, Profile, Role, Session, StateResponse, View } from "./types";
 import { clone, dayStr } from "./util";
 
 export interface Dictation {
@@ -12,6 +12,13 @@ export interface Dictation {
 
 export interface AppState {
   role: Role | null;
+  /** The signed-in account and (for parents) everyone in the family. */
+  user: Member | null;
+  family: Member[];
+  /** Parent only: the student whose progress is shown. */
+  as: string | null;
+  setup: { needed: boolean; legacyData: boolean; configured: boolean } | null;
+  pwDialog: boolean;
   cap: { dictation?: Dictation | null };
   profile: Profile | null;
   attempts: Attempt[];
@@ -47,7 +54,7 @@ export interface Confirm {
 }
 
 export const S: AppState = {
-  role: null, cap: {}, profile: null, attempts: [], mistakes: {}, days: {}, view: "loading", session: null, sessions: {}, confirm: null, learn: { tab: "math" },
+  role: null, user: null, family: [], as: null, setup: null, pwDialog: false, cap: {}, profile: null, attempts: [], mistakes: {}, days: {}, view: "loading", session: null, sessions: {}, confirm: null, learn: { tab: "math" },
   notice: "", dictTarget: null, dictState: "idle", idle: false, toasts: [],
 };
 
@@ -87,7 +94,10 @@ export function toast(msg: string): void {
 // ---- server ----
 export interface ApiError { code: string; status: number }
 
+const STUDENT_DATA = /^\/api\/(state|profile|days|attempts|mistakes)(\/|$)/;
 export async function api<T = unknown>(method: string, url: string, body?: unknown): Promise<T> {
+  // A parent reads and writes the progress of the student chosen in the dashboard.
+  if (S.role === "parent" && S.as && STUDENT_DATA.test(url)) url += (url.includes("?") ? "&" : "?") + "as=" + encodeURIComponent(S.as);
   const r = await fetch(url, {
     method,
     headers: body !== undefined ? { "Content-Type": "application/json" } : {},
@@ -96,7 +106,7 @@ export async function api<T = unknown>(method: string, url: string, body?: unkno
   });
   let data: unknown = null;
   try { data = await r.json(); } catch { /* empty body */ }
-  if (r.status === 401 && !url.endsWith("/login")) { S.role = null; S.view = "login"; render(); }
+  if (r.status === 401 && !/\/(login|register|setup|password)$/.test(url)) { S.role = null; S.user = null; S.view = "login"; render(); }
   if (!r.ok) throw { code: (data as { code?: string } | null)?.code || "upstream_error", status: r.status } satisfies ApiError;
   return data as T;
 }

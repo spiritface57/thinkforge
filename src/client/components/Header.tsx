@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { logout, nav } from "../actions";
 import { unreadNotes } from "../coach";
-import { Flame, IcChevron, IcClock, IcFix, IcLearn, IcLogout, IcNotes, IcParent, IcProblems, IcSkills, IcToday, Logo } from "../icons";
+import { Flame, IcChevron, IcLock, IcClock, IcFix, IcLearn, IcLogout, IcNotes, IcParent, IcProblems, IcSkills, IcToday, Logo } from "../icons";
 import { missionMin, rank, todaySec } from "../logic";
-import { S, hud, prof } from "../store";
+import { S, hud, prof, render } from "../store";
 import type { View } from "../types";
 import { ThemeSwitch } from "./ThemeSwitch";
 
@@ -29,25 +29,27 @@ function AccountMenu() {
   }, [open]);
   const p = prof(), r = rank(), pct = Math.round((p.xp - r.cur) / (r.next - r.cur) * 100);
   const go = (v: View) => { setOpen(false); nav(v); };
+  const me = S.user, isParent = S.role === "parent", initial = (me?.display || p.name || "?").slice(0, 1).toUpperCase();
   return (
     <div className="acct" ref={ref}>
       <button className="acct-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="avatar" aria-hidden="true">{(p.name || "?").slice(0, 1).toUpperCase()}</span>
+        <span className="avatar" aria-hidden="true">{initial}</span>
         <IcChevron />
         <span className="sr-only">Account menu</span>
       </button>
       {open ? (
         <div className="menu" role="menu">
           <div className="menu-head">
-            <span className="avatar lg" aria-hidden="true">{(p.name || "?").slice(0, 1).toUpperCase()}</span>
+            <span className="avatar lg" aria-hidden="true">{initial}</span>
             <div style={{ minWidth: 0 }}>
-              <strong>{p.name}</strong>
-              <div className="small muted">{r.name} · {p.xp} XP</div>
+              <strong>{me?.display || p.name}</strong>{me ? <div className="small muted mono">@{me.username}{isParent ? " · parent" : ""}</div> : null}
+              <div className="small muted">{isParent ? `Viewing ${p.name}: ` : ""}{r.name} · {p.xp} XP</div>
               <span className="xpbar" style={{ width: "100%", marginTop: 6 }}><i style={{ width: pct + "%" }}></i></span>
             </div>
           </div>
           <div className="menu-sec"><span className="label">Theme</span><ThemeSwitch /></div>
-          <button role="menuitem" className="menu-item" onClick={() => go("parent")}><IcParent />Parent dashboard</button>
+          {isParent ? <button role="menuitem" className="menu-item" onClick={() => go("parent")}><IcParent />Parent dashboard</button> : null}
+          <button role="menuitem" className="menu-item" onClick={() => { setOpen(false); S.pwDialog = true; render(); }}><IcLock />Change password</button>
           <button role="menuitem" className="menu-item danger" onClick={() => { setOpen(false); void logout(); }}><IcLogout />Sign out</button>
         </div>
       ) : null}

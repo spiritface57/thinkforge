@@ -9,6 +9,7 @@ import { missionMin } from "../logic";
 import { S, prof } from "../store";
 import type { BlockId, Subject } from "../types";
 import { dayStr } from "../util";
+import { Family } from "./Family";
 import { Prompt } from "./Html";
 
 const SUBJ_LABEL: Record<BlockId, string> = { math: "Math", science: "Science", english: "English", review: "Review" };
@@ -54,9 +55,19 @@ export function Parent() {
     return (
       <main><div className="card stack" style={{ maxWidth: 420, justifySelf: "center" }}>
         <h2>Parent section</h2>
-        <p className="muted">Sign in with the parent password to see this section.</p>
-        <button className="btn primary" onClick={() => void parentLogin()}>Parent sign-in</button>
+        <p className="muted">This part is for parents. A parent signs in with their own account.</p>
+        <button className="btn primary" onClick={() => void parentLogin()}>Sign out so a parent can sign in</button>
       </div></main>
+    );
+  }
+  if (!S.profile) {
+    const kid = S.family.find((m) => m.id === S.as);
+    return (
+      <main>
+        <div className="row"><h1>Parent dashboard</h1><span className="spacer"></span><button className="btn ghost" onClick={() => void logout()}>Sign out</button></div>
+        <Family />
+        {kid ? <section className="card"><h3>{kid.display} hasn't started yet</h3><p className="muted">Progress appears here after {kid.display} signs in for the first time.</p></section> : null}
+      </main>
     );
   }
   const p = prof();
@@ -92,6 +103,8 @@ export function Parent() {
   return (
     <main>
       <div className="row"><h1>Parent dashboard</h1><span className="spacer"></span><button className="btn ghost" onClick={() => void logout()}>Sign out</button></div>
+      <Family />
+      <h2 style={{ marginTop: 8 }}>{p.name || S.family.find((m) => m.id === S.as)?.display}'s progress</h2>
       <p className="small muted">Problem bank: <span className="mono">{BANK.weeks.join(", ") || "—"}</span> · Problems left: math <span className="mono">{remaining("math")}</span>, science <span className="mono">{remaining("science")}</span>, English <span className="mono">{remaining("english")}</span></p>
       <section className="grid g4">
         <div className="card"><div className="statn mono">{Math.round(weekMin)}</div><span className="small muted">minutes practised in the last 7 days</span></div>
