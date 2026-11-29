@@ -23,7 +23,11 @@ export interface AppState {
   sessions: Record<string, Session>;
   confirm: Confirm | null;
   /** Learn page: open tab and item. */
-  learn: { tab: "math" | "science" | "english" | "chess"; lesson?: string; puzzle?: string; tip?: string };
+  learn: {
+    tab: "math" | "science" | "english" | "chess";
+    ctab?: "play" | "course" | "puzzles" | "endgames" | "openings" | "ideas";
+    lesson?: string; puzzle?: string; tip?: string; unit?: string; endgame?: string; opening?: string; rated?: boolean; play?: boolean;
+  };
   notice: string;
   dictTarget: string | null;
   dictState: "idle" | "listening";

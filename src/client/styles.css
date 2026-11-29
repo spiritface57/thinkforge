@@ -291,3 +291,20 @@ details.sol[open] summary{margin-bottom:8px}
 .lvl-dots{display:inline-flex;gap:3px}.lvl-dots i{width:8px;height:8px;border-radius:50%;background:var(--card-2);border:1px solid var(--line)}.lvl-dots i.on{background:var(--mark);border-color:var(--mark)}
 .mini-board{max-width:300px}
 .mini-board .pc{font-size:clamp(18px,4.5vw,30px)}
+.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sq.mark::after{content:"";position:absolute;inset:8%;border-radius:50%;border:3px solid rgba(14,143,99,.85)}
+.evalbar{width:14px;border-radius:8px;overflow:hidden;background:#141a2c;display:flex;flex-direction:column;border:1px solid var(--line)}
+.evalbar i{display:block;background:#f4f6fb;transition:height .3s}
+.board-row{display:flex;gap:8px;align-items:stretch;max-width:540px}
+.board-row .board-wrap{flex:1}
+.cls-blunder{color:var(--bad)}.cls-mistake{color:#d9822b}.cls-inacc{color:var(--warn)}
+.mistake-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;text-align:left}
+.mistake-row:hover{border-color:var(--accent)}
+.progressbar{height:8px;border-radius:99px;background:var(--card-2);overflow:hidden}.progressbar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.level-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.level-pick button{display:grid;gap:2px;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.level-pick button[aria-pressed="true"]{border-color:var(--accent);background:var(--card-2)}
+.step-dots{display:flex;gap:4px;flex-wrap:wrap}.step-dots i{width:22px;height:6px;border-radius:99px;background:var(--card-2)}.step-dots i.on{background:var(--accent)}.step-dots i.cur{background:var(--mark)}
+.movelist .linkish{background:none;border:0;padding:0 4px;border-radius:6px;cursor:pointer;font:inherit;color:inherit}
+.movelist .linkish:hover{background:var(--card-2)}
+.movelist .linkish.cur{background:var(--card-2);outline:1px solid var(--accent)}

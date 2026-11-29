@@ -185,26 +185,6 @@
   },
   {
     "id": "c011",
-    "title": "The Lonely Guard",
-    "theme": "Back-rank mate",
-    "level": 2,
-    "fen": "2r3k1/5ppp/8/8/3q4/8/4QPPP/4R1K1 w - - 0 1",
-    "moves": [
-      "e2e8",
-      "c8e8",
-      "e1e8"
-    ],
-    "goal": "White to move and mate in 2",
-    "hints": [
-      "Black's king has no luft. Which square on the back rank is weak?",
-      "e8 is attacked twice by you and defended only once.",
-      "Give a queen check on e8."
-    ],
-    "keyIdea": "e8 is attacked by the queen and the rook but defended only by the black rook, and the king has no escape square.",
-    "explanation": "**1.Qe8+! Rxe8**\n\nThe queen goes to e8 with check. The king cannot move (f8 and h8 are on the same rank as the queen, and the pawns block the rest), and the only piece that can capture is the rook on c8.\n\n**2.Rxe8#**\n\nWhite's rook recaptures with check along the eighth rank. The black queen on d4 cannot get back to block on f8, and the king is still trapped behind its pawns.\n\nThis works because e8 was attacked **twice** (queen and rook) and defended only **once** (rook on c8). After the exchange, White has the last word.\n\n**Pattern to remember:** count attackers and defenders on the back-rank square. If you have more, a sacrifice there often mates."
-  },
-  {
-    "id": "c012",
     "title": "Anastasia's Trap",
     "theme": "Anastasia's mate",
     "level": 2,
@@ -224,7 +204,7 @@
     "explanation": "**1.Qxh7+!! Kxh7**\n\nThe queen takes on h7 with check, and the king must capture (g8 is covered by the knight on e7).\n\n**2.Rh3#**\n\nThe rook swings across to the h-file. The king on h7 cannot go to g6 or g8 because of the knight on e7, g7 is taken by its own pawn, and h6 and h8 are on the rook's file.\n\nThis pattern, a knight on e7 and a rook on the h-file against a king on h7 hemmed in by its g-pawn, is called **Anastasia's mate**. It is named after a novel from 1803 in which it appeared.\n\n**Pattern to remember:** knight on e7 plus rook on the h-file. If the king is on h8, a queen sacrifice on h7 often drags it into the net."
   },
   {
-    "id": "c013",
+    "id": "c012",
     "title": "The Hidden Rook",
     "theme": "Discovered attack",
     "level": 2,
@@ -244,7 +224,7 @@
     "explanation": "**1.Bxh7+!**\n\nThe bishop moves off the d-file with check, and suddenly the rook on d1 attacks the queen on d6. This is a **discovered attack**: one piece moves and uncovers an attack by another.\n\nBecause it is check, Black must deal with the king first. Whether Black plays **1...Kxh7** or **1...Kh8**, White plays **2.Rxd6** and wins the queen for a bishop.\n\nWhy not just any bishop move? A quiet move like 1.Bc4 also uncovers the rook, but then Black simply plays 1...Qxd1+ and takes White's rook first. The check is what makes it work.\n\n**Pattern to remember:** when your piece stands between your long-range piece and an enemy target, move it with a check (or a capture) and the hidden attacker strikes."
   },
   {
-    "id": "c014",
+    "id": "c013",
     "title": "Frozen Bishop",
     "theme": "Pin",
     "level": 2,
@@ -264,7 +244,7 @@
     "explanation": "**1.d5!**\n\nThe pawn attacks the bishop on e6. The bishop cannot move because it is **pinned**: if it left the e-file, the rook on e1 would be attacking the king on e8. A pin against the king like this is called an absolute pin.\n\nBlack can try to unpin by moving the king, for example **1...Kd7**, so that the bishop is free to move next turn. But it is White's move first:\n\n**2.dxe6+** and White has won a whole bishop (with check, too). If Black does not unpin, White simply takes the bishop next move anyway.\n\nNotice the timing: after 1...Kd7 the bishop is no longer pinned, so White must capture at once.\n\n**Pattern to remember:** pinned pieces are targets. Once you pin something, attack it again, ideally with a pawn, because pawns are the cheapest attackers."
   },
   {
-    "id": "c015",
+    "id": "c014",
     "title": "The Diagonal Trap",
     "theme": "Pin",
     "level": 2,
@@ -284,7 +264,7 @@
     "explanation": "**1.Bc4!**\n\nThe bishop attacks the queen, and the queen cannot step off the diagonal because the king on g8 is behind it. The queen is **pinned**.\n\nThe best Black can do is **1...Qxc4**, and then **2.Qxc4+** wins the queen for the bishop. White's queen on c2 was protecting c4 all along, which is why the pin works. Moving the queen along the diagonal to e6 or f7 does not help either, because the bishop simply captures it there.\n\n**Pattern to remember:** a queen and king on the same line are always worth a second look. If you can attack the queen with a protected piece on that line, it is often lost."
   },
   {
-    "id": "c016",
+    "id": "c015",
     "title": "Not a Queen!",
     "theme": "Underpromotion",
     "level": 2,
@@ -304,7 +284,7 @@
     "explanation": "Black is threatening **...Qxg2#**, with the rook on g6 supporting the queen. If White plays the natural **1.d8=Q?**, Black mates at once with 1...Qxg2#.\n\n**1.d8=N+!**\n\nPromoting to a knight gives check, so Black has no time for the mate. The new knight also attacks the queen on b7. This is a **fork** created by an **underpromotion**.\n\n**1...Kd7 2.Nxb7**\n\nThe king has to move. Here it steps next to the knight, hoping to take it, but White simply captures the queen first. (Other king moves change nothing: White takes on b7 anyway.) White is now a whole rook and more ahead, and the threat on g2 has disappeared together with the black queen.\n\n**Pattern to remember:** a pawn on the seventh rank can become any piece. Before promoting to a queen, check whether a knight promotion gives check or forks something."
   },
   {
-    "id": "c017",
+    "id": "c016",
     "title": "Knock Out the Guard",
     "theme": "Removing the defender",
     "level": 2,
@@ -324,7 +304,7 @@
     "explanation": "White's queen on d3 and bishop on c2 are lined up against h7, but the black knight on f6 protects that square, and the white knight on e4 is in the way.\n\n**1.Nxf6+!**\n\nThe knight captures the defender with check. At the same time it gets out of the way, so the queen now sees h7.\n\n- **1...gxf6 2.Qxh7#**. The queen is protected by the bishop on c2, and the king cannot go to g7 because the queen covers it.\n- **1...Bxf6 2.Qxh7#** is the same mate.\n- **1...Kh8 2.Qxh7#**.\n\n**Pattern to remember:** when an attack is held up by a single defender, look for a way to capture or chase away that defender, ideally with check. This is called **removing the defender**."
   },
   {
-    "id": "c018",
+    "id": "c017",
     "title": "Check Before You Recapture",
     "theme": "Zwischenzug",
     "level": 2,
@@ -344,7 +324,7 @@
     "explanation": "Black has just captured White's queen on d1. The natural move is to take back at once with 1.Rxd1, which leaves the material level.\n\n**1.Nxe7+!**\n\nAn **in-between move** (in German, *zwischenzug*). Before recapturing, the knight takes the bishop with check. Black must answer the check, and the queen on d1 is still hanging.\n\n**1...Kh8 2.Rxd1**\n\nNow White recaptures the queen, and has won a whole bishop.\n\nWhy does this work? The black queen had nowhere useful to go: it was attacked and Black had to spend the move dealing with the check. Whenever you are about to recapture, ask: \"Is there a check or a capture I can play first, while the opponent's piece is still hanging?\"\n\n**Pattern to remember:** recapturing is not compulsory. An in-between check or threat can win extra material."
   },
   {
-    "id": "c019",
+    "id": "c018",
     "title": "Knight Takes the Guard",
     "theme": "Removing the defender",
     "level": 2,
@@ -364,7 +344,7 @@
     "explanation": "Black's queen on d6 and bishop on b8 form a battery aimed at h2. Only the white knight on f3 defends that square.\n\n**1...Nxf3+!**\n\nThe knight removes the defender, and it does so with check, so White has no time to bring another piece to help.\n\n- **2.gxf3 Qxh2#**. The queen is protected by the bishop on b8. The king cannot go to g2 (now empty, but covered by the queen), and f1 and f2 are blocked by White's own rook and pawn.\n- **2.Bxf3 Qxh2#** is the same.\n- **2.Kh1 Qxh2#**, this time protected by the knight on f3.\n\n**Pattern to remember:** a queen-and-bishop battery on h2 (or h7) is very strong once the defending knight on f3 (or f6) is gone. Look for a way to take that knight, especially with check."
   },
   {
-    "id": "c020",
+    "id": "c019",
     "title": "Not So Fast!",
     "theme": "Zwischenzug",
     "level": 2,
@@ -382,6 +362,26 @@
     ],
     "keyIdea": "The white queen on d8 is trapped, so Black can first win the bishop on e2 with check and only then recapture.",
     "explanation": "White has just captured Black's queen on d8. The obvious reply is 1...Rxd8 straight away, which keeps the material level.\n\n**1...Nxe2+!**\n\nAn **in-between move** (zwischenzug). The knight grabs the bishop on e2 with check. White must answer the check, and the queen on d8 is still hanging.\n\n**2.Kh1 Rxd8**\n\nOnly now does Black recapture the queen. Black has won a whole bishop.\n\n**Pattern to remember:** when you are about to recapture, first ask whether a check or capture is available, especially when the opponent's piece cannot run away. The recapture will still be there next move."
+  },
+  {
+    "id": "c020",
+    "title": "One Queen, Two Jobs",
+    "theme": "Overloaded piece",
+    "level": 2,
+    "fen": "4r1k1/pppb1ppp/1q6/8/3N4/1P6/P1PQ1PPP/4R1K1 b - - 0 1",
+    "moves": [
+      "e8e1",
+      "d2e1",
+      "b6d4"
+    ],
+    "goal": "Black to move and win",
+    "hints": [
+      "Which white piece is defending more than one thing?",
+      "The white queen on d2 protects both the rook on e1 and the knight on d4.",
+      "Take the rook on e1 with check."
+    ],
+    "keyIdea": "White's queen on d2 is the only defender of both the e1-rook and the d4-knight, so after it recaptures on e1 the knight is left hanging.",
+    "explanation": "White's queen on d2 has two jobs: it protects the rook on e1 and the knight on d4.\n\n**1...Rxe1+!**\n\nBlack trades rooks with check. White has to recapture with the queen, because no other piece can.\n\n**2.Qxe1 Qxd4**\n\nThe queen has left d2, so the knight on d4 is no longer protected. Black wins a whole piece.\n\nNotice the order. If Black starts with 1...Qxd4?, then 2.Qxd4 simply wins the black queen. First remove one of the queen's jobs, then take the other piece.\n\nBlack's own back rank is safe: after 3.Qe8+ the bishop on d7 can capture.\n\n**Pattern to remember:** an **overloaded** piece is one that defends two things at once. Attack or exchange one of them, and the other falls."
   },
   {
     "id": "c021",
@@ -539,6 +539,138 @@
   },
   {
     "id": "c028",
+    "title": "Down the Seventh Rank",
+    "theme": "Skewer",
+    "level": 3,
+    "fen": "2k5/7q/6p1/3B4/8/8/5PPP/R5K1 w - - 0 1",
+    "moves": [
+      "a1a8",
+      "c8c7",
+      "a8a7",
+      "c7d6",
+      "a7h7"
+    ],
+    "goal": "White to move and win",
+    "hints": [
+      "The black king and queen could end up on the same rank. Which rank?",
+      "First check from a8 to push the king onto the seventh rank. Your bishop on d5 stops it from hiding on b7.",
+      "Rook to a8, check."
+    ],
+    "keyIdea": "Checks force the black king onto the seventh rank in front of its own queen on h7, so a rook check along that rank skewers them.",
+    "explanation": "**1.Ra8+ Kc7**\n\nThe rook checks on the back rank. The king cannot go to b7 because the bishop on d5 covers it, and b8 and d8 are still on the eighth rank, so it must step to c7 or d7.\n\n**2.Ra7+!**\n\nNow the king and the queen on h7 stand on the same rank. The rook checks along the seventh rank: this is a **skewer**.\n\n**2...Kd6 3.Rxh7**\n\nThe king must move off the seventh rank, and White takes the queen that was hiding behind it. After 1...Kd7 the same 2.Ra7+ wins the queen as well.\n\n**Pattern to remember:** a skewer often needs a preparing check. First drive the king onto the line, then attack along it."
+  },
+  {
+    "id": "c029",
+    "title": "Three Against Three",
+    "theme": "Endgame: breakthrough",
+    "level": 3,
+    "fen": "8/ppp5/6k1/PPP5/8/8/8/6K1 w - - 0 1",
+    "moves": [
+      "b5b6",
+      "c7b6",
+      "a5a6",
+      "b7a6",
+      "c5c6"
+    ],
+    "goal": "White to move and win",
+    "hints": [
+      "Both kings are far away. Can one of your pawns get through by force?",
+      "Sacrifice the middle pawn first, then the pawn on one side, so the pawn on the other side becomes free.",
+      "Push the pawn from b5 to b6."
+    ],
+    "keyIdea": "With the black king too far away, sacrificing two pawns lets the third pawn run through to promotion.",
+    "explanation": "This is the classic **pawn breakthrough**. The black king on g6 is too far away to help its pawns.\n\n**1.b6!**\n\nThe middle pawn goes first and attacks both a7 and c7. Doing nothing is no good for Black either: after 1...Kf5 2.bxc7 (or 2.bxa7) a new queen appears.\n\n**1...cxb6 2.a6!**\n\nThe second sacrifice. Now the a-pawn attacks b7.\n\n**2...bxa6 3.c6**\n\nThe c-pawn is free: no black pawn can stop it, and it needs only two more moves (c7, c8=Q). The black king on g6 cannot get back in time.\n\nIf Black had taken the other way, **1...axb6**, then **2.c6!** works the same way: 2...bxc6 3.a6 and the a-pawn promotes.\n\n**Pattern to remember:** three pawns against three, facing each other on the same files, can break through if the enemy king is far away. Push the middle pawn first, then sacrifice the pawn on one side so the pawn on the other side becomes passed."
+  },
+  {
+    "id": "c030",
+    "title": "Pinned and Deflected",
+    "theme": "Deflection",
+    "level": 3,
+    "fen": "5qk1/pp3p1p/7P/8/r7/8/PP1Q1PPP/4R1K1 w - - 0 1",
+    "moves": [
+      "d2g5",
+      "g8h8",
+      "e1e8",
+      "f8e8",
+      "g5g7"
+    ],
+    "goal": "White to move and mate in 3",
+    "hints": [
+      "Your h6 pawn supports a queen on g7. What stops Qg7 mate right now?",
+      "The black queen on f8 guards g7. Can you give it another job, or pin it?",
+      "Start with queen to g5, check."
+    ],
+    "keyIdea": "The black queen on f8 is the only defender of g7; once the king is on h8, Re8 pins it and any capture on e8 deflects it from g7.",
+    "explanation": "**1.Qg5+ Kh8**\n\nThe queen checks on the g-file and the king goes to the corner. (1...Qg7 blocks, but then 2.Qxg7# is mate at once, protected by the h6 pawn.)\n\n**2.Re8!!**\n\nA quiet rook move with two ideas. The rook attacks the queen on f8, and the queen is **pinned** against the king on h8 along the back rank, so it cannot step away.\n\n**2...Qxe8 3.Qg7#**\n\nIf the queen takes the rook, it is **deflected** from f8 and no longer guards g7. The queen mates on g7, protected by the pawn on h6.\n\nIf Black does anything else, for example 2...a6, then **3.Rxf8#** (or 3.Qg7#) finishes the game.\n\n**Pattern to remember:** when one enemy piece guards the mating square, find a way to make it leave. A pin plus a capture offer often does both jobs at once."
+  },
+  {
+    "id": "c031",
+    "title": "Anastasia Strikes Back",
+    "theme": "Anastasia's mate",
+    "level": 3,
+    "fen": "6k1/pp3ppp/8/8/1r1n3q/1P6/PB3PPP/1Q3RK1 b - - 0 1",
+    "moves": [
+      "d4e2",
+      "g1h1",
+      "h4h2",
+      "h1h2",
+      "b4h4"
+    ],
+    "goal": "Black to move and mate in 3",
+    "hints": [
+      "White's king on g1 has only its pawns for company. Which black piece can check it first?",
+      "A knight on e2 would cover g1 and g3. Then think about a queen sacrifice on h2.",
+      "Knight from d4 to e2, check."
+    ],
+    "keyIdea": "A knight on e2 covers g1 and g3, so after a queen sacrifice on h2 the white king is mated by a rook on the h-file.",
+    "explanation": "This is **Anastasia's mate** again, this time for Black.\n\n**1...Ne2+ 2.Kh1**\n\nThe knight checks from e2. The king's only square is h1: f1 holds White's own rook and the pawns cover the second rank.\n\n**2...Qxh2+!! 3.Kxh2**\n\nThe queen is sacrificed on h2. The king must take, because g1 is covered by the knight on e2.\n\n**3...Rh4#**\n\nThe rook swings along the fourth rank to the h-file. The king on h2 cannot go to g1 or g3 (knight), h1 or h3 (rook), and g2 is blocked by its own pawn.\n\n**Pattern to remember:** knight on e2 (or e7), queen sacrifice on h2 (or h7), rook to the h-file. The same mate works for either colour."
+  },
+  {
+    "id": "c032",
+    "title": "Deflect, Then Fork",
+    "theme": "Fork",
+    "level": 3,
+    "fen": "7k/pp2qppp/8/6N1/8/8/PPr2PPP/R1BR2K1 w - - 0 1",
+    "moves": [
+      "d1d8",
+      "e7d8",
+      "g5f7",
+      "h8g8",
+      "f7d8"
+    ],
+    "goal": "White to move and win",
+    "hints": [
+      "The f7 pawn is defended only by the queen. A knight on f7 would attack h8 and d8.",
+      "Can you force the black queen onto d8 first?",
+      "Rook to d8, check."
+    ],
+    "keyIdea": "The rook check drags the queen to d8, away from guarding f7, and onto a square that a knight on f7 attacks together with the king.",
+    "explanation": "Right now 1.Nxf7+? fails to 1...Qxf7, because the queen on e7 guards f7.\n\n**1.Rd8+! Qxd8**\n\nThe rook checks on the back rank. The king has no squares (g7 and h7 are blocked by its own pawns, and g8 is on the rook's rank). Blocking with 1...Qe8 or 1...Qf8 simply loses the queen to the rook, so Black captures, and the queen leaves its post on e7.\n\n**2.Nxf7+**\n\nNow the knight takes on f7 with check, and it also attacks the queen on d8. This is a **royal fork**.\n\n**2...Kg8 3.Nxd8**\n\nThe king steps away and the knight takes the queen. White has given a rook and won a queen and a pawn.\n\n**Pattern to remember:** if the fork square is defended, first lure the defender away. A check that forces a capture is the best way to do it."
+  },
+  {
+    "id": "c033",
+    "title": "Pin on the First Rank",
+    "theme": "Deflection",
+    "level": 3,
+    "fen": "2r3k1/pp1q1ppp/8/R7/8/B6p/PP3P1P/5QK1 b - - 0 1",
+    "moves": [
+      "d7g4",
+      "g1h1",
+      "c8c1",
+      "f1c1",
+      "g4g2"
+    ],
+    "goal": "Black to move and mate in 3",
+    "hints": [
+      "Your h3 pawn supports a queen on g2. What guards g2 right now?",
+      "The white queen on f1 guards g2. After a check sends the king to h1, can you pin or deflect that queen?",
+      "Queen from d7 to g4, check."
+    ],
+    "keyIdea": "Once the king is on h1, a rook on c1 pins the white queen along the first rank, and capturing the rook deflects the queen from g2.",
+    "explanation": "**1...Qg4+ 2.Kh1**\n\nThe queen checks on the g-file and the king goes to the corner. (Blocking with 2.Qg2 is no better: Black mates soon anyway.)\n\n**2...Rc1!!**\n\nThe rook attacks the queen on f1, and the queen is **pinned** to the king on h1 along the first rank.\n\n**3.Qxc1 Qg2#**\n\nIf the queen takes the rook, it is **deflected** from guarding g2, and the black queen mates there, protected by the pawn on h3. Any other White move allows 3...Rxf1# or 3...Qg2#.\n\n**Pattern to remember:** this is the same idea as the white version earlier in the course. Pin the defender, then make it choose between two jobs."
+  },
+  {
+    "id": "c034",
     "title": "The Evergreen Finish",
     "theme": "Double check",
     "level": 4,
@@ -562,7 +694,7 @@
     "explanation": "This is the finish of the \"Evergreen Game\", Adolf Anderssen against Jean Dufresne, Berlin 1852.\n\n**1.Qxd7+!! Kxd7**\n\nThe queen captures on d7 with check. The only other move, 1...Kf8, allows 2.Qxe7# straight away, so the king takes the queen.\n\n**2.Bf5+**\n\nA **double check**: the bishop checks from f5, and moving it uncovers the rook on d1, which also checks along the d-file. The king must move.\n\n**2...Ke8**\n\nIf 2...Kc6, then 3.Bd7# immediately.\n\n**3.Bd7+ Kf8**\n\n(3...Kd8 4.Bxe7# is the same idea.)\n\n**4.Bxe7#**\n\nThe bishop takes the knight on e7, protected by the pawn on f6. The bishop on d7 covers e8, the f6 pawn covers g7, and f7 and g8 are blocked by Black's own pawn and rook.\n\n**Pattern to remember:** a king in the centre, a rook on an open file and a bishop in front of it: look for a sacrifice that brings the king onto that file, then a double check."
   },
   {
-    "id": "c029",
+    "id": "c035",
     "title": "Philidor's Legacy",
     "theme": "Smothered mate",
     "level": 4,
@@ -586,7 +718,7 @@
     "explanation": "This famous pattern is known as **Philidor's Legacy**.\n\n**1.Nxf7+ Kg8**\n\nThe knight takes on f7 with check. The king must go to g8 (it cannot take the knight because the queen on b3 protects it).\n\n**2.Nh6+**\n\nA **double check**: the knight checks from h6, and moving it uncovers the queen on b3, which checks along the diagonal to g8. The king must move.\n\n**2...Kh8**\n\nIf 2...Kf8, then 3.Qf7# ends the game at once.\n\n**3.Qg8+!! Rxg8**\n\nThe queen is sacrificed on g8. The king cannot take because the knight on h6 protects g8, so the rook must capture. Now the rook blocks the king's last free square.\n\n**4.Nf7#**\n\nA **smothered mate**: the king on h8 is surrounded by its own rook and pawns, and the knight check cannot be stopped.\n\n**Pattern to remember:** knight check, double check, queen sacrifice on g8, knight mate on f7."
   },
   {
-    "id": "c030",
+    "id": "c036",
     "title": "Back and Forth",
     "theme": "Mating net",
     "level": 4,
@@ -610,7 +742,7 @@
     "explanation": "**1.Qxh7+ Kf8**\n\nThe queen takes on h7 with check, protected by the rook on h6. The king's only square is f8.\n\n**2.Qe7+ Kg8**\n\nThe queen swings back to e7, checking from the side. Again the king has only one square. The h7 pawn is gone now, which matters for the next move.\n\n**3.Rxg6+ Kh8**\n\nThe rook takes the g6 pawn with check along the g-file. The king has to go to the corner, because the queen on e7 covers f7 and f8.\n\n**4.Qg7#**\n\nThe queen lands on g7, protected by the rook on g6. The king has no squares left.\n\n**Pattern to remember:** a queen and rook working together can strip the pawns from in front of the king one by one. Each check gains a tempo, so the defender never gets time to bring help."
   },
   {
-    "id": "c031",
+    "id": "c037",
     "title": "Corner Squeeze",
     "theme": "Mating net",
     "level": 4,
@@ -634,7 +766,7 @@
     "explanation": "**1.Nxg5+ Kh8**\n\nThe knight captures with check. (1...Kh6 runs into 2.Qh4+ and mate even sooner.)\n\n**2.Qh4+ Kg8**\n\nThe queen comes to the h-file with check. The king must go back to g8.\n\n**3.Qh7+ Kf8**\n\nThe queen moves up to h7, protected by the knight on g5. The king steps to f8.\n\n**4.Qh8#**\n\nThe queen checks along the eighth rank. The king cannot escape: e8 is blocked by its own knight, e7 and g7 by its own pawns, and f7 is covered by the knight on g5.\n\n**Pattern to remember:** a knight on g5 is a perfect partner for a queen on h7 or h8. When the defender's own pieces block the escape squares, a few checks are enough."
   },
   {
-    "id": "c032",
+    "id": "c038",
     "title": "A Queen Is Born With Check",
     "theme": "Pawn promotion",
     "level": 4,
@@ -658,7 +790,7 @@
     "explanation": "**1.fxe8=Q+ Kc7**\n\nThe pawn captures the knight and promotes with check. The king's only square is c7.\n\n**2.Qd7+ Kb6**\n\nThe new queen keeps checking. (2...Kb8 3.Qb7# is faster: the queen is protected by the bishop on c6.)\n\n**3.Qb7+ Ka5**\n\nThe queen checks from b7, protected by the bishop. The king is pushed to the edge.\n\n**4.Qxb5#**\n\nThe queen takes Black's queen with mate. It is protected by the bishop on c6, the queen covers a4, a6 and b6, and b4 is blocked by Black's own bishop.\n\n**Pattern to remember:** promoting with check means your opponent has no time to deal with the new queen. Then the bishop on the long diagonal helps the queen finish the job."
   },
   {
-    "id": "c033",
+    "id": "c039",
     "title": "Grab the Queen, Then Mate",
     "theme": "Mating net",
     "level": 4,
@@ -682,7 +814,7 @@
     "explanation": "**1.Qxf6+ Kh7**\n\nThe queen captures the rook with check. (1...Kg8 allows an even faster finish.)\n\n**2.Rxe8!**\n\nThe rook takes Black's queen. This is more than winning material: now **Rh8#** is threatened, with the rook protected by the queen on f6.\n\n**2...Rd1+**\n\nBlack can only delay with a spite check.\n\n**3.Rxd1 h5 4.Rh8#**\n\nWhite's other rook captures, and nothing can stop the mate on h8. The rook on h8 is protected by the queen on f6. It covers g8 and also h6, behind the king on the h-file, while the queen covers g7 and g6. The king has no squares.\n\n**Pattern to remember:** when the enemy king is short of squares, every capture you make should also create a new threat. Then the defender never gets time to escape."
   },
   {
-    "id": "c034",
+    "id": "c040",
     "title": "Chased to the Centre",
     "theme": "Mating net",
     "level": 4,
@@ -706,7 +838,7 @@
     "explanation": "**1.Rh1+ Kg7**\n\nThe rook checks on the open h-file. The king steps out to g7 (1...Kg8 leads to a quicker mate).\n\n**2.Qg4+ Kf6**\n\nThe queen checks on the g-file. The king is forced further up the board.\n\n**3.Rh6+ Ke5**\n\nThe rook follows with a check on the sixth rank. The king's only square is e5, in the middle of the board.\n\n**4.Qe4#**\n\nThe queen returns to e4 and mates. The rook on h6 covers d6, e6 and f6, the queen covers d5, f5, d4 and f4, and the king cannot take the queen because it is protected by the f3 pawn.\n\n**Pattern to remember:** a king that is chased out of its shelter by alternating queen and rook checks often ends up mated in the open. Look for checks that take away squares one rank at a time."
   },
   {
-    "id": "c035",
+    "id": "c041",
     "title": "The Queen Must Block",
     "theme": "Mating net",
     "level": 4,
@@ -730,7 +862,7 @@
     "explanation": "**1.Rh3+ Qh4**\n\nThe rook checks on the open h-file. Black blocks with the queen, because after 1...Kg8 2.Be6+ Kf8 3.Rh8# comes even sooner.\n\n**2.Rxh4+ Kg8**\n\nThe rook takes the queen with check, and the king goes back to g8.\n\n**3.Be6+ Kf8**\n\nThe bishop checks along the a2-g8 diagonal and pushes the king to f8.\n\n**4.Rh8#**\n\nThe rook mates on the back rank. It covers e8 and g8 on either side of the king, the bishop on e6 covers f7, and e7 and g7 are blocked by Black's own pawns.\n\n**Pattern to remember:** an open file next to the king plus a bishop aiming at the squares in front of it make a classic mating net. Count the king's flight squares after each check."
   },
   {
-    "id": "c036",
+    "id": "c042",
     "title": "Réti's Impossible Draw",
     "theme": "Endgame: king race",
     "level": 5,
@@ -754,7 +886,7 @@
     "explanation": "This is the most famous endgame study of all, composed by Richard Réti in 1921. At first sight White is lost: the h-pawn seems unstoppable, and the black king will take the c-pawn.\n\n**1.Kg7! h4**\n\nThe king walks along the diagonal. It is not trying to catch the h-pawn yet; it is moving toward **both** the h-pawn and the c-pawn.\n\n**2.Kf6! Kb6**\n\nIf 2...h3, then 3.Ke7! (or 3.Ke6) h2 4.c7 Kb7 5.Kd7 and both sides promote: a draw.\n\n**3.Ke5!**\n\nThe key move. Now if 3...Kxc6, the white king steps into the square of the h-pawn with **4.Kf4** and catches it.\n\n**3...h3 4.Kd6!**\n\nBlack chose to run with the h-pawn, so White supports the c-pawn instead. After 4...h2 5.c7 h1=Q 6.c8=Q, both sides have a queen and the game is drawn.\n\n**Pattern to remember:** a king moving diagonally covers the same distance as moving straight, so a diagonal king walk can do two jobs at once. Count moves carefully before you give up a race."
   },
   {
-    "id": "c037",
+    "id": "c043",
     "title": "The Quiet Queen Returns",
     "theme": "Mating net (quiet move)",
     "level": 5,
@@ -776,5 +908,29 @@
     ],
     "keyIdea": "The g7 knight is pinned against the king by the e5-bishop's attack, and the queen on f7 adds a second attacker; Black has no way to defend g7 twice.",
     "explanation": "**1.Qxf7!**\n\nThe queen grabs the f7 pawn. It is not a check, but it threatens **2.Qxg7#**, because the bishop on e5 also attacks g7 and the king is the knight's only defender.\n\n**1...Ne8**\n\nBlack tries to cover g7 with the other knight (1...Ne6 is similar).\n\n**2.Qxe8+ Kh7**\n\nWhite simply takes the defender with check. The king has to go to h7.\n\n**3.Qf7!!**\n\nThe key quiet move. The queen returns to f7 and again threatens Qxg7#. This time Black has no piece that can defend g7 a second time. The queen covers g6 and g8, and if the king steps to h8, Qxg7 is still mate because the bishop on e5 protects the queen.\n\n**3...Bxc4 4.Qxg7#**\n\nWhatever Black plays, the queen takes on g7 with mate, protected by the bishop on e5.\n\n**Pattern to remember:** count attackers and defenders on the key square. When you have two (queen and bishop) and the opponent has only one (the king), the quiet move that brings your queen into position is often stronger than any check."
+  },
+  {
+    "id": "c044",
+    "title": "Lasker's Double Bishop Sacrifice",
+    "theme": "Greek gift",
+    "level": 5,
+    "fen": "r4rk1/1b2bppp/ppq1p3/2ppB2n/5P2/1P1BP3/P1PPQ1PP/R4RK1 w - - 0 15",
+    "moves": [
+      "d3h7",
+      "g8h7",
+      "e2h5",
+      "h7g8",
+      "e5g7",
+      "g8g7",
+      "h5g4"
+    ],
+    "goal": "White to move and win",
+    "hints": [
+      "Both of White's bishops are aimed at Black's king. What if you gave both of them away?",
+      "After the first sacrifice on h7, take back your knight with check. Then the g7 pawn is the last shield.",
+      "Start with bishop takes h7, check."
+    ],
+    "keyIdea": "Sacrificing both bishops on h7 and g7 strips the black king of all its pawn cover, and the queen and rook can then hunt it down.",
+    "explanation": "This is Emanuel Lasker against Johann Bauer, Amsterdam 1889, the first famous **double bishop sacrifice**.\n\n**1.Bxh7+! Kxh7**\n\nThe Greek gift: the light-squared bishop takes on h7 with check.\n\n**2.Qxh5+ Kg8**\n\nThe queen takes back the knight with check, and now attacks h7 and the dark squares around the king.\n\n**3.Bxg7!!**\n\nThe second bishop goes too. If Black ignores it, 4.Qh8# is threatened, so Black must take.\n\n**3...Kxg7 4.Qg4+**\n\nThe king is now completely open. After **4...Kh7** (4...Kf6 5.Qg5#), the quiet move **5.Rf3!** brings the rook to the h-file. Black has to give up the queen to stop mate: 5...e5 6.Rh3+ Qh6 7.Rxh6+ Kxh6, and then 8.Qd7! forks two bishops. White comes out with a winning material advantage.\n\n**Pattern to remember:** two bishops aimed at the castled king (on b1-h7 and a1-h8) can sometimes both be sacrificed to rip away the pawn shield. The attack works if the queen and a rook can join quickly."
   }
 ]

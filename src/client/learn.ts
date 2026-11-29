@@ -1,5 +1,5 @@
 // Lessons and chess content, loaded on first visit to the Learn page.
-import type { ChessPuzzle, ChessTip, Lesson } from "./types";
+import type { ChessPuzzle, ChessTip, CourseUnit, EndgameDrill, Lesson, OpeningLine, RatedPuzzle } from "./types";
 import { safeSvg } from "./bank";
 
 export const LEARN = {
@@ -9,6 +9,10 @@ export const LEARN = {
   bySkill: {} as Record<string, Lesson[]>,
   puzzles: [] as ChessPuzzle[],
   tips: [] as ChessTip[],
+  course: [] as CourseUnit[],
+  rated: [] as RatedPuzzle[],
+  endgames: [] as EndgameDrill[],
+  openings: [] as OpeningLine[],
 };
 
 const getJson = async <T,>(url: string, fallback: T): Promise<T> => {
@@ -32,6 +36,14 @@ export function loadLearn(): Promise<void> {
     const [pz, tips] = await Promise.all([getJson<ChessPuzzle[]>("/chess/puzzles.json", []), getJson<ChessTip[]>("/chess/tips.json", [])]);
     LEARN.puzzles = pz.filter((p) => p && str(p.fen) && Array.isArray(p.moves) && p.moves.length).sort((a, b) => a.level - b.level || a.id.localeCompare(b.id));
     LEARN.tips = tips.filter((t) => t && str(t.id) && str(t.body));
+    const [course, rated, eg, op] = await Promise.all([
+      getJson<CourseUnit[]>("/chess/course.json", []), getJson<RatedPuzzle[]>("/chess/rated.json", []),
+      getJson<EndgameDrill[]>("/chess/endgames.json", []), getJson<OpeningLine[]>("/chess/openings.json", []),
+    ]);
+    LEARN.course = course.filter((u) => u && str(u.id) && Array.isArray(u.steps));
+    LEARN.rated = rated.filter((p) => p && str(p.fen) && Array.isArray(p.moves) && p.moves.length).sort((a, b) => a.rating - b.rating);
+    LEARN.endgames = eg.filter((e) => e && str(e.fen));
+    LEARN.openings = op.filter((o) => o && Array.isArray(o.line) && o.line.length);
     LEARN.loaded = true;
   })();
   return LEARN.loading;

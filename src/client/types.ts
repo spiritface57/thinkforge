@@ -44,7 +44,7 @@ export interface Profile {
   /** Lessons the student marked as learned (id -> time). */
   learned?: Record<string, number>;
   /** Chess puzzle progress. */
-  chess?: { solved: Record<string, { ts: number; clean: boolean }>; tries: number };
+  chess?: ChessProgress;
   /** Unfinished problems, keyed by session key (block id or "practice"), so they survive reloads and devices. */
   drafts?: Record<string, Draft>;
 }
@@ -302,4 +302,38 @@ export interface ChessTip {
   category: string;
   body: string;
   example?: { fen: string; caption: string };
+}
+
+export interface ChessGame { ts: number; level: number; color: "w" | "b"; result: "win" | "loss" | "draw"; moves: number; pgn: string; accuracy?: number }
+export interface ChessProgress {
+  solved: Record<string, { ts: number; clean: boolean }>;
+  tries: number;
+  /** Puzzle rating for the Lichess set (starts at 1000). */
+  rating?: number;
+  rated?: Record<string, { ts: number; ok: boolean }>;
+  course?: Record<string, number[]>;
+  endgames?: Record<string, number>;
+  openings?: Record<string, { learned?: number; practised?: number; best?: number }>;
+  games?: ChessGame[];
+}
+
+export interface CourseStep {
+  type: "explain" | "move";
+  text: string;
+  fen?: string;
+  arrows?: string[];
+  highlight?: string[];
+  orientation?: "w" | "b";
+  best?: string;
+  alsoOk?: string[];
+  hint?: string;
+  explain?: string;
+}
+export interface CourseUnit { id: string; title: string; level: string; category: string; minutes: number; intro: string; steps: CourseStep[]; summary: string }
+export interface RatedPuzzle { id: string; rating: number; themes: string[]; fen: string; moves: string[]; lastMove?: string; goal: string; hints: string[] }
+export interface EndgameDrill { id: string; title: string; level: string; fen: string; goal: "win" | "promote" | "draw"; maxMoves: number; intro: string; technique: string; tips: string[] }
+export interface OpeningLine {
+  id: string; name: string; side: "w" | "b"; level: string; intro: string;
+  line: { uci: string; san: string; note: string }[];
+  traps?: { name: string; fen: string; moves: string[]; explain: string }[];
 }

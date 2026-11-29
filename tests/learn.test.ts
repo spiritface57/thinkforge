@@ -48,3 +48,34 @@ describe("chess", () => {
     for (const t of tips) if (t.example) expect(() => new Chess(t.example!.fen), t.id).not.toThrow();
   });
 });
+
+const opt = <T,>(p: string): T[] => (existsSync(p) ? read<T[]>(p) : []);
+
+describe("chess content files", () => {
+  const rated = opt<{ id: string; fen: string; moves: string[]; lastMove?: string; hints: string[] }>("public/chess/rated.json");
+  it.skipIf(!rated.length)("rated puzzles are legal", () => {
+    for (const p of rated) {
+      const g = new Chess(p.fen);
+      for (const m of p.moves) g.move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] });
+      expect(p.moves.length % 2, p.id).toBe(1);
+      expect(p.hints.length, p.id).toBeGreaterThan(0);
+    }
+  });
+  const course = opt<{ id: string; steps: { type: string; fen?: string; best?: string; alsoOk?: string[]; arrows?: string[] }[] }>("public/chess/course.json");
+  it.skipIf(!course.length)("course positions and answers are legal", () => {
+    for (const u of course) for (const s of u.steps) {
+      if (s.fen) expect(() => new Chess(s.fen!), u.id).not.toThrow();
+      if (s.type === "move") {
+        for (const m of [s.best!, ...(s.alsoOk || [])]) expect(() => new Chess(s.fen!).move({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: m[4] }), `${u.id} ${m}`).not.toThrow();
+      }
+    }
+  });
+  const eg = opt<{ id: string; fen: string; goal: string; maxMoves: number }>("public/chess/endgames.json");
+  it.skipIf(!eg.length)("endgame drills are valid", () => {
+    for (const e of eg) { expect(() => new Chess(e.fen), e.id).not.toThrow(); expect(["win", "promote", "draw"]).toContain(e.goal); expect(e.maxMoves).toBeGreaterThan(0); }
+  });
+  const op = opt<{ id: string; line: { uci: string; san: string }[] }>("public/chess/openings.json");
+  it.skipIf(!op.length)("opening lines are legal and SAN matches", () => {
+    for (const o of op) { const g = new Chess(); for (const m of o.line) expect(g.move({ from: m.uci.slice(0, 2), to: m.uci.slice(2, 4), promotion: m.uci[4] }).san, `${o.id} ${m.uci}`).toBe(m.san); }
+  });
+});

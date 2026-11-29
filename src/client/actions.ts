@@ -10,7 +10,7 @@ import { clone } from "./util";
 
 export function nav(v: View): void {
   if (v === "session" && !S.session) S.view = "today"; else S.view = v;
-  if (v === "learn") S.learn = { tab: S.learn.tab };
+  if (v === "learn") S.learn = { tab: S.learn.tab, ctab: S.learn.ctab };
   if (v !== "session" && S.session && !S.session.problem) S.session = null;
   render(); window.scrollTo(0, 0);
   if (v === "notes" && S.role !== "parent" && unreadNotes().length) {
