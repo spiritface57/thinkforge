@@ -2,6 +2,7 @@ import { dismissIdle } from "./activity";
 import { Break, Done } from "./components/Break";
 import { ConfirmDialog } from "./components/Confirm";
 import { History } from "./components/History";
+import { Learn } from "./components/Learn";
 import { ThemeSwitch } from "./components/ThemeSwitch";
 import { Header } from "./components/Header";
 import { Loading } from "./components/Html";
@@ -41,6 +42,7 @@ function Body() {
     case "notes": return <Notes />;
     case "parent": return <Parent />;
     case "history": return <History />;
+    case "learn": return <Learn />;
   }
 }
 

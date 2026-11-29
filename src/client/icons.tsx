@@ -39,3 +39,9 @@ export const IcSystem = () => <I><rect x="3" y="4" width="18" height="12" rx="2"
 export const IcLogout = () => <I d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />;
 export const IcClock = () => <I><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></I>;
 export const IcChevron = () => <I d="M6 9l6 6 6-6" />;
+export const IcLearn = () => <I><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z" /><path d="M12 6v13.5" /></I>;
+export const IcChess = () => <I d="M8 21h8M9 17h6l1 4H8zM10 17c0-3-2-4-2-7 0-2.5 2-4 4-4h1l1-2 1 3c1 1 2 2.5 2 4.5l-3 .5-1.5 1.5 1 3.5" />;
+export const IcUndo = () => <I d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />;
+export const IcBack = () => <I d="M15 18l-6-6 6-6" />;
+export const IcFwd = () => <I d="M9 18l6-6-6-6" />;
+export const IcFlip = () => <I d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4" />;

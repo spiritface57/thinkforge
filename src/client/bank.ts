@@ -16,10 +16,15 @@ export function rubricList(r: unknown): string[] {
 const TYPES: AnswerType[] = ["number", "short", "explain", "writing"];
 
 /** Validates one bank entry. Diagrams must be a plain <svg> with no scripts, event handlers or links. */
+/** A plain <svg> with no scripts, event handlers or links; anything else becomes "". */
+export function safeSvg(v: unknown): string {
+  const svg = typeof v === "string" ? v.trim() : "";
+  return !/^<svg[\s>]/i.test(svg) || svg.length > 20000 || /<script|\son\w+\s*=|href\s*=|<foreignObject/i.test(svg) ? "" : svg;
+}
+
 export function normalizeProblem(o: RawProblem | null | undefined, week?: string): Problem | null {
   if (!o || typeof o !== "object" || typeof o.prompt !== "string" || !o.prompt.trim() || !SK[o.skill as string]) return null;
-  let svg = typeof o.diagramSvg === "string" ? o.diagramSvg.trim() : "";
-  if (!/^<svg[\s>]/i.test(svg) || svg.length > 20000 || /<script|\son\w+\s*=|href\s*=|<foreignObject/i.test(svg)) svg = "";
+  const svg = safeSvg(o.diagramSvg);
   const skill = SK[o.skill as string]!;
   return {
     id: String(o.id || uid()), week: week || "", skillId: skill.id, subj: skill.s, diff: clamp(Math.round(Number(o.diff) || 2), 1, 5), boss: !!o.boss,

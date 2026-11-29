@@ -1,0 +1,1036 @@
+[
+ {
+  "id": "les-m-number-core",
+  "skill": "m-number",
+  "level": "core",
+  "title": "Place value, decimals and smart estimating",
+  "minutes": 9,
+  "summary": "You'll be able to read and compare numbers from millions down to thousandths, estimate quickly, and use mental-math shortcuts.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "Every place in a number is worth **10 times** the place to its right. That one rule lets you read huge numbers like 4 237 581 and tiny ones like 0.926 the same way.\n\nIn Canada we group digits in threes with a space: 4 237 581, not 4,237,581."
+   },
+   {
+    "heading": "How it works",
+    "body": "Here is where each digit of 4 237 581.926 lives:\n\n| Place | Digit | Value |\n| millions | 4 | 4 000 000 |\n| hundred thousands | 2 | 200 000 |\n| ten thousands | 3 | 30 000 |\n| thousands | 7 | 7 000 |\n| hundreds | 5 | 500 |\n| tens | 8 | 80 |\n| ones | 1 | 1 |\n| tenths | 9 | 0.9 |\n| hundredths | 2 | 0.02 |\n| thousandths | 6 | 0.006 |\n\n**Comparing decimals:** line up the decimal points and pad with zeros so every number has the same number of places. Then compare like whole numbers.\n\n- 0.7 → 0.700\n- 0.65 → 0.650\n- 0.708 → 0.708\n\nSo 0.65 < 0.7 < 0.708."
+   },
+   {
+    "heading": "Worked example",
+    "body": "**Estimate, then find exactly:** 4 812 + 2 395\n\n1. Round each to the nearest hundred: 4 800 + 2 400.\n2. Estimate: 7 200.\n3. Exact answer: 4 812 + 2 395 = 7 207.\n4. Check: 7 207 is very close to 7 200, so the answer is reasonable.\n\n**Mental math with compensation:** 398 × 5\n\n1. 398 is 2 less than 400.\n2. 400 × 5 = 2 000.\n3. You multiplied 2 too many fives, so take away 2 × 5 = 10.\n4. 2 000 − 10 = **1 990**.\n\n**Mental math by regrouping:** 25 × 36\n\n1. Split 36 into 4 × 9.\n2. 25 × 4 = 100.\n3. 100 × 9 = **900**."
+   },
+   {
+    "heading": "Watch out",
+    "body": "- A longer decimal is **not** automatically bigger. 0.5 > 0.48 because 0.50 > 0.48.\n- When rounding 3.96 to the nearest tenth, the 9 rounds up and carries: you get **4.0**, not 3.10.\n- Always ask \"is my answer about the right size?\" An estimate catches a misplaced decimal point fast."
+   },
+   {
+    "heading": "Pro move",
+    "body": "Pick the strategy that fits the numbers:\n\n- **Compensation:** 99 × 7 = 700 − 7 = 693.\n- **Make friendly pairs:** 4 × 17 × 25 = (4 × 25) × 17 = 1 700.\n- **Split a number:** 6 × 48 = 6 × 40 + 6 × 8 = 240 + 48 = 288.\n\nThe best mathematicians don't calculate faster; they choose an easier calculation."
+   }
+  ],
+  "checks": [
+   {
+    "q": "What is the value of the 6 in 3 461 205?",
+    "a": "60 000 (sixty thousand). The 6 is in the ten thousands place."
+   },
+   {
+    "q": "Order from least to greatest: 2.305, 2.35, 2.3",
+    "a": "Pad to three places: 2.305, 2.350, 2.300. So the order is 2.3, 2.305, 2.35."
+   },
+   {
+    "q": "Use mental math: 99 × 7",
+    "a": "99 is 1 less than 100. 100 × 7 = 700, then subtract 1 × 7 = 7. The answer is 693."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-number-advanced",
+  "skill": "m-number",
+  "level": "advanced",
+  "title": "Number sense shortcuts for contests",
+  "minutes": 13,
+  "summary": "You'll be able to spot number patterns that turn long calculations into one-liners, the way Gauss contest winners do.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "In the core lesson you used compensation and friendly pairs. Contest problems are built so that the **structure** of the numbers hands you a shortcut. Before you calculate, look for:\n\n- pairs that make a round number,\n- numbers sitting evenly around a round number,\n- sums that can be paired from both ends."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Gauss's pairing trick\nTo add 1 + 2 + 3 + … + 100, pair the first and last, the second and second-last, and so on. Every pair adds to 101, and there are 50 pairs.\n\n#### Numbers around a centre\n48 × 52: both are 2 away from 50. Use the distributive property:\n(50 − 2) × (50 + 2) = 50 × 50 + 50 × 2 − 2 × 50 − 2 × 2 = 2 500 − 4 = 2 496.\nThe middle parts cancel! So: **(centre)² minus (distance)²**.\n\n#### Multiplying by 11\nFor a two-digit number, write its digits apart and put their sum between them: 11 × 43 → 4, (4 + 3), 3 → **473**. If the middle sum is 10 or more, carry: 11 × 78 → 7, 15, 8 → **858**.\n\n#### Undoing hidden factors\n× 5 is the same as × 10 ÷ 2. × 25 is × 100 ÷ 4. × 125 is × 1 000 ÷ 8."
+   },
+   {
+    "heading": "Worked example 1: Gauss sum",
+    "body": "**Find 1 + 2 + 3 + … + 100.**\n\n1. Pair 1 with 100, 2 with 99, 3 with 98, …\n2. Each pair: 1 + 100 = 101, 2 + 99 = 101, …\n3. 100 numbers make 50 pairs.\n4. Total: 50 × 101 = **5 050**.\n\nGeneral rule: (number of terms) × (first + last) ÷ 2. This works for **any** list that goes up by the same step, like 4 + 8 + 12 + … + 40."
+   },
+   {
+    "heading": "Worked example 2: hidden friendly numbers",
+    "body": "**Find 2.5 × 3.6 × 4.**\n\n1. Look for a friendly pair: 2.5 × 4 = 10.\n2. Then 10 × 3.6 = **36**.\n\n**Find 49 × 51.**\n\n1. Both are 1 away from 50.\n2. 50² − 1² = 2 500 − 1 = **2 499**.\n\n**Find 125 × 48.**\n\n1. 48 = 8 × 6.\n2. 125 × 8 = 1 000.\n3. 1 000 × 6 = **6 000**."
+   },
+   {
+    "heading": "Watch out",
+    "body": "- The (centre)² − (distance)² trick only works when the two numbers are the **same distance** from the centre. 47 × 52 is not centred on 50.\n- In a sum like 4 + 8 + … + 40, count the terms carefully: 4 × 1, 4 × 2, …, 4 × 10 means **10** terms, not 40.\n- Shortcuts are fast but easy to slip on. Do a quick **last-digit check**: 37 × 43 must end in 1, because 7 × 3 = 21. (It is 1 591.)"
+   },
+   {
+    "heading": "Pro move",
+    "body": "On a timed contest, a size check plus a last-digit check often lets you pick the right choice without finishing the calculation. If the answers are 1 581, 1 591 and 1 601 for 37 × 43, the last digit alone isn't enough, but 40² − 3² = 1 600 − 9 = 1 591 nails it in seconds."
+   }
+  ],
+  "checks": [
+   {
+    "q": "Find 4 + 8 + 12 + … + 40.",
+    "a": "There are 10 terms (4 × 1 up to 4 × 10). Pair first and last: 4 + 40 = 44. There are 5 pairs, so the sum is 5 × 44 = 220."
+   },
+   {
+    "q": "Find 102 × 98 in your head.",
+    "a": "Both numbers are 2 away from 100. 100² − 2² = 10 000 − 4 = 9 996."
+   },
+   {
+    "q": "Find 125 × 48 a different way from the lesson.",
+    "a": "For example: 125 × 48 = 125 × 4 × 12 = 500 × 12 = 6 000. Any correct regrouping works."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-fraction-core",
+  "skill": "m-fraction",
+  "level": "core",
+  "title": "Fractions, decimals and percents: one number, three outfits",
+  "minutes": 10,
+  "summary": "You'll be able to switch between fractions, decimals and percents, add and subtract fractions, and find a percent of a number.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "3/4, 0.75 and 75% are the **same amount** wearing different outfits. Percent just means \"out of 100\", so 75% = 75/100 = 0.75 = 3/4."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Equivalent fractions\nMultiply or divide the top and bottom by the same number: 3/4 = 6/8 = 75/100.\n\n#### Converting\n- Fraction → decimal: divide the top by the bottom. 3/8 = 3 ÷ 8 = 0.375.\n- Decimal → percent: multiply by 100. 0.375 = 37.5%.\n- Percent → fraction: put it over 100 and simplify. 40% = 40/100 = 2/5.\n\n#### Benchmarks worth memorizing\n\n| Fraction | Decimal | Percent |\n| 1/2 | 0.5 | 50% |\n| 1/4 | 0.25 | 25% |\n| 1/5 | 0.2 | 20% |\n| 1/8 | 0.125 | 12.5% |\n| 1/10 | 0.1 | 10% |\n| 1/3 | 0.333… | about 33.3% |\n\n#### Adding and subtracting\nYou can only add pieces of the **same size**, so find a common denominator first."
+   },
+   {
+    "heading": "Worked example",
+    "body": "**Add 2/3 + 1/4.**\n\n1. A common denominator for 3 and 4 is 12.\n2. 2/3 = 8/12 and 1/4 = 3/12.\n3. 8/12 + 3/12 = **11/12**.\n\n**Subtract 5/6 − 1/4.**\n\n1. Common denominator: 12.\n2. 5/6 = 10/12 and 1/4 = 3/12.\n3. 10/12 − 3/12 = **7/12**.\n\n**Find 15% of 80.**\n\n1. 10% of 80 = 8 (divide by 10).\n2. 5% is half of 10%: 4.\n3. 15% = 8 + 4 = **12**.\n\n**Multiply a fraction by a whole number: 3 × 2/5.**\n\n1. Three groups of 2/5 is 6/5.\n2. 6/5 = **1 1/5**."
+   },
+   {
+    "heading": "Watch out",
+    "body": "- Never add the denominators: 1/2 + 1/3 is **not** 2/5. It is 3/6 + 2/6 = 5/6.\n- 0.5% is not 50%. 0.5% = 0.005.\n- Simplify answers when you can: 6/15 = 2/5."
+   },
+   {
+    "heading": "Pro move",
+    "body": "**Percents can be flipped:** x% of y = y% of x.\n\n8% of 50 looks awkward, but 50% of 8 is easy: **4**. It works because both mean 8 × 50 ÷ 100."
+   }
+  ],
+  "checks": [
+   {
+    "q": "Write 3/5 as a decimal and as a percent.",
+    "a": "3 ÷ 5 = 0.6, and 0.6 × 100 = 60%."
+   },
+   {
+    "q": "Add 1/2 + 2/5.",
+    "a": "Common denominator 10: 5/10 + 4/10 = 9/10."
+   },
+   {
+    "q": "Find 30% of 70.",
+    "a": "10% of 70 is 7, so 30% is 3 × 7 = 21."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-fraction-advanced",
+  "skill": "m-fraction",
+  "level": "advanced",
+  "title": "Percent change and fraction power tools",
+  "minutes": 13,
+  "summary": "You'll be able to handle percent increase and decrease, stacked discounts, and fraction chains that collapse to almost nothing.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "In the core lesson you found a percent **of** a number. Now you'll compare two numbers with percent **change**, and learn why \"up 10% then down 10%\" does not bring you back to where you started.\n\nThe key idea: **a percent change multiplies by a factor.**\n- Up 20% means × 1.20.\n- Down 25% means × 0.75."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Percent change\nPercent change = (change ÷ original) × 100%.\n\nFrom 40 to 50: change is 10, original is 40 → 10/40 = **25% increase**.\nFrom 50 to 40: change is 10, original is 50 → 10/50 = **20% decrease**.\n\nSame gap, different percent, because the original is different!\n\n#### Stacking changes\nMultiply the factors. Up 10% then down 10%: 1.1 × 0.9 = 0.99, so you end **1% lower**.\n\n#### Dividing by a fraction\nDividing by a fraction asks \"how many of these fit?\" 3 ÷ 1/4 = 12, because twelve quarters fit in 3. In general, dividing by a fraction is the same as multiplying by its flip: 3 ÷ 1/4 = 3 × 4."
+   },
+   {
+    "heading": "Worked example 1: stacked discounts",
+    "body": "**A $80 jacket is 25% off, and then there's an extra 10% off the sale price. What do you pay?**\n\n1. 25% off: 80 × 0.75 = $60.\n2. Extra 10% off: 60 × 0.9 = $54.\n3. You save 80 − 54 = $26.\n4. Total discount: 26/80 = 0.325 = **32.5%**, not 35%.\n\nThe second discount was taken from a smaller number, so it saved less."
+   },
+   {
+    "heading": "Worked example 2: working backwards",
+    "body": "**A number increased by 20% is 48. What was the original?**\n\n1. Increasing by 20% means multiplying by 1.2.\n2. original × 1.2 = 48.\n3. original = 48 ÷ 1.2 = **40**.\n4. Check: 20% of 40 is 8, and 40 + 8 = 48. ✓\n\nCommon trap: taking 20% of 48 and subtracting gives 38.4, which is wrong because the 20% was of the original, not of 48."
+   },
+   {
+    "heading": "Worked example 3: a telescoping chain",
+    "body": "**Find 1/2 × 2/3 × 3/4 × … × 9/10.**\n\n1. Write it as one fraction: (1 × 2 × 3 × … × 9) ÷ (2 × 3 × 4 × … × 10).\n2. Every number from 2 to 9 appears on top and bottom, so they cancel.\n3. Left over: 1 on top, 10 on the bottom → **1/10**.\n\nThis is called *telescoping*: the chain collapses like a folding telescope."
+   },
+   {
+    "heading": "Pro move",
+    "body": "For \"what fraction of the original is left?\" questions, track only the factors. A price goes up 50% then down 50%: 1.5 × 0.5 = 0.75, so it ends 25% lower, whatever the starting price was. You don't need a starting price at all, but if it helps, pretend it was $100."
+   }
+  ],
+  "checks": [
+   {
+    "q": "A town grows from 250 people to 300 people. What is the percent increase?",
+    "a": "Change = 50. 50 ÷ 250 = 0.2 = 20% increase."
+   },
+   {
+    "q": "Find 2/3 × 3/4 × 4/5 × 5/6.",
+    "a": "The 3, 4 and 5 cancel, leaving 2/6 = 1/3."
+   },
+   {
+    "q": "After a 25% discount, a game costs $36. What was the original price?",
+    "a": "A 25% discount means you pay 75%. Original × 0.75 = 36, so original = 36 ÷ 0.75 = $48."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-ratio-core",
+  "skill": "m-ratio",
+  "level": "core",
+  "title": "Ratios, rates and scaling",
+  "minutes": 10,
+  "summary": "You'll be able to write equivalent ratios, find unit rates, scale recipes and maps, and use speed = distance ÷ time.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "A **ratio** compares two amounts: 3 red marbles for every 2 blue is 3:2. A **rate** compares amounts with different units, like 90 km per hour or $1.50 per litre. Both work the same way: multiply or divide every part by the same number and the comparison stays the same."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Equivalent ratios\n3:2 = 6:4 = 15:10. Multiply both parts by the same number.\n\n#### Unit rates\nA unit rate tells you how much for **one** unit. Juice costs $4.50 for 3 L. Divide: 4.50 ÷ 3 = **$1.50 per litre**.\n\n#### Speed, distance and time\n\n| You want | Use |\n| distance | speed × time |\n| speed | distance ÷ time |\n| time | distance ÷ speed |"
+   },
+   {
+    "heading": "Worked example",
+    "body": "**Scaling a recipe.** Pancakes for 4 people need 2 cups flour, 2 eggs and 1.5 cups milk. How much for 6 people?\n\n1. Scale factor: 6 ÷ 4 = 1.5.\n2. Flour: 2 × 1.5 = **3 cups**.\n3. Eggs: 2 × 1.5 = **3 eggs**.\n4. Milk: 1.5 × 1.5 = **2.25 cups**.\n\n**Map scale.** On a map, 1 cm represents 5 km. Two towns are 7.5 cm apart.\n\n1. 7.5 × 5 = **37.5 km**.\n\n**Travel time.** A family drives 300 km from Ottawa toward Toronto at 80 km/h.\n\n1. time = distance ÷ speed = 300 ÷ 80 = 3.75 h.\n2. 0.75 h = 0.75 × 60 = 45 min.\n3. Time: **3 h 45 min**."
+   },
+   {
+    "heading": "Watch out",
+    "body": "- **Order matters.** If boys:girls = 3:2, then girls:boys = 2:3.\n- **Part-to-part vs part-to-whole.** Boys:girls = 3:2 means 5 parts in total, so boys are **3/5** of the class, not 3/2.\n- Convert units before you divide. 5 km in 20 minutes is not \"0.25 km per hour\"; 20 minutes is 1/3 of an hour."
+   },
+   {
+    "heading": "Pro move",
+    "body": "Use a ratio table to scale in friendly steps:\n\n| Litres | 3 | 1 | 7 |\n| Cost ($) | 4.50 | 1.50 | 10.50 |\n\nFind the unit rate first, then build any amount you need."
+   }
+  ],
+  "checks": [
+   {
+    "q": "Write 12 red : 18 blue in simplest form.",
+    "a": "Divide both by 6: 2:3."
+   },
+   {
+    "q": "A cyclist rides 5 km in 20 minutes. What is the speed in km/h?",
+    "a": "20 minutes is 1/3 of an hour, so in 1 hour the cyclist rides 3 × 5 = 15 km. Speed = 15 km/h."
+   },
+   {
+    "q": "On a 1:50 000 map, two lakes are 4 cm apart. How far apart are they really?",
+    "a": "4 × 50 000 = 200 000 cm. 200 000 cm = 2 000 m = 2 km."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-ratio-advanced",
+  "skill": "m-ratio",
+  "level": "advanced",
+  "title": "Proportional reasoning like a contest pro",
+  "minutes": 14,
+  "summary": "You'll be able to use the parts method, combine ratios, avoid the average-speed trap and solve work-rate problems.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "In the core lesson you scaled ratios up and down. Contest questions hide the ratio inside a story, or chain two ratios together. The secret weapon is to think in **parts**: a ratio of 3:5 means the whole thing is made of 8 equal parts."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### The parts method\nRatio 3:5, total 64. Total parts = 8, so one part = 64 ÷ 8 = 8. The amounts are 3 × 8 = **24** and 5 × 8 = **40**.\n\n#### Combining ratios\nIf a:b = 2:3 and b:c = 4:5, make the b's match. The LCM of 3 and 4 is 12:\n- a:b = 2:3 = 8:12\n- b:c = 4:5 = 12:15\nSo a:b:c = **8:12:15**.\n\n#### Work rates\nIf a job takes 3 hours, you do 1/3 of it per hour. Rates **add**, times don't."
+   },
+   {
+    "heading": "Worked example 1: the average-speed trap",
+    "body": "**You drive to a cottage at 60 km/h and back at 40 km/h on the same road. What is your average speed?**\n\nIt is tempting to say 50 km/h. It isn't!\n\n1. Pick a convenient distance that both speeds divide: 120 km.\n2. There: 120 ÷ 60 = 2 h. Back: 120 ÷ 40 = 3 h.\n3. Total distance 240 km, total time 5 h.\n4. Average speed = 240 ÷ 5 = **48 km/h**.\n\nYou spend **more time** at the slow speed, so the average leans toward 40."
+   },
+   {
+    "heading": "Worked example 2: two pipes",
+    "body": "**Pipe A fills a pool in 3 hours. Pipe B fills it in 6 hours. Together?**\n\n1. A fills 1/3 per hour; B fills 1/6 per hour.\n2. Together: 1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2 pool per hour.\n3. A whole pool takes **2 hours**."
+   },
+   {
+    "heading": "Worked example 3: a changing ratio",
+    "body": "**Red to blue marbles is 3:4. After 6 red marbles are added, the ratio is 1:1. How many marbles of each colour were there at first?**\n\n1. Let one part be k. Red = 3k, blue = 4k.\n2. After adding: 3k + 6 = 4k.\n3. So k = 6.\n4. Red = 18, blue = 24. Check: 18 + 6 = 24 ✓."
+   },
+   {
+    "heading": "Pro move",
+    "body": "When a question gives no actual amounts, **choose your own friendly numbers** (like the 120 km above). Pick a number every rate divides into evenly. The answer won't depend on your choice, and the arithmetic becomes clean."
+   }
+  ],
+  "checks": [
+   {
+    "q": "Share $91 between two friends in the ratio 2:5.",
+    "a": "7 parts in total, so one part is 91 ÷ 7 = $13. The shares are 2 × 13 = $26 and 5 × 13 = $65."
+   },
+   {
+    "q": "If a:b = 3:4 and b:c = 2:7, find a:b:c.",
+    "a": "Make b equal: b:c = 2:7 = 4:14. So a:b:c = 3:4:14."
+   },
+   {
+    "q": "You bike 3 km uphill at 6 km/h and back down at 12 km/h. What is your average speed?",
+    "a": "Up: 3 ÷ 6 = 0.5 h. Down: 3 ÷ 12 = 0.25 h. Total 6 km in 0.75 h, so 6 ÷ 0.75 = 8 km/h."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-integer-core",
+  "skill": "m-integer",
+  "level": "core",
+  "title": "Integers, exponents and order of operations",
+  "minutes": 10,
+  "summary": "You'll be able to work with negative numbers in temperature and elevation, evaluate powers, and follow BEDMAS correctly.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "**Integers** are whole numbers and their opposites: … −3, −2, −1, 0, 1, 2, 3 … Think of a thermometer on a January morning in Winnipeg: below zero is negative, above zero is positive. On a number line, numbers get bigger as you move right."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Adding and subtracting\n- Adding a positive: move **right**. −5 + 3 = −2.\n- Adding a negative: move **left**. 4 + (−9) = −5.\n- Subtracting a negative is the same as adding: 6 − (−2) = 6 + 2 = 8.\n\nTo find the **change** between two values, subtract: new − old.\n\n#### Exponents\nAn exponent says how many times to multiply the base by itself.\n- 2³ = 2 × 2 × 2 = 8\n- 5² = 5 × 5 = 25\n- 10⁴ = 10 000\n\n#### Order of operations: BEDMAS\n1. **B**rackets\n2. **E**xponents\n3. **D**ivision and **M**ultiplication, left to right\n4. **A**ddition and **S**ubtraction, left to right"
+   },
+   {
+    "heading": "Worked example",
+    "body": "**Temperature.** It is −8°C at dawn and 5°C at noon. How much did it rise?\n\n1. Change = new − old = 5 − (−8) = 5 + 8 = **13 degrees**.\n2. Check on a number line: 8 steps from −8 up to 0, then 5 more to 5.\n\n**Elevation.** A diver is at −15 m and rises 9 m.\n\n1. −15 + 9 = **−6 m** (still 6 m below the surface).\n\n**BEDMAS.** Evaluate 3 + 4 × 2².\n\n1. Exponent first: 2² = 4 → 3 + 4 × 4.\n2. Multiply: 4 × 4 = 16 → 3 + 16.\n3. Add: **19**.\n\nWith brackets, (3 + 4) × 2² = 7 × 4 = **28**. Brackets change everything!\n\n**Left to right.** 20 − 12 ÷ 4 × 2.\n\n1. Division and multiplication left to right: 12 ÷ 4 = 3, then 3 × 2 = 6.\n2. 20 − 6 = **14**."
+   },
+   {
+    "heading": "Watch out",
+    "body": "- −3² means −(3 × 3) = **−9**, but (−3)² = (−3) × (−3) = **9**.\n- In BEDMAS, D comes before M in the word, but they have **equal** rank. Go left to right. Same for A and S.\n- −10 is **less** than −2, even though 10 is bigger than 2. Colder is lower."
+   },
+   {
+    "heading": "Pro move",
+    "body": "Sneak peek at multiplying integers: a positive times a negative is negative, and a negative times a negative is positive. (−3) × 4 = −12, and (−3) × (−4) = 12. Think of it as \"the opposite of the opposite\"."
+   }
+  ],
+  "checks": [
+   {
+    "q": "It was −7°C at 6 a.m. and 11°C at noon. How much did the temperature rise?",
+    "a": "11 − (−7) = 11 + 7 = 18 degrees."
+   },
+   {
+    "q": "Evaluate 18 − 6 ÷ 3 + 2³.",
+    "a": "Exponent: 2³ = 8. Division: 6 ÷ 3 = 2. Then 18 − 2 + 8 = 24."
+   },
+   {
+    "q": "Evaluate −4 − (−10).",
+    "a": "Subtracting a negative is adding: −4 + 10 = 6."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-integer-advanced",
+  "skill": "m-integer",
+  "level": "advanced",
+  "title": "Integer patterns and power comparisons",
+  "minutes": 12,
+  "summary": "You'll be able to sum long alternating lists in one step, compare enormous powers without calculating them, and place brackets for the biggest result.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "In the core lesson you learned the rules for integers and exponents. Contest questions use those rules on lists too long to compute by hand. The trick is to find **groups that repeat** and to rewrite powers so they share a base or an exponent."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Pairing alternating sums\n1 − 2 + 3 − 4 + … : group into pairs (1 − 2), (3 − 4), … Each pair is −1.\n\n#### Powers of −1\n(−1) to an even power is 1; to an odd power it is −1. So any product's sign depends only on **how many negatives** it has: an even count gives positive, an odd count gives negative.\n\n#### Exponent rules\n- 2³ × 2⁴ = 2⁷ (you are multiplying 3 twos and then 4 more twos).\n- (2³)² = 2⁶ (two groups of 3 twos).\n- 2¹⁰ = 1 024, which is close to 1 000. Very handy for estimating."
+   },
+   {
+    "heading": "Worked example 1: an alternating sum",
+    "body": "**Find 1 − 2 + 3 − 4 + … + 99 − 100.**\n\n1. Pair the terms: (1 − 2) + (3 − 4) + … + (99 − 100).\n2. Every pair equals −1.\n3. 100 numbers make 50 pairs.\n4. Total: 50 × (−1) = **−50**."
+   },
+   {
+    "heading": "Worked example 2: comparing giant powers",
+    "body": "**Which is larger, 2³⁰ or 3²⁰?**\n\n1. Both exponents are multiples of 10, so write each as something to the 10th power.\n2. 2³⁰ = (2³)¹⁰ = 8¹⁰.\n3. 3²⁰ = (3²)¹⁰ = 9¹⁰.\n4. 9¹⁰ > 8¹⁰, so **3²⁰ is larger**."
+   },
+   {
+    "heading": "Worked example 3: placing brackets",
+    "body": "**Where should you put brackets in 2 + 3 × 4 − 1 to get the largest value?**\n\n| Expression | Value |\n| 2 + 3 × 4 − 1 | 13 |\n| (2 + 3) × 4 − 1 | 19 |\n| 2 + 3 × (4 − 1) | 11 |\n| (2 + 3) × (4 − 1) | 15 |\n\nThe largest is **(2 + 3) × 4 − 1 = 19**. Brackets around an addition before a multiplication grow the result; brackets that make a subtraction happen first shrink the multiplier."
+   },
+   {
+    "heading": "Pro move",
+    "body": "When a list repeats, find the **block length** first. In −1 + 2 − 3 + 4 − … the block is two terms long and each block is +1. Count blocks, multiply, then handle any leftover term at the end."
+   }
+  ],
+  "checks": [
+   {
+    "q": "Find −1 + 2 − 3 + 4 − … − 49 + 50.",
+    "a": "Pair the terms: (−1 + 2) + (−3 + 4) + … + (−49 + 50). Each pair is +1, and 50 numbers make 25 pairs. Total: 25."
+   },
+   {
+    "q": "Which is bigger, 4⁵ or 2⁹?",
+    "a": "4⁵ = (2²)⁵ = 2¹⁰ = 1 024, while 2⁹ = 512. So 4⁵ is bigger (twice as big)."
+   },
+   {
+    "q": "Find (−1)¹ + (−1)² + (−1)³ + … + (−1)⁹⁹.",
+    "a": "The terms go −1, +1, −1, +1, … The first 98 terms make 49 pairs that each add to 0. The last term, (−1)⁹⁹, is −1. Total: −1."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-algebra-core",
+  "skill": "m-algebra",
+  "level": "core",
+  "title": "Patterns, variables and equations",
+  "minutes": 10,
+  "summary": "You'll be able to describe a growing pattern with a rule, write expressions with variables, and solve one- and two-step equations.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "A **variable** is a letter that stands for a number you don't know yet, or for any number in a pattern. Algebra lets you describe a whole pattern in one short rule and jump straight to the 100th term."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### From pattern to rule\nSquares made of toothpicks in a row: 1 square uses 4 toothpicks, 2 squares use 7, 3 squares use 10.\n\n| Squares (n) | 1 | 2 | 3 | 4 |\n| Toothpicks | 4 | 7 | 10 | 13 |\n\nThe pattern goes up by 3 each time, so the rule starts with 3n. Check n = 1: 3 × 1 = 3, but we need 4, so add 1. **Rule: 3n + 1.**\n\n#### Writing expressions\n- \"5 more than twice a number\" → 2n + 5\n- \"a number divided by 4, minus 3\" → n ÷ 4 − 3\n\n#### Solving equations: keep the balance\nWhatever you do to one side, do to the other. Undo operations in reverse order."
+   },
+   {
+    "heading": "Worked example",
+    "body": "**Using the rule.** How many toothpicks for 20 squares?\n\n1. Rule: 3n + 1.\n2. 3 × 20 + 1 = **61 toothpicks**.\n\n**Solving.** 3x + 7 = 25\n\n1. Subtract 7 from both sides: 3x = 18.\n2. Divide both sides by 3: x = **6**.\n3. Check: 3 × 6 + 7 = 18 + 7 = 25 ✓.\n\n**Inequality.** Which whole numbers make n + 4 < 10 true?\n\n1. Subtract 4 from both sides: n < 6.\n2. Whole numbers: **0, 1, 2, 3, 4, 5**."
+   },
+   {
+    "heading": "Watch out",
+    "body": "- 2n means 2 × n. If n = 7, then 2n = 14, not 27.\n- \"Add 3 each time\" (a recursive rule) is true, but it doesn't let you jump to term 100. Find the **explicit** rule like 3n + 1.\n- Always substitute your answer back into the equation. It takes ten seconds and catches most mistakes."
+   },
+   {
+    "heading": "Pro move",
+    "body": "The number multiplied by n is the **constant difference** between terms. If a pattern goes 5, 9, 13, 17, it rises by 4, so the rule is 4n + something. Then fix the \"something\" using the first term."
+   }
+  ],
+  "checks": [
+   {
+    "q": "Find a rule for 5, 9, 13, 17, … and use it to find the 50th term.",
+    "a": "It rises by 4, so try 4n. When n = 1, 4n = 4, but we need 5, so the rule is 4n + 1. The 50th term is 4 × 50 + 1 = 201."
+   },
+   {
+    "q": "Solve 4x − 9 = 31.",
+    "a": "Add 9: 4x = 40. Divide by 4: x = 10. Check: 4 × 10 − 9 = 31 ✓."
+   },
+   {
+    "q": "Movie tickets cost $12 each and popcorn is $8. Write an expression for the cost of n tickets plus one popcorn, then find the cost for 3 tickets.",
+    "a": "12n + 8. For n = 3: 12 × 3 + 8 = 36 + 8 = $44."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-algebra-advanced",
+  "skill": "m-algebra",
+  "level": "advanced",
+  "title": "Generalizing like a mathematician",
+  "minutes": 14,
+  "summary": "You'll be able to find rules for patterns that aren't steady, set up equations for age and consecutive-number problems, and prove why number tricks work.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "In the core lesson every pattern grew by the same amount each step. Many contest patterns don't. And many word problems become easy as soon as you name the unknown with a letter and write **one** honest equation."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Second differences\nIf the differences between terms aren't constant, look at the differences of the differences.\n\n| n | 1 | 2 | 3 | 4 | 5 |\n| term | 2 | 6 | 12 | 20 | 30 |\n| difference | | 4 | 6 | 8 | 10 |\n\nThe differences rise steadily by 2, which signals an n² pattern. Compare with n²: 1, 4, 9, 16, 25. Each term is n² + n = **n(n + 1)**.\n\n#### Name the middle\nFor consecutive numbers, call the middle one n: n − 1, n, n + 1. The extras cancel when you add."
+   },
+   {
+    "heading": "Worked example 1: consecutive numbers",
+    "body": "**Three consecutive whole numbers add to 72. What are they?**\n\n1. Call them n − 1, n, n + 1.\n2. Sum: (n − 1) + n + (n + 1) = 3n.\n3. 3n = 72, so n = 24.\n4. The numbers are **23, 24, 25**. Check: 23 + 24 + 25 = 72 ✓."
+   },
+   {
+    "heading": "Worked example 2: an age problem",
+    "body": "**Maya is 3 times as old as her brother. In 6 years she will be twice as old as him. How old are they now?**\n\n1. Brother's age now: b. Maya's age now: 3b.\n2. In 6 years: brother b + 6, Maya 3b + 6.\n3. Equation: 3b + 6 = 2(b + 6).\n4. Expand: 3b + 6 = 2b + 12.\n5. Subtract 2b and 6 from both sides: b = 6.\n6. Brother is **6**, Maya is **18**. Check: in 6 years, 24 = 2 × 12 ✓."
+   },
+   {
+    "heading": "Worked example 3: why the trick works",
+    "body": "**Think of a number. Add 5. Double it. Subtract 4. Halve it. Subtract your original number. You always get 3. Why?**\n\n1. Start: n.\n2. Add 5: n + 5.\n3. Double: 2n + 10.\n4. Subtract 4: 2n + 6.\n5. Halve: n + 3.\n6. Subtract n: **3**.\n\nThe n disappears, so the answer can't depend on the number you chose. That's a **proof**, not just a check of a few examples."
+   },
+   {
+    "heading": "Pro move",
+    "body": "For \"largest number that fits\" questions, solve the inequality, then test the edge. With $100 and $15 tickets: 15n ≤ 100 gives n ≤ about 6.67, so you try n = 6 ($90, fits) and n = 7 ($105, too much). The answer is **6**."
+   }
+  ],
+  "checks": [
+   {
+    "q": "Find a rule for 3, 8, 15, 24, 35, … and the 10th term.",
+    "a": "Compare with n²: 1, 4, 9, 16, 25. Each term is n² + 2n = n(n + 2). Check: n = 3 gives 3 × 5 = 15 ✓. The 10th term is 10 × 12 = 120."
+   },
+   {
+    "q": "Four consecutive even numbers add to 100. What are they?",
+    "a": "Call them n, n + 2, n + 4, n + 6. Then 4n + 12 = 100, so 4n = 88 and n = 22. The numbers are 22, 24, 26, 28."
+   },
+   {
+    "q": "What is the largest whole number n with 7n + 5 < 60?",
+    "a": "7n < 55, so n < about 7.86. Test n = 7: 7 × 7 + 5 = 54 < 60 ✓. n = 8 gives 61, too big. The answer is 7."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-geometry-core",
+  "skill": "m-geometry",
+  "level": "core",
+  "title": "Area, angles, volume and coordinates",
+  "minutes": 11,
+  "summary": "You'll be able to find areas of triangles, parallelograms, trapezoids and composite shapes, use angle facts, and find volume and surface area of boxes.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "Most area formulas come from one shape: the **rectangle**.\n- A parallelogram is a rectangle with a slice moved from one side to the other: **base × height**.\n- A triangle is half a parallelogram: **base × height ÷ 2**.\n- A trapezoid is the average of its two parallel sides times the height: **(a + b) ÷ 2 × h**.\n\nThe height is always measured **straight across at a right angle** to the base."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Angle facts\n- Angles on a straight line add to **180°**.\n- Angles in a triangle add to **180°**.\n- Angles around a point add to **360°**.\n\n#### Rectangular prisms (boxes)\n- Volume = length × width × height (cubic units, like cm³).\n- Surface area = total area of all 6 faces = 2 × (lw + lh + wh) (square units, like cm²).\n\n#### Coordinates and transformations\nA point (x, y) means x across, y up.\n- **Translation** 3 right, 2 down: (x, y) → (x + 3, y − 2).\n- **Reflection** in the x-axis: (x, y) → (x, −y).\n- **Reflection** in the y-axis: (x, y) → (−x, y)."
+   },
+   {
+    "heading": "Worked example",
+    "body": "**Trapezoid.** Parallel sides 6 cm and 10 cm, height 4 cm.\n\n1. Average of parallel sides: (6 + 10) ÷ 2 = 8.\n2. Area = 8 × 4 = **32 cm²**.\n\n**Composite shape.** An L-shape is a 10 m × 4 m rectangle with a 4 m × 3 m rectangle sitting on top at one end.\n\n1. Bottom rectangle: 10 × 4 = 40 m².\n2. Top rectangle: 4 × 3 = 12 m².\n3. Total: 40 + 12 = **52 m²**.\n\n**Box.** A box is 5 cm × 3 cm × 2 cm.\n\n1. Volume: 5 × 3 × 2 = **30 cm³**.\n2. Faces: 5 × 3 = 15, 5 × 2 = 10, 3 × 2 = 6.\n3. Surface area: 2 × (15 + 10 + 6) = 2 × 31 = **62 cm²**.\n\n**Translation.** Move A(1, 4) 3 right and 2 down: (1 + 3, 4 − 2) = **(4, 2)**."
+   },
+   {
+    "heading": "Watch out",
+    "body": "- Use the **perpendicular** height, not the slanted side.\n- Area is in square units (cm²); volume is in cubic units (cm³). Mixing them up loses marks.\n- For a composite shape, make sure the pieces don't overlap and don't leave gaps."
+   },
+   {
+    "heading": "Pro move",
+    "body": "For a strange shape, try **subtracting** instead of adding: area of a big rectangle around it minus the pieces you don't want. It's often fewer steps."
+   }
+  ],
+  "checks": [
+   {
+    "q": "Find the area of a triangle with base 12 cm and height 7 cm.",
+    "a": "12 × 7 ÷ 2 = 84 ÷ 2 = 42 cm²."
+   },
+   {
+    "q": "Two angles of a triangle are 48° and 77°. What is the third angle?",
+    "a": "180 − 48 − 77 = 55°."
+   },
+   {
+    "q": "Find the volume and surface area of a cube with edges of 4 cm.",
+    "a": "Volume: 4 × 4 × 4 = 64 cm³. Each face is 4 × 4 = 16 cm², and there are 6 faces: 6 × 16 = 96 cm²."
+   }
+  ],
+  "diagramSvg": "<svg viewBox=\"0 0 600 230\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><polygon points=\"20,170 160,170 200,60 60,60\" fill=\"#2F5BEA\" fill-opacity=\"0.18\" stroke=\"#2F5BEA\" stroke-width=\"2.5\"/><line x1=\"60\" y1=\"60\" x2=\"60\" y2=\"170\" stroke=\"#C8460F\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"60\" y=\"160\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#C8460F\" stroke-width=\"1.5\"/><text x=\"90\" y=\"190\" fill=\"#2F5BEA\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">b</text><text x=\"48\" y=\"120\" fill=\"#C8460F\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">h</text><polygon points=\"230,170 370,170 290,60\" fill=\"#0E8F63\" fill-opacity=\"0.18\" stroke=\"#0E8F63\" stroke-width=\"2.5\"/><line x1=\"290\" y1=\"60\" x2=\"290\" y2=\"170\" stroke=\"#C8460F\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"290\" y=\"160\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#C8460F\" stroke-width=\"1.5\"/><text x=\"300\" y=\"190\" fill=\"#0E8F63\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">b</text><text x=\"280\" y=\"120\" fill=\"#C8460F\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">h</text><polygon points=\"400,170 580,170 530,60 440,60\" fill=\"#7A3FD1\" fill-opacity=\"0.18\" stroke=\"#7A3FD1\" stroke-width=\"2.5\"/><line x1=\"470\" y1=\"60\" x2=\"470\" y2=\"170\" stroke=\"#C8460F\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><rect x=\"470\" y=\"160\" width=\"10\" height=\"10\" fill=\"none\" stroke=\"#C8460F\" stroke-width=\"1.5\"/><text x=\"485\" y=\"50\" fill=\"#7A3FD1\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">a</text><text x=\"490\" y=\"190\" fill=\"#7A3FD1\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">b</text><text x=\"460\" y=\"120\" fill=\"#C8460F\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">h</text><text x=\"110\" y=\"25\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">Parallelogram</text><text x=\"300\" y=\"25\" fill=\"#0E8F63\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">Triangle</text><text x=\"490\" y=\"25\" fill=\"#7A3FD1\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">Trapezoid</text><text x=\"110\" y=\"215\" fill=\"#888\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"normal\">A = b × h</text><text x=\"300\" y=\"215\" fill=\"#888\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"normal\">A = b × h ÷ 2</text><text x=\"490\" y=\"215\" fill=\"#888\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"normal\">A = (a + b) ÷ 2 × h</text></svg>"
+ },
+ {
+  "id": "les-m-geometry-advanced",
+  "skill": "m-geometry",
+  "level": "advanced",
+  "title": "Geometry contest strategies",
+  "minutes": 14,
+  "summary": "You'll be able to find tricky areas with the box method, use polygon angle sums, see how scaling changes area and volume, and solve the painted-cube puzzle.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "In the core lesson you learned the area formulas and the trick of subtracting from a rectangle. Contest geometry rewards **seeing** a shape differently: boxing it in, cutting it up, or noticing what stays the same when something moves."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### The box method for slanted triangles\nFor a triangle on a grid, draw the smallest rectangle around it. Subtract the right-angled corner triangles. What's left is your triangle.\n\n#### Polygon angles\nA polygon with n sides can be cut into n − 2 triangles from one corner, so its interior angles add to **(n − 2) × 180°**. Hexagon: 4 × 180 = 720°. A regular hexagon has 6 equal angles of 120°.\n\n#### Scaling\nMultiply every length by k:\n- area is multiplied by **k²**\n- volume is multiplied by **k³**\n\nDouble the sides of a cube: 4 times the paint, 8 times the volume.\n\n#### Same base, same height\nEvery triangle with the same base and the same height has the same area, no matter how slanted it is."
+   },
+   {
+    "heading": "Worked example 1: the box method",
+    "body": "**Find the area of the triangle with corners (0, 0), (6, 2) and (2, 5).** (See the diagram.)\n\n1. Box it in: the rectangle from (0, 0) to (6, 5) has area 6 × 5 = 30.\n2. Bottom-right corner triangle: legs 6 and 2 → 6 × 2 ÷ 2 = 6.\n3. Top-right corner triangle: legs 4 and 3 → 4 × 3 ÷ 2 = 6.\n4. Left corner triangle: legs 2 and 5 → 2 × 5 ÷ 2 = 5.\n5. Triangle = 30 − (6 + 6 + 5) = 30 − 17 = **13 square units**."
+   },
+   {
+    "heading": "Worked example 2: the painted cube",
+    "body": "**A 3 × 3 × 3 cube is painted on the outside, then cut into 27 small cubes. How many small cubes have 3, 2, 1 or 0 painted faces?**\n\n1. **3 faces:** the corners. A cube has **8** corners.\n2. **2 faces:** the middle of each edge. 12 edges × 1 cube = **12**.\n3. **1 face:** the centre of each face. 6 faces × 1 cube = **6**.\n4. **0 faces:** the hidden centre, a 1 × 1 × 1 cube = **1**.\n5. Check: 8 + 12 + 6 + 1 = 27 ✓.\n\nFor an n × n × n cube, the unpainted inside is (n − 2) × (n − 2) × (n − 2)."
+   },
+   {
+    "heading": "Worked example 3: a sliding point",
+    "body": "**Square ABCD has side 10. Point P slides anywhere along the top side. What is the area of the triangle formed by P and the two bottom corners?**\n\n1. The base is the bottom side: 10.\n2. The height is the distance from the top side to the bottom side: 10, no matter where P is.\n3. Area = 10 × 10 ÷ 2 = **50**, always half the square."
+   },
+   {
+    "heading": "Pro move",
+    "body": "If an answer seems to depend on a detail the question doesn't give you (like exactly where P is), it probably **doesn't** depend on it. Put P somewhere convenient, like a corner, and calculate the easy case."
+   }
+  ],
+  "checks": [
+   {
+    "q": "What is the sum of the interior angles of an octagon? What is each angle in a regular octagon?",
+    "a": "(8 − 2) × 180 = 6 × 180 = 1 080°. Each angle: 1 080 ÷ 8 = 135°."
+   },
+   {
+    "q": "Every side of a rectangle is tripled. How many times bigger is its area?",
+    "a": "Area is multiplied by 3 × 3 = 9."
+   },
+   {
+    "q": "A 4 × 4 × 4 cube is painted outside and cut into 64 small cubes. How many small cubes have no paint at all?",
+    "a": "The unpainted inside is a 2 × 2 × 2 cube, so 8 small cubes."
+   }
+  ],
+  "diagramSvg": "<svg viewBox=\"0 0 480 270\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><line x1=\"40\" y1=\"240\" x2=\"40\" y2=\"40\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><line x1=\"80\" y1=\"240\" x2=\"80\" y2=\"40\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><line x1=\"120\" y1=\"240\" x2=\"120\" y2=\"40\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><line x1=\"160\" y1=\"240\" x2=\"160\" y2=\"40\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><line x1=\"200\" y1=\"240\" x2=\"200\" y2=\"40\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><line x1=\"240\" y1=\"240\" x2=\"240\" y2=\"40\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><line x1=\"280\" y1=\"240\" x2=\"280\" y2=\"40\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><line x1=\"40\" y1=\"240\" x2=\"280\" y2=\"240\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><line x1=\"40\" y1=\"200\" x2=\"280\" y2=\"200\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><line x1=\"40\" y1=\"160\" x2=\"280\" y2=\"160\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><line x1=\"40\" y1=\"120\" x2=\"280\" y2=\"120\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><line x1=\"40\" y1=\"80\" x2=\"280\" y2=\"80\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><line x1=\"40\" y1=\"40\" x2=\"280\" y2=\"40\" stroke=\"#888\" stroke-opacity=\"0.45\" stroke-width=\"1\"/><polygon points=\"40,240 280,240 280,160\" fill=\"#C8460F\" fill-opacity=\"0.22\"/><polygon points=\"280,160 280,40 120,40\" fill=\"#C8460F\" fill-opacity=\"0.22\"/><polygon points=\"40,240 120,40 40,40\" fill=\"#C8460F\" fill-opacity=\"0.22\"/><rect x=\"40\" y=\"40\" width=\"240\" height=\"200\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><polygon points=\"40,240 280,160 120,40\" fill=\"#2F5BEA\" fill-opacity=\"0.25\" stroke=\"#2F5BEA\" stroke-width=\"2.5\"/><text x=\"200\" y=\"216.0\" fill=\"#C8460F\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">6</text><text x=\"248.0\" y=\"92.0\" fill=\"#C8460F\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">6</text><text x=\"64.0\" y=\"96.0\" fill=\"#C8460F\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">5</text><text x=\"148.0\" y=\"144.0\" fill=\"#2F5BEA\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"bold\">13</text><text x=\"28\" y=\"256\" fill=\"#888\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"normal\">(0,0)</text><text x=\"284\" y=\"164\" fill=\"#888\" font-size=\"12\" text-anchor=\"start\" font-weight=\"normal\">(6,2)</text><text x=\"120\" y=\"32\" fill=\"#888\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"normal\">(2,5)</text><text x=\"300\" y=\"18\" fill=\"#888\" font-size=\"13\" text-anchor=\"start\" font-weight=\"normal\">Box 6 × 5 = 30</text><text x=\"300\" y=\"38\" fill=\"#C8460F\" font-size=\"13\" text-anchor=\"start\" font-weight=\"normal\">Corners 6 + 6 + 5 = 17</text><text x=\"300\" y=\"58\" fill=\"#2F5BEA\" font-size=\"13\" text-anchor=\"start\" font-weight=\"bold\">Triangle 30 − 17 = 13</text></svg>"
+ },
+ {
+  "id": "les-m-data-core",
+  "skill": "m-data",
+  "level": "core",
+  "title": "Mean, median, mode, range and probability",
+  "minutes": 10,
+  "summary": "You'll be able to summarize data with mean, median, mode and range, spot misleading graphs, and find theoretical and experimental probability.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "A long list of data is hard to read. One or two numbers can summarize it:\n- **Mean**: add them all, divide by how many. The \"fair share\" value.\n- **Median**: the middle value once sorted.\n- **Mode**: the most common value.\n- **Range**: largest minus smallest. How spread out the data is."
+   },
+   {
+    "heading": "How it works",
+    "body": "Daily high temperatures (°C) in Thunder Bay for one week: 12, 15, 9, 15, 18, 14, 15\n\n1. **Sort:** 9, 12, 14, 15, 15, 15, 18\n2. **Mean:** 9 + 12 + 14 + 15 + 15 + 15 + 18 = 98, and 98 ÷ 7 = **14°C**.\n3. **Median:** 7 values, the 4th is the middle: **15°C**.\n4. **Mode:** 15 appears three times: **15°C**.\n5. **Range:** 18 − 9 = **9 degrees**.\n\nWith an **even** number of values, the median is the mean of the two middle values.\n\n#### Probability\nTheoretical probability = favourable outcomes ÷ all equally likely outcomes.\nExperimental probability = times it happened ÷ number of trials."
+   },
+   {
+    "heading": "Worked example",
+    "body": "**Rolling a die.** What is the probability of an even number?\n\n1. Outcomes: 1, 2, 3, 4, 5, 6 (6 in total).\n2. Even: 2, 4, 6 (3 outcomes).\n3. P(even) = 3/6 = **1/2**.\n\n**Flipping a coin 50 times** gave 29 heads. Experimental P(heads) = 29/50 = **58%**. The theoretical probability is 50%. With more flips, the experimental value usually gets closer to 50%.\n\n**Sample space for two coins:** HH, HT, TH, TT. P(one head and one tail) = 2/4 = **1/2**. Don't forget HT and TH are different!"
+   },
+   {
+    "heading": "Watch out",
+    "body": "- **Read graphs critically.** In the diagram, both charts show the same data: 52 and 56. The left one starts its axis at 50, which makes Brand B look 3 times as big. Always check where the axis starts.\n- One extreme value (an **outlier**) pulls the mean a lot but barely moves the median.\n- Remember to **sort** before finding the median."
+   },
+   {
+    "heading": "Pro move",
+    "body": "Mean × number of values = total. If you know the mean of 5 tests is 80, the tests add up to 400, even if you don't know any single mark. This is the key to most \"missing value\" questions."
+   }
+  ],
+  "checks": [
+   {
+    "q": "Find the mean, median and range of 3, 8, 5, 12, 7.",
+    "a": "Sum = 35, so the mean is 35 ÷ 5 = 7. Sorted: 3, 5, 7, 8, 12, so the median is 7. Range = 12 − 3 = 9."
+   },
+   {
+    "q": "A bag has 3 red, 5 blue and 2 green marbles. What is P(blue)?",
+    "a": "There are 10 marbles and 5 are blue: 5/10 = 1/2."
+   },
+   {
+    "q": "Find the median of 4, 9, 11, 20.",
+    "a": "There are two middle values, 9 and 11. Their mean is (9 + 11) ÷ 2 = 10."
+   }
+  ],
+  "diagramSvg": "<svg viewBox=\"0 0 560 250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><line x1=\"50\" y1=\"50\" x2=\"50\" y2=\"220\" stroke=\"#888\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"220\" x2=\"250\" y2=\"220\" stroke=\"#888\" stroke-width=\"1.5\"/><line x1=\"46\" y1=\"220.0\" x2=\"50\" y2=\"220.0\" stroke=\"#888\"/><text x=\"42\" y=\"224.0\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">50</text><line x1=\"46\" y1=\"186.0\" x2=\"50\" y2=\"186.0\" stroke=\"#888\"/><text x=\"42\" y=\"190.0\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">52</text><line x1=\"46\" y1=\"152.0\" x2=\"50\" y2=\"152.0\" stroke=\"#888\"/><text x=\"42\" y=\"156.0\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">54</text><line x1=\"46\" y1=\"118.0\" x2=\"50\" y2=\"118.0\" stroke=\"#888\"/><text x=\"42\" y=\"122.0\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">56</text><line x1=\"46\" y1=\"84.0\" x2=\"50\" y2=\"84.0\" stroke=\"#888\"/><text x=\"42\" y=\"88.0\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">58</text><line x1=\"46\" y1=\"50.0\" x2=\"50\" y2=\"50.0\" stroke=\"#888\"/><text x=\"42\" y=\"54.0\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">60</text><rect x=\"80\" y=\"186.0\" width=\"60\" height=\"34.0\" fill=\"#2F5BEA\"/><text x=\"110\" y=\"238\" fill=\"#888\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"normal\">Brand A</text><text x=\"110\" y=\"180.0\" fill=\"#2F5BEA\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">52</text><rect x=\"170\" y=\"118.0\" width=\"60\" height=\"102.0\" fill=\"#C8460F\"/><text x=\"200\" y=\"238\" fill=\"#888\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"normal\">Brand B</text><text x=\"200\" y=\"112.0\" fill=\"#C8460F\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">56</text><text x=\"150\" y=\"25\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">Axis starts at 50</text><line x1=\"330\" y1=\"50\" x2=\"330\" y2=\"220\" stroke=\"#888\" stroke-width=\"1.5\"/><line x1=\"330\" y1=\"220\" x2=\"530\" y2=\"220\" stroke=\"#888\" stroke-width=\"1.5\"/><line x1=\"326\" y1=\"220.0\" x2=\"330\" y2=\"220.0\" stroke=\"#888\"/><text x=\"322\" y=\"224.0\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">0</text><line x1=\"326\" y1=\"191.7\" x2=\"330\" y2=\"191.7\" stroke=\"#888\"/><text x=\"322\" y=\"195.66666666666666\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">10</text><line x1=\"326\" y1=\"163.3\" x2=\"330\" y2=\"163.3\" stroke=\"#888\"/><text x=\"322\" y=\"167.33333333333331\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">20</text><line x1=\"326\" y1=\"135.0\" x2=\"330\" y2=\"135.0\" stroke=\"#888\"/><text x=\"322\" y=\"139.0\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">30</text><line x1=\"326\" y1=\"106.7\" x2=\"330\" y2=\"106.7\" stroke=\"#888\"/><text x=\"322\" y=\"110.66666666666666\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">40</text><line x1=\"326\" y1=\"78.3\" x2=\"330\" y2=\"78.3\" stroke=\"#888\"/><text x=\"322\" y=\"82.33333333333331\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">50</text><line x1=\"326\" y1=\"50.0\" x2=\"330\" y2=\"50.0\" stroke=\"#888\"/><text x=\"322\" y=\"54.0\" fill=\"#888\" font-size=\"11\" text-anchor=\"end\" font-weight=\"normal\">60</text><rect x=\"360\" y=\"72.7\" width=\"60\" height=\"147.3\" fill=\"#2F5BEA\"/><text x=\"390\" y=\"238\" fill=\"#888\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"normal\">Brand A</text><text x=\"390\" y=\"66.66666666666666\" fill=\"#2F5BEA\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">52</text><rect x=\"450\" y=\"61.3\" width=\"60\" height=\"158.7\" fill=\"#C8460F\"/><text x=\"480\" y=\"238\" fill=\"#888\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"normal\">Brand B</text><text x=\"480\" y=\"55.333333333333314\" fill=\"#C8460F\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"bold\">56</text><text x=\"430\" y=\"25\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">Axis starts at 0</text></svg>"
+ },
+ {
+  "id": "les-m-data-advanced",
+  "skill": "m-data",
+  "level": "advanced",
+  "title": "Data and probability puzzles",
+  "minutes": 13,
+  "summary": "You'll be able to solve missing-value mean problems, build sample spaces for two dice, and use the complement to find 'at least one' probabilities.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "In the core lesson you learned that mean × count = total. Contest data problems are mostly about **totals**. And contest probability problems are mostly about **listing the sample space carefully** or counting what you *don't* want."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Thinking in totals\nIf a mean changes, the total changes by (new mean × new count) − (old mean × old count).\n\n#### Two dice\nThere are 6 × 6 = **36** equally likely outcomes. The diagram shows every sum. A sum of 7 appears 6 times, more than any other sum, so P(7) = 6/36 = 1/6.\n\n#### The complement\nP(something happens) = 1 − P(it doesn't happen).\n\"At least one\" problems are almost always easier this way."
+   },
+   {
+    "heading": "Worked example 1: the missing test mark",
+    "body": "**Your mean on 5 tests is 82. What mark do you need on test 6 to raise your mean to 84?**\n\n1. Current total: 5 × 82 = 410.\n2. Total needed: 6 × 84 = 504.\n3. Test 6 must be 504 − 410 = **94**."
+   },
+   {
+    "heading": "Worked example 2: at least one six",
+    "body": "**You roll two dice. What is the probability of at least one 6?**\n\n1. Count the opposite: **no** 6 on either die.\n2. Die 1 has 5 non-six outcomes, die 2 has 5: 5 × 5 = 25 outcomes.\n3. P(no 6) = 25/36.\n4. P(at least one 6) = 1 − 25/36 = **11/36**.\n\nCheck by direct counting: 6 outcomes with a 6 on die 1, 6 with a 6 on die 2, but (6, 6) was counted twice: 6 + 6 − 1 = 11 ✓."
+   },
+   {
+    "heading": "Worked example 3: build the list",
+    "body": "**Five whole numbers have mean 6, median 7 and a single mode of 8. Find one possible list.**\n\n1. Total = 5 × 6 = 30.\n2. Sorted list: a, b, 7, d, e. The mode 8 must appear at least twice, and it's bigger than 7, so d = e = 8.\n3. a + b + 7 + 8 + 8 = 30, so a + b = 7.\n4. a and b must be different from each other (or the mode wouldn't be single) and less than 7: for example **1, 6, 7, 8, 8**.\n5. Check: sum 30 ✓, median 7 ✓, mode 8 ✓. (2, 5 or 3, 4 also work.)"
+   },
+   {
+    "heading": "Pro move",
+    "body": "Adding a new value **equal to the mean** never changes the mean. Adding a value above the mean pulls it up; below pulls it down. This lets you answer \"does the mean go up or down?\" without any arithmetic."
+   }
+  ],
+  "checks": [
+   {
+    "q": "The mean of 4 numbers is 15. A fifth number is added and the mean becomes 16. What is the fifth number?",
+    "a": "Old total: 4 × 15 = 60. New total: 5 × 16 = 80. Fifth number: 80 − 60 = 20."
+   },
+   {
+    "q": "Roll two dice. What is the probability that the sum is 10?",
+    "a": "Sums of 10: (4, 6), (5, 5), (6, 4). That's 3 out of 36, so 3/36 = 1/12."
+   },
+   {
+    "q": "Flip three coins. What is the probability of at least one head?",
+    "a": "There are 2 × 2 × 2 = 8 outcomes. Only TTT has no head. P = 1 − 1/8 = 7/8."
+   }
+  ],
+  "diagramSvg": "<svg viewBox=\"0 0 330 300\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><text x=\"184\" y=\"20\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">Sum of two dice: 7 appears 6 times out of 36</text><text x=\"35\" y=\"174\" fill=\"#888\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"normal\">Die 1</text><text x=\"184\" y=\"38\" fill=\"#888\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"normal\">Die 2</text><text x=\"89.0\" y=\"55\" fill=\"#7A3FD1\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">1</text><text x=\"127.0\" y=\"55\" fill=\"#7A3FD1\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">2</text><text x=\"165.0\" y=\"55\" fill=\"#7A3FD1\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">3</text><text x=\"203.0\" y=\"55\" fill=\"#7A3FD1\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">4</text><text x=\"241.0\" y=\"55\" fill=\"#7A3FD1\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">5</text><text x=\"279.0\" y=\"55\" fill=\"#7A3FD1\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">6</text><text x=\"60\" y=\"84.0\" fill=\"#7A3FD1\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">1</text><rect x=\"70\" y=\"60\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"89.0\" y=\"84.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">2</text><rect x=\"108\" y=\"60\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"127.0\" y=\"84.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">3</text><rect x=\"146\" y=\"60\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"165.0\" y=\"84.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">4</text><rect x=\"184\" y=\"60\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"203.0\" y=\"84.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">5</text><rect x=\"222\" y=\"60\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"241.0\" y=\"84.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">6</text><rect x=\"260\" y=\"60\" width=\"38\" height=\"38\" fill=\"#0E8F63\" fill-opacity=\"0.35\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"279.0\" y=\"84.0\" fill=\"#0E8F63\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">7</text><text x=\"60\" y=\"122.0\" fill=\"#7A3FD1\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">2</text><rect x=\"70\" y=\"98\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"89.0\" y=\"122.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">3</text><rect x=\"108\" y=\"98\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"127.0\" y=\"122.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">4</text><rect x=\"146\" y=\"98\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"165.0\" y=\"122.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">5</text><rect x=\"184\" y=\"98\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"203.0\" y=\"122.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">6</text><rect x=\"222\" y=\"98\" width=\"38\" height=\"38\" fill=\"#0E8F63\" fill-opacity=\"0.35\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"241.0\" y=\"122.0\" fill=\"#0E8F63\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">7</text><rect x=\"260\" y=\"98\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"279.0\" y=\"122.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">8</text><text x=\"60\" y=\"160.0\" fill=\"#7A3FD1\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">3</text><rect x=\"70\" y=\"136\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"89.0\" y=\"160.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">4</text><rect x=\"108\" y=\"136\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"127.0\" y=\"160.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">5</text><rect x=\"146\" y=\"136\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"165.0\" y=\"160.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">6</text><rect x=\"184\" y=\"136\" width=\"38\" height=\"38\" fill=\"#0E8F63\" fill-opacity=\"0.35\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"203.0\" y=\"160.0\" fill=\"#0E8F63\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">7</text><rect x=\"222\" y=\"136\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"241.0\" y=\"160.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">8</text><rect x=\"260\" y=\"136\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"279.0\" y=\"160.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">9</text><text x=\"60\" y=\"198.0\" fill=\"#7A3FD1\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">4</text><rect x=\"70\" y=\"174\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"89.0\" y=\"198.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">5</text><rect x=\"108\" y=\"174\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"127.0\" y=\"198.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">6</text><rect x=\"146\" y=\"174\" width=\"38\" height=\"38\" fill=\"#0E8F63\" fill-opacity=\"0.35\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"165.0\" y=\"198.0\" fill=\"#0E8F63\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">7</text><rect x=\"184\" y=\"174\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"203.0\" y=\"198.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">8</text><rect x=\"222\" y=\"174\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"241.0\" y=\"198.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">9</text><rect x=\"260\" y=\"174\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"279.0\" y=\"198.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">10</text><text x=\"60\" y=\"236.0\" fill=\"#7A3FD1\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">5</text><rect x=\"70\" y=\"212\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"89.0\" y=\"236.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">6</text><rect x=\"108\" y=\"212\" width=\"38\" height=\"38\" fill=\"#0E8F63\" fill-opacity=\"0.35\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"127.0\" y=\"236.0\" fill=\"#0E8F63\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">7</text><rect x=\"146\" y=\"212\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"165.0\" y=\"236.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">8</text><rect x=\"184\" y=\"212\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"203.0\" y=\"236.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">9</text><rect x=\"222\" y=\"212\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"241.0\" y=\"236.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">10</text><rect x=\"260\" y=\"212\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"279.0\" y=\"236.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">11</text><text x=\"60\" y=\"274.0\" fill=\"#7A3FD1\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">6</text><rect x=\"70\" y=\"250\" width=\"38\" height=\"38\" fill=\"#0E8F63\" fill-opacity=\"0.35\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"89.0\" y=\"274.0\" fill=\"#0E8F63\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">7</text><rect x=\"108\" y=\"250\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"127.0\" y=\"274.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">8</text><rect x=\"146\" y=\"250\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"165.0\" y=\"274.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">9</text><rect x=\"184\" y=\"250\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"203.0\" y=\"274.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">10</text><rect x=\"222\" y=\"250\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"241.0\" y=\"274.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">11</text><rect x=\"260\" y=\"250\" width=\"38\" height=\"38\" fill=\"#888\" fill-opacity=\"0.08\" stroke=\"#888\" stroke-width=\"1\"/><text x=\"279.0\" y=\"274.0\" fill=\"#888\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"normal\">12</text></svg>"
+ },
+ {
+  "id": "les-m-finance-core",
+  "skill": "m-finance",
+  "level": "core",
+  "title": "Budgets, unit prices, discounts and HST",
+  "minutes": 10,
+  "summary": "You'll be able to plan a simple budget, compare unit prices, and work out a sale price with Ontario's 13% HST.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "Money math is ratio and percent math with a dollar sign. A **budget** plans where money goes before you spend it. **Unit prices** tell you which package is the better deal. **Discounts** take money off; **HST** (13% in Ontario) adds it back on."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### A simple budget\nYou earn $20 allowance and $30 from walking dogs each week.\n\n| Item | Amount |\n| Income | $50 |\n| Save 20% | $10 |\n| Spend on activities | $25 |\n| Left over | $15 |\n\n#### Unit price\nDivide price by quantity so both items are measured the same way.\n\n#### Discount, then tax\n1. Find the sale price: original − discount.\n2. Add 13% HST to the sale price.\n\n#### Simple interest\nInterest = principal × rate × time (years). Only the original amount earns interest."
+   },
+   {
+    "heading": "Worked example",
+    "body": "**Which cereal is the better buy?** 750 g for $5.25, or 1.2 kg for $7.80.\n\n1. Use the same unit: 1.2 kg = 1 200 g.\n2. Small box: 5.25 ÷ 750 × 100 = **$0.70 per 100 g**.\n3. Big box: 7.80 ÷ 1 200 × 100 = **$0.65 per 100 g**.\n4. The big box is cheaper per gram (if you'll actually eat it all!).\n\n**Hoodie on sale.** A $48 hoodie is 25% off. What do you pay with HST?\n\n1. Discount: 25% of 48 = $12.\n2. Sale price: 48 − 12 = $36.\n3. HST: 13% of 36 = 0.13 × 36 = $4.68.\n4. Total: 36 + 4.68 = **$40.68**.\n\n**Simple interest.** $500 in a savings account at 3% per year for 2 years.\n\n1. 500 × 0.03 × 2 = **$30** interest.\n2. You'd have $530."
+   },
+   {
+    "heading": "Watch out",
+    "body": "- Tax goes on the **sale** price, not the original price.\n- Round money to the nearest cent at the end, not in the middle of your work.\n- Canada has no pennies. Paying **cash**, the total is rounded to the nearest 5 cents: $40.68 becomes **$40.70**. Paying by card, you pay the exact $40.68.\n- \"Bigger package\" doesn't always mean \"better deal\". Check the unit price."
+   },
+   {
+    "heading": "Pro move",
+    "body": "Do it in one multiplication. 25% off means you pay 75%, and adding 13% HST means × 1.13.\n48 × 0.75 × 1.13 = 36 × 1.13 = **$40.68**."
+   }
+  ],
+  "checks": [
+   {
+    "q": "Which is the better buy: 2 L of juice for $3.60, or 1.5 L for $2.85?",
+    "a": "2 L: 3.60 ÷ 2 = $1.80 per litre. 1.5 L: 2.85 ÷ 1.5 = $1.90 per litre. The 2 L carton is the better buy."
+   },
+   {
+    "q": "Shoes cost $60 and are 15% off. What is the total with 13% HST?",
+    "a": "Discount: 0.15 × 60 = $9, so the sale price is $51. HST: 0.13 × 51 = $6.63. Total: $57.63."
+   },
+   {
+    "q": "How much simple interest does $800 earn at 2.5% per year for 3 years?",
+    "a": "800 × 0.025 × 3 = $60."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-finance-advanced",
+  "skill": "m-finance",
+  "level": "advanced",
+  "title": "Smart-money math: comparing deals",
+  "minutes": 13,
+  "summary": "You'll be able to compare tricky offers, undo tax on a receipt, see why stacked discounts don't simply add, and preview compound interest.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "In the core lesson you found one sale price with tax. Stores use offers that are harder to compare: \"buy one, get one half price\", \"extra 10% off sale items\", \"no HST weekend\". The tool that cuts through all of them is the one from the fractions lesson: **every percent change is a multiplier.**"
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Multipliers\n- 30% off → × 0.70\n- add HST → × 1.13\n- 20% off then 10% off → × 0.8 × 0.9 = × 0.72, which is **28% off**, not 30%.\n\n#### Order doesn't matter\nDiscount then tax, or tax then discount: 0.8 × 1.13 = 1.13 × 0.8. You pay the same either way.\n\n#### Undoing tax\nIf a total includes HST, divide by 1.13 to find the pre-tax price.\n\n#### Simple vs compound interest\n- **Simple:** interest is paid only on the original amount.\n- **Compound:** interest is also paid on earlier interest, so the balance grows faster."
+   },
+   {
+    "heading": "Worked example 1: two stores",
+    "body": "**You need 2 hockey sticks. Store A: $90 each, 30% off. Store B: $80 each, buy one and get the second at half price. Which is cheaper with HST?**\n\n1. Store A, one stick: 90 × 0.7 = $63. Two sticks: $126.\n2. Store B: 80 + 40 = $120.\n3. With HST: A = 126 × 1.13 = $142.38; B = 120 × 1.13 = $135.60.\n4. **Store B** saves you $6.78.\n\nNotice you could compare $126 and $120 directly. Tax multiplies both by the same number, so it can't change which is cheaper."
+   },
+   {
+    "heading": "Worked example 2: undoing tax",
+    "body": "**A receipt shows a total of $67.80 including 13% HST. What was the price before tax?**\n\n1. Price × 1.13 = 67.80.\n2. Price = 67.80 ÷ 1.13 = **$60.00**.\n3. Check: 13% of 60 is 7.80, and 60 + 7.80 = 67.80 ✓.\n\nTrap: 13% of 67.80 is $8.81, and 67.80 − 8.81 = $58.99. That's wrong, because the 13% was taken on $60, not on $67.80."
+   },
+   {
+    "heading": "Worked example 3: simple vs compound",
+    "body": "**$1 000 earns 10% per year for 3 years.**\n\n| Year | Simple balance | Compound balance |\n| 0 | $1 000 | $1 000 |\n| 1 | $1 100 | $1 100 |\n| 2 | $1 200 | $1 210 |\n| 3 | $1 300 | $1 331 |\n\nWith compound interest, year 2 pays 10% of $1 100 (that's $110), not 10% of $1 000. After 3 years: 1 000 × 1.1 × 1.1 × 1.1 = **$1 331**."
+   },
+   {
+    "heading": "Pro move",
+    "body": "For a savings goal, include the tax up front. A $250 bike costs 250 × 1.13 = $282.50. If you have $40 and save $15 a week, you need 242.50 ÷ 15 ≈ 16.17 weeks, so **17 weeks**. Always round **up** when you need to reach a goal."
+   }
+  ],
+  "checks": [
+   {
+    "q": "Is 20% off followed by 25% off the same as 45% off?",
+    "a": "No. 0.8 × 0.75 = 0.6, so you pay 60% of the price. That's 40% off, not 45%."
+   },
+   {
+    "q": "A total including 13% HST is $45.20. What was the price before tax?",
+    "a": "45.20 ÷ 1.13 = $40. Check: 40 × 1.13 = 45.20 ✓."
+   },
+   {
+    "q": "$2 000 earns 5% simple interest per year. How many years until it has earned $300?",
+    "a": "Each year earns 2 000 × 0.05 = $100. 300 ÷ 100 = 3 years."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-numtheory-core",
+  "skill": "m-numtheory",
+  "level": "core",
+  "title": "Primes, factors, multiples and divisibility",
+  "minutes": 10,
+  "summary": "You'll be able to test divisibility quickly, write a prime factorization, and find the GCD and LCM of two numbers.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "A **prime** number has exactly two factors: 1 and itself. Every whole number greater than 1 is either prime or can be built by multiplying primes in exactly one way. Primes are the atoms of multiplication.\n\nPrimes under 50: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Divisibility rules\n\n| Divisible by | Test |\n| 2 | last digit is even |\n| 3 | digit sum divisible by 3 |\n| 4 | last two digits divisible by 4 |\n| 5 | last digit 0 or 5 |\n| 6 | passes the tests for 2 and 3 |\n| 8 | last three digits divisible by 8 |\n| 9 | digit sum divisible by 9 |\n| 10 | last digit 0 |\n\n#### Prime factorization\nSplit into factors until every piece is prime. A factor tree for 84: 84 = 4 × 21 = 2 × 2 × 3 × 7 = **2² × 3 × 7**.\n\n#### GCD and LCM\n- **GCD** (greatest common divisor): the biggest number that divides both.\n- **LCM** (least common multiple): the smallest number both divide into."
+   },
+   {
+    "heading": "Worked example",
+    "body": "**Find the GCD and LCM of 24 and 36.**\n\n1. 24 = 2³ × 3.\n2. 36 = 2² × 3².\n3. GCD: take the **smaller** power of each shared prime: 2² × 3 = **12**.\n4. LCM: take the **larger** power of each prime: 2³ × 3² = 8 × 9 = **72**.\n\n**Hot dogs and buns.** Hot dogs come in packs of 10 and buns in packs of 8. What is the smallest number of each you can buy to have no leftovers?\n\n1. You need a common multiple of 10 and 8.\n2. Multiples of 10: 10, 20, 30, **40**. Is 40 a multiple of 8? Yes.\n3. LCM = 40: buy 4 packs of hot dogs and 5 packs of buns.\n\n**Remainders.** 47 ÷ 5 = 9 remainder 2, because 5 × 9 = 45 and 47 − 45 = 2."
+   },
+   {
+    "heading": "Watch out",
+    "body": "- **1 is not prime.** It has only one factor.\n- **2 is the only even prime.**\n- To test whether a number is prime, you only need to try primes up to its square root. For 91: try 2, 3, 5, 7. 91 = 7 × 13, so it isn't prime."
+   },
+   {
+    "heading": "Pro move",
+    "body": "Use GCD for \"split into equal groups as large as possible\" problems and LCM for \"when will they line up again?\" problems. Two buses leave together, one every 12 minutes and one every 18: they meet again after LCM(12, 18) = **36 minutes**."
+   }
+  ],
+  "checks": [
+   {
+    "q": "Is 1 236 divisible by 3? By 4? By 9?",
+    "a": "Digit sum 1 + 2 + 3 + 6 = 12, so it's divisible by 3 but not 9. The last two digits, 36, are divisible by 4, so it is divisible by 4."
+   },
+   {
+    "q": "Write the prime factorization of 180.",
+    "a": "180 = 2 × 90 = 2 × 2 × 45 = 2 × 2 × 3 × 15 = 2 × 2 × 3 × 3 × 5 = 2² × 3² × 5."
+   },
+   {
+    "q": "Find the GCD and LCM of 18 and 30.",
+    "a": "18 = 2 × 3², 30 = 2 × 3 × 5. GCD = 2 × 3 = 6. LCM = 2 × 3² × 5 = 90."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-numtheory-advanced",
+  "skill": "m-numtheory",
+  "level": "advanced",
+  "title": "Number theory for contests",
+  "minutes": 14,
+  "summary": "You'll be able to count divisors from a factorization, use remainders to answer giant-number questions, and solve classic digit and remainder puzzles.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "In the core lesson you broke numbers into primes and found GCD and LCM. Contest number theory pushes those tools further: the prime factorization tells you **everything** about a number's divisors, and remainders let you work with numbers far too big to write down."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Counting divisors\nIf n = 2ᵃ × 3ᵇ × 5ᶜ …, each divisor picks a power of 2 (from 0 to a), a power of 3 (0 to b), and so on. So the number of divisors is **(a + 1)(b + 1)(c + 1)…**\n\n#### GCD × LCM\nFor two numbers, GCD × LCM = the product of the numbers. Example: GCD(12, 18) = 6, LCM = 36, and 6 × 36 = 216 = 12 × 18.\n\n#### Remainder arithmetic\nThe remainder of a sum or product only depends on the remainders of the pieces.\n17 × 23 divided by 5: 17 leaves 2, 23 leaves 3, and 2 × 3 = 6 leaves **1**. (Check: 17 × 23 = 391 = 5 × 78 + 1.)\n\n#### Last-digit cycles\nThe last digit is the remainder when dividing by 10. Powers of 7 end in 7, 9, 3, 1, 7, 9, 3, 1, … a cycle of length 4."
+   },
+   {
+    "heading": "Worked example 1: counting divisors",
+    "body": "**How many divisors does 72 have?**\n\n1. 72 = 8 × 9 = 2³ × 3².\n2. Powers of 2 you can choose: 2⁰, 2¹, 2², 2³ (4 choices).\n3. Powers of 3: 3⁰, 3¹, 3² (3 choices).\n4. Number of divisors: 4 × 3 = **12**.\n5. List to check: 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72 ✓."
+   },
+   {
+    "heading": "Worked example 2: the egg basket",
+    "body": "**A farmer's eggs leave a remainder of 1 when counted by 2s, 3s, 4s, 5s or 6s. What is the smallest number of eggs (more than 1)?**\n\n1. One fewer egg would divide evenly by 2, 3, 4, 5 and 6.\n2. LCM(2, 3, 4, 5, 6) = 2² × 3 × 5 = 60.\n3. Eggs = 60 + 1 = **61**.\n4. Check: 61 = 2 × 30 + 1 = 3 × 20 + 1 = 4 × 15 + 1 = 5 × 12 + 1 = 6 × 10 + 1 ✓."
+   },
+   {
+    "heading": "Worked example 3: the missing digit",
+    "body": "**Find the digit A so that the four-digit number 4A52 is divisible by 9.**\n\n1. Digit sum: 4 + A + 5 + 2 = 11 + A.\n2. It must be a multiple of 9. A is a single digit, so 11 + A is between 11 and 20; the only multiple of 9 there is 18.\n3. A = **7**. Check: 4 752 ÷ 9 = 528 ✓.\n\n**Bonus: days of the week.** What day is 100 days after a Monday? 100 = 7 × 14 + 2, so 14 full weeks plus 2 days: **Wednesday**."
+   },
+   {
+    "heading": "Pro move",
+    "body": "For \"last digit of a huge power\", find the cycle, then use the remainder of the exponent. Last digit of 7²⁰²⁶: the cycle 7, 9, 3, 1 has length 4, and 2026 = 4 × 506 + 2, so it's the 2nd in the cycle: **9**."
+   }
+  ],
+  "checks": [
+   {
+    "q": "How many divisors does 100 have?",
+    "a": "100 = 2² × 5², so (2 + 1)(2 + 1) = 9 divisors: 1, 2, 4, 5, 10, 20, 25, 50, 100."
+   },
+   {
+    "q": "What is the smallest whole number greater than 2 that leaves remainder 2 when divided by 3, by 4 and by 5?",
+    "a": "Subtract 2 to get a common multiple of 3, 4 and 5. LCM = 60, so the number is 60 + 2 = 62."
+   },
+   {
+    "q": "What is the last digit of 3¹⁰⁰?",
+    "a": "Powers of 3 end in 3, 9, 7, 1, repeating every 4. 100 = 4 × 25 exactly, so it's the 4th in the cycle: 1."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-counting-core",
+  "skill": "m-counting",
+  "level": "core",
+  "title": "Counting without missing anything",
+  "minutes": 10,
+  "summary": "You'll be able to count outcomes with organized lists, tree diagrams and the multiplication principle, and handle handshakes and overlapping groups.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "Counting sounds easy until there are hundreds of possibilities. The two biggest dangers are **missing** some and **counting some twice**. Being systematic prevents both."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Organized lists and trees\n3 shirts (red, blue, green) and 2 pants (jeans, shorts): for each shirt, list each pair of pants.\n- red–jeans, red–shorts\n- blue–jeans, blue–shorts\n- green–jeans, green–shorts\nThat's 6 outfits.\n\n#### The multiplication principle\nIf one choice has a ways and the next has b ways, together there are **a × b** ways. 3 shirts × 2 pants = 6.\n\n#### Arrangements in a row\n4 friends in a line: 4 choices for first, 3 for second, 2 for third, 1 for last: 4 × 3 × 2 × 1 = **24**.\n\n#### Handshakes\nEach of 6 people shakes hands with 5 others: 6 × 5 = 30. But every handshake was counted twice (once by each person), so there are 30 ÷ 2 = **15**."
+   },
+   {
+    "heading": "Worked example",
+    "body": "**Ontario licence plates** have 4 letters then 3 digits, like ABCD 123. How many plates are possible?\n\n1. Each letter: 26 choices. Each digit: 10 choices.\n2. 26 × 26 × 26 × 26 × 10 × 10 × 10.\n3. 26⁴ = 456 976, then × 1 000.\n4. **456 976 000** plates.\n\n**Overlapping groups.** In a class of 30, 18 play hockey, 15 play soccer, and 7 play both. How many play neither? (See the Venn diagram.)\n\n1. Hockey only: 18 − 7 = 11.\n2. Soccer only: 15 − 7 = 8.\n3. At least one sport: 11 + 7 + 8 = 26. (Or 18 + 15 − 7 = 26.)\n4. Neither: 30 − 26 = **4**."
+   },
+   {
+    "heading": "Watch out",
+    "body": "- 18 + 15 = 33 is more than the whole class! The 7 who play both were counted twice. **Subtract the overlap once.**\n- In handshake problems, A shaking B's hand is the same handshake as B shaking A's. Divide by 2.\n- Decide whether order matters. \"Red shirt with jeans\" is the same outfit as \"jeans with red shirt\"."
+   },
+   {
+    "heading": "Pro move",
+    "body": "Before multiplying, ask: \"Are these choices made one after another, and does each choice have the same number of options no matter what came before?\" If yes, multiply. If not, split into cases and add."
+   }
+  ],
+  "checks": [
+   {
+    "q": "An ice cream stand has 5 flavours, 3 toppings, and a cone or a cup. How many single-scoop orders with one topping are possible?",
+    "a": "5 × 3 × 2 = 30."
+   },
+   {
+    "q": "In a league of 8 teams, each team plays every other team once. How many games are played?",
+    "a": "Each team plays 7 games: 8 × 7 = 56, but each game was counted twice. 56 ÷ 2 = 28 games."
+   },
+   {
+    "q": "In a class of 25, 14 like cats, 12 like dogs and 4 like neither. How many like both?",
+    "a": "25 − 4 = 21 like at least one. 14 + 12 = 26 counts the 'both' group twice, so both = 26 − 21 = 5."
+   }
+  ],
+  "diagramSvg": "<svg viewBox=\"0 0 440 250\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect x=\"10\" y=\"10\" width=\"420\" height=\"230\" rx=\"10\" fill=\"none\" stroke=\"#888\" stroke-width=\"2\"/><text x=\"30\" y=\"32\" fill=\"#888\" font-size=\"13\" text-anchor=\"start\" font-weight=\"normal\">Class of 30</text><circle cx=\"165\" cy=\"130\" r=\"85\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2.5\"/><circle cx=\"275\" cy=\"130\" r=\"85\" fill=\"#0E8F63\" fill-opacity=\"0.2\" stroke=\"#0E8F63\" stroke-width=\"2.5\"/><text x=\"140\" y=\"40\" fill=\"#2F5BEA\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">Hockey (18)</text><text x=\"300\" y=\"40\" fill=\"#0E8F63\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">Soccer (15)</text><text x=\"135\" y=\"137\" fill=\"#2F5BEA\" font-size=\"22\" text-anchor=\"middle\" font-weight=\"bold\">11</text><text x=\"220\" y=\"137\" fill=\"#7A3FD1\" font-size=\"22\" text-anchor=\"middle\" font-weight=\"bold\">7</text><text x=\"305\" y=\"137\" fill=\"#0E8F63\" font-size=\"22\" text-anchor=\"middle\" font-weight=\"bold\">8</text><text x=\"220\" y=\"160\" fill=\"#7A3FD1\" font-size=\"12\" text-anchor=\"middle\" font-weight=\"normal\">both</text><text x=\"395\" y=\"225\" fill=\"#C8460F\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"normal\">neither: 4</text></svg>"
+ },
+ {
+  "id": "les-m-counting-advanced",
+  "skill": "m-counting",
+  "level": "advanced",
+  "title": "Counting tricks: grids, choices and complements",
+  "minutes": 14,
+  "summary": "You'll be able to count grid paths with the adding trick, tell choosing from arranging, count the complement, and arrange letters that repeat.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "In the core lesson you multiplied choices and fixed double-counting. Contest counting adds three power tools: **build up** answers step by step (grid paths), **count the opposite** (complements), and **divide out** repeats (arrangements of letters like MOOSE)."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Grid paths: the adding trick\nYou can only move right or up. The number of ways to reach any point = ways to reach the point to its **left** + ways to reach the point **below** it. Points along the bottom edge and the left edge can each be reached only 1 way. (See the diagram.)\n\n#### Choosing vs arranging\nFrom 5 students:\n- Pick a **president and vice-president** (order matters): 5 × 4 = **20**.\n- Pick a **2-person committee** (order doesn't matter): 20 ÷ 2 = **10**, because each pair was counted twice.\n\n#### Repeated letters\nArrange the letters of MOOSE. If the two O's were different, there'd be 5 × 4 × 3 × 2 × 1 = 120 arrangements. But swapping the two O's gives the same word, so divide by 2: **60**."
+   },
+   {
+    "heading": "Worked example 1: grid paths",
+    "body": "**How many shortest paths go from the bottom-left to the top-right corner of a 3 × 3 block grid?**\n\n1. Bottom row and left column: all 1s.\n2. Fill in by adding left + below: second row 1, 2, 3, 4.\n3. Third row: 1, 3, 6, 10.\n4. Top row: 1, 4, 10, **20**.\n\nAnother way to see it: every path is 6 moves, 3 of them right (R) and 3 up (U), like RRUURU. You only need to choose which 3 of the 6 moves are R. That's also 20."
+   },
+   {
+    "heading": "Worked example 2: the complement",
+    "body": "**How many three-digit numbers have at least one digit 7?**\n\n1. Three-digit numbers: 100 to 999, which is 900 numbers.\n2. Count those with **no** 7: first digit 1–9 except 7 (8 choices), second digit 0–9 except 7 (9 choices), third digit (9 choices): 8 × 9 × 9 = 648.\n3. At least one 7: 900 − 648 = **252**.\n\nCounting \"at least one\" directly means juggling cases with one 7, two 7s and three 7s. The complement avoids all of that."
+   },
+   {
+    "heading": "Worked example 3: repeated letters",
+    "body": "**How many ways can you arrange the letters of BANANA?**\n\n1. 6 letters: if all were different, 6 × 5 × 4 × 3 × 2 × 1 = 720.\n2. The three A's can be shuffled among themselves in 3 × 2 × 1 = 6 ways without changing the word.\n3. The two N's can be swapped in 2 ways.\n4. 720 ÷ (6 × 2) = **60**."
+   },
+   {
+    "heading": "Pro move",
+    "body": "Whenever a question says \"at least\", your first thought should be \"**total minus none**\". And whenever you've counted ordered lists but the question doesn't care about order, divide by the number of ways each group could be reordered."
+   }
+  ],
+  "checks": [
+   {
+    "q": "How many shortest paths are there on a grid if you must go 2 blocks right and 4 blocks up?",
+    "a": "Each path is 6 moves; choose which 2 are R. Using the adding trick (or listing), the answer is 15."
+   },
+   {
+    "q": "How many two-digit numbers have at least one digit 5?",
+    "a": "There are 90 two-digit numbers. With no 5: tens digit 8 choices (1–9 except 5), ones digit 9 choices: 72. So 90 − 72 = 18."
+   },
+   {
+    "q": "How many ways can you arrange the letters of CANADA?",
+    "a": "6 letters with three A's: 720 ÷ 6 = 120."
+   }
+  ],
+  "diagramSvg": "<svg viewBox=\"0 0 520 320\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><line x1=\"50\" y1=\"280\" x2=\"50\" y2=\"40\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"50\" y1=\"280\" x2=\"290\" y2=\"280\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"130\" y1=\"280\" x2=\"130\" y2=\"40\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"50\" y1=\"200\" x2=\"290\" y2=\"200\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"210\" y1=\"280\" x2=\"210\" y2=\"40\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"50\" y1=\"120\" x2=\"290\" y2=\"120\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"290\" y1=\"280\" x2=\"290\" y2=\"40\" stroke=\"#888\" stroke-width=\"2\"/><line x1=\"50\" y1=\"40\" x2=\"290\" y2=\"40\" stroke=\"#888\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"280\" r=\"16\" fill=\"#0E8F63\" fill-opacity=\"0.2\" stroke=\"#0E8F63\" stroke-width=\"2\"/><text x=\"50\" y=\"285\" fill=\"#0E8F63\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">1</text><circle cx=\"130\" cy=\"280\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"130\" y=\"285\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">1</text><circle cx=\"210\" cy=\"280\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"210\" y=\"285\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">1</text><circle cx=\"290\" cy=\"280\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"290\" y=\"285\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">1</text><circle cx=\"50\" cy=\"200\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"50\" y=\"205\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">1</text><circle cx=\"130\" cy=\"200\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"130\" y=\"205\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">2</text><circle cx=\"210\" cy=\"200\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"210\" y=\"205\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">3</text><circle cx=\"290\" cy=\"200\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"290\" y=\"205\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">4</text><circle cx=\"50\" cy=\"120\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"50\" y=\"125\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">1</text><circle cx=\"130\" cy=\"120\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"130\" y=\"125\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">3</text><circle cx=\"210\" cy=\"120\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"210\" y=\"125\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">6</text><circle cx=\"290\" cy=\"120\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"290\" y=\"125\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">10</text><circle cx=\"50\" cy=\"40\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"50\" y=\"45\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">1</text><circle cx=\"130\" cy=\"40\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"130\" y=\"45\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">4</text><circle cx=\"210\" cy=\"40\" r=\"16\" fill=\"#2F5BEA\" fill-opacity=\"0.2\" stroke=\"#2F5BEA\" stroke-width=\"2\"/><text x=\"210\" y=\"45\" fill=\"#2F5BEA\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">10</text><circle cx=\"290\" cy=\"40\" r=\"16\" fill=\"#C8460F\" fill-opacity=\"0.2\" stroke=\"#C8460F\" stroke-width=\"2\"/><text x=\"290\" y=\"45\" fill=\"#C8460F\" font-size=\"15\" text-anchor=\"middle\" font-weight=\"bold\">20</text><text x=\"50\" y=\"316\" fill=\"#0E8F63\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"normal\">Start</text><text x=\"290\" y=\"14\" fill=\"#C8460F\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">End: 20 paths</text><text x=\"330\" y=\"150\" fill=\"#888\" font-size=\"13\" text-anchor=\"start\" font-weight=\"normal\">Each dot = left + below</text><text x=\"330\" y=\"172\" fill=\"#888\" font-size=\"13\" text-anchor=\"start\" font-weight=\"normal\">Moves: right or up only</text></svg>"
+ },
+ {
+  "id": "les-m-logic-core",
+  "skill": "m-logic",
+  "level": "core",
+  "title": "Logic puzzles: grids, truth-tellers and weighing",
+  "minutes": 10,
+  "summary": "You'll be able to solve logic-grid puzzles, crack simple knights-and-knaves puzzles, and plan weighings to find a fake coin.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "Logic puzzles give you clues instead of numbers. Your job is to squeeze out every fact the clues force, one step at a time, and to test guesses by asking: **\"If this were true, would anything break?\"**"
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Logic grids\nMake a table: people down the side, choices across the top. Mark ✗ for impossible and ✓ for certain. Each row and column gets exactly one ✓.\n\n#### Knights and knaves\nOn an island, **knights** always tell the truth and **knaves** always lie. Assume someone is a knight and follow the consequences. If you reach a contradiction, they must be a knave.\n\n#### Weighing with a balance\nA balance has **three** outcomes: left heavier, right heavier, or level. Split coins into **three** groups, not two, to use all three outcomes."
+   },
+   {
+    "heading": "Worked example",
+    "body": "**Logic grid.** Ava, Ben and Chloe each play one sport: hockey, curling or skiing.\n- Clue 1: The skier is not Ava.\n- Clue 2: Ben doesn't play hockey.\n- Clue 3: Chloe neither skis nor curls.\n\n| | Hockey | Curling | Skiing |\n| Ava | ✗ | ✓ | ✗ |\n| Ben | ✗ | ✗ | ✓ |\n| Chloe | ✓ | ✗ | ✗ |\n\n1. Clue 3: Chloe must play **hockey**.\n2. Clue 1: the skier isn't Ava, and it isn't Chloe, so **Ben skis**.\n3. That leaves **Ava curling**.\n\n**Knights and knaves.** A says, \"B is a knave.\" B says, \"We are both knights.\"\n\n1. Suppose B is a knight. Then B's statement is true, so A is a knight too. But then A's statement \"B is a knave\" would be true, which contradicts B being a knight. ✗\n2. So **B is a knave**. Then A's statement is true, so **A is a knight**.\n3. Check: B (a knave) says \"we are both knights\", which is false ✓.\n\n**Weighing.** 9 coins, one heavier fake. Find it in 2 weighings.\n\n1. Split into 3 groups of 3. Weigh group 1 against group 2.\n2. If one side is heavier, the fake is in that group. If they balance, it's in group 3.\n3. Take the 3 suspects. Weigh one against another. Heavier side is the fake; if level, it's the third coin."
+   },
+   {
+    "heading": "Watch out",
+    "body": "- \"Not A\" doesn't tell you which of the others it is. Wait until only one option remains.\n- In knights-and-knaves puzzles, check your final answer against **every** statement.\n- Weighing 4 against 4 wastes the \"level\" outcome. Use groups of three."
+   },
+   {
+    "heading": "Pro move",
+    "body": "When a clue links two people (\"Fay finished right after Dana\"), list the few positions that fit before using other clues. A short list of cases is often faster than a grid."
+   }
+  ],
+  "checks": [
+   {
+    "q": "On the knights-and-knaves island, could anyone say 'I am a knave'?",
+    "a": "No. A knight saying it would be lying, which knights never do. A knave saying it would be telling the truth, which knaves never do."
+   },
+   {
+    "q": "You have 3 coins and one is heavier. How many weighings do you need?",
+    "a": "One. Weigh coin 1 against coin 2. The heavier side is the fake; if they balance, coin 3 is the fake."
+   },
+   {
+    "q": "Dana, Eli and Fay finished a race 1st, 2nd and 3rd. Eli was not last. Fay finished right after Dana. What was the order?",
+    "a": "Fay right after Dana gives two options: Dana, Fay, Eli or Eli, Dana, Fay. Eli isn't last, so the order is Eli 1st, Dana 2nd, Fay 3rd."
+   }
+  ],
+  "diagramSvg": ""
+ },
+ {
+  "id": "les-m-logic-advanced",
+  "skill": "m-logic",
+  "level": "advanced",
+  "title": "Invariants, parity and winning strategies",
+  "minutes": 15,
+  "summary": "You'll be able to prove something is impossible using an invariant or parity, find a winning strategy in take-away games, and see why weighing puzzles use powers of 3.",
+  "sections": [
+   {
+    "heading": "The big idea",
+    "body": "In the core lesson you solved puzzles by following clues. Some contest questions ask whether something is **possible at all**, or who **wins** a game with perfect play. Two big ideas handle most of them:\n- An **invariant** is something that never changes, no matter what moves are made.\n- **Parity** (odd or even) is the most common invariant."
+   },
+   {
+    "heading": "How it works",
+    "body": "#### Invariants\nIf every move keeps some quantity the same, the end state must have that same value. If the target state has a different value, it's **impossible**.\n\n#### Working backwards in games\nLabel positions as **winning** (the player to move can win) or **losing** (whoever moves loses against perfect play). Your goal is always to hand your opponent a losing position.\n\n#### Weighings and powers of 3\nEach weighing has 3 outcomes, so n weighings can tell apart at most 3 × 3 × … × 3 = 3ⁿ possibilities. That's why 9 coins need 2 weighings and 27 need 3."
+   },
+   {
+    "heading": "Worked example 1: the take-away game",
+    "body": "**There are 21 counters. Players take turns removing 1, 2 or 3. Whoever takes the last counter wins. Should you go first, and how do you win?**\n\n1. Work backwards. With 1, 2 or 3 left, the player to move takes them all and wins.\n2. With 4 left, any move leaves 1, 2 or 3 for the opponent: 4 is a **losing** position for the player to move.\n3. In the same way, 8, 12, 16, 20 are losing positions. **Multiples of 4 lose.**\n4. From 21, take 1 to leave 20. After that, whenever your opponent takes k, you take 4 − k. Every round removes exactly 4.\n5. You always hand over a multiple of 4, eventually 0. **Go first and win.**"
+   },
+   {
+    "heading": "Worked example 2: the broken chessboard",
+    "body": "**Remove two opposite corners from an 8 × 8 chessboard. Can you cover the 62 remaining squares with 31 dominoes (each covers 2 squares)?**\n\n1. Opposite corners are the **same colour**, say both white.\n2. What's left: 32 black and 30 white squares.\n3. Every domino covers one black and one white square, no matter where it goes. That's the invariant.\n4. 31 dominoes would cover 31 black and 31 white squares.\n5. 32 black ≠ 31, so it's **impossible**.\n\nCounting area alone (62 = 2 × 31) suggests it might work. The colouring reveals why it can't."
+   },
+   {
+    "heading": "Worked example 3: numbers on the board",
+    "body": "**The numbers 1 to 10 are on a board. A move: erase any two numbers and write their difference (bigger minus smaller). After 9 moves, one number is left. Is it odd or even?**\n\n1. Look at the **sum** of all numbers. At the start: 1 + 2 + … + 10 = 55, which is odd.\n2. Replacing a and b with a − b changes the sum by (a − b) − (a + b) = −2b, an even amount.\n3. Changing a number by an even amount never changes whether it's odd or even. So the sum stays **odd** forever.\n4. The final number is the whole sum, so it is **odd**."
+   },
+   {
+    "heading": "Pro move",
+    "body": "When a puzzle asks \"is it possible?\", and lots of trying hasn't worked, stop trying and look for an invariant: a colouring, a sum, an odd/even count. If the start and target disagree on the invariant, you have a proof of impossibility in a few lines."
+   }
+  ],
+  "checks": [
+   {
+    "q": "There are 30 counters. Each turn, take 1, 2 or 3; whoever takes the last counter wins. Should you go first? What's your first move?",
+    "a": "Yes. 30 isn't a multiple of 4: take 2 to leave 28. Then always take 4 minus what your opponent took, so you keep leaving multiples of 4."
+   },
+   {
+    "q": "Can 7 people each shake hands with exactly 3 of the others?",
+    "a": "No. Adding up everyone's handshakes gives 7 × 3 = 21. But every handshake is counted twice (once for each person), so this total must be even. 21 is odd, so it's impossible."
+   },
+   {
+    "q": "What is the largest number of coins, one of them heavier, for which you can always find the fake in 3 weighings?",
+    "a": "3 × 3 × 3 = 27 coins. Each weighing splits the suspects into 3 groups, so 27 → 9 → 3 → 1."
+   }
+  ],
+  "diagramSvg": ""
+ }
+]

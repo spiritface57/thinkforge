@@ -22,6 +22,8 @@ export interface AppState {
   /** Every open session by key, so leaving a problem never loses it. */
   sessions: Record<string, Session>;
   confirm: Confirm | null;
+  /** Learn page: open tab and item. */
+  learn: { tab: "math" | "science" | "english" | "chess"; lesson?: string; puzzle?: string; tip?: string };
   notice: string;
   dictTarget: string | null;
   dictState: "idle" | "listening";
@@ -41,7 +43,7 @@ export interface Confirm {
 }
 
 export const S: AppState = {
-  role: null, cap: {}, profile: null, attempts: [], mistakes: {}, days: {}, view: "loading", session: null, sessions: {}, confirm: null,
+  role: null, cap: {}, profile: null, attempts: [], mistakes: {}, days: {}, view: "loading", session: null, sessions: {}, confirm: null, learn: { tab: "math" },
   notice: "", dictTarget: null, dictState: "idle", idle: false, toasts: [],
 };
 

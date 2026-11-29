@@ -41,6 +41,10 @@ export interface Profile {
   createdAt: number;
   notesRead?: Record<string, number>;
   lastExport?: number;
+  /** Lessons the student marked as learned (id -> time). */
+  learned?: Record<string, number>;
+  /** Chess puzzle progress. */
+  chess?: { solved: Record<string, { ts: number; clean: boolean }>; tries: number };
   /** Unfinished problems, keyed by session key (block id or "practice"), so they survive reloads and devices. */
   drafts?: Record<string, Draft>;
 }
@@ -264,4 +268,38 @@ export interface ExportV1 {
   request: string;
 }
 
-export type View = "loading" | "login" | "onboard" | "today" | "session" | "break" | "done" | "skills" | "mistakes" | "notes" | "parent" | "history";
+export type View = "loading" | "login" | "onboard" | "today" | "session" | "break" | "done" | "skills" | "mistakes" | "notes" | "parent" | "history" | "learn";
+
+export interface Lesson {
+  id: string;
+  skill: string;
+  level: "core" | "advanced";
+  title: string;
+  minutes: number;
+  summary: string;
+  sections: { heading: string; body: string }[];
+  checks: { q: string; a: string }[];
+  diagramSvg?: string;
+}
+
+export interface ChessPuzzle {
+  id: string;
+  title: string;
+  theme: string;
+  level: number;
+  fen: string;
+  moves: string[];
+  goal: string;
+  hints: string[];
+  keyIdea: string;
+  explanation: string;
+}
+
+export interface ChessTip {
+  id: string;
+  title: string;
+  level: string;
+  category: string;
+  body: string;
+  example?: { fen: string; caption: string };
+}

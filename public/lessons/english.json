@@ -1,0 +1,632 @@
+[
+  {
+    "id": "les-e-infer-core",
+    "skill": "e-infer",
+    "level": "core",
+    "title": "Reading Between the Lines",
+    "minutes": 8,
+    "summary": "You'll be able to make an inference from clues in a text and back it up with a quotation.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "Authors don't tell you everything. They leave **clues** and trust you to figure out the rest. An **inference** is a smart conclusion you build from what the text says **plus** what you already know.\n\n**Text clues + your knowledge = inference**"
+      },
+      {
+        "heading": "How it works",
+        "body": "1. Read closely and notice details: actions, words, feelings, settings.\n2. Ask, *\"What does this suggest that the author didn't say directly?\"*\n3. State your inference in one clear sentence.\n4. **Prove it** with a short quotation from the text.\n5. **Explain** how the quotation supports your idea.\n\nSentence starter: *\"I can infer that ___ because the text says, '___.' This shows ___.\"*"
+      },
+      {
+        "heading": "Example",
+        "body": "> Maya stood at the edge of the rink, gripping the boards with both mittens. The other kids zoomed past in a blur of red scarves. She took one step onto the ice, then quickly stepped back and checked the time on the scoreboard clock.\n\n**Inference:** Maya is nervous about skating, probably because she's new at it.\n\n**Evidence:** The text says she was *\"gripping the boards with both mittens\"* and *\"took one step onto the ice, then quickly stepped back.\"*\n\n**Explanation:** Holding on tight and backing off the ice show she doesn't feel steady or confident. Checking the clock suggests she might be hoping for a reason to leave.\n\nNotice that the passage never uses the word *nervous*. You figured it out."
+      },
+      {
+        "heading": "Watch out",
+        "body": "- An inference must be **supported by the text**. \"Maya hates her parents\" isn't supported by anything in the passage, so it's a wild guess, not an inference.\n- Don't just retell. \"Maya stood at the rink\" is a fact from the text, not an inference.\n- Keep quotations **short**: pick only the words that prove your point."
+      },
+      {
+        "heading": "Go further",
+        "body": "Next time you watch a show, pause during a scene with no dialogue. What can you infer from a character's face or actions? Say your inference and your \"evidence\" out loud."
+      }
+    ],
+    "checks": [
+      {
+        "q": "What is the difference between an inference and a guess?",
+        "a": "An inference is based on clues in the text combined with what you know, and you can point to evidence. A guess has no support from the text."
+      },
+      {
+        "q": "Read: \"Leo slammed his locker, shoved his report card into his backpack and walked past his friends without a word.\" What can you infer, and what is your evidence?",
+        "a": "Leo is probably upset or disappointed about his report card. Evidence: he \"slammed his locker\" and \"shoved\" the report card away, and he walked past his friends \"without a word,\" which shows he doesn't want to talk."
+      },
+      {
+        "q": "Complete the three parts of a strong inference answer.",
+        "a": "1) State the inference. 2) Give a short quotation as evidence. 3) Explain how the quotation proves the inference."
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-infer-advanced",
+    "skill": "e-infer",
+    "level": "advanced",
+    "title": "Layered Inferences and Unreliable Clues",
+    "minutes": 10,
+    "summary": "You'll be able to combine several clues into a deeper inference, consider other possible readings, and explain which one the evidence supports best.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "Strong readers don't stop at the first inference. They **stack** clues from different parts of a text, notice when a narrator might not be telling the whole truth, and weigh **more than one possible interpretation** before choosing the best-supported one."
+      },
+      {
+        "heading": "How it works",
+        "body": "- **Stack clues**: one detail can mean many things; three details pointing the same way are much stronger.\n- **Look for contrast**: when what a character *says* doesn't match what they *do*, the gap is usually the point.\n- **Question the narrator**: a first-person narrator only knows (and admits) so much. Ask, *\"What is this narrator not saying?\"*\n- **Consider alternatives**: write down a second possible reading, then explain why your evidence fits the first one better."
+      },
+      {
+        "heading": "Example",
+        "body": "> \"I'm totally fine with Priya moving to Vancouver,\" I told Mom. \"Honestly, it's great for her.\" Then I went upstairs and took down the photo from the science fair, the one where we're both covered in baking soda. I put it in my desk drawer. Then I took it back out. Then I put it in the drawer again.\n\n**First-level inference:** The narrator is sad about Priya moving.\n\n**Layered inference:** The narrator is trying to convince *herself* that she's fine, but she can't decide whether to keep the memory close or put it away.\n\n**Evidence stacked:**\n- She says *\"totally fine\"* and *\"honestly\"*: people often overstate when they're hiding feelings.\n- She takes the photo out of the drawer and puts it back **twice**: repeated actions show inner conflict.\n\n**Alternative reading:** Maybe she's just tidying up. But tidying wouldn't explain moving the same photo back and forth, so the evidence supports the conflicted-feelings reading better."
+      },
+      {
+        "heading": "Watch out",
+        "body": "- Don't over-read. If a character wears a blue shirt, that probably means nothing unless the author draws attention to it.\n- The most interesting inference isn't always the right one. The **best-supported** inference wins.\n- When you quote, **integrate** the quotation into your sentence: *The narrator insists she is \"totally fine,\" yet her actions tell a different story.*"
+      },
+      {
+        "heading": "Go further",
+        "body": "Write three sentences about a character who claims to be brave but whose actions show fear. Don't use the words *brave*, *scared* or *afraid*. Then swap with someone and see if they infer the gap."
+      }
+    ],
+    "checks": [
+      {
+        "q": "Why is an inference supported by three clues stronger than one supported by one clue?",
+        "a": "A single detail could have several meanings, but when several separate details all point to the same conclusion, other explanations become less likely."
+      },
+      {
+        "q": "A character says \"I don't care who wins\" but checks the scoreboard every few seconds. What technique is the author using, and what can you infer?",
+        "a": "The author shows a contrast between words and actions. You can infer the character cares a lot about who wins but is hiding it, maybe to avoid looking disappointed."
+      },
+      {
+        "q": "Rewrite this so the quotation is integrated: \"She is sad. Quote: 'she stared at the empty chair.'\"",
+        "a": "Example: She seems to miss her friend, since she \"stared at the empty chair\" long after everyone else had moved on. Any sentence that weaves the quotation smoothly into your own words works."
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-main-core",
+    "skill": "e-main",
+    "level": "core",
+    "title": "Finding the Main Idea and Summarizing",
+    "minutes": 8,
+    "summary": "You'll be able to identify the central idea of a text, separate key details from minor ones, and write a short summary in your own words.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "The **main idea** is what a text is mostly about: the big point the author wants you to understand. **Key details** support that point. **Minor details** are interesting but not necessary. A **summary** retells only the main idea and key details, briefly and in your own words."
+      },
+      {
+        "heading": "How it works",
+        "body": "1. Ask: *\"Who or what is this mostly about?\"* (the topic)\n2. Ask: *\"What is the author saying about it?\"* (the main idea)\n3. For each detail, ask: *\"If I removed this, would the main idea still make sense?\"* If yes, it's probably minor.\n4. Write your summary: the main idea first, then 2 or 3 key details. No opinions, no tiny details."
+      },
+      {
+        "heading": "Example",
+        "body": "> Every spring, thousands of volunteers across Ontario take part in frog-call surveys. After dark, they visit wetlands and listen for the calls of different species, like the high \"peep\" of spring peepers or the snoring sound of leopard frogs. They record which frogs they hear and how loud the chorus is. Scientists use this information to track whether frog populations are growing or shrinking. Some volunteers bring a thermos of hot chocolate because spring nights can be chilly. Because frogs are very sensitive to pollution, their numbers can warn us about problems in wetlands.\n\n**Topic:** frog-call surveys.\n**Main idea:** Volunteers listen to frog calls to help scientists track the health of frog populations and wetlands.\n**Minor detail:** the hot chocolate.\n\n**Summary:** *In Ontario, volunteers visit wetlands at night each spring to listen for and record frog calls. Scientists use the data to see if frog populations are changing, which helps show whether wetlands are healthy.*"
+      },
+      {
+        "heading": "Watch out",
+        "body": "- A summary is **not** a list of everything that happened. Aim for about a quarter of the original length or less.\n- **Use your own words.** Copying sentences isn't summarizing.\n- **No opinions.** \"This is a cool program\" belongs in a response, not a summary.\n- The main idea isn't always the first sentence. Sometimes it's at the end, or it's never stated and you have to build it yourself."
+      },
+      {
+        "heading": "Go further",
+        "body": "Try the **one-sentence challenge**: summarize a movie you love in exactly one sentence of 20 words or fewer. It forces you to decide what really matters."
+      }
+    ],
+    "checks": [
+      {
+        "q": "What's the difference between a topic and a main idea?",
+        "a": "The topic is what the text is about in a word or phrase (frog surveys). The main idea is what the author is saying about that topic (volunteers' recordings help scientists track frog and wetland health)."
+      },
+      {
+        "q": "How can you test whether a detail is key or minor?",
+        "a": "Imagine removing it. If the main idea still makes complete sense without it, it's a minor detail."
+      },
+      {
+        "q": "Name three things that do NOT belong in a summary.",
+        "a": "Your opinions, minor details, and sentences copied word for word from the text. (Also: lots of examples or quotations.)"
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-main-advanced",
+    "skill": "e-main",
+    "level": "advanced",
+    "title": "Implied Central Ideas and Precise Summaries",
+    "minutes": 10,
+    "summary": "You'll be able to build an unstated central idea from several paragraphs and write a tight, accurate summary that captures how the text develops it.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "In more complex texts, the central idea is often **implied**: no single sentence states it. You build it by noticing how paragraphs connect. Advanced summaries also show **how** the text develops its idea (a problem and solution, a change over time, a comparison), not just what it's about."
+      },
+      {
+        "heading": "How it works",
+        "body": "1. Write a **gist** for each paragraph: 5 to 8 words.\n2. Look at your gists together. What idea links them? That's the central idea.\n3. Notice the **structure**: does the text go from problem to solution? Past to present? Claim to evidence?\n4. Write a summary that names the central idea **and** follows the structure, using **precise** verbs (*argues, explains, compares, warns, traces*)."
+      },
+      {
+        "heading": "Example",
+        "body": "> For decades, many people in cities saw raccoons as pests that knocked over green bins. Some cities tried new bin designs with locking lids.\n>\n> The raccoons adapted. Researchers filmed them testing latches, working as teams and, in a few cases, opening bins that were supposed to be raccoon-proof.\n>\n> Now some scientists study urban raccoons to learn how animals solve problems. Their findings suggest that city life may actually reward clever animals, since those that figure out new food sources survive and raise more young.\n\n**Paragraph gists:**\n1. Raccoons seen as pests; cities lock bins.\n2. Raccoons figure out the locks.\n3. Scientists study their problem-solving.\n\n**Implied central idea:** City raccoons' struggle with humans has shown how adaptable and intelligent they are.\n\n**Weak summary:** *Raccoons open green bins. Cities made new bins. Scientists study raccoons.*\n\n**Strong summary:** *The text traces how city raccoons went from being seen as simple pests to being studied as skilled problem-solvers. When cities designed locking bins, raccoons learned to open many of them, which led scientists to suggest that urban life may favour clever animals.*\n\nThe strong version uses a precise verb (*traces*), shows the change over time, and connects ideas with *when* and *which led*."
+      },
+      {
+        "heading": "Watch out",
+        "body": "- Don't confuse the **most interesting detail** with the central idea. Raccoons teaming up is fun, but it's evidence, not the point.\n- Avoid vague verbs like *talks about*. Say what the author **does**: *argues, describes, compares, questions*.\n- Keep the author's level of certainty. If the text says findings *suggest*, don't write that they *prove*."
+      },
+      {
+        "heading": "Go further",
+        "body": "Take a news article and write gists for each paragraph. Then write a two-sentence summary using a precise verb. Compare it with the headline. Does the headline match the real central idea, or does it exaggerate?"
+      }
+    ],
+    "checks": [
+      {
+        "q": "What's a gist, and how does it help find an implied central idea?",
+        "a": "A gist is a very short (5 to 8 word) summary of one paragraph. Looking at all the gists together shows the idea that connects them, which is the central idea."
+      },
+      {
+        "q": "Replace \"talks about\" in \"The article talks about plastic in the Great Lakes\" with a more precise verb, and explain your choice.",
+        "a": "Example: \"The article warns about plastic in the Great Lakes,\" if the text focuses on dangers. Or \"explains\" if it focuses on how plastic gets there. The best verb matches what the author is actually doing."
+      },
+      {
+        "q": "A text says a medicine \"may reduce\" headaches. Your summary says it \"cures\" headaches. What's wrong?",
+        "a": "The summary changed the author's level of certainty. \"May reduce\" is cautious; \"cures\" is a much stronger claim the text doesn't make."
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-craft-core",
+    "skill": "e-craft",
+    "level": "core",
+    "title": "How Authors Make Choices",
+    "minutes": 9,
+    "summary": "You'll be able to identify figurative language, tone, mood, point of view and text structure, and explain how each affects a reader.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "Every word in a good story or article is a **choice**. Author's craft means the tools writers use to create pictures, feelings and meaning. Your job as a reader is to notice a choice and explain its **effect**."
+      },
+      {
+        "heading": "How it works",
+        "body": "#### Figurative language\n| Device | What it is | Original example |\n| Simile | Comparison using *like* or *as* | The fog sat on the lake like a wet wool blanket. |\n| Metaphor | Says one thing *is* another | The hallway was a river of backpacks. |\n| Personification | Gives human traits to things | The old furnace groaned awake. |\n| Hyperbole | Huge exaggeration | I've told you a million times. |\n| Onomatopoeia | Words that sound like the noise | The skates went *scritch, scritch* across the ice. |\n\n#### Tone vs mood\n- **Tone**: the **author's** attitude toward the subject (playful, serious, angry, admiring).\n- **Mood**: the **feeling the reader** gets (tense, cozy, gloomy, hopeful).\n\n#### Point of view\n- **First person** (*I, we*): inside one character's head.\n- **Third person limited** (*he, she, they*): follows one character's thoughts.\n- **Third person omniscient**: the narrator knows everyone's thoughts.\n\n#### Text structure\nNon-fiction is often built as **cause and effect, compare and contrast, problem and solution, sequence** or **description**."
+      },
+      {
+        "heading": "Example",
+        "body": "> The cabin was silent except for the drip of the tap. Outside, the pines leaned closer with every gust, their branches scraping the window like fingernails. Jun pulled the blanket up to his chin and counted the drips. Forty-one. Forty-two. Then the drips stopped.\n\n- **Simile**: branches scraping *\"like fingernails\"* adds a creepy sound and feeling.\n- **Personification**: the pines *\"leaned closer,\"* as if they were watching.\n- **Mood**: tense and eerie.\n- **Short sentences** (*\"Forty-one. Forty-two.\"*) slow us down and build suspense. The sudden silence at the end makes us expect something to happen."
+      },
+      {
+        "heading": "Watch out",
+        "body": "- Naming a device isn't enough. Always explain its **effect**: *\"This simile makes the setting feel threatening because…\"*\n- Tone and mood can differ. A funny narrator (light tone) can describe a scary event, and the reader may feel both amused and tense.\n- Not every *like* is a simile: \"I like pizza\" isn't comparing anything."
+      },
+      {
+        "heading": "Go further",
+        "body": "Describe your school hallway twice: once with words that create a **cheerful** mood, once with words that create a **lonely** mood. Keep the facts the same; only change the word choice."
+      }
+    ],
+    "checks": [
+      {
+        "q": "What's the difference between tone and mood?",
+        "a": "Tone is the author's attitude toward the subject. Mood is the feeling the reader experiences while reading."
+      },
+      {
+        "q": "Identify the device and explain its effect: \"The wind howled its complaints all night.\"",
+        "a": "Personification: the wind is given a human (or animal) way of complaining. It makes the storm feel alive, restless and unpleasant, creating an uneasy mood."
+      },
+      {
+        "q": "A text explains why a river flooded and then describes the damage to the town. What text structure is this?",
+        "a": "Cause and effect: the reasons for the flood (causes) lead to the damage (effects)."
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-craft-advanced",
+    "skill": "e-craft",
+    "level": "advanced",
+    "title": "Analyzing Craft Like a Critic",
+    "minutes": 11,
+    "summary": "You'll be able to analyze how sentence rhythm, symbolism, diction and structure work together, and write a focused paragraph explaining an author's choices.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "Skilled writers layer techniques so they work **together**. Analysis means explaining not just *what* technique is used but **why it fits** this moment in this text. The best analysis connects small choices (one word, one sentence length) to big meanings."
+      },
+      {
+        "heading": "How it works",
+        "body": "- **Diction** (precise word choice): *walked*, *trudged*, *strutted* and *crept* all mean moving on foot but create completely different pictures.\n- **Connotation**: the feelings attached to a word. *Thrifty* (positive) and *stingy* (negative) both mean careful with money.\n- **Syntax and rhythm**: long, flowing sentences can feel calm or overwhelming; short ones feel urgent or final.\n- **Symbolism**: an object that stands for a bigger idea, often returning more than once.\n- **Structure**: where a writer places information (a delayed reveal, a flashback, a circular ending) shapes how we experience it."
+      },
+      {
+        "heading": "Example",
+        "body": "> Grandpa's canoe had hung in the garage rafters for six years, upside down, gathering spiders. Every summer Dad said, \"This year.\" Every summer the canoe stayed where it was.\n>\n> The morning after the funeral, Dad climbed the ladder without a word. He lowered it slowly, the way you'd lift a sleeping child, and carried it to the car.\n>\n> The lake was flat and grey. We paddled until the shore disappeared.\n\n**Analysis paragraph:**\n\nThe author uses the canoe as a **symbol** of Dad's unfinished relationship with Grandpa. The repetition of *\"Every summer\"* shows years of delay, and the canoe *\"gathering spiders\"* suggests something neglected. After the funeral, the simile *\"the way you'd lift a sleeping child\"* changes the canoe from a forgotten object into something precious and fragile, showing that Dad finally treats Grandpa's memory with care. The final short sentence, *\"We paddled until the shore disappeared,\"* leaves the past behind, suggesting that grief is also a journey forward."
+      },
+      {
+        "heading": "Watch out",
+        "body": "- Avoid **feature-spotting**: \"There is a simile and a metaphor and personification\" is a list, not analysis.\n- Use **tentative language** for interpretations: *suggests, may represent, implies*. Symbols can be read more than one way.\n- Every claim needs a quotation, and every quotation needs explanation. A good ratio: about **twice as many words explaining** as quoting."
+      },
+      {
+        "heading": "Go further",
+        "body": "Write a short scene in which an ordinary object (a hockey stick, a key, a lunchbox) becomes a symbol. Make it appear at the start and again at the end with a changed meaning."
+      }
+    ],
+    "checks": [
+      {
+        "q": "Explain the difference in connotation between \"curious\" and \"nosy\".",
+        "a": "Both mean wanting to know things. \"Curious\" is positive or neutral (eager to learn), while \"nosy\" is negative (prying into others' business)."
+      },
+      {
+        "q": "Why might an author end a tense chapter with a very short sentence?",
+        "a": "A short sentence creates a sudden stop that feels final or shocking. It makes the moment stand out and builds suspense for what comes next."
+      },
+      {
+        "q": "What's the difference between feature-spotting and analysis?",
+        "a": "Feature-spotting just names techniques. Analysis explains how a technique creates meaning or an effect in that specific part of the text, supported by quotations."
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-vocab-core",
+    "skill": "e-vocab",
+    "level": "core",
+    "title": "Unlocking Words: Context, Roots and Affixes",
+    "minutes": 8,
+    "summary": "You'll be able to figure out unknown words using context clues, Greek and Latin roots, prefixes and suffixes.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "You don't need a dictionary for every new word. Most words carry **clues inside them** (roots and affixes), and the sentences around them give **clues outside them** (context). Strong readers use both."
+      },
+      {
+        "heading": "How it works",
+        "body": "#### Context clues\n- **Definition**: The town was **isolated**, cut off from every nearby village by the river.\n- **Synonym**: She was **elated**, as happy as she'd ever been.\n- **Antonym/contrast**: Unlike his **timid** brother, Sam spoke up loudly.\n- **Example**: **Amphibians**, such as frogs and salamanders, live in wetlands.\n\n#### Word parts\n| Part | Meaning | Examples |\n| bio (Greek) | life | biology, biography |\n| graph (Greek) | write | autograph, paragraph |\n| tele (Greek) | far | telescope, telephone |\n| port (Latin) | carry | transport, portable |\n| dict (Latin) | say | predict, dictionary |\n| pre- | before | preview, prehistoric |\n| un-, in-, im- | not | unfair, invisible, impossible |\n| re- | again, back | rewrite, return |\n| -able | can be | readable, portable |\n| -less | without | fearless, careless |"
+      },
+      {
+        "heading": "Example",
+        "body": "What does **transportable** mean?\n\n- *trans-* = across\n- *port* = carry\n- *-able* = can be\n\nSo **transportable** means *able to be carried across or moved from place to place*. Like a transportable classroom!\n\nWhat does **inaudible** mean? *in-* = not, *aud* = hear (as in *audio*), *-ible* = can be. So: *not able to be heard*."
+      },
+      {
+        "heading": "Watch out",
+        "body": "- Word parts can trick you: *in-* means \"not\" in *invisible* but \"in\" or \"into\" in *inhale*. Always check that your meaning fits the sentence.\n- **Shades of meaning**: synonyms aren't identical. *Warm, hot, scorching* go from mild to intense. Choose the word with the exact strength you mean.\n- Don't skip a hard word. Reread the sentence before and after it; the clue is often nearby."
+      },
+      {
+        "heading": "Go further",
+        "body": "Start a **root collection**. Each time you meet a word with *spect* (look), *rupt* (break), *struct* (build), *phon* (sound) or *geo* (earth), add it to a list. You'll be amazed how many you find in a week."
+      }
+    ],
+    "checks": [
+      {
+        "q": "Use word parts to define \"unbreakable\".",
+        "a": "un- (not) + break + -able (can be) = not able to be broken."
+      },
+      {
+        "q": "What context clue type is used here, and what does \"arid\" mean? \"Unlike the lush rainforest, the desert was arid.\"",
+        "a": "A contrast (antonym) clue. \"Lush\" means full of plants and water, so \"arid\" means very dry."
+      },
+      {
+        "q": "Put these in order from weakest to strongest: furious, annoyed, angry.",
+        "a": "Annoyed, angry, furious."
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-vocab-advanced",
+    "skill": "e-vocab",
+    "level": "advanced",
+    "title": "Word Families, Connotation and Precise Language",
+    "minutes": 10,
+    "summary": "You'll be able to build words from multiple roots, analyze how connotation shapes a message, and choose the most precise word for a purpose.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "Advanced vocabulary isn't about using big words; it's about using **exact** words. Knowing roots lets you decode scientific and academic terms you've never seen, and understanding **connotation** lets you see how writers (and advertisers) steer your feelings."
+      },
+      {
+        "heading": "How it works",
+        "body": "#### Stacking roots\nMany science words are built from two or three Greek or Latin parts:\n\n| Word | Parts | Meaning |\n| hydroelectric | hydro (water) + electric | electricity made from moving water |\n| photosynthesis | photo (light) + syn (together) + thesis (putting) | putting together food using light |\n| carnivore | carn (meat) + vor (eat) | meat-eater |\n| herbivore | herb (plant) + vor (eat) | plant-eater |\n| chronological | chron (time) + log (study, word) | in time order |\n| microscope | micro (small) + scope (look at) | tool for looking at small things |\n\n#### Connotation and loaded words\nWriters choose words with positive or negative **connotations** to shape your opinion without saying it directly."
+      },
+      {
+        "heading": "Example",
+        "body": "Two reports of the same event:\n\n> **Version A:** A crowd of students gathered outside the principal's office to share their concerns about the new lunch schedule.\n\n> **Version B:** A mob of students swarmed the principal's office to complain about the new lunch schedule.\n\nThe facts are identical. But *crowd/gathered/share their concerns* sounds reasonable and calm, while *mob/swarmed/complain* sounds wild and whiny. The words create the reader's opinion.\n\n#### Precise vs vague\n- Vague: *The dog was **really big** and **went** across the yard.*\n- Precise: *The **hulking** Newfoundland **lumbered** across the yard.*\n\nThe precise version gives you a breed, a size and a way of moving in fewer words."
+      },
+      {
+        "heading": "Watch out",
+        "body": "- A thesaurus offers words that are **related**, not interchangeable. *Slender* and *scrawny* are both \"thin,\" but one is a compliment and one isn't.\n- Fancy isn't always better. *Utilize* rarely beats *use*. Choose the clearest word that's **exact**.\n- Watch for **false roots**: *pedestrian* (ped = foot) and *pediatrician* (ped = child, from Greek *paid*) look alike but come from different roots."
+      },
+      {
+        "heading": "Go further",
+        "body": "Find an ad for a product. List 5 words with strong positive connotations (*fresh, natural, ultimate*). Rewrite the ad using neutral words. Does the product still sound as amazing?"
+      }
+    ],
+    "checks": [
+      {
+        "q": "Use roots to explain what \"chronometer\" probably means. (meter = measure)",
+        "a": "chron (time) + meter (measure) = an instrument that measures time very accurately."
+      },
+      {
+        "q": "Describe the difference in connotation: \"The senator was determined\" vs \"The senator was stubborn.\"",
+        "a": "\"Determined\" is positive: firm and committed. \"Stubborn\" is negative: unwilling to change even when they should. The writer's word choice reveals their opinion."
+      },
+      {
+        "q": "Rewrite with precise words: \"The bird made a noise and moved fast.\"",
+        "a": "Example: \"The blue jay screeched and darted into the spruce.\" Any version with a specific noun and vivid, exact verbs works."
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-grammar-core",
+    "skill": "e-grammar",
+    "level": "core",
+    "title": "Fixing Sentences: Fragments, Run-ons and Commas",
+    "minutes": 9,
+    "summary": "You'll be able to spot and fix fragments and run-ons, use commas correctly, make subjects and verbs agree, and keep pronouns clear.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "A complete sentence needs a **subject** (who or what) and a **verb** (what they do or are), and it must express a **complete thought**. Editing is about making each sentence clear so your reader never has to stop and puzzle."
+      },
+      {
+        "heading": "How it works",
+        "body": "#### Fragments (incomplete)\n- **Problem:** *Because the bus was late.* (What happened because of it?)\n- **Fixed:** *We missed the assembly because the bus was late.*\n\n#### Run-ons and comma splices (two sentences jammed together)\n- **Problem:** *The game was cancelled, it was too icy.*\n- **Fixed:** *The game was cancelled. It was too icy.*\n- **Fixed:** *The game was cancelled because it was too icy.*\n- **Fixed:** *The game was cancelled; it was too icy.*\n\n#### Commas\n- In a **list**: *We packed mitts, toques, and a thermos.*\n- After an **introductory part**: *After lunch, we went sledding.*\n- Before **and/but/so** joining two complete sentences: *I studied hard, so the test felt easy.*\n- Around **extra information**: *My cousin, who lives in Thunder Bay, loves curling.*"
+      },
+      {
+        "heading": "Example",
+        "body": "#### Subject-verb agreement\n- *The box of crayons **is** on the shelf.* (The subject is *box*, not *crayons*.)\n- *Neither my sister nor my parents **are** home.* (With *or/nor*, match the closer subject: *parents*.)\n- *Everyone **has** a locker.* (*Everyone* is singular.)\n\n#### Pronoun clarity\n- **Problem:** *When Amir met Jacob, he was nervous.* (Who was nervous?)\n- **Fixed:** *Amir was nervous when he met Jacob.*\n\n#### Combining choppy sentences\n- Choppy: *The lake froze. It was December. We went skating.*\n- Combined: *When the lake froze in December, we went skating.*"
+      },
+      {
+        "heading": "Watch out",
+        "body": "- A long sentence isn't automatically a run-on, and a short one isn't automatically a fragment. *\"Stop!\"* is complete (the subject *you* is understood).\n- A comma alone can't join two complete sentences. That's a **comma splice**.\n- *It's* = *it is*. *Its* = belonging to it. *The dog wagged its tail. It's cold today.*"
+      },
+      {
+        "heading": "Go further",
+        "body": "Read your own writing **out loud**. Your ear often catches fragments and run-ons your eyes skip. Wherever you naturally take a full stop, check for a period."
+      }
+    ],
+    "checks": [
+      {
+        "q": "Fix this comma splice two different ways: \"I forgot my lunch, my dad brought it to school.\"",
+        "a": "1) \"I forgot my lunch. My dad brought it to school.\" 2) \"I forgot my lunch, so my dad brought it to school.\" (Also correct: using a semicolon, or \"When I forgot my lunch, my dad brought it to school.\")"
+      },
+      {
+        "q": "Choose the correct verb: \"The list of chores (is / are) on the fridge.\"",
+        "a": "\"Is,\" because the subject is \"list\" (singular), not \"chores.\""
+      },
+      {
+        "q": "Is this a complete sentence? \"Running down the hall with a frog in her hands.\" Fix it if not.",
+        "a": "No, it's a fragment: there's no subject and no main verb. Fix: \"Nadia ran down the hall with a frog in her hands.\""
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-grammar-advanced",
+    "skill": "e-grammar",
+    "level": "advanced",
+    "title": "Sentence Variety and Power Editing",
+    "minutes": 10,
+    "summary": "You'll be able to vary sentence structure on purpose, use semicolons and colons correctly, fix dangling modifiers, and edit for concise writing.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "Once your sentences are correct, the next level is making them **effective**. Strong writers vary sentence length and structure, use punctuation as a precision tool, and cut every word that isn't working."
+      },
+      {
+        "heading": "How it works",
+        "body": "#### Semicolons and colons\n- **Semicolon (;)** joins two closely related complete sentences: *The storm knocked out the power; we read by flashlight.*\n- **Colon (:)** introduces a list, an explanation or a reveal after a complete sentence: *She had one goal: the gold medal.*\n\n#### Dangling and misplaced modifiers\nA describing phrase must sit next to the thing it describes.\n- **Problem:** *Walking to school, the snow soaked my boots.* (The snow was walking?)\n- **Fixed:** *Walking to school, I got my boots soaked in the snow.*\n- **Problem:** *She almost ate the whole pizza.* (She didn't eat any?) → **Fixed:** *She ate almost the whole pizza.*\n\n#### Parallel structure\nItems in a series should match in form.\n- **Problem:** *I like skating, to swim and biking.*\n- **Fixed:** *I like skating, swimming and biking.*"
+      },
+      {
+        "heading": "Example",
+        "body": "#### Editing for variety and concision\n\n> **Before:** The wind was very cold. It was blowing really hard. Aisha walked to the bus stop. She was wearing her big coat. The bus was late. She waited for a long time. She was very annoyed at that point in time.\n\n> **After:** The wind howled down the street, sharp as broken glass. Bundled in her biggest coat, Aisha trudged to the bus stop and waited. And waited. Twenty minutes later, she was done being patient.\n\nWhat changed:\n- Seven sentences that all started *subject + verb* became a mix: long, short, and a **fragment used on purpose** (*And waited.*) for emphasis.\n- Weak words cut: *very, really, at that point in time*.\n- Vague *a long time* became precise: *Twenty minutes*."
+      },
+      {
+        "heading": "Watch out",
+        "body": "- **Intentional fragments** are a stylistic choice for creative writing, used rarely. In formal writing, stick to complete sentences.\n- Don't sprinkle semicolons just to look fancy. If you can't put a period there, you can't use a semicolon.\n- Common wordy phrases to cut: *due to the fact that* → *because*; *in order to* → *to*; *at this point in time* → *now*."
+      },
+      {
+        "heading": "Go further",
+        "body": "Take a paragraph you've written. Highlight the first three words of each sentence. If most start the same way (*I…, Then…, The…*), rewrite two sentences to begin with a dependent clause, a prepositional phrase or an *-ing* phrase."
+      }
+    ],
+    "checks": [
+      {
+        "q": "Fix the dangling modifier: \"After finishing my homework, the TV was turned on.\"",
+        "a": "\"After finishing my homework, I turned on the TV.\" The person who finished the homework must come right after the opening phrase."
+      },
+      {
+        "q": "Add the correct punctuation: \"Bring three things a flashlight, a whistle and water.\"",
+        "a": "A colon after \"things\": \"Bring three things: a flashlight, a whistle and water.\""
+      },
+      {
+        "q": "Make this concise: \"Due to the fact that it was raining, we decided to make the decision to stay inside.\"",
+        "a": "\"Because it was raining, we stayed inside.\""
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-argue-core",
+    "skill": "e-argue",
+    "level": "core",
+    "title": "Building a Strong Argument Paragraph",
+    "minutes": 9,
+    "summary": "You'll be able to write one organized paragraph with a clear claim, reasons, evidence, a counterargument and a rebuttal.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "An **argument** tries to convince a reader using **reasons and evidence**, not just feelings. A strong argument paragraph has a clear structure the reader can follow, and it fairly deals with the other side."
+      },
+      {
+        "heading": "How it works",
+        "body": "1. **Claim**: your position in one clear sentence.\n2. **Reason 1** + **evidence** (a fact, statistic, example or expert).\n3. **Reason 2** + **evidence**.\n4. **Counterargument**: what someone who disagrees would say.\n5. **Rebuttal**: why your position still holds.\n6. **Concluding sentence**: restate your claim with force.\n\nUseful transitions: *First, In addition, For example, Some people argue that, However, Therefore.*"
+      },
+      {
+        "heading": "Example",
+        "body": "Topic: *Should our school have a longer recess?*\n\n> **Weak:** Recess should be longer because it's fun and everyone likes it. Recess is the best part of the day. It's really boring without enough recess. So it should be longer.\n\n> **Strong:** Our school should extend recess from 15 to 25 minutes. First, physical activity helps students focus: our class was noticeably calmer during the week we had extra gym time. In addition, recess builds social skills, since it's one of the few times students solve problems and play together without adults directing them. Some people argue that a longer recess would take time away from learning. However, if students return focused instead of fidgety, the remaining class time becomes more productive. Therefore, ten extra minutes of recess is an investment in learning, not a loss.\n\nThe weak version repeats one idea (fun) with no evidence. The strong version has two different reasons, evidence for each, and answers the other side."
+      },
+      {
+        "heading": "Watch out",
+        "body": "- \"Because I think so\" or \"everyone knows\" isn't evidence.\n- Don't **ignore** the other side, and don't make it sound silly. A fair counterargument makes **you** more convincing.\n- Keep **one claim** throughout. Don't switch sides halfway.\n- Avoid exaggeration like \"always\" and \"never\" unless you can prove it."
+      },
+      {
+        "heading": "Go further",
+        "body": "Pick a topic you care about (should Grade 6 students have cell phones in class? Should your town build a skatepark?). Write the claim, two reasons and one counterargument as a quick outline before writing the paragraph."
+      }
+    ],
+    "checks": [
+      {
+        "q": "Why should an argument include a counterargument?",
+        "a": "It shows you've considered the other side, and when you rebut it, your argument becomes more convincing and harder to argue against."
+      },
+      {
+        "q": "Is \"Homework is terrible\" a strong claim? Improve it.",
+        "a": "It's vague and emotional. Better: \"Grade 6 students should have no more than 30 minutes of homework per night.\" A strong claim is specific and debatable."
+      },
+      {
+        "q": "Give one transition you could use to introduce a counterargument and one to introduce a rebuttal.",
+        "a": "Counterargument: \"Some people argue that…\" or \"Critics might say…\". Rebuttal: \"However,…\" or \"While this is true,…\"."
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-argue-advanced",
+    "skill": "e-argue",
+    "level": "advanced",
+    "title": "Persuasion Techniques and Airtight Reasoning",
+    "minutes": 11,
+    "summary": "You'll be able to strengthen an argument with appeals to logic, credibility and emotion, explain how evidence proves a point, and avoid logical fallacies.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "Skilled writers don't just list reasons; they **explain how the evidence proves the claim**, they choose appeals that suit their audience, and they avoid flawed reasoning that a sharp reader would catch."
+      },
+      {
+        "heading": "How it works",
+        "body": "#### Three appeals\n- **Logos** (logic): facts, numbers, cause and effect.\n- **Ethos** (credibility): expert sources, fairness, your own knowledge.\n- **Pathos** (emotion): vivid examples that make the reader care.\n\nThe strongest arguments use mostly logos and ethos, with a touch of pathos.\n\n#### The warrant\nAfter evidence, add **commentary** explaining *why* the evidence supports your claim. This link is sometimes called the **warrant**. Many weak arguments have evidence but never explain the connection.\n\n#### Common fallacies\n| Fallacy | Example |\n| Bandwagon | Everyone has a phone, so you should get me one. |\n| Slippery slope | If we allow hats in class, soon no one will follow any rules. |\n| Attack the person | Don't listen to his recycling idea; he's always late. |\n| Either/or | Either we cancel field trips or the school goes broke. |"
+      },
+      {
+        "heading": "Example",
+        "body": "> Our town should replace its plastic bags with a reusable-bag program. According to a local waste audit, plastic bags made up a large share of the litter collected along the river last spring (logos). That matters because bags that reach the river can break into tiny pieces that fish and birds swallow, so the litter isn't just ugly; it harms wildlife (warrant). Environmental scientists widely recommend reducing single-use plastics for exactly this reason (ethos). Picture a heron tangled in a grocery bag at the river's edge where we skate in winter (pathos). Some shoppers worry reusable bags are inconvenient. Yet many stores already sell sturdy bags for a few dollars, and keeping two in a backpack takes no more effort than remembering your keys. A small change in habit protects the river we all share.\n\nNotice the commentary after the evidence: *\"That matters because…\"* That's what turns a fact into proof.\n\n(This example uses a made-up local audit. In your real arguments, use evidence from sources you can name.)"
+      },
+      {
+        "heading": "Watch out",
+        "body": "- **Too much pathos** feels manipulative. One vivid image beats a paragraph of guilt.\n- **Rebuttals should concede then counter**: *\"It's true that…, but…\"* Admitting a fair point makes you more credible.\n- Check your own reasoning for fallacies before a reader does."
+      },
+      {
+        "heading": "Go further",
+        "body": "Watch a commercial and identify which appeal it relies on most. Then find one possible fallacy in it (bandwagon is very common in ads)."
+      }
+    ],
+    "checks": [
+      {
+        "q": "What is a warrant (commentary), and why does an argument need it?",
+        "a": "It's the explanation of why the evidence supports the claim. Without it, the reader has to guess how the fact connects to your point, and the argument feels weak."
+      },
+      {
+        "q": "Name the fallacy: \"If we let students listen to music while working, next they'll want to watch movies all day.\"",
+        "a": "Slippery slope: it claims one small step will lead to an extreme result without any evidence."
+      },
+      {
+        "q": "Write a rebuttal to: \"Uniforms are expensive.\" (Your claim: schools should have uniforms.)",
+        "a": "Example: \"It's true that uniforms cost money up front, but families may save over the year by buying fewer trendy clothes, and schools can offer second-hand uniform swaps.\" Any concede-then-counter answer works."
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-create-core",
+    "skill": "e-create",
+    "level": "core",
+    "title": "Show, Don't Tell: Vivid Writing",
+    "minutes": 9,
+    "summary": "You'll be able to write vivid descriptions using the senses, show feelings through action, punctuate dialogue correctly, and write strong openings and endings.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "Great stories make readers **experience** events, not just hear about them. Instead of *telling* the reader how a character feels, you **show** it through actions, senses, dialogue and details, and let the reader figure it out."
+      },
+      {
+        "heading": "How it works",
+        "body": "#### Show, don't tell\n- **Telling:** *Ella was scared.*\n- **Showing:** *Ella's hands shook as she reached for the doorknob. Behind her, the floorboard creaked, and she didn't dare turn around.*\n\n#### Use the five senses\nSight, sound, smell, touch and taste. Most writers overuse sight. Adding a smell or texture makes a scene come alive.\n\n#### Dialogue rules\n- New speaker, **new paragraph**.\n- Punctuation goes **inside** the quotation marks: *\"Watch out,\" Kai said.*\n- Use dialogue to reveal personality, not to share boring facts."
+      },
+      {
+        "heading": "Example",
+        "body": "> **Weak (telling):** It was a cold day. Sam was excited about the hockey game. He went to the rink. It was fun.\n\n> **Strong (showing):** The cold bit at Sam's cheeks as he jogged across the parking lot, his skate bag thumping against his leg. Inside, the rink smelled like popcorn and ice. He laced his skates so tight his fingers ached.\n>\n> \"You ready?\" Coach Mendes asked.\n>\n> Sam grinned. \"I've been ready since September.\"\n\nThe strong version never says *excited*, but you can feel it in the jogging, the tight laces and his answer."
+      },
+      {
+        "heading": "Watch out",
+        "body": "#### Strong openings\nSkip \"One day…\" and \"Hi, my name is…\". Try:\n- **Action**: *The canoe tipped before I could scream.*\n- **Dialogue**: *\"Nobody touches the red button,\" Grandma said.*\n- **A surprising detail**: *Our house had a door that went nowhere.*\n\n#### Strong endings\nAvoid \"…and then I woke up. It was all a dream.\" Instead, show how the character **changed**, end on an image, or echo the beginning.\n\nDon't **over**-describe, either. Three sharp details beat ten fuzzy ones."
+      },
+      {
+        "heading": "Go further",
+        "body": "Write three sentences showing a character who is **bored** in class, without using *bored*, *tired* or *boring*. Then try **proud** after scoring a goal."
+      }
+    ],
+    "checks": [
+      {
+        "q": "Rewrite \"Liam was angry\" to show the feeling.",
+        "a": "Example: \"Liam's face went red. He crumpled the test into a ball and fired it at the recycling bin, missing by a mile.\" Any version that uses actions or body language without saying \"angry\" works."
+      },
+      {
+        "q": "Correct the punctuation: \"I'm hungry\" said Noor \"what's for dinner?\"",
+        "a": "\"I'm hungry,\" said Noor. \"What's for dinner?\" (Comma inside the quotation marks; the second part is a new sentence, so it starts with a capital and the first part ends with a period.)"
+      },
+      {
+        "q": "Name two strong ways to open a story.",
+        "a": "Any two of: start with action, with dialogue, with a surprising or mysterious detail, or with a vivid setting description."
+      }
+    ],
+    "diagramSvg": ""
+  },
+  {
+    "id": "les-e-create-advanced",
+    "skill": "e-create",
+    "level": "advanced",
+    "title": "Writer's Toolbox: Pacing, Voice and Subtext",
+    "minutes": 11,
+    "summary": "You'll be able to control pacing, develop a distinctive narrative voice, write dialogue with subtext, and craft endings that resonate.",
+    "sections": [
+      {
+        "heading": "The big idea",
+        "body": "Advanced storytellers control **time** (pacing), **personality** (voice) and **what isn't said** (subtext). These techniques make readers feel like they're inside the story instead of reading about it."
+      },
+      {
+        "heading": "How it works",
+        "body": "#### Pacing\n- **Slow down** important moments: zoom in on tiny details, use longer sentences, describe a few seconds over a whole paragraph.\n- **Speed up** less important parts: summarize hours in one sentence (*The bus ride took forever, and nothing happened.*).\n- Action scenes: short sentences, strong verbs, little description.\n\n#### Voice\nVoice is the personality of the narrator that comes through word choice, rhythm and attitude. A sarcastic twelve-year-old and a nervous grandfather should sound completely different, even describing the same thing.\n\n#### Subtext\nIn real life, people rarely say exactly what they mean. Subtext is the meaning **underneath** the dialogue."
+      },
+      {
+        "heading": "Example",
+        "body": "#### Slowing a key moment\n> The puck slid toward the empty net. I could hear my own breathing inside my helmet, the scrape of a skate somewhere behind me, my dad's voice rising out of the crowd. The puck wobbled. It tipped onto its edge, rolled in a slow, lazy curve, and stopped one centimetre from the goal line.\n\nSomething that took two seconds gets a whole paragraph, so the reader feels the suspense.\n\n#### Subtext in dialogue\n> **On the nose:** \"I'm upset that you forgot my birthday,\" Ava said.\n\n> **With subtext:**\n> \"Nice weekend?\" Ava asked.\n>\n> \"Yeah, great. Went to the cottage.\" Jordan paused. \"Wait, why?\"\n>\n> \"No reason.\" Ava zipped her backpack. \"Glad you had fun.\"\n\nAva never mentions her birthday, but the short replies and the zipped backpack tell us she's hurt, and Jordan is starting to suspect something."
+      },
+      {
+        "heading": "Watch out",
+        "body": "#### Endings that resonate\n- **Circular ending**: return to an image from the opening, now changed in meaning.\n- **Quiet ending**: end on a small gesture instead of a big explanation.\n- Don't explain the lesson (*\"And that's how I learned honesty is important.\"*). Trust your reader.\n\nAlso: subtext only works if the reader has enough clues. If **no one** could figure out what's happening, add one more detail."
+      },
+      {
+        "heading": "Go further",
+        "body": "Write a 6-line dialogue between two friends where one is hiding that they're moving away. Don't let either of them say the word *moving*. Then add one action detail that hints at the truth."
+      }
+    ],
+    "checks": [
+      {
+        "q": "How would you slow the pacing of an important moment in a story?",
+        "a": "Zoom in on small sensory details, use longer sentences, describe thoughts and sounds, and stretch a few seconds of action across a full paragraph."
+      },
+      {
+        "q": "What is subtext? Give a one-line example.",
+        "a": "Subtext is meaning under the surface of what characters say. Example: after losing a race, someone says, \"Great. Just great,\" through clenched teeth, meaning they are frustrated, not happy."
+      },
+      {
+        "q": "Why is \"And that's how I learned to always tell the truth\" a weak ending?",
+        "a": "It explains the lesson directly instead of trusting the reader to understand it from the story. A stronger ending would show the character acting differently or end on a meaningful image."
+      }
+    ],
+    "diagramSvg": ""
+  }
+]

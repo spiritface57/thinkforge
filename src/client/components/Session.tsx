@@ -7,6 +7,7 @@ import {
   afterProblem, boss, chooseQuest, dueMistakes, giveUp, lvl, questOptions, redo, review, saveResult, submitAnswer, surprise, syncDraft,
 } from "../logic";
 import { scoreFor } from "../checker";
+import { loadLearn } from "../learn";
 import { S, ask, prof, render, tick, today } from "../store";
 import type { BlockId, Session as SessionT } from "../types";
 import { dayStr, fmt, pick } from "../util";
@@ -42,6 +43,12 @@ function confirmSave(ss: SessionT): void {
   const ticks = ss.problem!.rubric.map((_, i) => !!(ss.ticks || [])[i]);
   const n = ticks.filter(Boolean).length, score = scoreFor({ problem: ss.problem!, ticks, correct: ss.correct, tries: ss.tries });
   ask({ title: "Save your result?", text: `You ticked ${n} of ${ticks.length} checklist points, so your score will be ${score}/100. You can't change it after saving.`, ok: "Yes, save it", onOk: saveResult });
+}
+
+/** "Learn this" link to the skill's core lesson (the open problem stays saved). */
+function LEARN_SKILL(skill: string) {
+  const open = () => { S.view = "learn"; S.learn = { tab: SK[skill]?.s || "math", lesson: `les-${skill}-core` }; void loadLearn().then(render); render(); window.scrollTo(0, 0); };
+  return <button className="btn ghost small" style={{ minHeight: 30, padding: "4px 10px" }} onClick={open}>Learn this</button>;
 }
 
 const focusAnswer = () => setTimeout(() => { const w = document.getElementById("ansFinal") || document.getElementById("ansWork"); if (w) w.focus(); }, 0);
@@ -119,7 +126,7 @@ function ProblemCard({ ss }: { ss: SessionT }) {
   };
   return (
     <article className="card problem">
-      <div className="row"><span className={`chip ${pr.subj}`}>{SK[pr.skillId]!.name}</span><span className="chip">Level {pr.diff} · {LEVEL_NAME[pr.diff]}</span>{ss.mistakeId ? <span className="chip review">Second chance</span> : null}</div>
+      <div className="row"><span className={`chip ${pr.subj}`}>{SK[pr.skillId]!.name}</span>{LEARN_SKILL(pr.skillId)}<span className="chip">Level {pr.diff} · {LEVEL_NAME[pr.diff]}</span>{ss.mistakeId ? <span className="chip review">Second chance</span> : null}</div>
       <h2>{pr.title}</h2>
       <Prompt src={pr.prompt} />
       {pr.svg ? <img className="diagram" alt="Diagram for the problem" src={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(pr.svg)} /> : null}
