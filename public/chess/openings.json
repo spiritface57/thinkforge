@@ -1,0 +1,874 @@
+[
+ {
+  "id": "o01",
+  "name": "Italian Game (Giuoco Piano)",
+  "side": "w",
+  "level": "beginner",
+  "intro": "The Italian Game is one of the oldest openings and a great first choice for White. You put a pawn in the centre, develop your knights and bishops quickly, and castle early.\n\n#### Main ideas\n- **Control the centre** with the e4 pawn and later support it with c3 and d3 (or push d4 when it works).\n- The bishop on c4 aims at **f7**, the weakest square next to Black's king.\n- Castle early, then bring the rook to e1 behind the e-pawn.\n\n#### Typical plan\n1. Develop: Nf3, Bc4, c3, d3, castle.\n2. Play h3 so no enemy bishop can pin your knight.\n3. Re-route the b1 knight via d2 to f1 and g3, and look for a slow d3-d4 push.\n\n#### Pawn structure\nThe pawns on c3, d3 and e4 make a solid little triangle. It is a slow, safe setup: you will not win quickly, but you will not lose quickly either.",
+  "line": [
+   {
+    "uci": "e2e4",
+    "san": "e4",
+    "note": "Grab space in the centre and open lines for the queen and bishop."
+   },
+   {
+    "uci": "e7e5",
+    "san": "e5",
+    "note": "Black also claims the centre."
+   },
+   {
+    "uci": "g1f3",
+    "san": "Nf3",
+    "note": "Develop with a threat: the knight attacks the e5 pawn."
+   },
+   {
+    "uci": "b8c6",
+    "san": "Nc6",
+    "note": "Black defends e5 and develops."
+   },
+   {
+    "uci": "f1c4",
+    "san": "Bc4",
+    "note": "The bishop aims at f7, the weak spot near Black's king."
+   },
+   {
+    "uci": "f8c5",
+    "san": "Bc5",
+    "note": "Black copies the idea and aims at f2."
+   },
+   {
+    "uci": "c2c3",
+    "san": "c3",
+    "note": "Prepare d4 and give the bishop a safe retreat square later."
+   },
+   {
+    "uci": "g8f6",
+    "san": "Nf6",
+    "note": "Black develops and attacks e4."
+   },
+   {
+    "uci": "d2d3",
+    "san": "d3",
+    "note": "Calmly protect e4. This is the quiet Giuoco Pianissimo plan."
+   },
+   {
+    "uci": "d7d6",
+    "san": "d6",
+    "note": "Black protects e5 and opens a diagonal for the c8 bishop."
+   },
+   {
+    "uci": "e1g1",
+    "san": "O-O",
+    "note": "King safety first: castle before starting any action."
+   },
+   {
+    "uci": "e8g8",
+    "san": "O-O",
+    "note": "Black castles too."
+   },
+   {
+    "uci": "f1e1",
+    "san": "Re1",
+    "note": "The rook supports e4 and gets ready for the centre to open."
+   },
+   {
+    "uci": "a7a6",
+    "san": "a6",
+    "note": "Black makes room so the c5 bishop can drop back to a7."
+   },
+   {
+    "uci": "c4b3",
+    "san": "Bb3",
+    "note": "Step back before Black can chase the bishop with ...b5 or ...d5."
+   },
+   {
+    "uci": "c5a7",
+    "san": "Ba7",
+    "note": "The bishop hides on a7 but still aims at f2."
+   },
+   {
+    "uci": "h2h3",
+    "san": "h3",
+    "note": "Stop ...Bg4 or ...Ng4 from bothering your knight and king."
+   },
+   {
+    "uci": "h7h6",
+    "san": "h6",
+    "note": "Black does the same on the other side."
+   },
+   {
+    "uci": "b1d2",
+    "san": "Nbd2",
+    "note": "The last minor piece comes out, heading for f1 and g3."
+   }
+  ],
+  "traps": [
+   {
+    "name": "Legal's Mate",
+    "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+    "moves": [
+     "f3e5",
+     "g4d1",
+     "c4f7",
+     "e8e7",
+     "c3d5"
+    ],
+    "explain": "Black has pinned your knight to your queen with ...Bg4 and then played a slow move (...g6). Now **Nxe5!** looks like it gives away the queen.\n\n- If Black greedily takes the queen with **...Bxd1**, then **Bxf7+ Ke7** and **Nd5** is checkmate!\n- Your three minor pieces team up and the black king has no squares.\n\nIf Black does not take the queen (for example ...dxe5 Qxg4), you are simply a pawn up. The lesson: a pin to the queen is not a real pin when you can make checks."
+   }
+  ]
+ },
+ {
+  "id": "o02",
+  "name": "Queen's Gambit Declined",
+  "side": "w",
+  "level": "intermediate",
+  "intro": "In the Queen's Gambit, White offers the c-pawn to pull Black's d-pawn away from the centre. In the **Declined** version Black says \"no thanks\" and keeps a strong pawn on d5.\n\n#### Main ideas\n- The c4 pawn attacks d5 and fights for the centre from the side.\n- Develop the knights to c3 and f3 and pin the f6 knight with **Bg5**.\n- Put a rook on the c-file: when the c-file opens, it is your road into Black's position.\n\n#### Typical plan\n1. Develop: Nc3, Bg5, e3, Nf3, Bd3 or Rc1.\n2. Wait for Black to take on c4, then recapture with the bishop with tempo.\n3. Later push e4 or use the c-file for pressure.\n\n#### Pawn structure\nBlack's pawns on e6 and d5 are solid but they lock in Black's light-squared bishop on c8. Black's biggest problem in this opening is that bishop.",
+  "line": [
+   {
+    "uci": "d2d4",
+    "san": "d4",
+    "note": "Take space in the centre with the queen's pawn."
+   },
+   {
+    "uci": "d7d5",
+    "san": "d5",
+    "note": "Black stops e4 and claims the centre too."
+   },
+   {
+    "uci": "c2c4",
+    "san": "c4",
+    "note": "The Queen's Gambit: offer a pawn to pull Black's d-pawn away."
+   },
+   {
+    "uci": "e7e6",
+    "san": "e6",
+    "note": "Black declines and keeps the d5 pawn protected."
+   },
+   {
+    "uci": "b1c3",
+    "san": "Nc3",
+    "note": "Develop and add a second attacker on d5."
+   },
+   {
+    "uci": "g8f6",
+    "san": "Nf6",
+    "note": "Black develops and defends d5 again."
+   },
+   {
+    "uci": "c1g5",
+    "san": "Bg5",
+    "note": "Pin the knight on f6 to the queen, so it defends d5 less well."
+   },
+   {
+    "uci": "f8e7",
+    "san": "Be7",
+    "note": "Black breaks the pin."
+   },
+   {
+    "uci": "e2e3",
+    "san": "e3",
+    "note": "Open a path for the f1 bishop and support d4."
+   },
+   {
+    "uci": "e8g8",
+    "san": "O-O",
+    "note": "Black tucks the king away."
+   },
+   {
+    "uci": "g1f3",
+    "san": "Nf3",
+    "note": "Develop the last knight towards the centre."
+   },
+   {
+    "uci": "b8d7",
+    "san": "Nbd7",
+    "note": "Black's knight supports a later ...c5 or ...e5."
+   },
+   {
+    "uci": "a1c1",
+    "san": "Rc1",
+    "note": "The rook goes to the c-file, which often opens later."
+   },
+   {
+    "uci": "c7c6",
+    "san": "c6",
+    "note": "Black makes the centre rock solid."
+   },
+   {
+    "uci": "f1d3",
+    "san": "Bd3",
+    "note": "Develop the bishop. White is ready to castle."
+   },
+   {
+    "uci": "d5c4",
+    "san": "dxc4",
+    "note": "Black gives up the centre to gain a move."
+   },
+   {
+    "uci": "d3c4",
+    "san": "Bxc4",
+    "note": "Take back with the bishop, which is now active."
+   },
+   {
+    "uci": "f6d5",
+    "san": "Nd5",
+    "note": "Black trades pieces to free the position (the Capablanca idea)."
+   }
+  ],
+  "traps": [
+   {
+    "name": "Hold on to the Gambit Pawn?",
+    "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/4P3/PP3PPP/RNBQKBNR b KQkq - 0 3",
+    "moves": [
+     "b7b5",
+     "a2a4",
+     "c7c6",
+     "a4b5",
+     "c6b5",
+     "d1f3"
+    ],
+    "explain": "Sometimes Black takes on c4 and then tries to keep the extra pawn with **...b5**.\n\n- **a4!** attacks the b5 pawn, which holds everything together.\n- After **...c6 axb5 cxb5**, the queen jumps to **Qf3!** and forks the rook on a8 along the long diagonal.\n- Black cannot save the rook without losing a piece: White wins material.\n\nThe lesson: in the Queen's Gambit, trying to hold on to the c4 pawn usually costs Black more than a pawn."
+   }
+  ]
+ },
+ {
+  "id": "o03",
+  "name": "London System",
+  "side": "w",
+  "level": "beginner",
+  "intro": "The London System is a **system**: you set up the same pieces on the same squares against almost anything Black plays. That makes it easy to learn and very safe.\n\n#### Main ideas\n- Pawns on **d4, e3 and c3** make a strong triangle in the centre.\n- The dark-squared bishop comes out to **f4 early**, before e3 locks it in.\n- Knights go to f3 and d2, the other bishop to d3, then castle.\n\n#### Typical plan\n1. Set up: d4, Bf4, e3, Nf3, c3, Nbd2, Bd3.\n2. Castle and then look for **Ne5** followed by f4 or Qf3 for a kingside attack.\n3. If Black attacks your bishop with ...Bd6, drop back to g3 and keep it.\n\n#### Pawn structure\nThe c3-d4-e3 pawn chain is like a wall. Black rarely gets a quick attack against it, so you can take your time.",
+  "line": [
+   {
+    "uci": "d2d4",
+    "san": "d4",
+    "note": "Start in the centre with the queen's pawn."
+   },
+   {
+    "uci": "d7d5",
+    "san": "d5",
+    "note": "Black answers in the centre."
+   },
+   {
+    "uci": "c1f4",
+    "san": "Bf4",
+    "note": "The London bishop comes out before e3 blocks it."
+   },
+   {
+    "uci": "g8f6",
+    "san": "Nf6",
+    "note": "Black develops a knight."
+   },
+   {
+    "uci": "e2e3",
+    "san": "e3",
+    "note": "Support d4 and open the way for the f1 bishop."
+   },
+   {
+    "uci": "e7e6",
+    "san": "e6",
+    "note": "Black builds a solid centre."
+   },
+   {
+    "uci": "g1f3",
+    "san": "Nf3",
+    "note": "Develop the knight to its best square."
+   },
+   {
+    "uci": "c7c5",
+    "san": "c5",
+    "note": "Black attacks the d4 pawn from the side."
+   },
+   {
+    "uci": "c2c3",
+    "san": "c3",
+    "note": "Build the pawn triangle: d4 is now well protected."
+   },
+   {
+    "uci": "b8c6",
+    "san": "Nc6",
+    "note": "Black puts more pressure on d4."
+   },
+   {
+    "uci": "b1d2",
+    "san": "Nbd2",
+    "note": "Develop the knight; it can later jump to e5 or f3."
+   },
+   {
+    "uci": "f8d6",
+    "san": "Bd6",
+    "note": "Black offers to trade the bishops."
+   },
+   {
+    "uci": "f4g3",
+    "san": "Bg3",
+    "note": "Keep your good bishop instead of trading it."
+   },
+   {
+    "uci": "e8g8",
+    "san": "O-O",
+    "note": "Black castles."
+   },
+   {
+    "uci": "f1d3",
+    "san": "Bd3",
+    "note": "Aim the bishop at h7, right next to the black king."
+   },
+   {
+    "uci": "b7b6",
+    "san": "b6",
+    "note": "Black prepares ...Bb7."
+   },
+   {
+    "uci": "f3e5",
+    "san": "Ne5",
+    "note": "Jump into the strong e5 square, ready for f4 or Qf3."
+   }
+  ],
+  "traps": []
+ },
+ {
+  "id": "o04",
+  "name": "Ruy Lopez (Spanish Opening)",
+  "side": "w",
+  "level": "intermediate",
+  "intro": "The Ruy Lopez is the most famous opening after 1.e4 e5. White's bishop goes to **b5** to put pressure on the knight that defends e5.\n\n#### Main ideas\n- **Bb5** pressures the c6 knight, the main defender of e5.\n- White builds the centre slowly with **c3 and d4**.\n- The bishop drops back to a4 and b3, where it aims at f7 for a long time.\n\n#### Typical plan\n1. Develop: Nf3, Bb5, castle, Re1.\n2. Play c3 and h3, then push d4 with a big centre.\n3. Bring the b1 knight to d2, f1 and g3, then attack on the kingside.\n\n#### Pawn structure\nAfter c3 and d4, White has two pawns in the centre against one. Black's position is solid but a little cramped.",
+  "line": [
+   {
+    "uci": "e2e4",
+    "san": "e4",
+    "note": "Grab the centre."
+   },
+   {
+    "uci": "e7e5",
+    "san": "e5",
+    "note": "Black does the same."
+   },
+   {
+    "uci": "g1f3",
+    "san": "Nf3",
+    "note": "Attack the e5 pawn."
+   },
+   {
+    "uci": "b8c6",
+    "san": "Nc6",
+    "note": "Defend e5."
+   },
+   {
+    "uci": "f1b5",
+    "san": "Bb5",
+    "note": "Pressure the defender of e5: this is the Ruy Lopez."
+   },
+   {
+    "uci": "a7a6",
+    "san": "a6",
+    "note": "Black asks the bishop what it wants to do."
+   },
+   {
+    "uci": "b5a4",
+    "san": "Ba4",
+    "note": "Keep the pin-like pressure on the c6 knight."
+   },
+   {
+    "uci": "g8f6",
+    "san": "Nf6",
+    "note": "Black develops and attacks e4."
+   },
+   {
+    "uci": "e1g1",
+    "san": "O-O",
+    "note": "Castle. The e4 pawn is safe because of tactics against e5."
+   },
+   {
+    "uci": "f8e7",
+    "san": "Be7",
+    "note": "Black develops calmly."
+   },
+   {
+    "uci": "f1e1",
+    "san": "Re1",
+    "note": "Protect e4 with the rook."
+   },
+   {
+    "uci": "b7b5",
+    "san": "b5",
+    "note": "Black chases the bishop away."
+   },
+   {
+    "uci": "a4b3",
+    "san": "Bb3",
+    "note": "The bishop now aims at f7."
+   },
+   {
+    "uci": "d7d6",
+    "san": "d6",
+    "note": "Black protects e5."
+   },
+   {
+    "uci": "c2c3",
+    "san": "c3",
+    "note": "Prepare d4 and give the bishop a retreat square on c2."
+   },
+   {
+    "uci": "e8g8",
+    "san": "O-O",
+    "note": "Black castles."
+   },
+   {
+    "uci": "h2h3",
+    "san": "h3",
+    "note": "Stop ...Bg4 before pushing d4."
+   }
+  ],
+  "traps": [
+   {
+    "name": "Tarrasch Trap",
+    "fen": "r2q1rk1/2p1bppp/p1n1b3/1p1pP3/3Nn3/1BP5/PP3PPP/RNBQR1K1 b - - 4 11",
+    "moves": [
+     "d8d7",
+     "d4e6",
+     "f7e6",
+     "e1e4",
+     "d5e4",
+     "d1d7"
+    ],
+    "explain": "In the Open Ruy Lopez Black's knight sits on e4 and the queen is lined up with it on the d-file. If Black plays the natural-looking **...Qd7**:\n\n- **Nxe6!** removes the bishop that protects d5, and after ...fxe6 the d5 pawn is pinned to the black queen.\n- **Rxe4!** takes the knight. If **...dxe4??**, the d-file opens and **Qxd7** wins the black queen.\n\nThe lesson: when your queen is behind a pawn on an open file, that pawn may be pinned."
+   }
+  ]
+ },
+ {
+  "id": "o05",
+  "name": "Caro-Kann Defence",
+  "side": "b",
+  "level": "beginner",
+  "intro": "The Caro-Kann is a very solid answer to 1.e4. Black prepares ...d5 with **...c6**, so the d5 pawn is always supported.\n\n#### Main ideas\n- Fight for the centre with ...c6 and ...d5.\n- Develop the light-squared bishop **before** playing ...e6, so it is not locked in.\n- Build a solid structure and castle safely.\n\n#### Typical plan\n1. ...c6, ...d5, take on e4, then ...Bf5.\n2. Develop with ...Nd7, ...Ngf6, ...e6 and ...Bd6 or ...Be7.\n3. Later break with ...c5 to open the position.\n\n#### Pawn structure\nBlack's pawns on c6 and e6 are very hard to attack. White usually has a bit more space, but Black has no weaknesses.",
+  "line": [
+   {
+    "uci": "e2e4",
+    "san": "e4",
+    "note": "White starts in the centre."
+   },
+   {
+    "uci": "c7c6",
+    "san": "c6",
+    "note": "Prepare ...d5 so the d5 pawn is supported."
+   },
+   {
+    "uci": "d2d4",
+    "san": "d4",
+    "note": "White takes the whole centre."
+   },
+   {
+    "uci": "d7d5",
+    "san": "d5",
+    "note": "Attack e4 right away."
+   },
+   {
+    "uci": "b1c3",
+    "san": "Nc3",
+    "note": "White defends e4."
+   },
+   {
+    "uci": "d5e4",
+    "san": "dxe4",
+    "note": "Trade the centre pawn."
+   },
+   {
+    "uci": "c3e4",
+    "san": "Nxe4",
+    "note": "White recaptures."
+   },
+   {
+    "uci": "c8f5",
+    "san": "Bf5",
+    "note": "Develop the bishop outside the pawn chain, with tempo on the knight."
+   },
+   {
+    "uci": "e4g3",
+    "san": "Ng3",
+    "note": "The knight attacks the bishop."
+   },
+   {
+    "uci": "f5g6",
+    "san": "Bg6",
+    "note": "Keep the bishop on the good diagonal."
+   },
+   {
+    "uci": "h2h4",
+    "san": "h4",
+    "note": "White threatens h5 to trap the bishop."
+   },
+   {
+    "uci": "h7h6",
+    "san": "h6",
+    "note": "Give the bishop a safe square on h7."
+   },
+   {
+    "uci": "g1f3",
+    "san": "Nf3",
+    "note": "White develops."
+   },
+   {
+    "uci": "b8d7",
+    "san": "Nd7",
+    "note": "Stop Ne5 and prepare ...Ngf6."
+   },
+   {
+    "uci": "h4h5",
+    "san": "h5",
+    "note": "White gains space on the kingside."
+   },
+   {
+    "uci": "g6h7",
+    "san": "Bh7",
+    "note": "The bishop slips back but still watches the long diagonal."
+   },
+   {
+    "uci": "f1d3",
+    "san": "Bd3",
+    "note": "White offers to trade bishops."
+   },
+   {
+    "uci": "h7d3",
+    "san": "Bxd3",
+    "note": "Trade, so White's queen gets pulled out early."
+   },
+   {
+    "uci": "d1d3",
+    "san": "Qxd3",
+    "note": "White recaptures."
+   },
+   {
+    "uci": "e7e6",
+    "san": "e6",
+    "note": "Now ...e6 is fine: the bishop is already out."
+   }
+  ],
+  "traps": []
+ },
+ {
+  "id": "o06",
+  "name": "Two Knights Defence",
+  "side": "b",
+  "level": "intermediate",
+  "intro": "After 1.e4 e5 2.Nf3 Nc6 3.Bc4, the Two Knights Defence (**3...Nf6**) is an active choice: instead of copying White, Black counter-attacks the e4 pawn.\n\n#### Main ideas\n- ...Nf6 attacks e4 and develops quickly.\n- If White attacks f7 with **Ng5**, answer with **...d5!** to block the bishop.\n- Black is happy to give a pawn for fast development and attacking chances.\n\n#### Typical plan\n1. ...Nf6, and against Ng5: ...d5, ...Na5 to chase the bishop.\n2. Gain time by kicking White's pieces with ...c6, ...h6 and ...e4.\n3. Develop quickly and attack before White has untangled.\n\n#### Pawn structure\nIn the main line Black is a pawn down but has a strong pawn on e4 and much faster development. Activity is worth more than the pawn.",
+  "line": [
+   {
+    "uci": "e2e4",
+    "san": "e4",
+    "note": "White takes the centre."
+   },
+   {
+    "uci": "e7e5",
+    "san": "e5",
+    "note": "Black does the same."
+   },
+   {
+    "uci": "g1f3",
+    "san": "Nf3",
+    "note": "White attacks e5."
+   },
+   {
+    "uci": "b8c6",
+    "san": "Nc6",
+    "note": "Defend e5."
+   },
+   {
+    "uci": "f1c4",
+    "san": "Bc4",
+    "note": "White aims at f7."
+   },
+   {
+    "uci": "g8f6",
+    "san": "Nf6",
+    "note": "Counter-attack: hit the e4 pawn."
+   },
+   {
+    "uci": "f3g5",
+    "san": "Ng5",
+    "note": "White attacks f7 twice."
+   },
+   {
+    "uci": "d7d5",
+    "san": "d5",
+    "note": "Block the bishop's diagonal to f7."
+   },
+   {
+    "uci": "e4d5",
+    "san": "exd5",
+    "note": "White takes."
+   },
+   {
+    "uci": "c6a5",
+    "san": "Na5",
+    "note": "Chase the bishop instead of taking back on d5 (which runs into Nxf7)."
+   },
+   {
+    "uci": "c4b5",
+    "san": "Bb5+",
+    "note": "White checks."
+   },
+   {
+    "uci": "c7c6",
+    "san": "c6",
+    "note": "Block the check and attack the bishop."
+   },
+   {
+    "uci": "d5c6",
+    "san": "dxc6",
+    "note": "White grabs another pawn."
+   },
+   {
+    "uci": "b7c6",
+    "san": "bxc6",
+    "note": "Take back and open the b-file."
+   },
+   {
+    "uci": "b5e2",
+    "san": "Be2",
+    "note": "The bishop retreats."
+   },
+   {
+    "uci": "h7h6",
+    "san": "h6",
+    "note": "Kick the knight away from g5."
+   },
+   {
+    "uci": "g5f3",
+    "san": "Nf3",
+    "note": "The knight goes back."
+   },
+   {
+    "uci": "e5e4",
+    "san": "e4",
+    "note": "Gain more time by attacking the knight again."
+   },
+   {
+    "uci": "f3e5",
+    "san": "Ne5",
+    "note": "The knight jumps to the centre."
+   },
+   {
+    "uci": "f8d6",
+    "san": "Bd6",
+    "note": "Develop and challenge the strong knight."
+   }
+  ],
+  "traps": [
+   {
+    "name": "Don't take on e4!",
+    "fen": "r1bqkb1r/ppp2pp1/5n1p/n2P4/2B1p3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 8",
+    "moves": [
+     "d3e4",
+     "a5c4"
+    ],
+    "explain": "Black has pushed **...e4**, attacking the knight on f3. If White grabs the pawn with **dxe4??**, the bishop on c4 has lost its only defender.\n\n- **...Nxc4** wins a whole bishop for a pawn.\n\nThe lesson: before you capture, check what your capturing piece was protecting."
+   }
+  ]
+ },
+ {
+  "id": "o07",
+  "name": "Queen's Gambit Declined (Black)",
+  "side": "b",
+  "level": "intermediate",
+  "intro": "Against 1.d4 and 2.c4 Black keeps the strong d5 pawn with **...e6**. This is one of the most trusted defences in chess.\n\n#### Main ideas\n- Keep a pawn on **d5** and support it with e6, Nf6 and Be7.\n- Castle early, then free the position by trading pieces (...h6, ...b6, ...Nd5).\n- Develop the c8 bishop to **b7** so it is not locked in.\n\n#### Typical plan\n1. ...d5, ...e6, ...Nf6, ...Be7, ...O-O.\n2. ...h6 and ...b6 with ...Bb7 (the Tartakower setup).\n3. Trade pieces on d5 and later break with **...c5**.\n\n#### Pawn structure\nAfter the trades Black often has pawns on d5 and c7 or c5. The position is solid and Black's bishop on b7 is finally active.",
+  "line": [
+   {
+    "uci": "d2d4",
+    "san": "d4",
+    "note": "White starts with the queen's pawn."
+   },
+   {
+    "uci": "d7d5",
+    "san": "d5",
+    "note": "Stop e4 and claim the centre."
+   },
+   {
+    "uci": "c2c4",
+    "san": "c4",
+    "note": "White offers the Queen's Gambit."
+   },
+   {
+    "uci": "e7e6",
+    "san": "e6",
+    "note": "Decline: keep d5 protected and open a path for the f8 bishop."
+   },
+   {
+    "uci": "b1c3",
+    "san": "Nc3",
+    "note": "White adds pressure on d5."
+   },
+   {
+    "uci": "g8f6",
+    "san": "Nf6",
+    "note": "Develop and protect d5 again."
+   },
+   {
+    "uci": "c1g5",
+    "san": "Bg5",
+    "note": "White pins the knight."
+   },
+   {
+    "uci": "f8e7",
+    "san": "Be7",
+    "note": "Break the pin."
+   },
+   {
+    "uci": "e2e3",
+    "san": "e3",
+    "note": "White opens the f1 bishop."
+   },
+   {
+    "uci": "e8g8",
+    "san": "O-O",
+    "note": "Castle early: safety first."
+   },
+   {
+    "uci": "g1f3",
+    "san": "Nf3",
+    "note": "White develops."
+   },
+   {
+    "uci": "h7h6",
+    "san": "h6",
+    "note": "Ask the bishop to decide where to go."
+   },
+   {
+    "uci": "g5h4",
+    "san": "Bh4",
+    "note": "White keeps the pin."
+   },
+   {
+    "uci": "b7b6",
+    "san": "b6",
+    "note": "Prepare ...Bb7 so the light-squared bishop gets a good diagonal."
+   },
+   {
+    "uci": "c4d5",
+    "san": "cxd5",
+    "note": "White trades in the centre."
+   },
+   {
+    "uci": "f6d5",
+    "san": "Nxd5",
+    "note": "Take back with the knight to trade pieces."
+   },
+   {
+    "uci": "h4e7",
+    "san": "Bxe7",
+    "note": "White trades bishops."
+   },
+   {
+    "uci": "d8e7",
+    "san": "Qxe7",
+    "note": "Recapture with the queen, which is now developed."
+   },
+   {
+    "uci": "c3d5",
+    "san": "Nxd5",
+    "note": "White trades knights."
+   },
+   {
+    "uci": "e6d5",
+    "san": "exd5",
+    "note": "Take back towards the centre. Next comes ...Be6 or ...Bb7 and ...c5."
+   }
+  ],
+  "traps": [
+   {
+    "name": "Elephant Trap",
+    "fen": "r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR w KQkq - 0 6",
+    "moves": [
+     "c3d5",
+     "f6d5",
+     "g5d8",
+     "f8b4",
+     "d1d2",
+     "b4d2",
+     "e1d2",
+     "e8d8"
+    ],
+    "explain": "After ...Nbd7 it looks as if the f6 knight is pinned and the d5 pawn is free. If White grabs it with **Nxd5??**:\n\n- **...Nxd5!** gives up the queen.\n- After **Bxd8 Bb4+**, White must block with the queen: **Qd2 Bxd2+ Kxd2 Kxd8**.\n- In the end Black has won a whole piece.\n\nThe lesson: the knight on f6 was not really pinned, because ...Bb4+ comes with check."
+   }
+  ]
+ },
+ {
+  "id": "o08",
+  "name": "Scandinavian Defence",
+  "side": "b",
+  "level": "beginner",
+  "intro": "The Scandinavian (**1...d5**) attacks the e4 pawn on the very first move. It is easy to learn because White's choices are limited.\n\n#### Main ideas\n- After 2.exd5 Qxd5 the queen comes out early. After Nc3 she goes to **a5**, where she is safe and pins the c3 knight.\n- Develop the light-squared bishop to **f5** before playing ...e6.\n- Play ...c6 to give the queen a retreat and make a solid structure.\n\n#### Typical plan\n1. ...d5, ...Qxd5, ...Qa5, ...Nf6, ...c6, ...Bf5, ...e6.\n2. Develop ...Nbd7, ...Bb4 or ...Be7, and castle.\n3. Black gets a position like the Caro-Kann: solid with no weaknesses.\n\n#### Pawn structure\nBlack has pawns on c6 and e6 and no pawn in the centre. White has a little more space with the d4 pawn, but Black's pieces are free.",
+  "line": [
+   {
+    "uci": "e2e4",
+    "san": "e4",
+    "note": "White starts in the centre."
+   },
+   {
+    "uci": "d7d5",
+    "san": "d5",
+    "note": "Attack the e4 pawn right away."
+   },
+   {
+    "uci": "e4d5",
+    "san": "exd5",
+    "note": "White takes."
+   },
+   {
+    "uci": "d8d5",
+    "san": "Qxd5",
+    "note": "Take back with the queen."
+   },
+   {
+    "uci": "b1c3",
+    "san": "Nc3",
+    "note": "White develops with tempo on the queen."
+   },
+   {
+    "uci": "d5a5",
+    "san": "Qa5",
+    "note": "The queen goes to a safe square and pins the c3 knight."
+   },
+   {
+    "uci": "d2d4",
+    "san": "d4",
+    "note": "White takes the centre."
+   },
+   {
+    "uci": "g8f6",
+    "san": "Nf6",
+    "note": "Develop the knight."
+   },
+   {
+    "uci": "g1f3",
+    "san": "Nf3",
+    "note": "White develops."
+   },
+   {
+    "uci": "c7c6",
+    "san": "c6",
+    "note": "Give the queen a retreat square and control d5 and b5."
+   },
+   {
+    "uci": "f1c4",
+    "san": "Bc4",
+    "note": "White develops the bishop."
+   },
+   {
+    "uci": "c8f5",
+    "san": "Bf5",
+    "note": "Develop the bishop before playing ...e6."
+   },
+   {
+    "uci": "c1d2",
+    "san": "Bd2",
+    "note": "White unpins the knight and threatens Nd5."
+   },
+   {
+    "uci": "e7e6",
+    "san": "e6",
+    "note": "Build a solid wall and open the f8 bishop."
+   }
+  ],
+  "traps": []
+ }
+]

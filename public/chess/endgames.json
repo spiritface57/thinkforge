@@ -1,0 +1,227 @@
+[
+ {
+  "id": "e01",
+  "title": "Queen and King vs King",
+  "level": "intermediate",
+  "fen": "8/8/8/4k3/8/8/8/4K2Q w - - 0 1",
+  "goal": "win",
+  "maxMoves": 18,
+  "intro": "With a queen and king against a lone king you can always force **checkmate**. It is the first checkmate every player must know, because many games end with one side making a new queen.\n\nYou have only a limited number of moves, so work efficiently and **never stalemate** the enemy king.",
+  "technique": "#### The box method\n1. Use the queen to make a **box** around the enemy king. A knight's jump away from the king is often the perfect distance.\n2. Make the box smaller each move, copying the king's moves with your queen, until the king is stuck on the edge.\n3. Now bring **your own king** close to help.\n4. Give checkmate on the edge, with your king protecting the queen or guarding the escape squares.\n\n#### Watch out\nAfter every queen move, check: does the enemy king still have a legal move? If not and it is not in check, it is **stalemate** and only a draw.",
+  "tips": [
+   "Push the king to the edge with your queen first, then bring your king.",
+   "Keep your queen a knight's jump away from the enemy king to shrink its box.",
+   "Before each move, make sure the enemy king still has a square to move to (no stalemate!)."
+  ]
+ },
+ {
+  "id": "e02",
+  "title": "Rook and King vs King",
+  "level": "intermediate",
+  "fen": "8/8/8/4k3/8/8/8/R3K3 w - - 0 1",
+  "goal": "win",
+  "maxMoves": 26,
+  "intro": "A rook and king can also force checkmate against a lone king, but the rook needs a lot of help from its king. This mate takes longer than the queen mate, so plan carefully.",
+  "technique": "#### The shrinking box\n1. Use the rook to cut the enemy king off on a rank or file: it cannot cross the rook's line.\n2. Walk your king towards the enemy king.\n3. When the kings face each other (**opposition**, one square between them), give a check with the rook along the edge line.\n4. If the enemy king does not stand opposite your king, make a waiting move with the rook, or push the rook one line closer to shrink the box.\n5. Repeat until the king is on the edge, then mate with the rook while your king covers the escape squares.\n\n#### Watch out\nKeep the rook far away from the enemy king so it cannot be attacked. If it is attacked, move it to the other side of the board along the same line.",
+  "tips": [
+   "Cut the king off with your rook first, then bring your king closer.",
+   "Check only when the two kings stand face to face.",
+   "If your rook is attacked, slide it to the far side of the board along the same line."
+  ]
+ },
+ {
+  "id": "e03",
+  "title": "The Ladder Mate (Two Rooks)",
+  "level": "intermediate",
+  "fen": "8/8/8/3k4/8/8/8/R3K2R w - - 0 1",
+  "goal": "win",
+  "maxMoves": 15,
+  "intro": "Two rooks can checkmate a lone king **without any help from their own king**. They climb up the board one rank at a time, like going up a ladder.",
+  "technique": "#### Climbing the ladder\n1. One rook cuts off the enemy king along a rank or file.\n2. The other rook gives check on the next line, pushing the king back one step.\n3. Now the first rook jumps over and checks on the following line.\n4. Keep alternating until the king reaches the edge: the last check is **checkmate**.\n\n#### Watch out\nIf the enemy king walks up to one of your rooks, move that rook far away to the other side of the board, still on the same line, then continue the ladder.",
+  "tips": [
+   "One rook guards a line, the other rook gives check on the next line.",
+   "Keep the rooks on the opposite side of the board from the enemy king.",
+   "You do not need your king at all for this mate."
+  ]
+ },
+ {
+  "id": "e04",
+  "title": "King and Pawn: the Key Squares",
+  "level": "intermediate",
+  "fen": "8/8/4k3/8/4K3/8/4P3/8 w - - 0 1",
+  "goal": "promote",
+  "maxMoves": 40,
+  "intro": "In king and pawn against king, your king must lead the pawn, not follow it. If your king reaches one of the **key squares** in front of the pawn, the pawn will always promote, no matter what the other side does.",
+  "technique": "#### Key squares\n- For a pawn that has not yet crossed the middle of the board, the key squares are the **three squares two ranks in front of the pawn**.\n- Once the pawn reaches the 5th rank (from your side), the key squares are the three squares on the 6th and 7th ranks in front and diagonally in front.\n\n#### Method\n1. Put your king **in front of the pawn** on a key square.\n2. Use the **opposition**: when the kings face each other with one square in between, the side that does **not** have to move is in control.\n3. Step around the enemy king to the side, then walk the pawn up behind your king.\n4. Push the pawn only when your king already controls its path.",
+  "tips": [
+   "The king goes first, the pawn follows.",
+   "Try to stand in front of your pawn, not next to or behind it.",
+   "Do not push the pawn too early: it can get blocked."
+  ]
+ },
+ {
+  "id": "e05",
+  "title": "King and Pawn: Find the Only Move",
+  "level": "advanced",
+  "fen": "8/8/2k5/8/8/3PK3/8/8 w - - 0 1",
+  "goal": "promote",
+  "maxMoves": 40,
+  "intro": "In pawn endings one move can decide everything. Here only **one** king move wins: all the others let the defender into the drawn position. This is where knowing the **opposition** really pays off.",
+  "technique": "#### Opposition in action\n1. Count the squares between the two kings. If they stand face to face with one square between them, the player who has to move must give way.\n2. Find the move that takes the opposition, or that walks your king to a **key square** in front of the pawn.\n3. Then outflank: step to the side, around the enemy king, and escort the pawn.\n\n#### Think first\nBefore moving, picture where the enemy king will go after your move. If it can stand directly in front of your pawn with the opposition, choose another move.",
+  "tips": [
+   "Look for the move that puts the kings face to face with you NOT to move next.",
+   "Your king wants to reach a square in front of the pawn.",
+   "Pushing the pawn now is usually too early."
+  ]
+ },
+ {
+  "id": "e06",
+  "title": "Defending King and Pawn",
+  "level": "intermediate",
+  "fen": "8/4k3/8/3K4/4P3/8/8/8 b - - 0 1",
+  "goal": "draw",
+  "maxMoves": 40,
+  "intro": "Now you are the defender with a lone king against king and pawn. Many of these positions are a **draw** if you know how to block the pawn. One careless king move and the pawn walks through.",
+  "technique": "#### How to defend\n1. Stay **in front of the pawn**, on the file where it wants to go.\n2. Take the **opposition**: when the attacking king comes forward, stand directly opposite it with one square between you.\n3. When you are pushed back, step **straight back**, not to the side, so you can take the opposition again.\n4. At the end, if the pawn reaches the 7th rank with check, the right king move leads to stalemate or wins the pawn.",
+  "tips": [
+   "Stay in front of the pawn.",
+   "Face the enemy king with one square between you (opposition).",
+   "When you must retreat, go straight back."
+  ]
+ },
+ {
+  "id": "e07",
+  "title": "Lucena Position: Build the Bridge",
+  "level": "advanced",
+  "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+  "goal": "promote",
+  "maxMoves": 40,
+  "intro": "The **Lucena position** is the most important winning position in rook endings. Your pawn is on the 7th rank and your king is in front of it, but the enemy rook keeps checking you. The trick to escape is called **building a bridge**.",
+  "technique": "#### Building the bridge\n1. First drive the enemy king one more file away with a rook check, so your king can come out.\n2. Bring your rook to the **4th rank** (the bridge).\n3. Walk your king out of the corner towards the enemy rook's checks.\n4. When the checks come, block the last check with your rook on the 4th rank: the bridge protects your king.\n5. Now the pawn promotes.",
+  "tips": [
+   "First check the enemy king away from your pawn.",
+   "Put your rook on the 4th rank: that is your bridge.",
+   "Block the last check with your rook, then promote."
+  ]
+ },
+ {
+  "id": "e08",
+  "title": "Philidor Defence (Draw)",
+  "level": "advanced",
+  "fen": "3k4/7R/1r6/3PK3/8/8/8/8 b - - 0 1",
+  "goal": "draw",
+  "maxMoves": 40,
+  "intro": "The **Philidor position** is the most important drawing method in rook endings. You have king and rook against king, rook and pawn. If you put your rook on the right rank, the game is a draw.",
+  "technique": "#### The 3rd-rank defence\n1. Keep your king in front of the pawn.\n2. Put your rook on **your 3rd rank** (the 6th rank for Black). It stops the enemy king from coming forward.\n3. Wait with the rook along that rank.\n4. As soon as the pawn moves up to your 3rd rank, the enemy king has no shelter: move your rook **to the back** and check the king from behind. It cannot hide.",
+  "tips": [
+   "Your rook belongs on your 3rd rank (the 6th for Black).",
+   "Do not let the enemy king reach your 3rd rank.",
+   "When the pawn steps forward, swing the rook to the back and check, check, check."
+  ]
+ },
+ {
+  "id": "e09",
+  "title": "Rook Behind the Passed Pawn",
+  "level": "advanced",
+  "fen": "8/5pk1/1P4p1/r6p/7P/6P1/5PK1/1R6 w - - 0 1",
+  "goal": "promote",
+  "maxMoves": 40,
+  "intro": "A famous rule by Tarrasch says: **rooks belong behind passed pawns**. From behind, your rook pushes the pawn forward and gets stronger with every step, while the enemy rook in front gets more and more passive.",
+  "technique": "#### Using the rook behind\n1. Keep your rook **behind** your passed pawn: it protects the pawn all the way up.\n2. The enemy rook must block in front of it, so it cannot attack anything.\n3. Bring your king over to help the pawn, or use the free king to win pawns on the other side.\n4. When the enemy king must also help against the pawn, the rest of its pawns become weak.",
+  "tips": [
+   "Keep your rook behind the passed pawn.",
+   "Bring your king up to support the pawn.",
+   "If the enemy king runs to your pawn, attack its other pawns."
+  ]
+ },
+ {
+  "id": "e10",
+  "title": "The Outside Passed Pawn",
+  "level": "advanced",
+  "fen": "8/5pp1/7p/4k3/P7/4K2P/5PP1/8 w - - 0 1",
+  "goal": "promote",
+  "maxMoves": 40,
+  "intro": "Here you are a pawn up, and your extra pawn is an **outside passed pawn**: a passed pawn far away from the other pawns. It is a great weapon in pawn endings: it pulls the enemy king away, and then your king eats the pawns on the other side.",
+  "technique": "#### The decoy idea\n1. Push the outside passed pawn. The enemy king **must** go and stop it.\n2. While the enemy king is busy, march your king to the other pawns.\n3. Win those pawns, then make a new queen with your own pawns.\n4. Count the moves: make sure the pawn race works out for you.",
+  "tips": [
+   "Use the outside pawn as a decoy to pull the enemy king away.",
+   "Your king goes the other way and eats pawns.",
+   "Do not push the outside pawn so far that it is lost for nothing."
+  ]
+ },
+ {
+  "id": "e11",
+  "title": "Queen vs Pawn on the 7th",
+  "level": "advanced",
+  "fen": "8/8/8/8/8/8/3pk3/K6Q w - - 0 1",
+  "goal": "win",
+  "maxMoves": 21,
+  "intro": "The enemy pawn is one step from becoming a queen, but you already have one! Against a knight's or centre pawn the queen wins, with a clever trick: force the enemy king to stand **in front of its own pawn**, then bring your king one step closer.",
+  "technique": "#### The staircase method\n1. Use checks and pins to come closer to the pawn, step by step like a staircase.\n2. Your goal is to force the enemy king onto the queening square, **in front of its pawn**.\n3. That blocks the pawn for one move: use that free move to bring your king closer.\n4. Repeat until your king arrives, then win the pawn and give checkmate.\n\n#### Note\nThis method works against centre and knight pawns. Against a rook pawn or a bishop pawn the defender can sometimes save the game with a stalemate trick.",
+  "tips": [
+   "Check from the side and from diagonals to come closer.",
+   "You want the enemy king to block its own pawn.",
+   "Every time the king stands in front of the pawn, bring your own king one step closer."
+  ]
+ },
+ {
+  "id": "e12",
+  "title": "Two Connected Pawns",
+  "level": "intermediate",
+  "fen": "8/8/8/4k3/8/8/3PP3/4K3 w - - 0 1",
+  "goal": "promote",
+  "maxMoves": 40,
+  "intro": "Two pawns side by side are called **connected pawns**. With your king's help they are unstoppable against a lone king, but you still need to push them in the right way.",
+  "technique": "#### Method\n1. Bring your king up next to the pawns.\n2. Push the pawns **side by side** or in a protected chain (one defends the other).\n3. A pawn protected by another pawn cannot be taken by the king.\n4. When one pawn is attacked, push the other one so they protect each other again.",
+  "tips": [
+   "Keep your pawns together: side by side or one protecting the other.",
+   "Bring your king along to help.",
+   "Watch out for stalemate when the enemy king is short of squares."
+  ]
+ },
+ {
+  "id": "e13",
+  "title": "Pawn Breakthrough",
+  "level": "advanced",
+  "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+  "goal": "promote",
+  "maxMoves": 40,
+  "intro": "Three pawns against three pawns, and the kings are far away. It looks quiet, but White has a beautiful **breakthrough**: by sacrificing two pawns, the third one runs through to become a queen.",
+  "technique": "#### The breakthrough\n1. Push the **middle pawn** first, offering it.\n2. Whatever Black takes with, push the pawn next to it, offering a second pawn.\n3. Now one of your pawns has a free path and the enemy pawns cannot catch it.\n\n#### Count first\nBreakthroughs only work if the enemy king is too far away to stop the new passed pawn. Count the moves before you sacrifice.",
+  "tips": [
+   "Start with the middle pawn.",
+   "Give away two pawns to make one queen.",
+   "Check that the black king is too far away to catch the last pawn."
+  ]
+ },
+ {
+  "id": "e15",
+  "title": "Fortress: the Wrong Bishop",
+  "level": "advanced",
+  "fen": "8/6k1/8/7P/8/3BK3/8/8 b - - 0 1",
+  "goal": "draw",
+  "maxMoves": 40,
+  "intro": "White has an extra bishop and a rook pawn, but this can still be a **draw**! If the bishop cannot control the promotion square in the corner, the defending king just sits in that corner and nobody can drive it out. This is called a **fortress**.",
+  "technique": "#### Reach the corner\n1. Check the colour of the promotion square of the rook pawn and the colour of the bishop. If they are different, it is the **wrong bishop**.\n2. Run with your king to the **corner** in front of the pawn as fast as possible.\n3. Once there, just move back and forth between the corner and the square next to it.\n4. White can only stalemate you or let you stay there: it is a draw.",
+  "tips": [
+   "Run to the corner where the pawn wants to promote.",
+   "The bishop cannot chase you out of a corner of the other colour.",
+   "Once you are there, just shuffle in the corner."
+  ]
+ },
+ {
+  "id": "e16",
+  "title": "The Rule of the Square",
+  "level": "intermediate",
+  "fen": "8/8/8/1P6/5k2/8/8/7K b - - 0 1",
+  "goal": "draw",
+  "maxMoves": 40,
+  "intro": "Can your king catch a runaway pawn? You don't need to count moves one by one. Use the **rule of the square**: draw an imaginary square from the pawn to its promotion rank. If your king can step into that square, it catches the pawn.",
+  "technique": "#### Drawing the square\n1. Count the squares from the pawn to the last rank.\n2. Imagine a square with that side length, from the pawn towards your king.\n3. If your king is inside the square (or can step into it now), it catches the pawn.\n4. If not, the pawn will promote: in that case look for other ideas.",
+  "tips": [
+   "Imagine a square from the pawn up to the promotion rank.",
+   "Step into the square right away.",
+   "Moving the wrong way, even one step, can be too late."
+  ]
+ }
+]
