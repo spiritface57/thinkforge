@@ -2,6 +2,7 @@ import { dismissIdle } from "./activity";
 import { Break, Done } from "./components/Break";
 import { ConfirmDialog } from "./components/Confirm";
 import { History } from "./components/History";
+import { ThemeSwitch } from "./components/ThemeSwitch";
 import { Header } from "./components/Header";
 import { Loading } from "./components/Html";
 import { Login } from "./components/Login";
@@ -48,7 +49,7 @@ export function App() {
   const bare = S.view === "onboard" || S.view === "loading" || S.view === "login";
   return (
     <>
-      {bare || !S.profile ? null : <Header />}
+      {bare || !S.profile ? <div className="corner-theme"><ThemeSwitch compact /></div> : <Header />}
       <Body key={S.view} />
       {S.idle ? <IdleOverlay /> : null}
       <ConfirmDialog />

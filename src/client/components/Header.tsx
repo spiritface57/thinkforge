@@ -1,38 +1,89 @@
+import { useEffect, useRef, useState } from "react";
 import { logout, nav } from "../actions";
 import { unreadNotes } from "../coach";
-import { Flame, Logo } from "../icons";
+import { Flame, IcChevron, IcClock, IcFix, IcLogout, IcNotes, IcParent, IcProblems, IcSkills, IcToday, Logo } from "../icons";
 import { missionMin, rank, todaySec } from "../logic";
 import { S, hud, prof } from "../store";
 import type { View } from "../types";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 function HudMin() {
   hud.use();
-  return <span className="hud-item mono small" id="hudMin" title="Minutes today">{Math.floor(todaySec() / 60)}/{missionMin()} min</span>;
+  const done = Math.floor(todaySec() / 60), total = missionMin(), f = Math.min(1, done / Math.max(1, total));
+  return (
+    <span className="chip-stat" title={`${done} of ${total} minutes today`}>
+      <span className="mini-ring" style={{ ["--f" as string]: f }} aria-hidden="true"><IcClock /></span>
+      <span className="mono">{done}<span className="muted">/{total}m</span></span>
+    </span>
+  );
+}
+
+function AccountMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === "Escape" : !ref.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", close); document.addEventListener("keydown", close);
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
+  }, [open]);
+  const p = prof(), r = rank(), pct = Math.round((p.xp - r.cur) / (r.next - r.cur) * 100);
+  const go = (v: View) => { setOpen(false); nav(v); };
+  return (
+    <div className="acct" ref={ref}>
+      <button className="acct-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="avatar" aria-hidden="true">{(p.name || "?").slice(0, 1).toUpperCase()}</span>
+        <IcChevron />
+        <span className="sr-only">Account menu</span>
+      </button>
+      {open ? (
+        <div className="menu" role="menu">
+          <div className="menu-head">
+            <span className="avatar lg" aria-hidden="true">{(p.name || "?").slice(0, 1).toUpperCase()}</span>
+            <div style={{ minWidth: 0 }}>
+              <strong>{p.name}</strong>
+              <div className="small muted">{r.name} · {p.xp} XP</div>
+              <span className="xpbar" style={{ width: "100%", marginTop: 6 }}><i style={{ width: pct + "%" }}></i></span>
+            </div>
+          </div>
+          <div className="menu-sec"><span className="label">Theme</span><ThemeSwitch /></div>
+          <button role="menuitem" className="menu-item" onClick={() => go("parent")}><IcParent />Parent dashboard</button>
+          <button role="menuitem" className="menu-item danger" onClick={() => { setOpen(false); void logout(); }}><IcLogout />Sign out</button>
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
 export function Header() {
   const p = prof();
-  const r = rank(); const pct = Math.round((p.xp - r.cur) / (r.next - r.cur) * 100);
   const nm = Object.keys(S.mistakes).length; const v = S.view === "session" || S.view === "break" || S.view === "done" ? "today" : S.view;
   const unread = unreadNotes().length;
-  const tab = (id: View, label: string, extra?: React.ReactNode) => (
-    <button data-v={id} aria-current={v === id ? "page" : undefined} onClick={() => nav(id)}>{label}{extra}</button>
+  const tabs: { id: View; label: string; short: string; Icon: () => JSX.Element; badge?: number }[] = [
+    { id: "today", label: "Today", short: "Today", Icon: IcToday },
+    { id: "history", label: "My problems", short: "Problems", Icon: IcProblems },
+    { id: "skills", label: "Skills", short: "Skills", Icon: IcSkills },
+    { id: "notes", label: "Coach notes", short: "Notes", Icon: IcNotes, badge: unread },
+    { id: "mistakes", label: "Fix-it", short: "Fix-it", Icon: IcFix, badge: nm },
+  ];
+  const tabBtn = (t: (typeof tabs)[number], cls: string) => (
+    <button key={t.id} className={cls} aria-current={v === t.id ? "page" : undefined} onClick={() => nav(t.id)}>
+      <span className="ic"><t.Icon />{t.badge ? <span className="dot-n">{t.badge}</span> : null}</span>
+      <span className="tl">{cls === "btab" ? t.short : t.label}</span>
+    </button>
   );
   return (
-    <header className="top"><div className="top-in">
-      <div className="brand"><Logo /><span>Thinkforge</span></div>
-      <nav className="tabs" aria-label="Sections">
-        {tab("today", "Today")}{tab("history", "My problems")}{tab("skills", "Skills")}
-        {tab("notes", "Coach notes", unread ? <span className="badge-n">{unread}</span> : null)}
-        {tab("mistakes", "Fix-it Notebook", nm ? <span className="badge-n">{nm}</span> : null)}
-        {tab("parent", "Parent")}
-      </nav>
-      <div className="hud">
-        <span className="hud-item" title="Day streak" style={{ color: "var(--eng)" }}><Flame /><span className="mono">{p.streak}</span></span>
-        <span className="hud-item xpwrap" title={`${r.name}: ${p.xp} XP`}><span className="small">{r.name}</span><span className="xpbar"><i style={{ width: pct + "%" }}></i></span></span>
-        <HudMin />
-        <button className="btn ghost small" onClick={() => void logout()} style={{ minHeight: 36, padding: "6px 10px" }}>Sign out</button>
-      </div>
-    </div></header>
+    <>
+      <header className="top"><div className="top-in">
+        <button className="brand brand-btn" onClick={() => nav("today")} aria-label="Thinkforge, go to Today"><Logo /><span>Thinkforge</span></button>
+        <nav className="tabs" aria-label="Sections">{tabs.map((t) => tabBtn(t, "tab"))}</nav>
+        <div className="hud">
+          <span className="chip-stat streak" title="Day streak"><Flame /><span className="mono">{p.streak}</span></span>
+          <HudMin />
+          <AccountMenu />
+        </div>
+      </div></header>
+      <nav className="bottom-tabs" aria-label="Sections">{tabs.map((t) => tabBtn(t, "btab"))}</nav>
+    </>
   );
 }
