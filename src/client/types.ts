@@ -63,6 +63,8 @@ export interface Profile {
   learned?: Record<string, number>;
   /** Chess puzzle progress. */
   chess?: ChessProgress;
+  /** Stumps a parent has tried, already paid out as bonus XP (stump id -> time). */
+  stumpBonus?: Record<string, number>;
   /** Unfinished problems, keyed by session key (block id or "practice"), so they survive reloads and devices. */
   drafts?: Record<string, Draft>;
 }
@@ -383,4 +385,45 @@ export interface OpeningLine {
   id: string; name: string; side: "w" | "b"; level: string; intro: string;
   line: { uci: string; san: string; note: string }[];
   traps?: { name: string; fen: string; moves: string[]; explain: string }[];
+}
+
+/* ---- family items (stored by the worker in family_items; rules in src/worker/items.ts) ---- */
+export type ItemKind = "reward" | "note" | "stump";
+export interface FamilyItem<T> { id: string; kind: ItemKind; owner: string; data: T; created: number; updated: number }
+
+export type RewardGoal = "xp" | "streak" | "solved" | "chess" | "lessons";
+export interface RewardData {
+  title: string;
+  icon: string;
+  goal: RewardGoal;
+  target: number;
+  /** A student id, or "all" for every child (each child earns it on their own). */
+  for: string;
+  /** When the parent handed it over, per child (student id -> time). */
+  givenAt?: Record<string, number>;
+}
+
+export interface NoteData {
+  /** Recipient's user id. */
+  to: string;
+  text: string;
+  sticker?: string;
+  attemptId?: string;
+  problemTitle?: string;
+  /** The note this one answers. */
+  replyTo?: string;
+  /** Sender's display name (set by the server). */
+  from?: string;
+  readAt?: number;
+}
+
+export interface StumpAnswer { by: string; value: string; correct: boolean; ts: number; hintsUsed: number; gaveUp?: boolean }
+export interface StumpData {
+  title: string;
+  text: string;
+  type: "number" | "short";
+  answer: string;
+  hints: string[];
+  explain: string;
+  answers: StumpAnswer[];
 }

@@ -2,6 +2,7 @@ import { COACH } from "../coach";
 import { SK } from "../content";
 import { S, prof } from "../store";
 import { Prompt } from "./Html";
+import { FromHome } from "./Messages";
 
 export function Notes() {
   const read = prof().notesRead || {};
@@ -9,6 +10,8 @@ export function Notes() {
   return (
     <main>
       <div className="stack"><h1>Coach notes</h1><p className="muted">Personal feedback on your explanations and writing. New notes arrive with each week's problems.</p></div>
+      {S.role === "kid" ? <FromHome /> : null}
+      <h2>From your coach</h2>
       {notes.length ? notes.map((n) => {
         const a = n.attemptId ? S.attempts.find((x) => x.id === n.attemptId) : undefined;
         return (

@@ -5,6 +5,7 @@ import { openProblems, openSession, practice } from "../logic";
 import { S } from "../store";
 import type { Attempt, Subject } from "../types";
 import { Prompt } from "./Html";
+import { AttemptNotes } from "./Messages";
 
 const FILTERS: { id: Subject | "all"; label: string }[] = [
   { id: "all", label: "All" }, { id: "math", label: "Math" }, { id: "science", label: "Science" }, { id: "english", label: "English" },
@@ -40,6 +41,7 @@ export function AttemptCard({ a }: { a: Attempt }) {
         {pr && solvedIt(a.problemId) ? <><hr style={{ border: 0, borderTop: "1px solid var(--line)" }} /><span className="label">Another way to see it</span><Prompt src={pr.solution} /></>
           : pr ? <p className="small muted">Solve it to unlock another way to see it. Your parent can see the solution.</p> : null}
       </details>
+      <AttemptNotes attemptId={a.id} />
       {pr ? <div className="row"><button className="btn" onClick={() => practice(pr.id)}>Try it again</button><span className="small muted">Practice: no XP, your level stays the same.</span></div> : null}
     </div>
   );

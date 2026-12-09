@@ -31,7 +31,7 @@ export interface AppState {
   confirm: Confirm | null;
   /** Learn page: open tab and item. */
   learn: {
-    tab: "math" | "science" | "english" | "chess";
+    tab: "math" | "science" | "english" | "chess" | "stump";
     ctab?: "play" | "course" | "puzzles" | "endgames" | "openings" | "ideas";
     lesson?: string; puzzle?: string; tip?: string; unit?: string; endgame?: string; opening?: string; rated?: boolean; play?: boolean;
   };

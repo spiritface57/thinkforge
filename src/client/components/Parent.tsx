@@ -10,6 +10,9 @@ import type { BlockId, Subject } from "../types";
 import { dayStr } from "../util";
 import { Family } from "./Family";
 import { ParentAttempts } from "./ParentAttempts";
+import { ParentMessages, TalkPrompt } from "./Messages";
+import { ParentRewards } from "./Rewards";
+import { ParentStumps } from "./Stump";
 
 const SUBJ_LABEL: Record<BlockId, string> = { math: "Math", science: "Science", english: "English", review: "Review" };
 const SUBJECTS = ["math", "science", "english"] as const;
@@ -105,6 +108,12 @@ export function Parent() {
       <Family />
       <h2 style={{ marginTop: 8 }}>{p.name || S.family.find((m) => m.id === S.as)?.display}'s progress</h2>
       <p className="small muted">Problem bank: <span className="mono">{BANK.weeks.join(", ") || "—"}</span> · Problems left: math <span className="mono">{remaining("math")}</span>, science <span className="mono">{remaining("science")}</span>, English <span className="mono">{remaining("english")}</span></p>
+      <TalkPrompt />
+      <ParentStumps />
+      <section className="grid g2 fam-grid">
+        <ParentMessages />
+        <ParentRewards />
+      </section>
       <section className="grid g4">
         <div className="card"><div className="statn mono">{Math.round(weekMin)}</div><span className="small muted">minutes practised in the last 7 days</span></div>
         <div className="card"><div className="statn mono">{wk.length}</div><span className="small muted">problems in the last 7 days</span></div>

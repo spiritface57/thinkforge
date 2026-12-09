@@ -6,6 +6,8 @@ import { blockDone, dueMistakes, missionMin, openProblems, openSession, startBlo
 import { S, prof, today } from "../store";
 import { clamp } from "../util";
 import { cvar } from "./Html";
+import { StudentRewards } from "./Rewards";
+import { unreadFamilyNotes } from "../family";
 
 function Ring({ frac, label, sub }: { frac: number; label: string; sub: string }) {
   const r = 46, c = 2 * Math.PI * r, off = c * (1 - clamp(frac, 0, 1));
@@ -24,7 +26,7 @@ export function Today() {
   const due = dueMistakes().length;
   const hour = new Date().getHours(); const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const next = BLOCK_ORDER.find((b) => !blockDone(b));
-  const unread = unreadNotes().length;
+  const unread = unreadNotes().length, homeNotes = unreadFamilyNotes().length;
   return (
     <main>
       {S.notice ? <div className="notice">{S.notice}</div> : null}
@@ -33,6 +35,9 @@ export function Today() {
       ))}
       {unread ? (
         <div className="notice row"><span>You have {unread} new coach note{unread > 1 ? "s" : ""}.</span><span className="spacer"></span><button className="btn primary" onClick={() => nav("notes")}>Read them</button></div>
+      ) : null}
+      {homeNotes ? (
+        <div className="notice row"><span>You have {homeNotes} new message{homeNotes > 1 ? "s" : ""} from home.</span><span className="spacer"></span><button className="btn primary" onClick={() => nav("notes")}>Read</button></div>
       ) : null}
       <section className="card mission-head">
         <Ring frac={done / total} label={Math.floor(done / 60) + "m"} sub={"of " + Math.round(total / 60) + " min"} />
@@ -55,6 +60,7 @@ export function Today() {
           </button>
         );
       })}</section>
+      <StudentRewards />
       <section className="grid g2">
         <div className="card stack"><span className="label">Today so far</span>
           <div className="row" style={{ gap: 28 }}>

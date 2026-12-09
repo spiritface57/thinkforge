@@ -7,6 +7,7 @@ import { inline } from "../format";
 import { S } from "../store";
 import type { Attempt, Subject } from "../types";
 import { Prompt } from "./Html";
+import { AttemptNotes, SendNote } from "./Messages";
 
 type Result = "all" | "solved" | "wrong" | "stuck" | "review" | "helped";
 type Kind = "all" | "number" | "written" | "visual";
@@ -85,6 +86,8 @@ export function ParentAttempts() {
                 <button className="btn small" onClick={() => override(a.id, 60)}>Partial</button>
                 <button className="btn small" onClick={() => override(a.id, 20)}>Wrong</button>
                 {a.parentScore != null ? <span className="chip ok">Reviewed: {a.parentScore}</span> : null}{a.coachScore != null ? <span className="chip">Coach score: {a.coachScore}</span> : null}</div>
+              <AttemptNotes attemptId={a.id} />
+              {S.as ? <SendNote to={S.as} attemptId={a.id} problemTitle={a.title} /> : null}
             </div></details>
         );
       })}

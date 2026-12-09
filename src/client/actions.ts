@@ -3,6 +3,7 @@ import { BANK, loadBank } from "./bank";
 import { applyCoach, loadCoach, unreadNotes } from "./coach";
 import { BLOCK_ORDER, SKILLS } from "./content";
 import { setupDictation } from "./dictation";
+import { clearFamily, loadFamily } from "./family";
 import { S, api, chain, loadState, normalizeProfile, prof, q, render, saveProfileSoon, store, toast, type ApiError } from "./store";
 import { restoreDrafts } from "./logic";
 import type { BlockId, Member, Subject, View } from "./types";
@@ -13,6 +14,7 @@ export function nav(v: View): void {
   if (v === "learn") S.learn = { tab: S.learn.tab, ctab: S.learn.ctab };
   if (v !== "session" && S.session && !S.session.problem) S.session = null;
   render(); window.scrollTo(0, 0);
+  if (v === "today" || v === "notes" || v === "parent" || v === "learn" || v === "history") void loadFamily(true);
   if (v === "notes" && S.role !== "parent" && unreadNotes().length) {
     // Marked read after this render, like the original: the notes keep their "New" chip until the next re-render.
     const ids = unreadNotes().map((n) => n.id);
@@ -22,7 +24,7 @@ export function nav(v: View): void {
 
 const clearSignedIn = () => {
   S.role = null; S.user = null; S.family = []; S.as = null; S.profile = null; S.attempts = []; S.mistakes = {}; S.days = {};
-  S.session = null; S.sessions = {}; S.confirm = null; S.pwDialog = false;
+  S.session = null; S.sessions = {}; S.confirm = null; S.pwDialog = false; clearFamily();
 };
 export async function logout(): Promise<void> {
   try { await chain; await api("POST", "/api/logout", {}); } catch { /* signed out anyway */ }
@@ -120,6 +122,7 @@ export async function enter(): Promise<void> {
     const kids = students(); S.as = kids.some((k) => k.id === saved) ? saved : kids[0]?.id || null;
   }
   await loadStudent();
+  void loadFamily();
   S.view = S.role === "parent" ? "parent" : S.profile ? "today" : "onboard";
 }
 

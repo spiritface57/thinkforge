@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { logout, nav } from "../actions";
 import { unreadNotes } from "../coach";
+import { unreadFamilyNotes } from "../family";
 import { Flame, IcChevron, IcLock, IcClock, IcFix, IcLearn, IcLogout, IcNotes, IcParent, IcProblems, IcSkills, IcToday, Logo } from "../icons";
 import { missionMin, rank, todaySec } from "../logic";
 import { S, hud, prof, render } from "../store";
@@ -60,7 +61,7 @@ function AccountMenu() {
 export function Header() {
   const p = prof();
   const nm = Object.keys(S.mistakes).length; const v = S.view === "session" || S.view === "break" || S.view === "done" ? "today" : S.view;
-  const unread = unreadNotes().length;
+  const unread = unreadNotes().length + (S.role === "kid" ? unreadFamilyNotes().length : 0);
   const tabs: { id: View; label: string; short: string; Icon: () => JSX.Element; badge?: number }[] = [
     { id: "today", label: "Today", short: "Today", Icon: IcToday },
     { id: "history", label: "My problems", short: "Problems", Icon: IcProblems },

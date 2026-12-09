@@ -11,10 +11,11 @@ import { ClassicPuzzle, ChessHub, RatedView, TipView } from "./chess/Hub";
 import { OpeningView } from "./chess/Openings";
 import { PlayView } from "./chess/Play";
 import { Loading, Prompt } from "./Html";
+import { StumpStudent } from "./Stump";
 
 type Tab = typeof S.learn.tab;
 const TABS: { id: Tab; label: string }[] = [
-  { id: "math", label: "Math" }, { id: "science", label: "Science" }, { id: "english", label: "English" }, { id: "chess", label: "Chess" },
+  { id: "math", label: "Math" }, { id: "science", label: "Science" }, { id: "english", label: "English" }, { id: "chess", label: "Chess" }, { id: "stump", label: "Stump the parent" },
 ];
 const go = (patch: Partial<typeof S.learn>) => { S.learn = { tab: S.learn.tab, ...patch }; render(); window.scrollTo(0, 0); };
 
@@ -37,13 +38,13 @@ export function Learn() {
       <div className="subtabs" role="group" aria-label="Subject">
         {TABS.map((t) => <button key={t.id} aria-pressed={L.tab === t.id} onClick={() => go({ tab: t.id })}>{t.id === "chess" ? <IcChess /> : null}{t.label}</button>)}
       </div>
-      {L.tab === "chess" ? <ChessHub /> : <LessonList subj={L.tab} />}
+      {L.tab === "chess" ? <ChessHub /> : L.tab === "stump" ? <StumpStudent /> : <LessonList subj={L.tab} />}
     </main>
   );
 }
 
 /* ---------------- lessons ---------------- */
-function LessonList({ subj }: { subj: Exclude<Tab, "chess"> }) {
+function LessonList({ subj }: { subj: Exclude<Tab, "chess" | "stump"> }) {
   const learned = prof().learned || {};
   const skills = SKILLS.filter((s) => s.s === subj);
   if (!LEARN.lessons.length) return <div className="card"><h3>No lessons yet.</h3><p className="muted">Lessons arrive with the next update.</p></div>;

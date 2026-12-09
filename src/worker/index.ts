@@ -6,6 +6,8 @@
 // The first parent account is created once through /api/setup, protected by the PARENT_PASSWORD
 // secret; that step also moves any data from the old single-student version into the new student.
 
+import { ITEM_ID_RE, checkDelete, checkWrite, isKind, visibleTo, type ItemKind, type StoredItem } from "./items";
+
 export interface Env {
   DB: D1Database;
   ASSETS: Fetcher;
@@ -91,6 +93,7 @@ function ensureSchema(DB: D1Database): Promise<void> {
       DB.prepare("CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, username TEXT NOT NULL UNIQUE, display TEXT NOT NULL, role TEXT NOT NULL, family TEXT NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL, iter INTEGER NOT NULL, created INTEGER NOT NULL)"),
       DB.prepare("CREATE TABLE IF NOT EXISTS invites (code TEXT PRIMARY KEY, family TEXT NOT NULL, role TEXT NOT NULL, created_by TEXT NOT NULL, created INTEGER NOT NULL, expires INTEGER NOT NULL, used_by TEXT, used_at INTEGER)"),
       DB.prepare("CREATE TABLE IF NOT EXISTS days_u (user_id TEXT NOT NULL, date TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY (user_id, date))"),
+      DB.prepare("CREATE TABLE IF NOT EXISTS family_items (id TEXT PRIMARY KEY, family TEXT NOT NULL, kind TEXT NOT NULL, owner TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL, updated INTEGER NOT NULL)"),
     ]);
     for (const t of ["attempts", "mistakes", "sessions"]) {
       const cols = await DB.prepare(`PRAGMA table_info(${t})`).all<{ name: string }>();
@@ -100,6 +103,7 @@ function ensureSchema(DB: D1Database): Promise<void> {
       DB.prepare("CREATE INDEX IF NOT EXISTS attempts_user_ts ON attempts(user_id, ts)"),
       DB.prepare("CREATE INDEX IF NOT EXISTS mistakes_user ON mistakes(user_id)"),
       DB.prepare("CREATE INDEX IF NOT EXISTS users_family ON users(family)"),
+      DB.prepare("CREATE INDEX IF NOT EXISTS family_items_kind ON family_items(family, kind, created)"),
     ]);
   })().catch((e) => { schemaReady = null; throw e; });
   return schemaReady;
@@ -271,6 +275,37 @@ async function handleApi(req: Request, env: Env, url: URL): Promise<Response> {
       return json({ ok: true });
     }
     return bad("not_found", 404);
+  }
+
+  // ---- family items: rewards, notes and stumps shared inside one family (rules in items.ts) ----
+  if (p === "/api/items" && m === "GET") {
+    const kind = url.searchParams.get("kind");
+    if (!isKind(kind)) return bad("invalid");
+    const r = await DB.prepare("SELECT id, kind, owner, data, created, updated FROM family_items WHERE family = ? AND kind = ? ORDER BY created DESC LIMIT 200")
+      .bind(me.family, kind).all<{ id: string; kind: ItemKind; owner: string; data: string; created: number; updated: number }>();
+    const items = r.results.map((x) => ({ ...x, data: JSON.parse(x.data) as JsonObject })).filter((x) => visibleTo(me, x));
+    return json({ items });
+  }
+  if ((mm = p.match(/^\/api\/items\/([^/]+)$/)) && (m === "PUT" || m === "DELETE")) {
+    const id = mm[1]!;
+    if (!ITEM_ID_RE.test(id)) return bad("invalid");
+    const row = await DB.prepare("SELECT family, kind, owner, data FROM family_items WHERE id = ?").bind(id).first<{ family: string; kind: ItemKind; owner: string; data: string }>();
+    if (row && row.family !== me.family) return bad("forbidden", 403);
+    const existing: StoredItem | null = row ? { kind: row.kind, owner: row.owner, data: JSON.parse(row.data) as JsonObject } : null;
+    if (m === "DELETE") {
+      if (!existing) return json({ ok: true });
+      const v = checkDelete(me, existing); if (!v.ok) return bad(v.code, v.status);
+      await DB.prepare("DELETE FROM family_items WHERE id = ? AND family = ?").bind(id, me.family).run();
+      return json({ ok: true });
+    }
+    const b = await readBody(req);
+    if (!isKind(b.kind) || !isObj(b.data)) return bad("invalid");
+    const members = (await DB.prepare("SELECT id FROM users WHERE family = ?").bind(me.family).all<{ id: string }>()).results.map((x) => x.id);
+    const v = checkWrite(me, b.kind, existing, b.data, members); if (!v.ok) return bad(v.code, v.status);
+    const now = Date.now(), data = JSON.stringify(v.data);
+    if (existing) await DB.prepare("UPDATE family_items SET data = ?, updated = ? WHERE id = ? AND family = ? AND kind = ?").bind(data, now, id, me.family, b.kind).run();
+    else await DB.prepare("INSERT INTO family_items (id, family, kind, owner, data, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, me.family, b.kind, me.id, data, now, now).run();
+    return json({ ok: true, item: { id, kind: b.kind, owner: existing ? existing.owner : me.id, data: v.data, updated: now } });
   }
 
   // ---- progress data: a student's own, or a parent acting for a student in their family (?as=<id>) ----
