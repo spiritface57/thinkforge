@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { logout, nav } from "../actions";
 import { unreadNotes } from "../coach";
+import { myTurnGames } from "../duel";
 import { unreadFamilyNotes } from "../family";
 import { Flame, IcChevron, IcLock, IcClock, IcFix, IcLearn, IcLogout, IcNotes, IcParent, IcProblems, IcSkills, IcToday, Logo } from "../icons";
 import { missionMin, rank, todaySec } from "../logic";
@@ -65,7 +66,7 @@ export function Header() {
   const tabs: { id: View; label: string; short: string; Icon: () => JSX.Element; badge?: number }[] = [
     { id: "today", label: "Today", short: "Today", Icon: IcToday },
     { id: "history", label: "My problems", short: "Problems", Icon: IcProblems },
-    { id: "learn", label: "Learn", short: "Learn", Icon: IcLearn },
+    { id: "learn", label: "Learn", short: "Learn", Icon: IcLearn, badge: myTurnGames().length },
     { id: "skills", label: "Topics", short: "Topics", Icon: IcSkills },
     { id: "notes", label: "Coach notes", short: "Notes", Icon: IcNotes, badge: unread },
     { id: "mistakes", label: "Fix-it", short: "Fix-it", Icon: IcFix, badge: nm },

@@ -6,7 +6,9 @@
 // The first parent account is created once through /api/setup, protected by the PARENT_PASSWORD
 // secret; that step also moves any data from the old single-student version into the new student.
 
-import { ITEM_ID_RE, checkDelete, checkWrite, isKind, visibleTo, type ItemKind, type StoredItem } from "./items";
+import { ITEM_ID_RE, checkDelete, checkWrite, forReader, isKind, visibleTo, type ItemKind, type StoredItem } from "./items";
+import { MAX_FAMILIES_PER_LEAGUE, MAX_LEAGUES_PER_FAMILY, leagueCode, leagueName, normalizeCode, standings, type StandingRow } from "./leagues";
+import { addDaysStr, isMonday, mondayOf, utcDate, weekDates, weekRangeMs } from "../shared/week";
 
 export interface Env {
   DB: D1Database;
@@ -94,6 +96,8 @@ function ensureSchema(DB: D1Database): Promise<void> {
       DB.prepare("CREATE TABLE IF NOT EXISTS invites (code TEXT PRIMARY KEY, family TEXT NOT NULL, role TEXT NOT NULL, created_by TEXT NOT NULL, created INTEGER NOT NULL, expires INTEGER NOT NULL, used_by TEXT, used_at INTEGER)"),
       DB.prepare("CREATE TABLE IF NOT EXISTS days_u (user_id TEXT NOT NULL, date TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY (user_id, date))"),
       DB.prepare("CREATE TABLE IF NOT EXISTS family_items (id TEXT PRIMARY KEY, family TEXT NOT NULL, kind TEXT NOT NULL, owner TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL, updated INTEGER NOT NULL)"),
+      DB.prepare("CREATE TABLE IF NOT EXISTS leagues (id TEXT PRIMARY KEY, name TEXT NOT NULL, code TEXT NOT NULL UNIQUE, created_by_family TEXT NOT NULL, created INTEGER NOT NULL)"),
+      DB.prepare("CREATE TABLE IF NOT EXISTS league_members (league_id TEXT NOT NULL, family TEXT NOT NULL, joined INTEGER NOT NULL, PRIMARY KEY (league_id, family))"),
     ]);
     for (const t of ["attempts", "mistakes", "sessions"]) {
       const cols = await DB.prepare(`PRAGMA table_info(${t})`).all<{ name: string }>();
@@ -104,6 +108,9 @@ function ensureSchema(DB: D1Database): Promise<void> {
       DB.prepare("CREATE INDEX IF NOT EXISTS mistakes_user ON mistakes(user_id)"),
       DB.prepare("CREATE INDEX IF NOT EXISTS users_family ON users(family)"),
       DB.prepare("CREATE INDEX IF NOT EXISTS family_items_kind ON family_items(family, kind, created)"),
+      // One daily duel per family and date, even if two members start it at the same moment.
+      DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS family_items_duel_day ON family_items(family, json_extract(data, '$.date')) WHERE kind = 'duel'"),
+      DB.prepare("CREATE INDEX IF NOT EXISTS league_members_family ON league_members(family)"),
     ]);
   })().catch((e) => { schemaReady = null; throw e; });
   return schemaReady;
@@ -148,6 +155,23 @@ async function createUser(DB: D1Database, o: { username: string; password: strin
   await DB.prepare("INSERT INTO users (id, username, display, role, family, salt, hash, iter, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
     .bind(u.id, u.username, u.display, u.role, u.family, h.salt, h.hash, h.iter, Date.now()).run();
   return u;
+}
+
+/* ---------------- weeks and chess numbers ---------------- */
+/** ?week=<Monday> from the client (its local week), or the current UTC week. Never more than a day ahead or 12 weeks back. */
+function weekParam(url: URL): string {
+  const now = Date.now(), cur = mondayOf(utcDate(now)), w = url.searchParams.get("week") || "";
+  if (!isMonday(w)) return cur;
+  return w > addDaysStr(utcDate(now), 1) || w < addDaysStr(cur, -84) ? cur : w;
+}
+interface ChessNums { rating?: number; solved?: Record<string, { ts?: number }>; rated?: Record<string, { ts?: number; ok?: boolean }> }
+function chessOf(prof: string): ChessNums | null {
+  try { const c = (JSON.parse(prof) as { chess?: unknown }).chess; return isObj(c) ? (c as ChessNums) : null; } catch { return null; }
+}
+/** Classic puzzles solved plus rated puzzles solved cleanly, with a time inside [start, end). */
+function puzzlesIn(c: ChessNums, start: number, end: number): number {
+  const inWeek = (t?: number) => typeof t === "number" && t >= start && t < end;
+  return Object.values(c.solved || {}).filter((x) => inWeek(x?.ts)).length + Object.values(c.rated || {}).filter((x) => x?.ok && inWeek(x.ts)).length;
 }
 
 /* ---------------- API ---------------- */
@@ -228,8 +252,9 @@ async function handleApi(req: Request, env: Env, url: URL): Promise<Response> {
   const isParent = me.role === "parent";
 
   if (p === "/api/me" && m === "GET") {
-    const fam = isParent ? (await DB.prepare("SELECT id, username, display, role FROM users WHERE family = ? ORDER BY role DESC, created").bind(me.family).all<User>()).results : [];
-    return json({ user: publicUser(me), family: fam.map(publicUser) });
+    // Everyone sees who is in their family (for duels, games and notes); only parents see usernames.
+    const fam = (await DB.prepare("SELECT id, username, display, role FROM users WHERE family = ? ORDER BY role DESC, created").bind(me.family).all<User>()).results;
+    return json({ user: publicUser(me), family: fam.map((u) => (isParent ? publicUser(u) : { ...publicUser(u), username: "" })) });
   }
 
   if (p === "/api/password" && m === "POST") {
@@ -283,13 +308,14 @@ async function handleApi(req: Request, env: Env, url: URL): Promise<Response> {
     if (!isKind(kind)) return bad("invalid");
     const r = await DB.prepare("SELECT id, kind, owner, data, created, updated FROM family_items WHERE family = ? AND kind = ? ORDER BY created DESC LIMIT 200")
       .bind(me.family, kind).all<{ id: string; kind: ItemKind; owner: string; data: string; created: number; updated: number }>();
-    const items = r.results.map((x) => ({ ...x, data: JSON.parse(x.data) as JsonObject })).filter((x) => visibleTo(me, x));
+    const now = Date.now();
+    const items = r.results.map((x) => ({ ...x, data: JSON.parse(x.data) as JsonObject })).filter((x) => visibleTo(me, x)).map((x) => ({ ...x, data: forReader(me, x, now) }));
     return json({ items });
   }
   if ((mm = p.match(/^\/api\/items\/([^/]+)$/)) && (m === "PUT" || m === "DELETE")) {
     const id = mm[1]!;
     if (!ITEM_ID_RE.test(id)) return bad("invalid");
-    const row = await DB.prepare("SELECT family, kind, owner, data FROM family_items WHERE id = ?").bind(id).first<{ family: string; kind: ItemKind; owner: string; data: string }>();
+    const row = await DB.prepare("SELECT family, kind, owner, data, updated FROM family_items WHERE id = ?").bind(id).first<{ family: string; kind: ItemKind; owner: string; data: string; updated: number }>();
     if (row && row.family !== me.family) return bad("forbidden", 403);
     const existing: StoredItem | null = row ? { kind: row.kind, owner: row.owner, data: JSON.parse(row.data) as JsonObject } : null;
     if (m === "DELETE") {
@@ -301,11 +327,93 @@ async function handleApi(req: Request, env: Env, url: URL): Promise<Response> {
     const b = await readBody(req);
     if (!isKind(b.kind) || !isObj(b.data)) return bad("invalid");
     const members = (await DB.prepare("SELECT id FROM users WHERE family = ?").bind(me.family).all<{ id: string }>()).results.map((x) => x.id);
-    const v = checkWrite(me, b.kind, existing, b.data, members); if (!v.ok) return bad(v.code, v.status);
-    const now = Date.now(), data = JSON.stringify(v.data);
-    if (existing) await DB.prepare("UPDATE family_items SET data = ?, updated = ? WHERE id = ? AND family = ? AND kind = ?").bind(data, now, id, me.family, b.kind).run();
-    else await DB.prepare("INSERT INTO family_items (id, family, kind, owner, data, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, me.family, b.kind, me.id, data, now, now).run();
+    const now = Date.now();
+    const v = checkWrite(me, b.kind, existing, b.data, members, { now }); if (!v.ok) return bad(v.code, v.status);
+    if (!existing && b.kind === "game") {
+      const open = await DB.prepare("SELECT COUNT(*) AS n FROM family_items WHERE family = ? AND kind = 'game' AND json_extract(data, '$.status') = 'active'").bind(me.family).first<{ n: number }>();
+      if (open && open.n >= 40) return bad("too_many_games", 429);
+    }
+    const data = JSON.stringify(v.data);
+    // Optimistic concurrency: the write only lands if nobody changed the item since we read it
+    // (two moves in a game, or two results in a duel, can't overwrite each other).
+    const res = existing
+      ? await DB.prepare("UPDATE family_items SET data = ?, updated = ? WHERE id = ? AND family = ? AND kind = ? AND updated = ?").bind(data, now, id, me.family, b.kind, row!.updated).run()
+      : await DB.prepare("INSERT OR IGNORE INTO family_items (id, family, kind, owner, data, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, me.family, b.kind, me.id, data, now, now).run();
+    if (!res.meta.changes) return bad("conflict", 409);
     return json({ ok: true, item: { id, kind: b.kind, owner: existing ? existing.owner : me.id, data: v.data, updated: now } });
+  }
+
+  // ---- family scoreboard: this week's numbers for everyone in the family ----
+  if (p === "/api/family/week" && m === "GET") {
+    const wk = weekParam(url), tz = Math.max(-840, Math.min(840, Math.round(Number(url.searchParams.get("tz")) || 0)));
+    const { from, to } = weekDates(wk), { start, end } = weekRangeMs(wk, tz);
+    const r = await DB.prepare(`SELECT u.id, u.display, u.role, k.v AS prof,
+        (SELECT COALESCE(SUM(json_extract(d.v, '$.xp')), 0) FROM days_u d WHERE d.user_id = u.id AND d.date BETWEEN ? AND ?) AS xp,
+        (SELECT COALESCE(SUM(json_extract(d.v, '$.solved')), 0) FROM days_u d WHERE d.user_id = u.id AND d.date BETWEEN ? AND ?) AS solved
+      FROM users u LEFT JOIN kv k ON k.k = 'profile:' || u.id WHERE u.family = ? ORDER BY u.role DESC, u.created`)
+      .bind(from, to, from, to, me.family).all<{ id: string; display: string; role: DbRole; prof: string | null; xp: number; solved: number }>();
+    const members = r.results.map((u) => {
+      const chess = u.prof ? chessOf(u.prof) : null;
+      return {
+        id: u.id, display: u.display, role: u.role,
+        ...(u.role === "student" ? { xp: Number(u.xp) || 0, problems: Number(u.solved) || 0, puzzles: chess ? puzzlesIn(chess, start, end) : 0, rating: chess?.rating ?? null } : {}),
+      };
+    });
+    return json({ week: wk, from, to, members });
+  }
+
+  // ---- friends leagues: families compare their students' weekly XP (rules in leagues.ts) ----
+  if (p === "/api/leagues" && m === "GET") {
+    const wk = weekParam(url), { from, to } = weekDates(wk);
+    const ls = (await DB.prepare("SELECT l.id, l.name, l.code, l.created_by_family AS owner FROM league_members lm JOIN leagues l ON l.id = lm.league_id WHERE lm.family = ? ORDER BY lm.joined")
+      .bind(me.family).all<{ id: string; name: string; code: string; owner: string }>()).results;
+    const leagues = await Promise.all(ls.map(async (l) => {
+      const rows = (await DB.prepare(`SELECT u.id, u.display, u.family,
+          (SELECT SUM(json_extract(d.v, '$.xp')) FROM days_u d WHERE d.user_id = u.id AND d.date BETWEEN ? AND ?) AS xp,
+          (SELECT SUM(json_extract(d.v, '$.solved')) FROM days_u d WHERE d.user_id = u.id AND d.date BETWEEN ? AND ?) AS solved
+        FROM league_members lm JOIN users u ON u.family = lm.family AND u.role = 'student' WHERE lm.league_id = ?`)
+        .bind(from, to, from, to, l.id).all<StandingRow>()).results;
+      const families = await DB.prepare("SELECT COUNT(*) AS n FROM league_members WHERE league_id = ?").bind(l.id).first<{ n: number }>();
+      return { id: l.id, name: l.name, ...(isParent ? { code: l.code } : {}), createdByUs: l.owner === me.family, families: families?.n || 0, standings: standings(rows, me) };
+    }));
+    return json({ week: wk, from, to, leagues });
+  }
+  if (p === "/api/leagues" && m === "POST") {
+    if (!isParent) return bad("forbidden", 403);
+    const name = leagueName((await readBody(req)).name); if (!name) return bad("bad_name");
+    const n = await DB.prepare("SELECT COUNT(*) AS n FROM league_members WHERE family = ?").bind(me.family).first<{ n: number }>();
+    if (n && n.n >= MAX_LEAGUES_PER_FAMILY) return bad("too_many_leagues", 429);
+    const id = newId(), now = Date.now();
+    for (let i = 0; i < 5; i++) {
+      const code = leagueCode(randomBytes(8));
+      const ins = await DB.prepare("INSERT OR IGNORE INTO leagues (id, name, code, created_by_family, created) VALUES (?, ?, ?, ?, ?)").bind(id, name, code, me.family, now).run();
+      if (!ins.meta.changes) continue; // code already taken: try another
+      await DB.prepare("INSERT INTO league_members (league_id, family, joined) VALUES (?, ?, ?)").bind(id, me.family, now).run();
+      return json({ id, name, code });
+    }
+    return bad("server_error", 500);
+  }
+  if (p === "/api/leagues/join" && m === "POST") {
+    if (!isParent) return bad("forbidden", 403);
+    if (await limited(DB, "ip:" + ip, 10) || await limited(DB, "lg:" + me.family, 8)) return bad("too_many_attempts", 429);
+    const code = normalizeCode((await readBody(req)).code);
+    const l = code ? await DB.prepare("SELECT id, name FROM leagues WHERE code = ?").bind(code).first<{ id: string; name: string }>() : null;
+    if (!l) { await fail(DB, "ip:" + ip); await fail(DB, "lg:" + me.family); return bad("bad_code", 400); }
+    const [mine, size] = await DB.batch<{ n: number }>([
+      DB.prepare("SELECT COUNT(*) AS n FROM league_members WHERE family = ?").bind(me.family),
+      DB.prepare("SELECT COUNT(*) AS n FROM league_members WHERE league_id = ?").bind(l.id),
+    ]);
+    if ((mine!.results[0]?.n || 0) >= MAX_LEAGUES_PER_FAMILY) return bad("too_many_leagues", 429);
+    if ((size!.results[0]?.n || 0) >= MAX_FAMILIES_PER_LEAGUE) return bad("league_full", 409);
+    await DB.prepare("INSERT OR IGNORE INTO league_members (league_id, family, joined) VALUES (?, ?, ?)").bind(l.id, me.family, Date.now()).run();
+    return json({ id: l.id, name: l.name });
+  }
+  if ((mm = p.match(/^\/api\/leagues\/([a-f0-9]{18})\/membership$/)) && m === "DELETE") {
+    if (!isParent) return bad("forbidden", 403);
+    await DB.prepare("DELETE FROM league_members WHERE league_id = ? AND family = ?").bind(mm[1], me.family).run();
+    // The last family out closes the league (and its code).
+    await DB.prepare("DELETE FROM leagues WHERE id = ? AND NOT EXISTS (SELECT 1 FROM league_members WHERE league_id = ?)").bind(mm[1], mm[1]).run();
+    return json({ ok: true });
   }
 
   // ---- progress data: a student's own, or a parent acting for a student in their family (?as=<id>) ----

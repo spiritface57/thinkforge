@@ -317,7 +317,7 @@ export interface ExportV1 {
   request: string;
 }
 
-export type View = "loading" | "login" | "onboard" | "today" | "session" | "break" | "done" | "skills" | "mistakes" | "notes" | "parent" | "history" | "learn";
+export type View = "loading" | "login" | "onboard" | "today" | "session" | "break" | "done" | "skills" | "mistakes" | "notes" | "parent" | "history" | "learn" | "duel" | "games";
 
 export interface Lesson {
   id: string;
@@ -388,7 +388,9 @@ export interface OpeningLine {
 }
 
 /* ---- family items (stored by the worker in family_items; rules in src/worker/items.ts) ---- */
-export type ItemKind = "reward" | "note" | "stump";
+export type ItemKind = "reward" | "note" | "stump" | "duel" | "game";
+export type { DuelData, DuelEntry } from "../shared/duel";
+export type { GameData } from "../shared/chessgame";
 export interface FamilyItem<T> { id: string; kind: ItemKind; owner: string; data: T; created: number; updated: number }
 
 export type RewardGoal = "xp" | "streak" | "solved" | "chess" | "lessons";

@@ -14,7 +14,7 @@ export function nav(v: View): void {
   if (v === "learn") S.learn = { tab: S.learn.tab, ctab: S.learn.ctab };
   if (v !== "session" && S.session && !S.session.problem) S.session = null;
   render(); window.scrollTo(0, 0);
-  if (v === "today" || v === "notes" || v === "parent" || v === "learn" || v === "history") void loadFamily(true);
+  if (v === "today" || v === "notes" || v === "parent" || v === "learn" || v === "history" || v === "games") void loadFamily(true);
   if (v === "notes" && S.role !== "parent" && unreadNotes().length) {
     // Marked read after this render, like the original: the notes keep their "New" chip until the next re-render.
     const ids = unreadNotes().map((n) => n.id);

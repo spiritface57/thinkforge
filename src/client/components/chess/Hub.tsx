@@ -6,13 +6,15 @@ import type { ChessPuzzle, RatedPuzzle } from "../../types";
 import { ChessBoard } from "../ChessBoard";
 import { Prompt } from "../Html";
 import { unitProgress } from "./Course";
+import { myTurnGames } from "../../duel";
+import { FamilyGames } from "./FamilyGames";
 import { PuzzlePlayer, type PuzzleResult } from "./Puzzle";
 import { chessProg, go, sideName } from "./util";
 
 type CTab = NonNullable<typeof S.learn.ctab>;
 const CTABS: { id: CTab; label: string }[] = [
   { id: "play", label: "Play" }, { id: "course", label: "Course" }, { id: "puzzles", label: "Puzzles" },
-  { id: "endgames", label: "Endgames" }, { id: "openings", label: "Openings" }, { id: "ideas", label: "Ideas" },
+  { id: "endgames", label: "Endgames" }, { id: "openings", label: "Openings" }, { id: "ideas", label: "Ideas" }, { id: "family", label: "Family" },
 ];
 const Dots = ({ n }: { n: number }) => <span className="lvl-dots" aria-label={`Level ${n} of 5`}>{[1, 2, 3, 4, 5].map((i) => <i key={i} className={i <= n ? "on" : ""} />)}</span>;
 const LEVEL_TXT = ["", "1 move", "2 moves", "3 moves", "4 moves", "4 moves · expert"];
@@ -20,12 +22,13 @@ const LEVEL_TXT = ["", "1 move", "2 moves", "3 moves", "4 moves", "4 moves · ex
 export function ChessHub() {
   const ct: CTab = S.learn.ctab || "play";
   const setCt = (c: CTab) => { S.learn = { tab: "chess", ctab: c }; render(); };
+  const turns = myTurnGames().length;
   return (
     <>
       <div className="subtabs" role="group" aria-label="Chess section">
-        {CTABS.map((t) => <button key={t.id} aria-pressed={ct === t.id} onClick={() => setCt(t.id)}>{t.label}</button>)}
+        {CTABS.map((t) => <button key={t.id} aria-pressed={ct === t.id} onClick={() => setCt(t.id)}>{t.label}{t.id === "family" && turns ? <span className="dot-n" aria-label={`your move in ${turns} game${turns > 1 ? "s" : ""}`}>{turns}</span> : null}</button>)}
       </div>
-      {ct === "play" ? <PlayCard /> : ct === "course" ? <CourseList /> : ct === "puzzles" ? <Puzzles /> : ct === "endgames" ? <Endgames /> : ct === "openings" ? <Openings /> : <Ideas />}
+      {ct === "family" ? <FamilyGames /> : ct === "play" ? <PlayCard /> : ct === "course" ? <CourseList /> : ct === "puzzles" ? <Puzzles /> : ct === "endgames" ? <Endgames /> : ct === "openings" ? <Openings /> : <Ideas />}
     </>
   );
 }

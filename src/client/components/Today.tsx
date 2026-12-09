@@ -8,6 +8,9 @@ import { clamp } from "../util";
 import { cvar } from "./Html";
 import { StudentRewards } from "./Rewards";
 import { unreadFamilyNotes } from "../family";
+import { DuelCard } from "./Duel";
+import { StudentLeague } from "./League";
+import { FamilyScoreboard } from "./Scoreboard";
 
 function Ring({ frac, label, sub }: { frac: number; label: string; sub: string }) {
   const r = 46, c = 2 * Math.PI * r, off = c * (1 - clamp(frac, 0, 1));
@@ -61,6 +64,11 @@ export function Today() {
         );
       })}</section>
       <StudentRewards />
+      <section className="grid g2 fam-grid">
+        <DuelCard />
+        <FamilyScoreboard />
+      </section>
+      <StudentLeague />
       <section className="grid g2">
         <div className="card stack"><span className="label">Today so far</span>
           <div className="row" style={{ gap: 28 }}>

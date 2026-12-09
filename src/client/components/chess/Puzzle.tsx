@@ -11,10 +11,12 @@ export interface PuzzleResult { solved: boolean; clean: boolean; hints: number; 
  * Plays one puzzle: the student makes the solver moves, the app answers with the line's replies.
  * A wrong move is shown, rejected and taken back. On the last move any checkmate is accepted.
  */
-export function PuzzlePlayer({ fen, moves, goal, hints, lastMove, title, meta, after, onResult }: {
+export function PuzzlePlayer({ fen, moves, goal, hints, lastMove, title, meta, after, onResult, duel }: {
   fen: string; moves: string[]; goal: string; hints: string[]; lastMove?: string;
   title: string; meta?: ReactNode; after?: (r: { status: "solved" | "skipped"; retry: () => void }) => ReactNode;
   onResult?: (r: PuzzleResult) => void;
+  /** Family duel: one go only (no restart, "Give up" instead of skip). */
+  duel?: boolean;
 }) {
   const solver = useRef(new Chess(fen).turn()).current;
   const [line, setLine] = useState<string[]>([]);
@@ -40,11 +42,13 @@ export function PuzzlePlayer({ fen, moves, goal, hints, lastMove, title, meta, a
   const total = Math.ceil(moves.length / 2);
 
   const report = (r: PuzzleResult) => { if (!reported.current) { reported.current = true; onResult?.(r); } };
+  // "Show where it goes" counts as one more hint.
+  const hintsUsed = hintN + (target ? 1 : 0);
   const finish = () => {
     setStatus("solved");
     const clean = hintN === 0 && mistakes === 0;
     setMsg({ cls: "ok", text: clean ? "Solved, with no hints and no mistakes. Excellent calculation!" : "Solved! Now replay the line and make sure you see why it works." });
-    report({ solved: true, clean, hints: hintN, mistakes });
+    report({ solved: true, clean, hints: hintsUsed, mistakes });
   };
 
   const onMove = (from: string, to: string, promotion?: string) => {
@@ -79,8 +83,8 @@ export function PuzzlePlayer({ fen, moves, goal, hints, lastMove, title, meta, a
   };
   const skip = () => {
     clearTimeout(timer.current); setStatus("skipped");
-    setMsg({ cls: "info", text: "Skipped for now, no peeking. Come back to it later with fresh eyes: the idea will click." });
-    report({ solved: false, clean: false, hints: hintN, mistakes });
+    setMsg({ cls: "info", text: duel ? "You gave this one up. Good try: see how everyone else did below." : "Skipped for now, no peeking. Come back to it later with fresh eyes: the idea will click." });
+    report({ solved: false, clean: false, hints: hintsUsed, mistakes });
   };
   const hintSq = status === "play" && hintN >= Math.min(3, hints.length) && hints.length && nextIsSolver && atEnd ? moves[idx]!.slice(0, 2) : null;
 
@@ -110,8 +114,8 @@ export function PuzzlePlayer({ fen, moves, goal, hints, lastMove, title, meta, a
           <div className="row">
             {hintN < hints.length ? <button className="btn" onClick={() => setHintN(hintN + 1)}><Bulb /> Hint {hintN + 1} of {hints.length}</button>
               : !target ? <button className="btn" onClick={() => setTarget(true)}><Bulb /> Show where it goes</button> : null}
-            <button className="btn ghost" onClick={retry}>Restart</button>
-            <button className="btn ghost" onClick={skip}>Skip for now</button>
+            {duel ? null : <button className="btn ghost" onClick={retry}>Restart</button>}
+            <button className="btn ghost" onClick={skip}>{duel ? "Give up" : "Skip for now"}</button>
           </div>
         ) : after?.({ status, retry })}
       </div>

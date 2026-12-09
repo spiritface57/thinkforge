@@ -32,7 +32,7 @@ export interface AppState {
   /** Learn page: open tab and item. */
   learn: {
     tab: "math" | "science" | "english" | "chess" | "stump";
-    ctab?: "play" | "course" | "puzzles" | "endgames" | "openings" | "ideas";
+    ctab?: "play" | "course" | "puzzles" | "endgames" | "openings" | "ideas" | "family";
     lesson?: string; puzzle?: string; tip?: string; unit?: string; endgame?: string; opening?: string; rated?: boolean; play?: boolean;
   };
   notice: string;

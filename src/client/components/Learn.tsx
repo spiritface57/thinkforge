@@ -12,6 +12,7 @@ import { OpeningView } from "./chess/Openings";
 import { PlayView } from "./chess/Play";
 import { Loading, Prompt } from "./Html";
 import { StumpStudent } from "./Stump";
+import { myTurnGames } from "../duel";
 
 type Tab = typeof S.learn.tab;
 const TABS: { id: Tab; label: string }[] = [
@@ -23,7 +24,7 @@ export function Learn() {
   const [, setReady] = useState(LEARN.loaded);
   useEffect(() => { if (!LEARN.loaded) void loadLearn().then(() => setReady(true)); }, []);
   if (!LEARN.loaded) return <main><Loading><p>Opening the library…</p></Loading></main>;
-  const L = S.learn;
+  const L = S.learn, turns = myTurnGames().length;
   if (L.lesson) { const l = LEARN.lessons.find((x) => x.id === L.lesson); if (l) return <LessonView l={l} />; }
   if (L.puzzle) { const p = LEARN.puzzles.find((x) => x.id === L.puzzle); if (p) return <ClassicPuzzle key={p.id} p={p} />; }
   if (L.tip) { const t = LEARN.tips.find((x) => x.id === L.tip); if (t) return <TipView id={t.id} />; }
@@ -36,7 +37,7 @@ export function Learn() {
     <main>
       <div className="stack"><h1>Learn</h1><p className="muted">Short lessons for every skill in the app, from the core idea to contest-level tricks. Plus a full chess school: play the computer, a course, puzzles, endgames and openings.</p></div>
       <div className="subtabs" role="group" aria-label="Subject">
-        {TABS.map((t) => <button key={t.id} aria-pressed={L.tab === t.id} onClick={() => go({ tab: t.id })}>{t.id === "chess" ? <IcChess /> : null}{t.label}</button>)}
+        {TABS.map((t) => <button key={t.id} aria-pressed={L.tab === t.id} onClick={() => go({ tab: t.id })}>{t.id === "chess" ? <IcChess /> : null}{t.label}{t.id === "chess" && turns ? <span className="dot-n" aria-label={`your move in ${turns} family game${turns > 1 ? "s" : ""}`}>{turns}</span> : null}</button>)}
       </div>
       {L.tab === "chess" ? <ChessHub /> : L.tab === "stump" ? <StumpStudent /> : <LessonList subj={L.tab} />}
     </main>

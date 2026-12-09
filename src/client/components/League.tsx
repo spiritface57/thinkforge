@@ -1,0 +1,105 @@
+import { useEffect, useState } from "react";
+import { leagueNudge } from "../../worker/leagues";
+import { createLeague, getLeagues, joinLeague, leaveLeague, type League } from "../league";
+import { S, ask, toast } from "../store";
+
+function useLeagues(): [League[] | null, () => void] {
+  const [ls, setLs] = useState<League[] | null>(null);
+  const refresh = () => { void getLeagues().then(setLs).catch(() => setLs([])); };
+  useEffect(refresh, []);
+  return [ls, refresh];
+}
+
+/** This week's table: place, name, XP and problems. Only display names and the two numbers ever reach the client. */
+function Table({ l }: { l: League }) {
+  if (!l.standings.length) return <p className="small muted">No students in this league yet.</p>;
+  return (
+    <ol className="league-table" aria-label={`${l.name} standings`}>
+      {l.standings.map((r, i) => (
+        <li key={i} className={`lg-row ${r.me ? "me" : r.mine ? "mine" : ""}`}>
+          <span className="lg-place mono">{r.place}</span>
+          <span className="lg-name">{r.display}{r.me ? " (you)" : ""}</span>
+          <span className="lg-num mono">{r.xp} XP</span>
+          <span className="lg-num small muted">{r.solved} solved</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Student Today page: the league table for this week, own row highlighted. */
+export function StudentLeague() {
+  const [ls] = useLeagues();
+  if (!ls) return null;
+  return (
+    <section className="card stack">
+      <span className="label">League · this week</span>
+      {ls.length ? ls.map((l) => (
+        <div key={l.id} className="stack" style={{ gap: 8 }}>
+          <div className="row"><h3>{l.name}</h3><span className="spacer" /><span className="small muted">{l.families} famil{l.families === 1 ? "y" : "ies"}</span></div>
+          {leagueNudge(l.standings) ? <p><strong>{leagueNudge(l.standings)}</strong></p> : null}
+          <Table l={l} />
+        </div>
+      )) : (
+        <>
+          <h3>No league yet</h3>
+          <p className="small muted">A Friends league lets you race friends on weekly XP. Ask your parent to start one with another family.</p>
+        </>
+      )}
+      {ls.length ? <p className="small muted">Weekly XP from Monday to Sunday. Everyone starts at zero each Monday.</p> : null}
+    </section>
+  );
+}
+
+/** Parent dashboard: create a league, share its code, join with a code, leave. */
+export function ParentLeague() {
+  const [ls, refresh] = useLeagues();
+  const [name, setName] = useState("");
+  const [code, setCode] = useState("");
+  const [msg, setMsg] = useState("");
+  const [fresh, setFresh] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const create = async () => {
+    if (!name.trim()) { setMsg("Give the league a name."); return; }
+    setBusy(true); const r = await createLeague(name.trim()); setBusy(false);
+    if (typeof r === "string") { setMsg(r); return; }
+    setName(""); setMsg(""); setFresh(r.id); refresh(); toast("League created. Share the code!");
+  };
+  const join = async () => {
+    if (!code.trim()) { setMsg("Type the code the other parent gave you."); return; }
+    setBusy(true); const r = await joinLeague(code); setBusy(false);
+    if (typeof r === "string") { setMsg(r); return; }
+    setCode(""); setMsg(""); refresh(); toast(`You joined ${r.name}!`);
+  };
+  const leave = (l: League) => ask({
+    title: `Leave ${l.name}?`, text: "Your children drop out of this league's table. You can join again later with the code.", ok: "Leave league",
+    onOk: () => void leaveLeague(l.id).then((e) => { if (e) toast(e); else { toast("You left the league."); refresh(); } }),
+  });
+  const copy = async (c: string) => { try { await navigator.clipboard.writeText(c); toast("Code copied"); } catch { toast("Copy it by hand: " + c); } };
+  const kids = S.family.filter((m) => m.role === "student").length;
+  return (
+    <section className="card stack">
+      <h3>Friends league</h3>
+      <p className="small muted">Race another family's children on weekly XP. Other families see only your children's display names, their XP this week and how many problems they solved. Never usernames, scores or mistakes. Parents aren't ranked.</p>
+      {ls === null ? <p className="small muted">Loading…</p> : ls.map((l) => (
+        <div key={l.id} className={`stack lg-box ${fresh === l.id ? "fresh" : ""}`} style={{ gap: 8 }}>
+          <div className="row" style={{ gap: 8 }}><strong>{l.name}</strong><span className="small muted">{l.families} famil{l.families === 1 ? "y" : "ies"}</span><span className="spacer" />
+            <button className="btn small ghost" onClick={() => leave(l)}>Leave</button></div>
+          {l.code ? <div className="row small" style={{ gap: 8 }}><span>Join code:</span><strong className="mono" style={{ letterSpacing: ".08em" }}>{l.code}</strong><button className="btn small ghost" onClick={() => void copy(l.code!)}>Copy</button></div> : null}
+          {fresh === l.id ? <p className="small">Send this code to the other family's parent. They enter it under <em>Join a league</em> on their dashboard.</p> : null}
+          <Table l={l} />
+        </div>
+      ))}
+      {ls && !ls.length ? <div className="status info">No league yet. Start one and share the code, or join with a code from another parent.{kids ? "" : " (Add a child first, so someone is in the table.)"}</div> : null}
+      <div className="grid g2">
+        <div className="field"><label htmlFor="lgName">Start a league</label>
+          <div className="row" style={{ gap: 8 }}><input id="lgName" type="text" maxLength={40} placeholder="Maple Street puzzlers" value={name} onChange={(e) => setName(e.target.value)} style={{ flex: 1, minWidth: 0 }} />
+            <button className="btn small primary" disabled={busy} onClick={() => void create()}>Create</button></div></div>
+        <div className="field"><label htmlFor="lgCode">Join a league</label>
+          <div className="row" style={{ gap: 8 }}><input id="lgCode" type="text" maxLength={12} placeholder="ABCD-EFGH" autoCapitalize="characters" autoComplete="off" value={code} onChange={(e) => setCode(e.target.value)} style={{ flex: 1, minWidth: 0 }} className="mono" />
+            <button className="btn small" disabled={busy} onClick={() => void join()}>Join</button></div></div>
+      </div>
+      {msg ? <p className="small" role="alert" style={{ color: "var(--bad)" }}>{msg}</p> : null}
+    </section>
+  );
+}

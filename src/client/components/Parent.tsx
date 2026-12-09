@@ -13,6 +13,26 @@ import { ParentAttempts } from "./ParentAttempts";
 import { ParentMessages, TalkPrompt } from "./Messages";
 import { ParentRewards } from "./Rewards";
 import { ParentStumps } from "./Stump";
+import { FamilyChessCard } from "./chess/FamilyGames";
+import { DuelCard } from "./Duel";
+import { ParentLeague } from "./League";
+import { FamilyScoreboard } from "./Scoreboard";
+
+/** Duel, scoreboard, family chess and league: everything the parent does as themselves, not for one child. */
+function FamilyFun() {
+  return (
+    <>
+      <section className="grid g2 fam-grid">
+        <DuelCard />
+        <FamilyScoreboard />
+      </section>
+      <section className="grid g2 fam-grid">
+        <FamilyChessCard />
+        <ParentLeague />
+      </section>
+    </>
+  );
+}
 
 const SUBJ_LABEL: Record<BlockId, string> = { math: "Math", science: "Science", english: "English", review: "Review" };
 const SUBJECTS = ["math", "science", "english"] as const;
@@ -68,6 +88,7 @@ export function Parent() {
       <main>
         <div className="row"><h1>Parent dashboard</h1><span className="spacer"></span><button className="btn ghost" onClick={() => void logout()}>Sign out</button></div>
         <Family />
+        <FamilyFun />
         {kid ? <section className="card"><h3>{kid.display} hasn't started yet</h3><p className="muted">Progress appears here after {kid.display} signs in for the first time.</p></section> : null}
       </main>
     );
@@ -106,6 +127,7 @@ export function Parent() {
     <main>
       <div className="row"><h1>Parent dashboard</h1><span className="spacer"></span><button className="btn ghost" onClick={() => void logout()}>Sign out</button></div>
       <Family />
+      <FamilyFun />
       <h2 style={{ marginTop: 8 }}>{p.name || S.family.find((m) => m.id === S.as)?.display}'s progress</h2>
       <p className="small muted">Problem bank: <span className="mono">{BANK.weeks.join(", ") || "—"}</span> · Problems left: math <span className="mono">{remaining("math")}</span>, science <span className="mono">{remaining("science")}</span>, English <span className="mono">{remaining("english")}</span></p>
       <TalkPrompt />

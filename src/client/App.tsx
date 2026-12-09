@@ -15,6 +15,8 @@ import { Parent } from "./components/Parent";
 import { Session } from "./components/Session";
 import { Skills } from "./components/Skills";
 import { Today } from "./components/Today";
+import { DuelView } from "./components/Duel";
+import { GamesPage } from "./components/chess/FamilyGames";
 import { S, toastSig, useRender } from "./store";
 
 function Toasts() {
@@ -44,6 +46,8 @@ function Body() {
     case "parent": return <Parent />;
     case "history": return <History />;
     case "learn": return <Learn />;
+    case "duel": return <DuelView />;
+    case "games": return <GamesPage />;
   }
 }
 
@@ -52,7 +56,7 @@ export function App() {
   const bare = S.view === "onboard" || S.view === "loading" || S.view === "login";
   return (
     <>
-      {bare || !S.profile ? <div className="corner-theme"><ThemeSwitch compact /></div> : <Header />}
+      {bare ? <div className="corner-theme"><ThemeSwitch compact /></div> : S.profile ? <Header /> : null}
       <Body key={S.view} />
       {S.idle ? <IdleOverlay /> : null}
       <ConfirmDialog />

@@ -1,30 +1,37 @@
-// Family items: rewards a parent sets, notes between parent and child, and stumps a child writes for a parent.
-// Stored by the worker in one family_items table (GET/PUT/DELETE /api/items); the server enforces who may write what.
+// Family items: rewards a parent sets, notes between parent and child, stumps a child writes for a parent,
+// the daily duel and family chess games. Stored by the worker in one family_items table (GET/PUT/DELETE /api/items);
+// the server enforces who may write what.
 import { S, api, prof, q, render, store, toast, type ApiError } from "./store";
-import type { FamilyItem, ItemKind, NoteData, RewardData, StumpData } from "./types";
+import type { DuelData, FamilyItem, GameData, ItemKind, NoteData, RewardData, StumpData } from "./types";
 import { clone, uid } from "./util";
 
-export const FAM: { rewards: FamilyItem<RewardData>[]; notes: FamilyItem<NoteData>[]; stumps: FamilyItem<StumpData>[]; loaded: boolean; at: number } = {
-  rewards: [], notes: [], stumps: [], loaded: false, at: 0,
-};
-type DataOf<K extends ItemKind> = K extends "reward" ? RewardData : K extends "note" ? NoteData : StumpData;
-const listOf = <K extends ItemKind>(kind: K): FamilyItem<DataOf<K>>[] =>
-  (kind === "reward" ? FAM.rewards : kind === "note" ? FAM.notes : FAM.stumps) as unknown as FamilyItem<DataOf<K>>[];
-const setList = <K extends ItemKind>(kind: K, xs: FamilyItem<DataOf<K>>[]) => {
-  if (kind === "reward") FAM.rewards = xs as unknown as FamilyItem<RewardData>[];
-  else if (kind === "note") FAM.notes = xs as unknown as FamilyItem<NoteData>[];
-  else FAM.stumps = xs as unknown as FamilyItem<StumpData>[];
-};
+interface DataMap { reward: RewardData; note: NoteData; stump: StumpData; duel: DuelData; game: GameData }
+type DataOf<K extends ItemKind> = DataMap[K];
+const LIST = { reward: "rewards", note: "notes", stump: "stumps", duel: "duels", game: "games" } as const;
+const KINDS = Object.keys(LIST) as ItemKind[];
 
-export function clearFamily(): void { FAM.rewards = []; FAM.notes = []; FAM.stumps = []; FAM.loaded = false; FAM.at = 0; }
+export const FAM: {
+  rewards: FamilyItem<RewardData>[]; notes: FamilyItem<NoteData>[]; stumps: FamilyItem<StumpData>[];
+  duels: FamilyItem<DuelData>[]; games: FamilyItem<GameData>[]; loaded: boolean; at: number;
+} = { rewards: [], notes: [], stumps: [], duels: [], games: [], loaded: false, at: 0 };
 
-/** Loads all three kinds. `soft` skips the request if the last load was under 20 s ago. */
+const listOf = <K extends ItemKind>(kind: K): FamilyItem<DataOf<K>>[] => FAM[LIST[kind]] as unknown as FamilyItem<DataOf<K>>[];
+const setList = <K extends ItemKind>(kind: K, xs: FamilyItem<DataOf<K>>[]): void => { (FAM as unknown as Record<string, unknown>)[LIST[kind]] = xs; };
+
+export function clearFamily(): void { KINDS.forEach((k) => setList(k, [])); FAM.loaded = false; FAM.at = 0; }
+
+/** Loads some kinds (all by default) and re-renders. */
+export async function loadKinds(kinds: readonly ItemKind[] = KINDS): Promise<void> {
+  const rs = await Promise.all(kinds.map((k) => api<{ items: FamilyItem<unknown>[] }>("GET", "/api/items?kind=" + k)));
+  kinds.forEach((k, i) => setList(k, rs[i]!.items as FamilyItem<DataOf<typeof k>>[]));
+}
+
+/** Loads every kind. `soft` skips the request if the last load was under 20 s ago. */
 export async function loadFamily(soft = false): Promise<void> {
   if (soft && Date.now() - FAM.at < 20_000) return;
   FAM.at = Date.now();
   try {
-    const [r, n, s] = await Promise.all((["reward", "note", "stump"] as const).map((k) => api<{ items: FamilyItem<unknown>[] }>("GET", "/api/items?kind=" + k)));
-    FAM.rewards = r!.items as FamilyItem<RewardData>[]; FAM.notes = n!.items as FamilyItem<NoteData>[]; FAM.stumps = s!.items as FamilyItem<StumpData>[];
+    await loadKinds();
     FAM.loaded = true;
     payStumpBonus();
     render();
@@ -35,21 +42,29 @@ const ERR: Record<string, string> = {
   forbidden: "You can't change that one.", bad_recipient: "That person isn't in your family.", too_large: "That's too long to save.",
   bad_reward: "Check the reward: it needs a title and a goal.", bad_note: "Write a message or pick a sticker.", bad_stump: "Check your problem: some fields are missing or too long.",
   kind_mismatch: "That item can't be changed this way.",
+  conflict: "Someone else just changed this. Showing the latest.", not_your_turn: "It isn't your move yet.", illegal_move: "That move isn't allowed.",
+  game_over: "This game has already finished.", already_played: "You've already played today's duel.", duel_closed: "This duel has closed.",
+  too_many_games: "There are a lot of games going. Finish some first.", bad_game: "That game can't be set up.", no_draw_offer: "The draw offer was withdrawn.",
+};
+
+export const errText = (e: unknown): string => {
+  const err = e as ApiError;
+  return ERR[err.code] || (err.status ? "Something went wrong. Try again." : "Could not reach the server. Check your connection.");
 };
 
 /** Saves an item (create or update) and keeps the local list in step. Returns an error message or null. */
 export async function saveItem<K extends ItemKind>(kind: K, data: DataOf<K>, id = uid()): Promise<string | null> {
-  try {
-    const r = await api<{ item: { owner: string; data: DataOf<K>; updated: number } }>("PUT", "/api/items/" + id, { kind, data });
-    const xs = listOf(kind), old = xs.find((x) => x.id === id);
-    if (old) { old.data = r.item.data; old.updated = r.item.updated; }
-    else setList(kind, [{ id, kind, owner: r.item.owner, data: r.item.data, created: r.item.updated, updated: r.item.updated }, ...xs]);
-    render();
-    return null;
-  } catch (e) {
-    const err = e as ApiError;
-    return ERR[err.code] || (err.status ? "Something went wrong. Try again." : "Could not reach the server. Check your connection.");
-  }
+  try { await putItem(kind, data, id); return null; } catch (e) { return errText(e); }
+}
+/** Like saveItem, but throws the ApiError (for callers that react to codes such as "conflict"). */
+export async function putItem<K extends ItemKind>(kind: K, data: DataOf<K>, id = uid()): Promise<FamilyItem<DataOf<K>>> {
+  const r = await api<{ item: { owner: string; data: DataOf<K>; updated: number } }>("PUT", "/api/items/" + id, { kind, data });
+  const xs = listOf(kind);
+  let it = xs.find((x) => x.id === id);
+  if (it) { it.data = r.item.data; it.updated = r.item.updated; }
+  else { it = { id, kind, owner: r.item.owner, data: r.item.data, created: r.item.updated, updated: r.item.updated }; setList(kind, [it, ...xs]); }
+  render();
+  return it;
 }
 
 export async function deleteItem(kind: ItemKind, id: string): Promise<void> {
