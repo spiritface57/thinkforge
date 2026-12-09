@@ -124,7 +124,7 @@ export function restoreDrafts(): void {
     S.sessions[d.key] = {
       key: d.key, block: d.block, practice: d.practice, phase: ACTIVE.includes(d.phase) ? d.phase : "solve", problem: pr, skillId: pr.skillId,
       boss: d.boss, mistakeId: d.mistakeId && S.mistakes[d.mistakeId] ? d.mistakeId : null, answer: { ...d.answer }, tries: d.tries,
-      hintsShown: d.hintsShown, steps: d.steps || 0, guideDone: d.guideDone || 0, guideAns: Array.from({ length: d.guideDone || 0 }, () => "✓"), ticks: [...d.ticks], correct: d.correct, result: null, xp: 0, dirty: 0,
+      hintsShown: d.hintsShown, steps: d.guideDone !== undefined ? Math.min(d.steps || 0, pr.guide.length) : 0, guideDone: d.guideDone || 0, guideAns: Array.from({ length: d.guideDone || 0 }, () => "✓"), ticks: [...d.ticks], correct: d.correct, result: null, xp: 0, dirty: 0,
     };
   }
 }
@@ -150,7 +150,9 @@ export function beginProblem(pr: Problem | null, opts: { boss?: boolean; mistake
     // Fix-it review: the help unlocked last time is still there.
     const last = S.attempts.find((x) => x.problemId === pr.id);
     if (last) {
-      ss.steps = Math.min(last.steps || 0, pr.guide.length); ss.guideDone = Math.min(last.guideDone || 0, ss.steps);
+      // Only attempts from the guide era carry guide progress (older ones counted solution steps).
+      const fromGuide = last.guideDone !== undefined;
+      ss.steps = fromGuide ? Math.min(last.steps || 0, pr.guide.length) : 0; ss.guideDone = fromGuide ? Math.min(last.guideDone || 0, ss.steps) : 0;
       ss.guideAns = Array.from({ length: ss.guideDone }, () => "✓");
       ss.hintsShown = Math.min(pr.hints.length, Math.max(0, (last.hints || 0) - (last.steps || 0)));
     }
