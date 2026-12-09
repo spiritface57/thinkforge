@@ -76,6 +76,10 @@ export interface Draft {
   answer: { final: string; work: string; vis?: VisualAnswer };
   tries: number;
   hintsShown: number;
+  /** Guided solution steps unlocked (the last step is never shown to the student). */
+  steps?: number;
+  /** Saved for later without solving. */
+  parked?: boolean;
   ticks: boolean[];
   correct: boolean | null;
   ts: number;
@@ -113,6 +117,10 @@ export interface Attempt {
   self: boolean;
   /** A "try again" from My problems: no XP, no level change. */
   practice?: boolean;
+  /** Saved for later without solving (goes to the Fix-it Notebook). */
+  parked?: boolean;
+  /** Guided steps unlocked. */
+  steps?: number;
   parentScore?: number;
   coachScore?: number;
   /** Never written by the client; read by the parent view as in the original app. */
@@ -239,6 +247,10 @@ export interface Session {
   answer: { final: string; work: string; vis?: VisualAnswer };
   tries: number;
   hintsShown: number;
+  /** Guided solution steps unlocked (the last step is never shown to the student). */
+  steps?: number;
+  /** Saved for later without solving. */
+  parked?: boolean;
   dirty: number;
   problem?: Problem;
   skillId?: string;

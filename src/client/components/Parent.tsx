@@ -1,16 +1,15 @@
 import { useRef, useState } from "react";
-import { copySummary, logout, override, parentLogin, saveSettings, type SettingsForm } from "../actions";
+import { copySummary, logout, parentLogin, saveSettings, type SettingsForm } from "../actions";
 import { BANK, remaining } from "../bank";
 import { COACH, unreadNotes } from "../coach";
 import { BLOCK_ORDER, LEVEL_NAME, SK, SKILLS, SUBJ } from "../content";
 import { doExport, buildSummary } from "../export";
-import { inline } from "../format";
 import { missionMin } from "../logic";
 import { S, prof } from "../store";
 import type { BlockId, Subject } from "../types";
 import { dayStr } from "../util";
 import { Family } from "./Family";
-import { Prompt } from "./Html";
+import { ParentAttempts } from "./ParentAttempts";
 
 const SUBJ_LABEL: Record<BlockId, string> = { math: "Math", science: "Science", english: "English", review: "Review" };
 const SUBJECTS = ["math", "science", "english"] as const;
@@ -129,19 +128,7 @@ export function Parent() {
         <div className="row"><button className="btn primary" onClick={() => doExport(false)}>Download export file</button><button className="btn" onClick={() => void copySummary(summaryRef.current)}>Copy short summary</button>{p.lastExport ? <button className="btn ghost" onClick={() => doExport(true)}>Export all attempts</button> : null}</div>
         <textarea id="summaryBox" ref={summaryRef} readOnly hidden value={buildSummary()} />
         {COACH.notes.length ? <p className="small">Published coach notes: <span className="mono">{COACH.notes.length}</span> · Not yet read by the student: <span className="mono">{unreadNotes().length}</span></p> : null}</section>
-      <section className="card stack"><h3>Recent attempts (with answers and feedback)</h3>
-        {S.attempts.length ? S.attempts.slice(0, 25).map((a) => (
-          <details key={a.id} className="att"><summary><span className={`chip ${a.subj}`}>{SK[a.skillId]?.name || a.skillId}</span><span>{a.title}</span><span className="spacer"></span><span className={`chip ${a.score >= 85 ? "ok" : a.score >= 50 ? "warn" : "bad"} mono`}>{a.score}</span><span className="small muted mono">{a.day}</span></summary>
-            <div className="body"><div className="small muted">Level {a.diff} · hints {a.hints} · tries {a.tries}{a.boss ? " · Boss" : ""}{a.review ? " · review" : ""}{a.self ? " · self-graded" : ""}{a.parentScore != null ? " · parent-checked" : ""}</div>
-              <Prompt src={a.prompt} />{a.final ? <div><strong>Final answer:</strong> {a.final}</div> : null}<div className="box">{a.work || "(no written work)"}</div>
-              {a.missed && a.missed.length ? <div><strong>Self-check missed:</strong> {a.missed.join(" · ")}</div> : null}{a.correct === false ? <div><strong>Final answer was wrong.</strong></div> : null}
-              {COACH.byAttempt[a.id] ? <div className="hint" dangerouslySetInnerHTML={{ __html: "<b>Coach:</b> " + inline(COACH.byAttempt[a.id]!.text) }} /> : null}
-              <div className="row"><span className="small muted">Your review:</span>
-                <button className="btn small" onClick={() => override(a.id, 100)}>Full</button>
-                <button className="btn small" onClick={() => override(a.id, 60)}>Partial</button>
-                <button className="btn small" onClick={() => override(a.id, 20)}>Wrong</button>
-                {a.parentScore != null ? <span className="chip ok">Reviewed: {a.parentScore}</span> : null}{a.coachScore != null ? <span className="chip">Coach score: {a.coachScore}</span> : null}</div></div></details>
-        )) : <p className="muted">No attempts recorded yet.</p>}</section>
+      <ParentAttempts />
       <section className="card stack"><h3>Settings</h3>
         <form key={formKey} className="stack" onSubmit={submitSettings}>
           <div className="grid g2">

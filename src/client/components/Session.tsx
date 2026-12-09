@@ -4,9 +4,9 @@ import { LEVEL_NAME, SK, SKILLS, SUBJ } from "../content";
 import { inline } from "../format";
 import { Bulb, Mic } from "../icons";
 import {
-  afterProblem, boss, chooseQuest, dueMistakes, giveUp, lvl, questOptions, redo, review, saveResult, submitAnswer, surprise, syncDraft,
+  afterProblem, boss, chooseQuest, dueMistakes, lvl, nextHelp, saveForLater, questOptions, redo, review, saveResult, submitAnswer, surprise, syncDraft,
 } from "../logic";
-import { scoreFor } from "../checker";
+import { guidedSteps, scoreFor } from "../checker";
 import { checkCircuit } from "../visual/check";
 import { loadLearn } from "../learn";
 import { S, ask, prof, render, tick, today } from "../store";
@@ -31,15 +31,20 @@ function confirmSubmit(ss: SessionT): void {
   const pr = ss.problem!, checkable = pr.answerType === "number" || pr.answerType === "short" || pr.answerType === "visual";
   const last = ss.tries >= 1;
   ask(checkable
-    ? last
-      ? { title: "Submit your last try?", text: "This is your second try. After it, you'll see the full solution and can't change your answer.", ok: "Yes, submit", onOk: submitAnswer }
-      : { title: "Check this answer?", text: "If it isn't right, you get one more try.", ok: "Yes, check it", onOk: submitAnswer }
+    ? { title: last ? "Check again?" : "Check this answer?", text: "If it's not right yet, you can keep trying. Each extra try costs a few points, and hints and guided steps are there when you need them.", ok: "Yes, check it", onOk: submitAnswer }
     : last
-      ? { title: "Submit your improved answer?", text: "After this you'll see the model answer and can't change your answer.", ok: "Yes, submit", onOk: submitAnswer }
-      : { title: "Submit your answer?", text: "Next you'll check it against a checklist. You can improve it once before you see the model answer.", ok: "Yes, submit", onOk: submitAnswer });
+      ? { title: "Submit your improved answer?", text: "Next you'll tick the checklist and save. Your parent can read a model answer and may review your work.", ok: "Yes, submit", onOk: submitAnswer }
+      : { title: "Submit your answer?", text: "Next you'll check it against a checklist, and you can improve it once.", ok: "Yes, submit", onOk: submitAnswer });
 }
-function confirmGiveUp(): void {
-  ask({ title: "Show the solution?", text: "Once you see the solution, you can't change your answer for this problem.", ok: "Show the solution", onOk: giveUp });
+function confirmPark(): void {
+  ask({ title: "Save this problem for later?", text: "It goes to your Fix-it Notebook unsolved and comes back tomorrow, with the hints and steps you've unlocked. You won't see the answer: you'll crack it yourself.", ok: "Save for later", onOk: saveForLater });
+}
+/** The next rung on the help ladder: hints first, then guided steps. The last step is always the student's. */
+function HelpButton({ ss }: { ss: SessionT }) {
+  const pr = ss.problem!, steps = guidedSteps(pr), st = ss.steps || 0;
+  if (ss.hintsShown < pr.hints.length) return <button className="btn" onClick={nextHelp}><Bulb /> Hint {ss.hintsShown + 1} of {pr.hints.length}</button>;
+  if (st < steps.length) return <button className="btn" onClick={nextHelp}><Bulb /> Show step {st + 1} of {steps.length + 1}</button>;
+  return null;
 }
 function confirmSave(ss: SessionT): void {
   const ticks = ss.problem!.rubric.map((_, i) => !!(ss.ticks || [])[i]);
@@ -118,11 +123,10 @@ function ProblemCard({ ss }: { ss: SessionT }) {
   const pr = ss.problem!, a = ss.answer, locked = ss.phase !== "solve";
   const checkable = pr.answerType === "number" || pr.answerType === "short";
   const isVisual = pr.answerType === "visual";
-  const reveal = (ss.phase === "review" || ss.phase === "feedback") && ss.correct === false;
+  const reveal = false; // the correct answer is never drawn on the tool for the student
   const workLabel = isVisual ? "Explain how you know (optional, but it helps your score)" : pr.answerType === "writing" ? "Your writing" : pr.answerType === "explain" ? "Your answer (explain your thinking)" : "Show your thinking (how did you get it?)";
   const words = (a.work || "").trim().split(/\s+/).filter(Boolean).length;
   const onKey = (e: React.KeyboardEvent) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && ss.phase === "solve") { e.preventDefault(); confirmSubmit(ss); } };
-  const hint = () => { ss.hintsShown = Math.min(pr.hints.length, ss.hintsShown + 1); syncDraft(ss); render(); };
   const mic = () => {
     const d = S.cap.dictation; if (!d) return;
     if (S.dictState === "listening") { d.stop(); return; }
@@ -135,6 +139,10 @@ function ProblemCard({ ss }: { ss: SessionT }) {
       <Prompt src={pr.prompt} />
       {pr.svg ? <img className="diagram" alt="Diagram for the problem" src={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(pr.svg)} /> : null}
       {pr.hints.slice(0, ss.hintsShown).map((h, i) => <div key={i} className="hint" dangerouslySetInnerHTML={{ __html: `<b>Hint ${i + 1}:</b> ${inline(h)}` }} />)}
+      {guidedSteps(pr).slice(0, ss.steps || 0).map((t, i, all) => (
+        <div key={"s" + i} className="hint step">{/^\W*step\s*\d/i.test(t) ? null : <b>Step {i + 1}:</b>}<Prompt src={t} />
+          {i === all.length - 1 && all.length === guidedSteps(pr).length ? <p className="small"><strong>Step {all.length + 1} is yours:</strong> finish it with what the steps above give you.</p> : null}</div>
+      ))}
       {pr.visual ? <VisualTool v={pr.visual} value={a.vis} locked={locked && pr.visual.kind !== "lab"} reveal={reveal}
         onChange={(nv) => { a.vis = nv; syncDraft(ss); render(); }} /> : null}
       <div className="answer">
@@ -154,9 +162,9 @@ function ProblemCard({ ss }: { ss: SessionT }) {
       {ss.phase === "solve" ? (
         <div className="row">
           <button className="btn primary" onClick={() => confirmSubmit(ss)}>{ss.tries ? "Submit again" : "Check my answer"}</button>
-          {ss.hintsShown < pr.hints.length ? <button className="btn" onClick={hint}><Bulb /> Hint {ss.hintsShown + 1} of {pr.hints.length}</button> : null}
+          <HelpButton ss={ss} />
           <span className="spacer"></span>
-          <button className="btn ghost" onClick={confirmGiveUp}>Show me how</button>
+          <button className="btn ghost" onClick={confirmPark}>Save for later</button>
         </div>
       ) : <Feedback ss={ss} />}
     </article>
@@ -182,29 +190,26 @@ function Feedback({ ss }: { ss: SessionT }) {
     const more = ss.hintsShown < pr.hints.length;
     const cv = pr.visual?.kind === "circuit" && ss.answer.vis && typeof ss.answer.vis === "object" && !Array.isArray(ss.answer.vis) ? ss.answer.vis : null;
     const why = cv && pr.visual?.kind === "circuit" ? checkCircuit(pr.visual, cv.wires, cv.closed).why : "";
-    const hintRetry = () => { ss.hintsShown = Math.min(pr.hints.length, ss.hintsShown + 1); ss.phase = "solve"; syncDraft(ss); render(); };
+    const helpLeft = more || (ss.steps || 0) < guidedSteps(pr).length;
     return (
-      <div className="feedback bad"><h3>Not quite yet</h3><p>{pr.answerType === "visual" ? "That's not it yet. Re-read the question and look at the tool again: what exactly does it ask you to show?" : "Your final answer doesn't match. Re-read the question: did you answer exactly what it asks? Check each step of your work."}{more ? " A hint might help." : ""}</p>{why ? <p><strong>What the circuit tester found:</strong> {why}</p> : null}
-        <div className="row"><button className="btn primary" onClick={tryAgain}>Try again</button>{more ? <button className="btn" onClick={hintRetry}><Bulb /> Show hint {ss.hintsShown + 1}</button> : null}<button className="btn ghost" onClick={confirmGiveUp}>Show me the solution</button></div></div>
+      <div className="feedback bad"><h3>Not quite yet{ss.tries > 1 ? ` (try ${ss.tries})` : ""}</h3><p>{pr.answerType === "visual" ? "That's not it yet. Re-read the question and look at the tool again: what exactly does it ask you to show?" : "Your answer doesn't match yet. Re-read the question: did you answer exactly what it asks? Check each step of your work, and try a smaller example if you're unsure."}{helpLeft ? " The help button gives you the next clue." : " You've unlocked all the help: the last step is yours."}</p>{why ? <p><strong>What the circuit tester found:</strong> {why}</p> : null}
+        <div className="row"><button className="btn primary" onClick={tryAgain}>Try again</button><HelpButton ss={ss} /><span className="spacer" /><button className="btn ghost" onClick={confirmPark}>Save for later</button></div></div>
     );
   }
   if (ss.phase === "selfcheck") {
     return (
-      <div className="feedback partial"><h3>Check your own work first</h3><p>A full-marks answer does all of these. Does yours? You can improve it once before you see the model answer.</p>
+      <div className="feedback partial"><h3>Check your own work first</h3><p>A full-marks answer does all of these. Does yours? You can improve it once.</p>
         <ul>{pr.rubric.map((r, i) => <li key={i} dangerouslySetInnerHTML={{ __html: inline(r) }} />)}</ul>
-        <div className="row"><button className="btn primary" onClick={tryAgain}>Improve my answer</button><button className="btn" onClick={() => ask({ title: "Is your answer final?", text: "You'll see the model answer and can't change your answer after that.", ok: "Yes, it's final", onOk: () => { ss.phase = "review"; syncDraft(ss); render(); } })}>It's final, show the model answer</button></div></div>
+        <div className="row"><button className="btn primary" onClick={tryAgain}>Improve my answer</button><button className="btn" onClick={() => ask({ title: "Is your answer final?", text: "You can't change it after this. Next you tick the checklist and save.", ok: "Yes, it's final", onOk: () => { ss.phase = "review"; syncDraft(ss); render(); } })}>It's final</button></div></div>
     );
   }
   if (ss.phase === "review") {
     const c = ss.correct;
     return (
       <>
-        {c === true ? <div className="feedback ok"><h3><span className="stamp" style={{ color: "var(--ok)" }}>CORRECT</span></h3><p>{pr.answerType === "visual" ? "That's right." : "Your final answer is right."} Now check your reasoning against the model solution.</p></div>
-          : c === false ? <div className="feedback bad"><h3>Here's how it works</h3>{pr.answerType === "visual"
-            ? <p>Not quite. The green dashed marks on the tool show the correct answer{pr.finalAnswer ? <> (<strong>{pr.finalAnswer}</strong>)</> : null}. Study the solution, then find exactly where your thinking went a different way.</p>
-            : <p>Your final answer was <strong>{ss.answer.final || "(blank)"}</strong>. The correct answer is <strong>{pr.finalAnswer}</strong>. Study the solution, then find exactly where your work went a different way.</p>}</div>
-          : null}
-        <details className="sol" open><summary>{pr.answerType === "writing" ? "Model piece" : "Model solution"}</summary><Prompt src={pr.solution} /></details>
+        {c === true ? <div className="feedback ok"><h3><span className="stamp" style={{ color: "var(--ok)" }}>CORRECT</span></h3><p>{ss.tries > 1 ? "You kept going and cracked it. " : ""}{pr.answerType === "visual" ? "That's right." : "Your answer is right."} You earned it: compare your method with another way to see it.</p></div>
+          : <div className="feedback partial"><p>Your parent can read a model answer and may review your work. Use the checklist to judge your own answer honestly.</p></div>}
+        {c === true ? <details className="sol"><summary>Another way to see it</summary><Prompt src={pr.solution} /></details> : null}
         <div className="feedback partial"><h3>Be honest: what did YOUR answer include?</h3><p className="small">Tick only what your own answer really did. This is how the app picks your next problems.</p><RubricBoxes ss={ss} editable />
           <div className="row"><button className="btn primary" onClick={() => confirmSave(ss)}>Save my result</button></div></div>
       </>
@@ -215,9 +220,10 @@ function Feedback({ ss }: { ss: SessionT }) {
   const backPick = () => { ss.phase = "pick"; render(); };
   return (
     <>
-      <div className={`feedback ${cls}`}><div className="row"><h3>{sc >= 85 ? "Excellent work" : sc >= 50 ? "Good progress" : "You learned something hard today"}</h3><span className="spacer"></span><span className="xp-pop">+{ss.xp || 0} XP</span></div>
-        <p>Score: <strong className="mono">{sc}/100</strong>.{ss.practice ? " Practice round: no XP, and your level stays the same." : sc < 60 ? " This problem goes into your Fix-it Notebook and comes back tomorrow." : ""}</p></div>
-      <details className="sol"><summary>Model solution</summary><Prompt src={pr.solution} /></details>
+      <div className={`feedback ${cls}`}><div className="row"><h3>{ss.parked ? "Paused, not finished" : sc >= 85 ? "Excellent work" : sc >= 50 ? "Good progress" : "You learned something hard today"}</h3><span className="spacer"></span><span className="xp-pop">+{ss.xp || 0} XP</span></div>
+        <p>Score: <strong className="mono">{sc}/100</strong>.{ss.practice ? " Practice round: no XP, and your level stays the same." : sc < 60 && !ss.parked ? " This problem goes into your Fix-it Notebook and comes back tomorrow." : ""}</p></div>
+      {ss.parked ? <div className="feedback partial"><p><strong>Saved for later.</strong> It's in your Fix-it Notebook with the hints and steps you unlocked, and it comes back tomorrow. Sleep on it: fresh eyes often see it at once.</p></div>
+        : ss.correct === true ? <details className="sol"><summary>Another way to see it</summary><Prompt src={pr.solution} /></details> : null}
       {pr.funFact ? <p className="fact"><span className="label">Did you know?</span><br />{pr.funFact}</p> : null}
       <div className="row"><button className="btn primary" onClick={() => { afterProblem(); }}>{ss.practice ? "Back to My problems" : ss.mistakeId || ss.boss ? "Back to Fix-it" : "Next problem"}</button>{!ss.mistakeId && !ss.boss && !ss.practice ? <button className="btn" onClick={backPick}>Change quest</button> : null}</div>
     </>

@@ -6,7 +6,7 @@ import { render, saveProfileSoon } from "../../store";
 import type { CourseStep, CourseUnit } from "../../types";
 import { ChessBoard } from "../ChessBoard";
 import { Prompt } from "../Html";
-import { arrow, chessProg, go, sanOf, sideName, uci } from "./util";
+import { chessProg, go, sanOf, sideName, uci } from "./util";
 
 const toArrows = (a?: string[]) => (a || []).filter((m) => m && m.length >= 4).map((m) => [m.slice(0, 2), m.slice(2, 4)] as [string, string]);
 
@@ -69,7 +69,8 @@ function MoveStep({ step, onSolved }: { step: CourseStep; onSolved: () => void }
   const fen = step.fen!;
   const side = useRef(new Chess(fen).turn()).current;
   const ok = new Set([step.best!, ...(step.alsoOk || [])]);
-  const [state, setState] = useState<"play" | "right" | "shown">("play");
+  const [state, setState] = useState<"play" | "right">("play");
+  const [target, setTarget] = useState(false);
   const [played, setPlayed] = useState<string | null>(null);
   const [wrong, setWrong] = useState<{ fen: string; san: string } | null>(null);
   const [hint, setHint] = useState(false);
@@ -90,7 +91,7 @@ function MoveStep({ step, onSolved }: { step: CourseStep; onSolved: () => void }
       <div className="stack">
         <ChessBoard fen={boardFen} orientation={side} interactive={state === "play" && !wrong} onMove={onMove} flash={flash}
           lastMove={played ? [played.slice(0, 2), played.slice(2, 4)] : null}
-          hint={hint && state === "play" ? step.best!.slice(0, 2) : null} arrows={state === "shown" ? arrow(step.best) : []} />
+          hint={hint && state === "play" ? step.best!.slice(0, 2) : null} marks={target && state === "play" ? [step.best!.slice(2, 4)] : undefined} />
       </div>
       <div className="stack">
         <span className="label">Your turn · {sideName(side)} to move</span>
@@ -101,14 +102,13 @@ function MoveStep({ step, onSolved }: { step: CourseStep; onSolved: () => void }
             {hint && step.hint ? <div className="hint"><b>Hint:</b> {step.hint}</div> : null}
             <div className="row">
               {!hint ? <button className="btn" onClick={() => setHint(true)}><Bulb /> Hint</button> : null}
-              <button className="btn ghost" onClick={() => setState("shown")}>Show answer</button>
+              {hint && !target ? <button className="btn ghost" onClick={() => setTarget(true)}>Show where it goes</button> : null}
             </div>
           </>
         ) : (
           <div className="card stack" style={{ background: "var(--card-2)" }}>
-            <div className={`status ${state === "right" ? "ok" : "info"}`}>{state === "right" ? `Yes! ${sanOf(fen, played!)} is right.` : `The answer is ${sanOf(fen, step.best!)} (green arrow).`}</div>
+            <div className="status ok">{`Yes! ${sanOf(fen, played!)} is right.`}</div>
             {step.explain ? <Prompt src={step.explain} /> : null}
-            {state === "shown" ? <div className="row"><button className="btn" onClick={() => { setState("play"); setHint(false); }}>Try it myself</button></div> : null}
           </div>
         )}
       </div>

@@ -11,6 +11,9 @@ const FILTERS: { id: Subject | "all"; label: string }[] = [
 ];
 const PAGE = 40;
 
+/** Has the student ever solved this problem themselves (right answer, or a strong self-checked answer)? */
+const solvedIt = (problemId: string) => S.attempts.some((x) => x.problemId === problemId && !x.parked && (x.correct === true || (x.correct === null && (x.parentScore ?? x.score) >= 85)));
+
 export function AttemptCard({ a }: { a: Attempt }) {
   const pr = BANK.byId[a.problemId];
   const sc = a.parentScore ?? a.score, cls = sc >= 85 ? "ok" : sc >= 50 ? "warn" : "bad";
@@ -34,7 +37,8 @@ export function AttemptCard({ a }: { a: Attempt }) {
         {a.work ? <p style={{ whiteSpace: "pre-wrap" }}>{a.work}</p> : null}
         {!a.final && !a.work ? <p className="muted small">(blank)</p> : null}
         {a.missed?.length ? <><span className="label">Checklist points you missed</span><ul>{a.missed.map((m, i) => <li key={i}>{m}</li>)}</ul></> : null}
-        {pr ? <><hr style={{ border: 0, borderTop: "1px solid var(--line)" }} /><span className="label">{pr.answerType === "writing" ? "Model piece" : "Model solution"}</span><Prompt src={pr.solution} /></> : null}
+        {pr && solvedIt(a.problemId) ? <><hr style={{ border: 0, borderTop: "1px solid var(--line)" }} /><span className="label">Another way to see it</span><Prompt src={pr.solution} /></>
+          : pr ? <p className="small muted">Solve it to unlock another way to see it. Your parent can see the solution.</p> : null}
       </details>
       {pr ? <div className="row"><button className="btn" onClick={() => practice(pr.id)}>Try it again</button><span className="small muted">Practice: no XP, your level stays the same.</span></div> : null}
     </div>

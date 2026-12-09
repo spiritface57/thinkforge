@@ -342,3 +342,6 @@ details.sol[open] summary{margin-bottom:8px}
 .chev{transition:transform .15s;color:var(--ink-2)}.chev.open{transform:rotate(180deg)}
 @media (max-width:640px){.topic-head .meter{display:none}}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.hint.step .prompt{margin-top:4px}
+.hint.step p{margin-top:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}.filters select,.filters input{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:6px 10px}.filters input{flex:1;min-width:180px}

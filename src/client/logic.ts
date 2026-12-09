@@ -1,6 +1,6 @@
 // Learning logic (levels, XP, badges, spaced review) and the session flow.
 import { BANK, pickProblem, redoProblem, unseen } from "./bank";
-import { checkAnswer, scoreFor } from "./checker";
+import { checkAnswer, guidedSteps, scoreFor } from "./checker";
 import { visualSummary } from "./visual/check";
 import { BADGES, BLOCK_ORDER, BREAK_TIPS, RANKS, SKILLS, SK } from "./content";
 import { S, ask, hud, prof, render, saveProfileSoon, store, tick, toast, today } from "./store";
@@ -39,14 +39,14 @@ function touchStreak(): void {
 }
 
 export function recordResult(ss: Session, res: { score: number }): number {
-  const p = prof(), pr = ss.problem!, k = p.skills[pr.skillId]!, s = res.score / 100, h = ss.hintsShown;
+  const p = prof(), pr = ss.problem!, k = p.skills[pr.skillId]!, s = res.score / 100, h = ss.hintsShown + (ss.steps || 0);
   if (ss.practice) {
     // Try-again from My problems: kept in the history, but no XP, level, streak or notebook changes.
     const missedP = pr.rubric.filter((_, i) => !(ss.ticks || [])[i]);
     store.attempt({
       id: uid(), ts: Date.now(), day: dayStr(), problemId: pr.id, week: pr.week, skillId: pr.skillId, subj: pr.subj, block: ss.block, diff: pr.diff, title: pr.title,
       final: finalText(ss), work: (ss.answer.work || "").slice(0, 6000), score: res.score, correct: ss.correct ?? null,
-      missed: missedP, misconception: "", hints: h, tries: ss.tries, boss: false, review: true, practice: true, xp: 0, self: true,
+      missed: missedP, misconception: "", hints: h, tries: ss.tries, steps: ss.steps || 0, parked: !!ss.parked, boss: false, review: true, practice: true, xp: 0, self: true,
     });
     return 0;
   }
@@ -81,7 +81,7 @@ export function recordResult(ss: Session, res: { score: number }): number {
   store.attempt({
     id: uid(), ts: Date.now(), day: dayStr(), problemId: pr.id, week: pr.week, skillId: pr.skillId, subj: pr.subj, block: ss.block, diff: pr.diff, title: pr.title,
     final: finalText(ss), work: (ss.answer.work || "").slice(0, 6000), score: res.score, correct: ss.correct ?? null,
-    missed, misconception, hints: h, tries: ss.tries, boss: !!ss.boss, review: !!ss.mistakeId, xp, self: true,
+    missed, misconception: ss.parked ? "Saved for later (stuck)" + (misconception ? "; " + misconception : "") : misconception, hints: h, tries: ss.tries, steps: ss.steps || 0, parked: !!ss.parked, boss: !!ss.boss, review: !!ss.mistakeId, xp, self: true,
   });
   store.day(dayStr()); saveProfileSoon();
   return xp;
@@ -106,7 +106,7 @@ export function syncDraft(ss: Session): void {
   if (inProgress(ss)) {
     const d: Draft = {
       key: ss.key, block: ss.block, problemId: ss.problem!.id, boss: !!ss.boss, mistakeId: ss.mistakeId || null, practice: !!ss.practice,
-      phase: ss.phase, answer: { final: ss.answer.final.slice(0, 300), work: ss.answer.work.slice(0, 6000), vis: ss.answer.vis ?? null }, tries: ss.tries, hintsShown: ss.hintsShown,
+      phase: ss.phase, answer: { final: ss.answer.final.slice(0, 300), work: ss.answer.work.slice(0, 6000), vis: ss.answer.vis ?? null }, tries: ss.tries, hintsShown: ss.hintsShown, steps: ss.steps || 0,
       ticks: (ss.ticks || []).map(Boolean), correct: ss.correct ?? null, ts: Date.now(),
     };
     p.drafts[ss.key] = d;
@@ -124,7 +124,7 @@ export function restoreDrafts(): void {
     S.sessions[d.key] = {
       key: d.key, block: d.block, practice: d.practice, phase: ACTIVE.includes(d.phase) ? d.phase : "solve", problem: pr, skillId: pr.skillId,
       boss: d.boss, mistakeId: d.mistakeId && S.mistakes[d.mistakeId] ? d.mistakeId : null, answer: { ...d.answer }, tries: d.tries,
-      hintsShown: d.hintsShown, ticks: [...d.ticks], correct: d.correct, result: null, xp: 0, dirty: 0,
+      hintsShown: d.hintsShown, steps: d.steps || 0, ticks: [...d.ticks], correct: d.correct, result: null, xp: 0, dirty: 0,
     };
   }
 }
@@ -145,7 +145,12 @@ export function startBlock(b: BlockId): void {
 export function beginProblem(pr: Problem | null, opts: { boss?: boolean; mistakeId?: string } = {}): void {
   const ss = S.session!;
   if (!pr) { toast("No problem available for that one right now."); ss.phase = "pick"; render(); return; }
-  Object.assign(ss, { phase: "solve", problem: pr, skillId: pr.skillId, boss: !!opts.boss, mistakeId: opts.mistakeId || null, answer: { final: "", work: "" }, tries: 0, hintsShown: 0, result: null, ticks: [], correct: null, xp: 0 });
+  Object.assign(ss, { phase: "solve", problem: pr, skillId: pr.skillId, boss: !!opts.boss, mistakeId: opts.mistakeId || null, answer: { final: "", work: "" }, tries: 0, hintsShown: 0, steps: 0, parked: false, result: null, ticks: [], correct: null, xp: 0 });
+  if (opts.mistakeId) {
+    // Fix-it review: the help unlocked last time is still there.
+    const last = S.attempts.find((x) => x.problemId === pr.id);
+    if (last) { ss.steps = Math.min(last.steps || 0, guidedSteps(pr).length); ss.hintsShown = Math.min(pr.hints.length, Math.max(0, (last.hints || 0) - (last.steps || 0))); }
+  }
   syncDraft(ss); render(); top();
 }
 export function submitAnswer(): void {
@@ -157,21 +162,29 @@ export function submitAnswer(): void {
   const ok = checkAnswer(pr, a);
   if (ok === null) { ss.correct = null; ss.phase = ss.tries < 2 ? "selfcheck" : "review"; }
   else if (ok) { ss.correct = true; ss.phase = "review"; }
-  else { ss.correct = false; ss.phase = ss.tries < 2 ? "retry" : "review"; }
+  else { ss.correct = false; ss.phase = "retry"; } // no answer reveal: try again with hints and guided steps
   syncDraft(ss); render();
 }
 export function saveResult(): void {
   const ss = S.session!;
   ss.ticks = ss.problem!.rubric.map((_, i) => !!(ss.ticks || [])[i]);
-  const score = scoreFor({ problem: ss.problem!, ticks: ss.ticks, correct: ss.correct, tries: ss.tries });
+  const score = ss.parked ? 0 : scoreFor({ problem: ss.problem!, ticks: ss.ticks, correct: ss.correct, tries: ss.tries, steps: ss.steps });
   ss.result = { score }; ss.phase = "feedback"; ss.xp = recordResult(ss, ss.result);
   syncDraft(ss); hud.emit();
   render();
 }
-export function giveUp(): void {
-  const ss = S.session!, pr = ss.problem!; ss.tries = Math.max(ss.tries, 2); ss.hintsShown = pr.hints.length;
-  const ok = checkAnswer(pr, ss.answer); ss.correct = ok === null ? null : ok;
-  ss.phase = "review"; syncDraft(ss); render();
+/** Stuck: save the problem for later without seeing the solution. It goes to the Fix-it Notebook. */
+export function saveForLater(): void {
+  const ss = S.session!; ss.parked = true; ss.correct = ss.correct === true ? true : false; ss.ticks = [];
+  saveResult();
+}
+/** Next rung on the help ladder: a hint, then the next guided step. */
+export function nextHelp(): void {
+  const ss = S.session!, pr = ss.problem!;
+  if (ss.hintsShown < pr.hints.length) ss.hintsShown++;
+  else if ((ss.steps || 0) < guidedSteps(pr).length) ss.steps = (ss.steps || 0) + 1;
+  if (ss.phase === "retry") ss.phase = "solve";
+  syncDraft(ss); render();
 }
 export function afterProblem(): void {
   const ss = S.session!;

@@ -168,9 +168,9 @@ export function ClassicPuzzle({ p }: { p: ChessPuzzle }) {
     <main>
       <div className="crumbs"><button className="btn ghost small" onClick={() => go({ ctab: "puzzles" })}><IcBack /> Puzzles</button><span className="chip">{p.theme}</span><Dots n={p.level} /><span className="small muted">{LEVEL_TXT[p.level]}</span></div>
       <PuzzlePlayer key={p.id} fen={p.fen} moves={p.moves} goal={p.goal} hints={p.hints} title={p.title} onResult={onResult}
-        after={({ retry }) => (
+        after={({ status, retry }) => (
           <>
-            <div className="card stack" style={{ background: "var(--card-2)" }}><span className="label">The critical idea</span><p><strong>{p.keyIdea}</strong></p><Prompt src={p.explanation} /></div>
+            {status === "solved" ? <div className="card stack" style={{ background: "var(--card-2)" }}><span className="label">The critical idea</span><p><strong>{p.keyIdea}</strong></p><Prompt src={p.explanation} /></div> : null}
             <div className="row"><button className="btn" onClick={retry}>Try it again</button>{nx ? <button className="btn primary" onClick={() => go({ puzzle: nx.id })}>Next puzzle <IcFwd /></button> : null}</div>
           </>
         )} />

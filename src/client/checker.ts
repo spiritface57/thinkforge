@@ -55,18 +55,52 @@ export interface ScoreInput {
   ticks?: boolean[];
   correct?: boolean | null;
   tries: number;
+  /** Guided solution steps the student unlocked. */
+  steps?: number;
 }
 
 export function scoreFor(ss: ScoreInput): number {
   const pr = ss.problem, ticks = ss.ticks || [], n = pr.rubric.length || 1;
   const frac = ticks.filter(Boolean).length / n;
-  if (ss.correct === null || ss.correct === undefined) return Math.round(frac * 100);
+  const stepCost = 6 * (ss.steps || 0);
+  if (ss.correct === null || ss.correct === undefined) return Math.max(0, Math.round(frac * 100 - stepCost));
   if (!ss.correct) return Math.round(frac * 30);
-  return Math.round((ss.tries > 1 ? 55 : 70) + frac * 30);
+  // Unlimited tries: each extra try and each guided step costs a little, but solving it yourself always beats giving up.
+  const base = ss.tries <= 1 ? 70 : ss.tries === 2 ? 55 : ss.tries === 3 ? 45 : 40;
+  return Math.round(Math.max(25, base - stepCost) + frac * 30);
 }
 
 /** Checks a problem's answer: the visual tool when it is the answer, otherwise the final answer. */
 export function checkAnswer(pr: Problem, a: { final: string; vis?: VisualAnswer }): boolean | null {
   if (pr.answerType === "visual" && pr.visual) return checkVisual(pr.visual, a.vis);
   return checkFinal(pr, a.final);
+}
+
+/**
+ * Solution split into guided steps. The last step (which usually states the answer) is withheld, and the final
+ * answer is masked in the steps that are shown, so the student always has to finish the problem themselves.
+ */
+export function guidedSteps(pr: Pick<Problem, "solution" | "finalAnswer" | "accept" | "answerType">): string[] {
+  const lines = String(pr.solution || "").replace(/\r/g, "").split("\n");
+  const chunks: string[] = []; let cur: string[] = [];
+  const flush = () => { const t = cur.join("\n").trim(); if (t) chunks.push(t); cur = []; };
+  const isItem = (l: string) => /^\s*(\d+[.)]|[-*•])\s+/.test(l);
+  for (const l of lines) {
+    if (!l.trim()) { flush(); continue; }
+    if (cur.length && (/^\s*\d+[.)]\s+/.test(l) || (isItem(l) && !isItem(cur[cur.length - 1]!)))) flush();
+    cur.push(l);
+  }
+  flush();
+  const shown = chunks.slice(0, Math.max(0, chunks.length - 1));
+  const answers = [pr.finalAnswer, ...pr.accept].map((x) => String(x || "").trim()).filter((x) => x.length >= 2 || /^\d$/.test(x));
+  if (pr.answerType === "explain" || pr.answerType === "writing" || !answers.length) return shown;
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // Numbers match with or without thousands separators (501379, 501,379, 501 379).
+  const pat = (x: string) => {
+    const plain = x.replace(/[,\s  ]/g, "");
+    if (/^[-−]?\d+(\.\d+)?$/.test(plain)) return plain.split("").map((ch) => (/\d/.test(ch) ? ch : esc(ch))).join("[,\\s\\u00a0\\u202f]?");
+    return esc(x);
+  };
+  const re = new RegExp("(^|[^\\w.,])(" + answers.sort((a, b) => b.length - a.length).map(pat).join("|") + ")(?![\\w]|[.,]\\d)", "gi");
+  return shown.map((c) => c.replace(re, "$1▢"));
 }

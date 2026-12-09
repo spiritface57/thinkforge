@@ -13,15 +13,16 @@ export interface PuzzleResult { solved: boolean; clean: boolean; hints: number; 
  */
 export function PuzzlePlayer({ fen, moves, goal, hints, lastMove, title, meta, after, onResult }: {
   fen: string; moves: string[]; goal: string; hints: string[]; lastMove?: string;
-  title: string; meta?: ReactNode; after?: (r: { status: "solved" | "shown"; retry: () => void }) => ReactNode;
+  title: string; meta?: ReactNode; after?: (r: { status: "solved" | "skipped"; retry: () => void }) => ReactNode;
   onResult?: (r: PuzzleResult) => void;
 }) {
   const solver = useRef(new Chess(fen).turn()).current;
   const [line, setLine] = useState<string[]>([]);
   const [view, setView] = useState(0);
-  const [status, setStatus] = useState<"play" | "solved" | "shown">("play");
+  const [status, setStatus] = useState<"play" | "solved" | "skipped">("play");
   const [msg, setMsg] = useState<{ cls: "ok" | "bad" | "info"; text: string } | null>(null);
   const [hintN, setHintN] = useState(0);
+  const [target, setTarget] = useState(false);
   const [mistakes, setMistakes] = useState(0);
   const [flash, setFlash] = useState<"ok" | "bad" | null>(null);
   const [flip, setFlip] = useState(false);
@@ -71,14 +72,14 @@ export function PuzzlePlayer({ fen, moves, goal, hints, lastMove, title, meta, a
     }, 650);
   };
 
-  const retry = () => { clearTimeout(timer.current); setLine([]); setView(0); setStatus("play"); setMsg(null); setHintN(0); setMistakes(0); setWrongFen(null); };
+  const retry = () => { clearTimeout(timer.current); setLine([]); setView(0); setStatus("play"); setMsg(null); setHintN(0); setTarget(false); setMistakes(0); setWrongFen(null); };
   const undo = () => {
     if (status !== "play" || !line.length) return; clearTimeout(timer.current);
     const n = line.length % 2 === 0 ? line.length - 2 : line.length - 1; const l2 = line.slice(0, Math.max(0, n)); setLine(l2); setView(l2.length); setMsg(null);
   };
-  const showSolution = () => {
-    clearTimeout(timer.current); setLine(moves); setView(line.length); setStatus("shown");
-    setMsg({ cls: "info", text: "Here's the solution. Step through it with ▶." });
+  const skip = () => {
+    clearTimeout(timer.current); setStatus("skipped");
+    setMsg({ cls: "info", text: "Skipped for now, no peeking. Come back to it later with fresh eyes: the idea will click." });
     report({ solved: false, clean: false, hints: hintN, mistakes });
   };
   const hintSq = status === "play" && hintN >= Math.min(3, hints.length) && hints.length && nextIsSolver && atEnd ? moves[idx]!.slice(0, 2) : null;
@@ -88,7 +89,8 @@ export function PuzzlePlayer({ fen, moves, goal, hints, lastMove, title, meta, a
       <div className="stack">
         <ChessBoard fen={wrongFen || shown.g.fen()} orientation={flip ? (solver === "w" ? "b" : "w") : solver}
           interactive={status === "play" && atEnd && nextIsSolver && !wrongFen}
-          lastMove={lastUci ? [lastUci.slice(0, 2), lastUci.slice(2, 4)] : null} hint={hintSq} flash={flash} onMove={onMove} />
+          lastMove={lastUci ? [lastUci.slice(0, 2), lastUci.slice(2, 4)] : null} hint={hintSq} flash={flash} onMove={onMove}
+          marks={target && hintSq ? [moves[idx]!.slice(2, 4)] : undefined} />
         <div className="ctrl" role="group" aria-label="Board controls">
           <NavButtons view={view} len={line.length} setView={setView} />
           <button className="btn" onClick={undo} disabled={status !== "play" || !line.length} title="Take back my last move"><IcUndo /> Undo</button>
@@ -106,9 +108,10 @@ export function PuzzlePlayer({ fen, moves, goal, hints, lastMove, title, meta, a
         {hints.slice(0, hintN).map((h, k) => <div key={k} className="hint"><b>Hint {k + 1}:</b> {h}</div>)}
         {status === "play" ? (
           <div className="row">
-            {hintN < hints.length ? <button className="btn" onClick={() => setHintN(hintN + 1)}><Bulb /> Hint {hintN + 1} of {hints.length}</button> : null}
+            {hintN < hints.length ? <button className="btn" onClick={() => setHintN(hintN + 1)}><Bulb /> Hint {hintN + 1} of {hints.length}</button>
+              : !target ? <button className="btn" onClick={() => setTarget(true)}><Bulb /> Show where it goes</button> : null}
             <button className="btn ghost" onClick={retry}>Restart</button>
-            <button className="btn ghost" onClick={showSolution}>Show solution</button>
+            <button className="btn ghost" onClick={skip}>Skip for now</button>
           </div>
         ) : after?.({ status, retry })}
       </div>
