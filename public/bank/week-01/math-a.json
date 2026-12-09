@@ -21,7 +21,41 @@
       "Checks the best number below 500,000 and compares the distances"
     ],
     "funFact": "One million (1,000,000) has exactly 49 different whole-number divisors.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "To land near 500,000, which digit card should go in the **hundred-thousands** place?",
+        "answer": "5",
+        "accept": [
+          "five"
+        ],
+        "nudge": "Which card matches the first digit of 500,000?"
+      },
+      {
+        "ask": "Just above 500,000, the rest of the number should be as *small* as possible. Which card goes in the ten-thousands place?",
+        "answer": "0",
+        "accept": [
+          "zero"
+        ],
+        "nudge": "Of the cards left (3, 0, 7, 1, 9), which one is smallest?"
+      },
+      {
+        "ask": "Now check below. There is no 4 card, so what is the **biggest** 6-digit number you can make that starts with 3?",
+        "answer": "397510",
+        "accept": [
+          "397,510"
+        ],
+        "nudge": "After the 3, place the other cards from largest to smallest."
+      },
+      {
+        "ask": "How far is 397,510 from 500,000?",
+        "answer": "102490",
+        "accept": [
+          "102,490"
+        ],
+        "nudge": "Subtract: 500,000 − 397,510."
+      }
+    ]
   },
   {
     "id": "w01-ma-02",
@@ -46,7 +80,33 @@
       "Subtracts 48.035 from 48.350 correctly"
     ],
     "funFact": "At the 2014 Winter Olympics, two skiers tied for gold in the women's downhill, with exactly the same time to the hundredth of a second.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Write Chloe's time 48.35 with **three** decimal places. What do you get?",
+        "answer": "48.350",
+        "accept": [
+          "48.35"
+        ],
+        "nudge": "Add a zero at the end. Does that change the value?"
+      },
+      {
+        "ask": "Which skier had the **lowest** time, so won the race?",
+        "answer": "Mei",
+        "accept": [
+          "mei"
+        ],
+        "nudge": "Compare the tenths digit first, then the hundredths. Which time is smallest?"
+      },
+      {
+        "ask": "Put all five times in order from smallest to largest. Who finished **4th**?",
+        "answer": "Chloe",
+        "accept": [
+          "chloe"
+        ],
+        "nudge": "Write all times with three decimals, then order them. Count to the fourth one."
+      }
+    ]
   },
   {
     "id": "w01-ma-03",
@@ -71,7 +131,41 @@
       "Divides correctly and explains why Roya is wrong"
     ],
     "funFact": "One million seconds is only about 11.6 days, but one billion seconds is about 31.7 years.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many seconds are in one hour?",
+        "answer": "3600",
+        "accept": [
+          "3,600"
+        ],
+        "nudge": "How many minutes in an hour, and seconds in a minute?"
+      },
+      {
+        "ask": "How many seconds are in one day?",
+        "answer": "86400",
+        "accept": [
+          "86,400"
+        ],
+        "nudge": "Multiply the seconds in an hour by the hours in a day."
+      },
+      {
+        "ask": "How many seconds are in a 365-day year?",
+        "answer": "31536000",
+        "accept": [
+          "31,536,000"
+        ],
+        "nudge": "Multiply the seconds in a day by 365."
+      },
+      {
+        "ask": "How many seconds are in **30** years? Is that more or less than one billion? Give the number of seconds.",
+        "answer": "946080000",
+        "accept": [
+          "946,080,000"
+        ],
+        "nudge": "Multiply the seconds in one year by 30."
+      }
+    ]
   },
   {
     "id": "w01-ma-04",
@@ -96,7 +190,35 @@
       "Finds the last locker number correctly (100 + 271 − 1)"
     ],
     "funFact": "The word \"digit\" comes from the Latin word digitus, which means finger or toe.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many stickers do lockers 1 to 9 use?",
+        "answer": "9",
+        "accept": [
+          "nine"
+        ],
+        "nudge": "How many lockers is that, and how many digits does each have?"
+      },
+      {
+        "ask": "How many stickers do lockers 10 to 99 use?",
+        "answer": "180",
+        "accept": [],
+        "nudge": "How many lockers are from 10 to 99? How many digits does each one need?"
+      },
+      {
+        "ask": "Out of 1,002 stickers, how many are left for the three-digit lockers?",
+        "answer": "813",
+        "accept": [],
+        "nudge": "Subtract the stickers already used for lockers 1 to 99."
+      },
+      {
+        "ask": "Each three-digit locker needs 3 stickers. How many three-digit lockers can those leftover stickers number?",
+        "answer": "271",
+        "accept": [],
+        "nudge": "Divide the leftover stickers by 3."
+      }
+    ]
   },
   {
     "id": "w01-ma-05",
@@ -123,7 +245,31 @@
       "Remembers to add 1,000,000"
     ],
     "funFact": "Computers store everything using only the digits 0 and 1, a system called binary.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Think of each number with up to 6 digits as 6 switches, each 0 or 1. How many different switch patterns are there?",
+        "answer": "64",
+        "accept": [
+          "sixty-four"
+        ],
+        "nudge": "Each switch has 2 choices. Multiply 2 by itself once per switch."
+      },
+      {
+        "ask": "Out of those patterns, in how many is the **ones** switch set to 1?",
+        "answer": "32",
+        "accept": [],
+        "nudge": "Exactly what fraction of the patterns have a 1 in any one spot?"
+      },
+      {
+        "ask": "So the ones place gives 32 ones, the tens place 32 tens, and so on up to hundred-thousands. What do all the numbers with up to 6 digits add up to?",
+        "answer": "3555552",
+        "accept": [
+          "3,555,552"
+        ],
+        "nudge": "Add 1 + 10 + 100 + … + 100,000 first, then multiply by 32."
+      }
+    ]
   },
   {
     "id": "w01-ma-06",
@@ -148,7 +294,39 @@
       "Checks the answer by running the story forward"
     ],
     "funFact": "Hawaiian pizza was invented in Chatham, Ontario, in 1962.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Sam ate half of what he found and left 3 slices. How many slices did Sam find?",
+        "answer": "6",
+        "accept": [
+          "six"
+        ],
+        "nudge": "If half is 3, what is the whole?"
+      },
+      {
+        "ask": "Liam ate 1/4 of what he found. What fraction of it did he **leave**?",
+        "answer": "3/4",
+        "accept": [
+          "0.75"
+        ],
+        "nudge": "What is 1 − 1/4?"
+      },
+      {
+        "ask": "Liam left 6 slices, which is 3/4 of what he found. How many slices did Liam find?",
+        "answer": "8",
+        "accept": [
+          "eight"
+        ],
+        "nudge": "If 3 quarters make 6, how big is one quarter?"
+      },
+      {
+        "ask": "Neda ate 1/3 of the whole pizza. What fraction of the whole pizza was left for Liam?",
+        "answer": "2/3",
+        "accept": [],
+        "nudge": "What is 1 − 1/3?"
+      }
+    ]
   },
   {
     "id": "w01-ma-07",
@@ -173,7 +351,44 @@
       "Checks by running the changes forward"
     ],
     "funFact": "A 50% increase followed by a 50% decrease leaves you with only 75% of what you started with.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Raising a price by 20% is the same as multiplying it by what number?",
+        "answer": "1.2",
+        "accept": [
+          "1.20",
+          "6/5"
+        ],
+        "nudge": "The new price is the whole old price plus 20% more. Write that as one decimal."
+      },
+      {
+        "ask": "Lowering a price by 20% is the same as multiplying it by what number?",
+        "answer": "0.8",
+        "accept": [
+          "0.80",
+          "4/5"
+        ],
+        "nudge": "What percent is left after taking 20% off?"
+      },
+      {
+        "ask": "What is 1.2 × 0.8?",
+        "answer": "0.96",
+        "accept": [
+          "24/25"
+        ],
+        "nudge": "Try 12 × 8, then place the decimal point."
+      },
+      {
+        "ask": "Test it: if the jersey started at $50, what would it cost after both changes?",
+        "answer": "48",
+        "accept": [
+          "$48",
+          "48.00"
+        ],
+        "nudge": "Raise 50 by 20% first, then lower that new price by 20%."
+      }
+    ]
   },
   {
     "id": "w01-ma-08",
@@ -200,7 +415,49 @@
       "Lists 11/24, 13/24, 17/24, 19/24 and explains why no others work"
     ],
     "funFact": "Between any two different fractions there are infinitely many other fractions.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Write 3/8 as a fraction with denominator 24. What is the numerator?",
+        "answer": "9",
+        "accept": [
+          "nine"
+        ],
+        "nudge": "What do you multiply 8 by to get 24? Do the same to the top."
+      },
+      {
+        "ask": "Write 5/6 as a fraction with denominator 24. What is the numerator?",
+        "answer": "20",
+        "accept": [
+          "twenty"
+        ],
+        "nudge": "What do you multiply 6 by to get 24?"
+      },
+      {
+        "ask": "How many whole-number numerators lie **strictly** between those two numerators?",
+        "answer": "10",
+        "accept": [
+          "ten"
+        ],
+        "nudge": "List them, but don't include the two ends."
+      },
+      {
+        "ask": "24 = 2 × 2 × 2 × 3. An even numerator can be simplified. How many of those numerators are **odd**?",
+        "answer": "5",
+        "accept": [
+          "five"
+        ],
+        "nudge": "List the odd numbers between your two ends."
+      },
+      {
+        "ask": "Which of those odd numerators is also a multiple of 3?",
+        "answer": "15",
+        "accept": [
+          "fifteen"
+        ],
+        "nudge": "Check each odd numerator: does 3 divide it evenly?"
+      }
+    ]
   },
   {
     "id": "w01-ma-09",
@@ -231,7 +488,42 @@
       "Converts to improper fractions and gets 14/3 = 4 2/3"
     ],
     "funFact": "Multiplying by a number greater than 1 always makes a positive number bigger, so 1 3/4 × 2 2/3 must be more than 2 2/3.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Estimate: 1 3/4 is close to 2 and 2 2/3 is close to 3. About what should the area be?",
+        "answer": "6",
+        "accept": [
+          "six",
+          "about 6"
+        ],
+        "nudge": "Multiply the two rounded numbers."
+      },
+      {
+        "ask": "Kian skipped the 'cross' pieces of the area model. What is 3/4 × 2?",
+        "answer": "3/2",
+        "accept": [
+          "1 1/2",
+          "1.5",
+          "6/4"
+        ],
+        "nudge": "Multiply 3 by 2, keep the 4 underneath."
+      },
+      {
+        "ask": "What is 1 3/4 as an improper fraction?",
+        "answer": "7/4",
+        "accept": [
+          "1.75"
+        ],
+        "nudge": "How many quarters are in 1 whole? Add 3 more."
+      },
+      {
+        "ask": "What is 2 2/3 as an improper fraction?",
+        "answer": "8/3",
+        "accept": [],
+        "nudge": "How many thirds are in 2 wholes? Add 2 more."
+      }
+    ]
   },
   {
     "id": "w01-ma-10",
@@ -258,7 +550,48 @@
       "Tests every value from 7 to 12 and lists all 5 solutions"
     ],
     "funFact": "The ancient Egyptian Rhind Papyrus, about 3,600 years old, contains a table of fractions written as sums of unit fractions.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "1/a must be smaller than 1/6. What is the **smallest** whole number a could be?",
+        "answer": "7",
+        "accept": [
+          "seven"
+        ],
+        "nudge": "A bigger denominator makes a smaller fraction. What comes just after 6?"
+      },
+      {
+        "ask": "Since a ≤ b, 1/a is the bigger part, so it's at least half of 1/6. What is half of 1/6?",
+        "answer": "1/12",
+        "accept": [],
+        "nudge": "Halving a fraction doubles its denominator."
+      },
+      {
+        "ask": "So what is the **largest** whole number a could be?",
+        "answer": "12",
+        "accept": [
+          "twelve"
+        ],
+        "nudge": "If 1/a must be at least 1/12, how big can a get?"
+      },
+      {
+        "ask": "Try a = 7. What is 1/6 − 1/7?",
+        "answer": "1/42",
+        "accept": [],
+        "nudge": "Use the common denominator 42."
+      },
+      {
+        "ask": "Try a = 11. Is 1/6 − 1/11 a unit fraction (numerator 1)? (yes or no)",
+        "answer": "no",
+        "accept": [
+          "n",
+          "nope",
+          "no it is not",
+          "false"
+        ],
+        "nudge": "Use the denominator 66. What numerator do you get?"
+      }
+    ]
   },
   {
     "id": "w01-ma-11",
@@ -283,7 +616,37 @@
       "Checks that 27 pancakes uses a whole number of eggs"
     ],
     "funFact": "It takes about 40 litres of maple sap to boil down into 1 litre of maple syrup for those pancakes.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many cups of flour does **one** pancake need?",
+        "answer": "1/4",
+        "accept": [
+          "0.25"
+        ],
+        "nudge": "Share 1 1/2 cups equally among 6 pancakes."
+      },
+      {
+        "ask": "How many eggs does one pancake need?",
+        "answer": "1/3",
+        "accept": [],
+        "nudge": "Share 2 eggs among 6 pancakes."
+      },
+      {
+        "ask": "How many pancakes do 7 cups of flour allow?",
+        "answer": "28",
+        "accept": [],
+        "nudge": "How many quarter-cups fit in 7 cups?"
+      },
+      {
+        "ask": "How many pancakes do 5 cups of milk allow?",
+        "answer": "30",
+        "accept": [
+          "thirty"
+        ],
+        "nudge": "One pancake needs 1/6 cup of milk. How many sixths in 5 cups?"
+      }
+    ]
   },
   {
     "id": "w01-ma-12",
@@ -310,7 +673,38 @@
       "Converts the time to minutes and checks both distances match"
     ],
     "funFact": "A cheetah can sprint at about 100 km/h, but only for short bursts of a few hundred metres.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "20 minutes is what fraction of an hour?",
+        "answer": "1/3",
+        "accept": [],
+        "nudge": "How many 20-minute chunks fit in 60 minutes?"
+      },
+      {
+        "ask": "How many km does the brother walk in his 20-minute head start?",
+        "answer": "2",
+        "accept": [
+          "two",
+          "2 km"
+        ],
+        "nudge": "Find 1/3 of 6 km."
+      },
+      {
+        "ask": "How many km/h faster is Parisa than her brother?",
+        "answer": "12",
+        "accept": [
+          "twelve"
+        ],
+        "nudge": "Subtract the two speeds."
+      },
+      {
+        "ask": "The gap of 2 km shrinks by 12 km every hour. What fraction of an hour does it take to close it?",
+        "answer": "1/6",
+        "accept": [],
+        "nudge": "Divide the gap by how fast it shrinks."
+      }
+    ]
   },
   {
     "id": "w01-ma-13",
@@ -338,7 +732,34 @@
       "Multiplies by 6 to get 1.5 km²"
     ],
     "funFact": "When the length scale is multiplied by 2, areas are multiplied by 4 and volumes by 8.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "50,000 cm is how many metres?",
+        "answer": "500",
+        "accept": [
+          "500 m"
+        ],
+        "nudge": "There are 100 cm in a metre."
+      },
+      {
+        "ask": "And how many km is that?",
+        "answer": "0.5",
+        "accept": [
+          "1/2",
+          "0.5 km"
+        ],
+        "nudge": "There are 1,000 m in a km."
+      },
+      {
+        "ask": "A 1 cm × 1 cm square on the map stands for a 0.5 km × 0.5 km square. What is its real area in km²?",
+        "answer": "0.25",
+        "accept": [
+          "1/4"
+        ],
+        "nudge": "Multiply the two side lengths."
+      }
+    ]
   },
   {
     "id": "w01-ma-14",
@@ -363,7 +784,41 @@
       "Checks both ratios with the final numbers"
     ],
     "funFact": "",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Before the swap, how many parts make the total (5 : 3)?",
+        "answer": "8",
+        "accept": [
+          "eight"
+        ],
+        "nudge": "Add the two parts."
+      },
+      {
+        "ask": "After the swap, how many parts make the total (7 : 9)?",
+        "answer": "16",
+        "accept": [
+          "sixteen"
+        ],
+        "nudge": "Add the two parts."
+      },
+      {
+        "ask": "The total number of stickers never changes. Rewrite 5 : 3 so it has 16 parts in total. How many parts are Kian's?",
+        "answer": "10",
+        "accept": [
+          "ten"
+        ],
+        "nudge": "Double both numbers of the ratio."
+      },
+      {
+        "ask": "Kian goes from 10 parts to 7 parts by giving away 12 stickers. How many stickers is 1 part?",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "How many parts did he give away? Share 12 among them."
+      }
+    ]
   },
   {
     "id": "w01-ma-15",
@@ -388,7 +843,39 @@
       "Explains why 8 km/h gives an average below 6 km/h"
     ],
     "funFact": "If Nima wanted to average 8 km/h for the round trip, no downhill speed would be fast enough, not even an infinitely fast one!",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Pretend the trail is 24 km long. How many hours does the trip **up** take at 4 km/h?",
+        "answer": "6",
+        "accept": [
+          "six"
+        ],
+        "nudge": "Time = distance ÷ speed."
+      },
+      {
+        "ask": "How many km is the whole round trip?",
+        "answer": "48",
+        "accept": [],
+        "nudge": "Up and back down the same trail."
+      },
+      {
+        "ask": "To average 6 km/h for the whole trip, how many hours can the whole trip take?",
+        "answer": "8",
+        "accept": [
+          "eight"
+        ],
+        "nudge": "Average speed = total distance ÷ total time."
+      },
+      {
+        "ask": "How many hours are left for the trip **down**?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Take the time going up away from the total time."
+      }
+    ]
   },
   {
     "id": "w01-ma-16",
@@ -413,7 +900,43 @@
       "Subtracts a negative correctly: 1 − (−26) = 27"
     ],
     "funFact": "The coldest temperature ever recorded in Canada was −63°C, in Snag, Yukon, in 1947.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many hours are there from 6 a.m. to noon?",
+        "answer": "6",
+        "accept": [
+          "six"
+        ],
+        "nudge": "Count the hours on a clock."
+      },
+      {
+        "ask": "What is the temperature at noon, in °C?",
+        "answer": "1",
+        "accept": [
+          "1°c",
+          "1 degree"
+        ],
+        "nudge": "It rose 4°C each hour. Add the total rise to −23."
+      },
+      {
+        "ask": "How many hours are there from noon to 9 p.m.?",
+        "answer": "9",
+        "accept": [
+          "nine"
+        ],
+        "nudge": "Count the hours from 12 to 9."
+      },
+      {
+        "ask": "What is the temperature at 9 p.m., in °C?",
+        "answer": "-26",
+        "accept": [
+          "−26",
+          "-26°c"
+        ],
+        "nudge": "It fell 3°C each hour. Subtract the total fall from the noon temperature."
+      }
+    ]
   },
   {
     "id": "w01-ma-17",
@@ -440,7 +963,42 @@
       "Compares several placements and finds 50 − 6 × (3 + 2) × 4 = −70"
     ],
     "funFact": "A simple calculator that works left to right and a scientific calculator can give different answers for the same keys, because only one follows order of operations.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Without any brackets, what is 50 − 6 × 3 + 2 × 4?",
+        "answer": "40",
+        "accept": [
+          "forty"
+        ],
+        "nudge": "Do both multiplications first, then work left to right."
+      },
+      {
+        "ask": "To get a small value, you want a big amount subtracted from 50. Which sign would you trap inside brackets so it joins a multiplication: plus or minus?",
+        "answer": "plus",
+        "accept": [
+          "+",
+          "the plus",
+          "plus sign",
+          "the plus sign"
+        ],
+        "nudge": "Which sign currently *adds* back a little after the subtraction?"
+      },
+      {
+        "ask": "Try 50 − (6 × 3 + 2) × 4. What value do you get?",
+        "answer": "-30",
+        "accept": [
+          "−30"
+        ],
+        "nudge": "Work inside the brackets first: 18 + 2."
+      },
+      {
+        "ask": "Now bracket just the (3 + 2). What is 6 × (3 + 2) × 4?",
+        "answer": "120",
+        "accept": [],
+        "nudge": "Work out 3 + 2 first, then multiply."
+      }
+    ]
   },
   {
     "id": "w01-ma-18",
@@ -467,7 +1025,41 @@
       "Adds the last digits and keeps only the ones digit"
     ],
     "funFact": "Any whole number raised to the 5th power ends in the same digit as the number itself, for example 7⁵ = 16,807.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Powers of 2 are 2, 4, 8, 16, 32, 64, … Their last digits repeat in a cycle. How long is the cycle?",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "Write the last digits in a row. When does the first one show up again?"
+      },
+      {
+        "ask": "Divide the exponent 2026 by the cycle length. What is the remainder?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "How close to 2026 can you get with multiples of 4?"
+      },
+      {
+        "ask": "So 2²⁰²⁶ ends with the same digit as 2². What is that last digit?",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "Which spot in the cycle does that remainder point to?"
+      },
+      {
+        "ask": "The other base has the same cycle length. Its power ends like its own square. What is the last digit of that square?",
+        "answer": "9",
+        "accept": [
+          "nine"
+        ],
+        "nudge": "Square the other base."
+      }
+    ]
   },
   {
     "id": "w01-ma-19",
@@ -494,7 +1086,47 @@
       "Gives an order of presses that stays between −6 and 10"
     ],
     "funFact": "With buttons +7 and −5 and no top or bottom, you could reach every whole-number floor, because 7 and 5 share no common factor except 1.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Does the **order** of the presses change which floor she ends on? (yes or no)",
+        "answer": "no",
+        "accept": [
+          "n",
+          "nope",
+          "no it is not",
+          "false"
+        ],
+        "nudge": "Adding and subtracting in a different order: does the total change?"
+      },
+      {
+        "ask": "With only **one** UP press, could some number of DOWN presses land her on −1? (yes or no)",
+        "answer": "no",
+        "accept": [
+          "n",
+          "nope",
+          "no it is not",
+          "false"
+        ],
+        "nudge": "From floor 7, you would need to go down 8 floors. Is 8 a multiple of the DOWN amount?"
+      },
+      {
+        "ask": "With **two** UP presses she gains 14 floors. How many DOWN presses bring her to −1?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "How many floors must she drop from 14 to reach −1?"
+      },
+      {
+        "ask": "Check it stays in the building: start with UP, then DOWN. Which floor is she on now?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Go up 7 from 0, then drop by the DOWN amount."
+      }
+    ]
   },
   {
     "id": "w01-ma-20",
@@ -521,7 +1153,52 @@
       "Argues that every list is one of the 4 positive lists or its partner"
     ],
     "funFact": "The number of ways to write a positive whole number as a sum of consecutive positive integers equals the number of its odd divisors (15 has 4: 1, 3, 5 and 15).",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "First use only positive numbers. Three consecutive numbers add to 15. What is the **middle** one?",
+        "answer": "5",
+        "accept": [
+          "five"
+        ],
+        "nudge": "The middle number is the average. 15 ÷ 3 = ?"
+      },
+      {
+        "ask": "Five consecutive positive numbers add to 15. What is the **first** one?",
+        "answer": "1",
+        "accept": [
+          "one"
+        ],
+        "nudge": "Find the middle (the average), then step back two."
+      },
+      {
+        "ask": "Can **four** consecutive positive whole numbers add to 15? (yes or no)",
+        "answer": "no",
+        "accept": [
+          "n",
+          "nope",
+          "no it is not",
+          "false"
+        ],
+        "nudge": "Their average would be 15 ÷ 4. Can four consecutive numbers have that average?"
+      },
+      {
+        "ask": "So how many lists of only positive numbers add to 15? (Include the list with just 15.)",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "Count: just 15, the pair, the three, the five."
+      },
+      {
+        "ask": "Now stretch 4 + 5 + 6 to the left with 3, 2, 1, 0, −1, −2, −3. What does the new, longer list add to?",
+        "answer": "15",
+        "accept": [
+          "fifteen"
+        ],
+        "nudge": "Pair each negative with its positive partner. What do they add to?"
+      }
+    ]
   },
   {
     "id": "w01-ma-21",
@@ -546,7 +1223,37 @@
       "Solves 4n + 1 = 101 correctly"
     ],
     "funFact": "",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many arms does every figure have?",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "Look at the plus sign: how many directions?"
+      },
+      {
+        "ask": "In Figure n, how many cubes are in each arm?",
+        "answer": "n",
+        "accept": [
+          "n cubes"
+        ],
+        "nudge": "Figure 1 has arms of 1, Figure 2 arms of 2…"
+      },
+      {
+        "ask": "How many cubes are in Figure 10?",
+        "answer": "41",
+        "accept": [],
+        "nudge": "Four arms of 10 cubes, plus the centre."
+      },
+      {
+        "ask": "In the figure with 101 cubes, how many cubes are in the four arms together (not the centre)?",
+        "answer": "100",
+        "accept": [],
+        "nudge": "Take the centre cube away."
+      }
+    ]
   },
   {
     "id": "w01-ma-22",
@@ -571,7 +1278,41 @@
       "Checks all three clues"
     ],
     "funFact": "",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Clues 2 and 3 both have one apple. How many coins **more** does a melon cost than a pumpkin?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Compare 12 and 9. What is different between the two baskets?"
+      },
+      {
+        "ask": "In clue 1, swap the melon for 'a pumpkin + 3 coins'. Then 3 pumpkins + 3 = 18. What does one pumpkin cost?",
+        "answer": "5",
+        "accept": [
+          "five"
+        ],
+        "nudge": "Take 3 away from 18, then share among 3 pumpkins."
+      },
+      {
+        "ask": "What does one melon cost?",
+        "answer": "8",
+        "accept": [
+          "eight"
+        ],
+        "nudge": "A melon costs 3 more than a pumpkin."
+      },
+      {
+        "ask": "What does one apple cost?",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "Use clue 3: pumpkin + apple = 9."
+      }
+    ]
   },
   {
     "id": "w01-ma-23",
@@ -598,7 +1339,43 @@
       "Checks that 6 hours is a tie and 7 hours makes B cheaper"
     ],
     "funFact": "",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many dollars more does Shop B charge to **start**?",
+        "answer": "15",
+        "accept": [
+          "$15",
+          "fifteen"
+        ],
+        "nudge": "Subtract the two starting fees."
+      },
+      {
+        "ask": "For each hour, how much cheaper is Shop B than Shop A?",
+        "answer": "2.5",
+        "accept": [
+          "2.50",
+          "$2.50"
+        ],
+        "nudge": "Subtract the hourly rates."
+      },
+      {
+        "ask": "How many hours does it take for Shop B's hourly savings to make up that $15?",
+        "answer": "6",
+        "accept": [
+          "six"
+        ],
+        "nudge": "How many $2.50 steps make $15?"
+      },
+      {
+        "ask": "At that many hours, what does Shop A cost in total?",
+        "answer": "51",
+        "accept": [
+          "$51"
+        ],
+        "nudge": "Starting fee plus hours × hourly rate. Compare it with Shop B too."
+      }
+    ]
   },
   {
     "id": "w01-ma-24",
@@ -623,7 +1400,50 @@
       "Finds the area of the garden only (not the border)"
     ],
     "funFact": "",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "If the garden is w metres wide, how long is it? (Write the number that multiplies w.)",
+        "answer": "3",
+        "accept": [
+          "3w",
+          "three"
+        ],
+        "nudge": "Read the first sentence again."
+      },
+      {
+        "ask": "Picture a small garden 2 m wide and 6 m long. How many border tiles go around it, **including** corners?",
+        "answer": "20",
+        "accept": [
+          "twenty"
+        ],
+        "nudge": "Draw it: count the tiles along each side, then add the 4 corners."
+      },
+      {
+        "ask": "Take the 4 corner tiles away from the 68. How many tiles run along the sides?",
+        "answer": "64",
+        "accept": [],
+        "nudge": "The corners are counted separately. What is left?"
+      },
+      {
+        "ask": "Those side tiles cover 2 lengths and 2 widths. Since a length is 3 widths, how many widths is that altogether?",
+        "answer": "8",
+        "accept": [
+          "eight",
+          "8w"
+        ],
+        "nudge": "Each length counts as 3 widths. 3 + 3 + 1 + 1 = ?"
+      },
+      {
+        "ask": "So what is the width w, in metres?",
+        "answer": "8",
+        "accept": [
+          "eight",
+          "8 m"
+        ],
+        "nudge": "Share the side tiles among the widths."
+      }
+    ]
   },
   {
     "id": "w01-ma-25",
@@ -650,7 +1470,50 @@
       "Lists all 6 and rules out b = 0 (g = 20)"
     ],
     "funFact": "The Canadian one-dollar coin is called the \"loonie\" because it shows a common loon.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "With just 1 gold coin (5 points), how many points must bronze coins make?",
+        "answer": "95",
+        "accept": [],
+        "nudge": "100 − 5."
+      },
+      {
+        "ask": "Can bronze coins worth 3 points each make exactly 95? (yes or no)",
+        "answer": "no",
+        "accept": [
+          "n",
+          "nope",
+          "no it is not",
+          "false"
+        ],
+        "nudge": "Is 95 a multiple of 3?"
+      },
+      {
+        "ask": "Try 2 gold coins. How many bronze coins does she need?",
+        "answer": "30",
+        "accept": [
+          "thirty"
+        ],
+        "nudge": "100 − 10 points are left for bronze."
+      },
+      {
+        "ask": "Swapping 3 gold (15 points) for 5 bronze (15 points) keeps 100. What is the next gold count that works after 2?",
+        "answer": "5",
+        "accept": [
+          "five"
+        ],
+        "nudge": "Add 3 gold coins."
+      },
+      {
+        "ask": "What is the **largest** number of gold coins that still leaves at least one bronze coin?",
+        "answer": "17",
+        "accept": [
+          "seventeen"
+        ],
+        "nudge": "Keep adding 3 gold. When does bronze reach 0?"
+      }
+    ]
   },
   {
     "id": "w01-ma-26",
@@ -677,7 +1540,43 @@
       "Concludes the 540 mL bottle is cheapest per mL"
     ],
     "funFact": "Canada produces about 70% of the world's maple syrup, and most of it comes from Quebec.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "The small bottle holds 250 mL. How many 100 mL pieces is that?",
+        "answer": "2.5",
+        "accept": [
+          "2 1/2",
+          "5/2"
+        ],
+        "nudge": "250 ÷ 100."
+      },
+      {
+        "ask": "What does 100 mL cost in the small bottle, to the nearest cent?",
+        "answer": "2.60",
+        "accept": [
+          "2.6",
+          "$2.60"
+        ],
+        "nudge": "Divide its price by 2.5."
+      },
+      {
+        "ask": "What does 100 mL cost in the 1 L bottle?",
+        "answer": "2.55",
+        "accept": [
+          "$2.55"
+        ],
+        "nudge": "1 L is 1000 mL, so ten 100 mL pieces."
+      },
+      {
+        "ask": "Two of the middle-size bottles: how much would they cost together?",
+        "answer": "25.98",
+        "accept": [
+          "$25.98"
+        ],
+        "nudge": "Double the middle bottle's price. Then compare it with the 1 L bottle: price and mL."
+      }
+    ]
   },
   {
     "id": "w01-ma-27",
@@ -702,7 +1601,46 @@
       "Explains that the order does not matter because multiplication can be done in any order"
     ],
     "funFact": "Ontario's 13% HST combines the 5% federal GST and an 8% provincial portion.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "What is 15% of $240?",
+        "answer": "36",
+        "accept": [
+          "$36",
+          "36.00"
+        ],
+        "nudge": "10% is $24. What is 5%?"
+      },
+      {
+        "ask": "What is the sale price?",
+        "answer": "204",
+        "accept": [
+          "$204",
+          "204.00"
+        ],
+        "nudge": "Take the discount off $240."
+      },
+      {
+        "ask": "What is 13% of the sale price (the HST)?",
+        "answer": "26.52",
+        "accept": [
+          "$26.52"
+        ],
+        "nudge": "Multiply the sale price by 0.13."
+      },
+      {
+        "ask": "Does changing the order, 240 × 0.85 × 1.13 or 240 × 1.13 × 0.85, change the result? (yes or no)",
+        "answer": "no",
+        "accept": [
+          "n",
+          "nope",
+          "no it is not",
+          "false"
+        ],
+        "nudge": "Does 2 × 3 equal 3 × 2?"
+      }
+    ]
   },
   {
     "id": "w01-ma-28",
@@ -729,7 +1667,50 @@
       "Checks years 6 and 7 to confirm the first year she is ahead"
     ],
     "funFact": "With simple interest you earn the same amount every year, but with compound interest you also earn interest on your interest.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How much interest does Shirin earn each year?",
+        "answer": "36",
+        "accept": [
+          "$36"
+        ],
+        "nudge": "Find 4% of $900."
+      },
+      {
+        "ask": "How much interest does Babak earn each year?",
+        "answer": "20",
+        "accept": [
+          "$20"
+        ],
+        "nudge": "Find 2% of $1,000."
+      },
+      {
+        "ask": "At the start, how many dollars behind Babak is Shirin?",
+        "answer": "100",
+        "accept": [
+          "$100"
+        ],
+        "nudge": "Compare the deposits."
+      },
+      {
+        "ask": "How many dollars does Shirin catch up each year?",
+        "answer": "16",
+        "accept": [
+          "$16"
+        ],
+        "nudge": "Subtract the yearly interests."
+      },
+      {
+        "ask": "After 6 years, how many dollars behind is she still?",
+        "answer": "4",
+        "accept": [
+          "$4",
+          "four"
+        ],
+        "nudge": "How much has she caught up in 6 years?"
+      }
+    ]
   },
   {
     "id": "w01-ma-29",
@@ -754,7 +1735,42 @@
       "Explains the brother's error (percents taken of different amounts)"
     ],
     "funFact": "",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Adding 13% HST multiplies the sale price by what number?",
+        "answer": "1.13",
+        "accept": [],
+        "nudge": "100% + 13% as a decimal."
+      },
+      {
+        "ask": "What was the sale price before tax?",
+        "answer": "60",
+        "accept": [
+          "$60",
+          "60.00"
+        ],
+        "nudge": "Undo the tax: divide the total by 1.13."
+      },
+      {
+        "ask": "How many dollars of tax were actually added?",
+        "answer": "7.8",
+        "accept": [
+          "7.80",
+          "$7.80"
+        ],
+        "nudge": "Total minus sale price. Is it 13% of $67.80?"
+      },
+      {
+        "ask": "The sale price is what percent of the original price?",
+        "answer": "80",
+        "accept": [
+          "80%",
+          "0.8"
+        ],
+        "nudge": "What is left after 20% off?"
+      }
+    ]
   },
   {
     "id": "w01-ma-30",
@@ -782,7 +1798,43 @@
       "Explains that the percents are of different amounts, so they do not cancel"
     ],
     "funFact": "",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "First scooter: her selling price is what percent of what she paid?",
+        "answer": "125",
+        "accept": [
+          "125%",
+          "1.25"
+        ],
+        "nudge": "Cost plus a 25% profit."
+      },
+      {
+        "ask": "What did she pay for the first scooter?",
+        "answer": "240",
+        "accept": [
+          "$240"
+        ],
+        "nudge": "Divide $300 by 1.25."
+      },
+      {
+        "ask": "Second scooter: her selling price is what percent of what she paid?",
+        "answer": "75",
+        "accept": [
+          "75%",
+          "0.75"
+        ],
+        "nudge": "Cost minus a 25% loss."
+      },
+      {
+        "ask": "What did she pay for the second scooter?",
+        "answer": "400",
+        "accept": [
+          "$400"
+        ],
+        "nudge": "Divide $300 by 0.75."
+      }
+    ]
   },
   {
     "id": "w01-ma-31",
@@ -810,7 +1862,40 @@
       "Gets 1/100 × 101/2 = 101/200, or finds the pattern (n + 1)/(2n) and checks small cases"
     ],
     "funFact": "If the snowman kept melting this way forever, it would never shrink below exactly half of its original size.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "On day 2 the snowman keeps 1 − 1/4 of itself. What fraction is left?",
+        "answer": "3/4",
+        "accept": [
+          "0.75"
+        ],
+        "nudge": "One whole minus a quarter."
+      },
+      {
+        "ask": "On day 3 it keeps 8/9 of what was left. What fraction of the original is left now, in lowest terms?",
+        "answer": "2/3",
+        "accept": [],
+        "nudge": "Multiply 3/4 × 8/9, then simplify."
+      },
+      {
+        "ask": "On day 4 it keeps 15/16 of that. What fraction of the original is left now, in lowest terms?",
+        "answer": "5/8",
+        "accept": [
+          "0.625"
+        ],
+        "nudge": "Multiply 2/3 × 15/16, then simplify."
+      },
+      {
+        "ask": "Look: 3/4, 4/6, 5/8 after days 2, 3, 4. Spot the pattern in the tops and bottoms. What fraction is left after day 10?",
+        "answer": "11/20",
+        "accept": [
+          "0.55",
+          "22/40"
+        ],
+        "nudge": "Tops: day + 1. Bottoms: 4, 6, 8… how do they relate to the day number?"
+      }
+    ]
   },
   {
     "id": "w01-ma-32",
@@ -837,6 +1922,52 @@
       "Counts the odd numbers from −55 to 55 correctly (56)"
     ],
     "funFact": "Choosing + and − signs to make a total of zero is a famous puzzle called the partition problem, and for huge lists it is hard even for supercomputers.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "With all + signs, what is the value?",
+        "answer": "55",
+        "accept": [
+          "fifty-five"
+        ],
+        "nudge": "Add 1 + 2 + … + 10. Pair 1 with 10, 2 with 9…"
+      },
+      {
+        "ask": "Switch just the 3 from + to −. By how much does the total drop?",
+        "answer": "6",
+        "accept": [
+          "six"
+        ],
+        "nudge": "You lose the +3, and you also subtract 3."
+      },
+      {
+        "ask": "Every switch drops the total by an even amount. So is every possible value odd or even?",
+        "answer": "odd",
+        "accept": [
+          "odd numbers",
+          "always odd"
+        ],
+        "nudge": "Start from 55 and take away even numbers."
+      },
+      {
+        "ask": "Let S be the sum of the numbers with − signs. What is the **biggest** S can be?",
+        "answer": "55",
+        "accept": [
+          "fifty-five"
+        ],
+        "nudge": "What if every sign is −?"
+      },
+      {
+        "ask": "Can S be **every** whole number from 0 up to that biggest value? (yes or no)",
+        "answer": "yes",
+        "accept": [
+          "y",
+          "yep",
+          "yes it is",
+          "true"
+        ],
+        "nudge": "Try S = 23: can you pick numbers from 1 to 10 that add to it?"
+      }
+    ]
   }
 ]

@@ -65,7 +65,7 @@ export function ParentAttempts() {
         return (
           <details key={a.id} className="att"><summary><span className={`chip ${a.subj}`}>{SK[a.skillId]?.name || a.skillId}</span><span>{a.title}</span>{a.parked ? <span className="chip warn">stuck</span> : null}<span className="spacer"></span><span className={`chip ${sc >= 85 ? "ok" : sc >= 50 ? "warn" : "bad"} mono`}>{sc}</span><span className="small muted mono">{a.day}</span></summary>
             <div className="body">
-              <div className="small muted">Level {a.diff} · tries {a.tries} · hints {(a.hints || 0) - (a.steps || 0)} · guided steps {a.steps || 0}{a.boss ? " · Boss" : ""}{a.review ? " · review" : ""}{a.practice ? " · practice" : ""}{a.parentScore != null ? " · you reviewed it" : ""}</div>
+              <div className="small muted">Level {a.diff} · tries {a.tries} · hints {(a.hints || 0) - (a.steps || 0)} · guide steps {a.guideDone || 0}{a.boss ? " · Boss" : ""}{a.review ? " · review" : ""}{a.practice ? " · practice" : ""}{a.parentScore != null ? " · you reviewed it" : ""}</div>
               <span className="label">Question</span>
               {pr ? <Prompt src={pr.prompt} /> : <p className="muted small">This question is no longer in the bank.</p>}
               {pr?.svg ? <img className="diagram" alt="Diagram for the problem" src={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(pr.svg)} /> : null}
@@ -76,6 +76,7 @@ export function ParentAttempts() {
               {pr ? <>
                 {pr.finalAnswer ? <div className="status info"><strong>Correct answer:</strong> {pr.finalAnswer}</div> : null}
                 <details className="sol"><summary>Full solution</summary><Prompt src={pr.solution} /></details>
+                {pr.guide.length ? <details className="sol"><summary>The step-by-step guide your child can open{a.guideDone ? ` (answered ${a.guideDone} of ${pr.guide.length})` : ""}</summary><ol className="small">{pr.guide.map((g, i) => <li key={i}><span dangerouslySetInnerHTML={{ __html: inline(g.ask) }} />{g.answer ? <> <strong>→ {g.answer}</strong></> : null}</li>)}</ol></details> : null}
                 {pr.hints.length ? <details className="sol"><summary>The hints your child can unlock</summary><ol className="small">{pr.hints.map((h, i) => <li key={i} dangerouslySetInnerHTML={{ __html: inline(h) }} />)}</ol></details> : null}
               </> : null}
               {COACH.byAttempt[a.id] ? <div className="hint" dangerouslySetInnerHTML={{ __html: "<b>Coach:</b> " + inline(COACH.byAttempt[a.id]!.text) }} /> : null}

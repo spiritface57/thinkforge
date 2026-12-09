@@ -2,7 +2,7 @@
 import { validateVisual } from "./visual/check";
 import { SEED, SK } from "./content";
 import { S } from "./store";
-import type { AnswerType, BankIndex, Problem, RawProblem, Subject } from "./types";
+import type { AnswerType, GuideStep, BankIndex, Problem, RawProblem, Subject } from "./types";
 import { clamp, uid } from "./util";
 
 export const BANK: { all: Problem[]; byId: Record<string, Problem>; weeks: string[]; loaded: boolean } = {
@@ -23,6 +23,16 @@ export function safeSvg(v: unknown): string {
   return !/^<svg[\s>]/i.test(svg) || svg.length > 20000 || /<script|\son\w+\s*=|href\s*=|<foreignObject/i.test(svg) ? "" : svg;
 }
 
+/** Validates a problem's guiding questions (2 to 6 steps, each with a question). */
+function normGuide(v: unknown): GuideStep[] {
+  if (!Array.isArray(v)) return [];
+  return v.filter((g) => g && typeof g === "object" && typeof (g as GuideStep).ask === "string" && (g as GuideStep).ask.trim()).slice(0, 6).map((g) => {
+    const x = g as Record<string, unknown>;
+    const ans = typeof x.answer === "number" || typeof x.answer === "string" ? String(x.answer).trim() : "";
+    return { ask: String(x.ask).slice(0, 400), answer: ans || undefined, accept: Array.isArray(x.accept) ? x.accept.map(String).slice(0, 8) : [], nudge: typeof x.nudge === "string" ? x.nudge.slice(0, 300) : undefined };
+  });
+}
+
 export function normalizeProblem(o: RawProblem | null | undefined, week?: string): Problem | null {
   if (!o || typeof o !== "object" || typeof o.prompt !== "string" || !o.prompt.trim() || !SK[o.skill as string]) return null;
   const svg = safeSvg(o.diagramSvg);
@@ -37,7 +47,7 @@ export function normalizeProblem(o: RawProblem | null | undefined, week?: string
     finalAnswer: String(o.finalAnswer ?? ""), accept: (Array.isArray(o.accept) ? o.accept : []).map(String),
     solution: String(o.solution || ""), rubric: rubricList(o.rubric),
     hints: (Array.isArray(o.hints) ? o.hints : []).map(String).slice(0, 3), svg, funFact: String(o.funFact || ""),
-    visual, tolerance: Number(o.tolerance) > 0 ? Number(o.tolerance) : undefined,
+    guide: normGuide(o.guide), visual, tolerance: Number(o.tolerance) > 0 ? Number(o.tolerance) : undefined,
   };
 }
 

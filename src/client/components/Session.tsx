@@ -1,12 +1,13 @@
+import { useState } from "react";
 import { nav } from "../actions";
 import { BANK, redoProblem, remaining, unseen } from "../bank";
 import { LEVEL_NAME, SK, SKILLS, SUBJ } from "../content";
 import { inline } from "../format";
 import { Bulb, Mic } from "../icons";
 import {
-  afterProblem, boss, chooseQuest, dueMistakes, lvl, nextHelp, saveForLater, questOptions, redo, review, saveResult, submitAnswer, surprise, syncDraft,
+  afterProblem, answerGuide, boss, chooseQuest, dueMistakes, lvl, nextHelp, saveForLater, questOptions, redo, review, saveResult, submitAnswer, surprise, syncDraft,
 } from "../logic";
-import { guidedSteps, scoreFor } from "../checker";
+import { scoreFor } from "../checker";
 import { checkCircuit } from "../visual/check";
 import { loadLearn } from "../learn";
 import { S, ask, prof, render, tick, today } from "../store";
@@ -39,12 +40,47 @@ function confirmSubmit(ss: SessionT): void {
 function confirmPark(): void {
   ask({ title: "Save this problem for later?", text: "It goes to your Fix-it Notebook unsolved and comes back tomorrow, with the hints and steps you've unlocked. You won't see the answer: you'll crack it yourself.", ok: "Save for later", onOk: saveForLater });
 }
-/** The next rung on the help ladder: hints first, then guided steps. The last step is always the student's. */
+/** The next rung on the help ladder: hints first, then "Guide me" (small questions he answers himself). */
 function HelpButton({ ss }: { ss: SessionT }) {
-  const pr = ss.problem!, steps = guidedSteps(pr), st = ss.steps || 0;
+  const pr = ss.problem!;
   if (ss.hintsShown < pr.hints.length) return <button className="btn" onClick={nextHelp}><Bulb /> Hint {ss.hintsShown + 1} of {pr.hints.length}</button>;
-  if (st < steps.length) return <button className="btn" onClick={nextHelp}><Bulb /> Show step {st + 1} of {steps.length + 1}</button>;
+  if (pr.guide.length && !(ss.steps || 0)) return <button className="btn" onClick={nextHelp}><Bulb /> Guide me step by step</button>;
   return null;
+}
+
+/** Step-by-step guide: one small question at a time; he answers it, then the next opens. Never shows the solution. */
+function GuidePanel({ ss }: { ss: SessionT }) {
+  const pr = ss.problem!, open = Math.min(ss.steps || 0, pr.guide.length), done = ss.guideDone || 0;
+  const [val, setVal] = useState("");
+  const [miss, setMiss] = useState(0);
+  if (!open) return null;
+  const cur = done < open ? pr.guide[done] : null;
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault(); if (!cur) return;
+    if (answerGuide(val)) { setVal(""); setMiss(0); } else setMiss(miss + 1);
+  };
+  return (
+    <section className="guide" aria-label="Step-by-step guide">
+      <div className="row"><span className="label">Guide · step {Math.min(done + 1, pr.guide.length)} of {pr.guide.length}</span><span className="spacer" /><span className="small muted">You do the thinking; each step is one small question.</span></div>
+      {pr.guide.slice(0, done).map((g, i) => (
+        <div key={i} className="guide-step done"><span className="gnum">✓</span><div><Prompt src={g.ask} />{g.answer ? <span className="small mono">You: {ss.guideAns?.[i] || "✓"}</span> : null}</div></div>
+      ))}
+      {cur ? (
+        <form className="guide-step cur" onSubmit={submit}><span className="gnum">{done + 1}</span>
+          <div className="stack" style={{ gap: 8, flex: 1, minWidth: 0 }}>
+            <Prompt src={cur.ask} />
+            {cur.answer ? (
+              <div className="row">
+                <input aria-label={`Answer to guide step ${done + 1}`} value={val} onChange={(e) => setVal(e.target.value)} autoComplete="off" style={{ maxWidth: 260 }} />
+                <button className="btn small primary" type="submit">Check</button>
+              </div>
+            ) : <div><button className="btn small primary" type="submit">Got it, next</button></div>}
+            {miss ? <p className="small" role="status" style={{ color: "var(--bad)" }}>{cur.nudge ? cur.nudge : "Not yet. Read the question again and try once more."}{miss >= 3 ? " Tip: work it out on paper, one small piece at a time." : ""}</p> : null}
+          </div>
+        </form>
+      ) : <div className="status ok">You've worked through the whole guide. Now you have everything you need: answer the main question yourself.</div>}
+    </section>
+  );
 }
 function confirmSave(ss: SessionT): void {
   const ticks = ss.problem!.rubric.map((_, i) => !!(ss.ticks || [])[i]);
@@ -139,10 +175,7 @@ function ProblemCard({ ss }: { ss: SessionT }) {
       <Prompt src={pr.prompt} />
       {pr.svg ? <img className="diagram" alt="Diagram for the problem" src={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(pr.svg)} /> : null}
       {pr.hints.slice(0, ss.hintsShown).map((h, i) => <div key={i} className="hint" dangerouslySetInnerHTML={{ __html: `<b>Hint ${i + 1}:</b> ${inline(h)}` }} />)}
-      {guidedSteps(pr).slice(0, ss.steps || 0).map((t, i, all) => (
-        <div key={"s" + i} className="hint step">{/^\W*step\s*\d/i.test(t) ? null : <b>Step {i + 1}:</b>}<Prompt src={t} />
-          {i === all.length - 1 && all.length === guidedSteps(pr).length ? <p className="small"><strong>Step {all.length + 1} is yours:</strong> finish it with what the steps above give you.</p> : null}</div>
-      ))}
+      {ss.phase === "solve" || ss.phase === "retry" ? <GuidePanel ss={ss} /> : null}
       {pr.visual ? <VisualTool v={pr.visual} value={a.vis} locked={locked && pr.visual.kind !== "lab"} reveal={reveal}
         onChange={(nv) => { a.vis = nv; syncDraft(ss); render(); }} /> : null}
       <div className="answer">
@@ -190,9 +223,9 @@ function Feedback({ ss }: { ss: SessionT }) {
     const more = ss.hintsShown < pr.hints.length;
     const cv = pr.visual?.kind === "circuit" && ss.answer.vis && typeof ss.answer.vis === "object" && !Array.isArray(ss.answer.vis) ? ss.answer.vis : null;
     const why = cv && pr.visual?.kind === "circuit" ? checkCircuit(pr.visual, cv.wires, cv.closed).why : "";
-    const helpLeft = more || (ss.steps || 0) < guidedSteps(pr).length;
+    const helpLeft = more || (pr.guide.length > 0 && !(ss.steps || 0));
     return (
-      <div className="feedback bad"><h3>Not quite yet{ss.tries > 1 ? ` (try ${ss.tries})` : ""}</h3><p>{pr.answerType === "visual" ? "That's not it yet. Re-read the question and look at the tool again: what exactly does it ask you to show?" : "Your answer doesn't match yet. Re-read the question: did you answer exactly what it asks? Check each step of your work, and try a smaller example if you're unsure."}{helpLeft ? " The help button gives you the next clue." : " You've unlocked all the help: the last step is yours."}</p>{why ? <p><strong>What the circuit tester found:</strong> {why}</p> : null}
+      <div className="feedback bad"><h3>Not quite yet{ss.tries > 1 ? ` (try ${ss.tries})` : ""}</h3><p>{pr.answerType === "visual" ? "That's not it yet. Re-read the question and look at the tool again: what exactly does it ask you to show?" : "Your answer doesn't match yet. Re-read the question: did you answer exactly what it asks? Check each step of your work, and try a smaller example if you're unsure."}{helpLeft ? " The help button gives you the next clue." : (ss.steps || 0) ? " Work through the guide below, one small question at a time." : ""}</p>{why ? <p><strong>What the circuit tester found:</strong> {why}</p> : null}
         <div className="row"><button className="btn primary" onClick={tryAgain}>Try again</button><HelpButton ss={ss} /><span className="spacer" /><button className="btn ghost" onClick={confirmPark}>Save for later</button></div></div>
     );
   }

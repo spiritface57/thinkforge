@@ -6,6 +6,9 @@ export type BlockId = Subject | "review";
 export type Role = "kid" | "parent";
 /** A signed-in account (role "student" maps to the app role "kid"). */
 export interface Member { id: string; username: string; display: string; role: "student" | "parent" }
+/** One small guiding question: the student answers it (checked when it has an answer) and moves one step closer. */
+export interface GuideStep { ask: string; answer?: string; accept?: string[]; nudge?: string }
+
 export type AnswerType = "number" | "short" | "explain" | "writing" | "visual";
 
 /** Interactive question tools. Each one carries its own correct answer, checked by visual/check.ts. */
@@ -76,8 +79,11 @@ export interface Draft {
   answer: { final: string; work: string; vis?: VisualAnswer };
   tries: number;
   hintsShown: number;
-  /** Guided solution steps unlocked (the last step is never shown to the student). */
+  /** Guide steps opened so far. */
   steps?: number;
+  /** Guide steps answered, and the student's answers to them. */
+  guideDone?: number;
+  guideAns?: string[];
   /** Saved for later without solving. */
   parked?: boolean;
   ticks: boolean[];
@@ -119,8 +125,9 @@ export interface Attempt {
   practice?: boolean;
   /** Saved for later without solving (goes to the Fix-it Notebook). */
   parked?: boolean;
-  /** Guided steps unlocked. */
+  /** Guide steps opened, and answered. */
   steps?: number;
+  guideDone?: number;
   parentScore?: number;
   coachScore?: number;
   /** Never written by the client; read by the parent view as in the original app. */
@@ -161,6 +168,7 @@ export interface RawProblem {
   diagramSvg?: unknown;
   visual?: unknown;
   tolerance?: number | string;
+  guide?: unknown;
 }
 
 export interface BankIndex {
@@ -189,6 +197,8 @@ export interface Problem {
   visual?: Visual;
   /** Allowed difference for number answers (labs and measurements). */
   tolerance?: number;
+  /** Guiding questions that lead to the solution without showing it. */
+  guide: GuideStep[];
 }
 
 /** public/feedback/<date>.json */
@@ -247,8 +257,11 @@ export interface Session {
   answer: { final: string; work: string; vis?: VisualAnswer };
   tries: number;
   hintsShown: number;
-  /** Guided solution steps unlocked (the last step is never shown to the student). */
+  /** Guide steps opened so far. */
   steps?: number;
+  /** Guide steps answered, and the student's answers to them. */
+  guideDone?: number;
+  guideAns?: string[];
   /** Saved for later without solving. */
   parked?: boolean;
   dirty: number;

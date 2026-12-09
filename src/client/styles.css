@@ -345,3 +345,9 @@ details.sol[open] summary{margin-bottom:8px}
 .hint.step .prompt{margin-top:4px}
 .hint.step p{margin-top:6px}
 .filters{display:flex;flex-wrap:wrap;gap:8px}.filters select,.filters input{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:6px 10px}.filters input{flex:1;min-width:180px}
+.guide{display:grid;gap:10px;padding:14px;border:1.5px dashed var(--accent);border-radius:14px;background:color-mix(in srgb,var(--accent) 6%,var(--card))}
+.guide-step{display:flex;gap:12px;align-items:flex-start}
+.guide-step .gnum{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);font-weight:700;font-size:.85rem}
+.guide-step.done{opacity:.85}.guide-step.done .gnum{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.guide-step.cur .gnum{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.guide-step .prompt p{margin:0}

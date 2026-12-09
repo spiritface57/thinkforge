@@ -106,20 +106,14 @@ describe("scoreFor", () => {
   });
 });
 
-import { guidedSteps } from "../src/client/checker";
-describe("guided steps", () => {
-  const pr = { solution: "Find the total first: 2 + 4 + 3 = 9.\n\nThe four days must add to 3.5 × 4 = 14.\n\nSo Thursday is 14 − 9 = 5 hours.", finalAnswer: "5", accept: ["5 h"], answerType: "number" as const };
-  it("withholds the last step", () => {
-    const s = guidedSteps(pr);
-    expect(s.length).toBe(2);
-    expect(s.join(" ")).not.toContain("Thursday is");
-  });
-  it("masks the final answer in shown steps", () => {
-    const s = guidedSteps({ ...pr, solution: "Notice 5 appears here early.\n\nNext step.\n\nAnswer 5." });
-    expect(s[0]).toContain("▢"); expect(s[0]).not.toMatch(/\b5\b/);
-  });
-  it("splits numbered lists into steps", () => {
-    expect(guidedSteps({ ...pr, solution: "1. One\n2. Two\n3. Three" }).length).toBe(2);
+import { checkGuide } from "../src/client/checker";
+describe("guide step answers", () => {
+  it("accepts equivalent numbers and listed words", () => {
+    expect(checkGuide({ ask: "?", answer: "3/8", accept: [] }, "0.375")).toBe(true);
+    expect(checkGuide({ ask: "?", answer: "501379", accept: [] }, "501,379")).toBe(true);
+    expect(checkGuide({ ask: "?", answer: "parallel", accept: ["in parallel"] }, "In parallel")).toBe(true);
+    expect(checkGuide({ ask: "?", answer: "12", accept: [] }, "13")).toBe(false);
+    expect(checkGuide({ ask: "Think about it" }, "")).toBe(true);
   });
 });
 describe("score with unlimited tries and steps", () => {
@@ -128,12 +122,5 @@ describe("score with unlimited tries and steps", () => {
     expect(scoreFor({ problem, ticks: [], correct: true, tries: 3 })).toBe(45);
     expect(scoreFor({ problem, ticks: [], correct: true, tries: 1, steps: 2 })).toBe(58);
     expect(scoreFor({ problem, ticks: [], correct: true, tries: 9, steps: 9 })).toBe(25);
-  });
-});
-describe("masking formatted numbers", () => {
-  it("hides 501,379 and 501 379 when the answer is 501379, but not 1501379", () => {
-    const [first] = guidedSteps({ solution: "Build it: 501,379 and also 501 379 and 1501379.\n\nDone.", finalAnswer: "501379", accept: [], answerType: "number" });
-    expect(first).not.toMatch(/(^|[^\d])501[, ]379/);
-    expect(first).toContain("1501379");
   });
 });

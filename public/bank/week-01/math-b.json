@@ -25,7 +25,38 @@
       "Multiplied by $4 to get the cost"
     ],
     "funFact": "In the UK, the shape Canadians call a trapezoid is called a 'trapezium'.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "What is the average of the two parallel sides, in m?",
+        "answer": "8",
+        "accept": [
+          "eight",
+          "8 m"
+        ],
+        "nudge": "Add 6 and 10, then halve."
+      },
+      {
+        "ask": "What is the trapezoid's area, in m²?",
+        "answer": "32",
+        "accept": [],
+        "nudge": "Average of parallel sides × height."
+      },
+      {
+        "ask": "What is the pond's area, in m²?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Triangle: base × height ÷ 2."
+      },
+      {
+        "ask": "How many m² need sod?",
+        "answer": "29",
+        "accept": [],
+        "nudge": "Take the pond away from the yard."
+      }
+    ]
   },
   {
     "id": "w01-mb-02",
@@ -53,7 +84,42 @@
       "Subtracted to get the smaller angle"
     ],
     "funFact": "The hands of a clock lie exactly on top of each other only 22 times in 24 hours, not 24.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many degrees are between two neighbouring numbers on a clock?",
+        "answer": "30",
+        "accept": [
+          "30°"
+        ],
+        "nudge": "Share 360° among 12 gaps."
+      },
+      {
+        "ask": "At 40 minutes, which number does the minute hand point to?",
+        "answer": "8",
+        "accept": [
+          "eight"
+        ],
+        "nudge": "Each number is 5 minutes."
+      },
+      {
+        "ask": "The hour hand turns 30° in 60 minutes. How many degrees does it turn each minute?",
+        "answer": "0.5",
+        "accept": [
+          "1/2",
+          "0.5°"
+        ],
+        "nudge": "30 ÷ 60."
+      },
+      {
+        "ask": "Measured clockwise from 12, how many degrees has the hour hand turned at 4:40?",
+        "answer": "140",
+        "accept": [
+          "140°"
+        ],
+        "nudge": "4 full hours, plus 40 minutes of extra turning."
+      }
+    ]
   },
   {
     "id": "w01-mb-03",
@@ -79,7 +145,37 @@
       "Stated or tested a general pattern for n steps"
     ],
     "funFact": "The numbers of blocks in these staircases, 1, 3, 6, 10, 15, …, are called triangular numbers.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many blocks are in the 10-step staircase?",
+        "answer": "55",
+        "accept": [],
+        "nudge": "Add 1 + 2 + … + 10."
+      },
+      {
+        "ask": "Each block shows one face to the front and one to the back. How many front and back faces are there together?",
+        "answer": "110",
+        "accept": [],
+        "nudge": "Two faces per block."
+      },
+      {
+        "ask": "How many **top** faces show?",
+        "answer": "10",
+        "accept": [
+          "ten"
+        ],
+        "nudge": "One top face per column."
+      },
+      {
+        "ask": "From the short end, each step shows one face (a riser). How many faces show from the short end?",
+        "answer": "10",
+        "accept": [
+          "ten"
+        ],
+        "nudge": "Each column is 1 taller than the one before."
+      }
+    ]
   },
   {
     "id": "w01-mb-04",
@@ -104,7 +200,49 @@
       "Computed the big triangle's area correctly using base and height"
     ],
     "funFact": "The triangle made by the three possible fourth corners is always exactly 4 times the area of the original triangle, no matter which three points you start with.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "For parallelogram ABCD, side BA must match side CD. What is the x-change of the slide from B to A?",
+        "answer": "-6",
+        "accept": [
+          "−6"
+        ],
+        "nudge": "Go from x = 7 to x = 1."
+      },
+      {
+        "ask": "Apply that slide to C(9, 6). What is the x-coordinate of this D?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "9 plus the x-change."
+      },
+      {
+        "ask": "Another D: apply the slide from A to B to the point C. What is that D's x-coordinate?",
+        "answer": "15",
+        "accept": [
+          "fifteen"
+        ],
+        "nudge": "The slide A → B moves 6 to the right."
+      },
+      {
+        "ask": "The last D: apply the slide from C to A, (−8, −4), to B(7, 2). What is that D's y-coordinate?",
+        "answer": "-2",
+        "accept": [
+          "−2"
+        ],
+        "nudge": "2 plus the y-change."
+      },
+      {
+        "ask": "Two of the D points lie on the line y = 6. How long is the base between them?",
+        "answer": "12",
+        "accept": [
+          "twelve"
+        ],
+        "nudge": "Subtract their x-coordinates."
+      }
+    ]
   },
   {
     "id": "w01-mb-05",
@@ -132,7 +270,44 @@
       "Added all four parts to get 49"
     ],
     "funFact": "In every trapezoid, the two side triangles made by the diagonals have exactly equal areas, and each one's area is the square root of (top triangle × bottom triangle): √(4 × 25) = 10.",
-    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 200\" width=\"240\" height=\"200\"><polygon points=\"20,180 220,180 170,40 90,40\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><line x1=\"20\" y1=\"180\" x2=\"170\" y2=\"40\" stroke=\"black\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"180\" x2=\"90\" y2=\"40\" stroke=\"black\" stroke-width=\"1.5\"/><text x=\"8\" y=\"195\" font-size=\"14\">A</text><text x=\"222\" y=\"195\" font-size=\"14\">B</text><text x=\"172\" y=\"36\" font-size=\"14\">C</text><text x=\"78\" y=\"36\" font-size=\"14\">D</text><text x=\"124\" y=\"74\" font-size=\"12\">O</text><text x=\"124\" y=\"58\" font-size=\"13\" text-anchor=\"middle\">4</text><text x=\"122\" y=\"155\" font-size=\"13\" text-anchor=\"middle\">25</text></svg>"
+    "diagramSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 200\" width=\"240\" height=\"200\"><polygon points=\"20,180 220,180 170,40 90,40\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><line x1=\"20\" y1=\"180\" x2=\"170\" y2=\"40\" stroke=\"black\" stroke-width=\"1.5\"/><line x1=\"220\" y1=\"180\" x2=\"90\" y2=\"40\" stroke=\"black\" stroke-width=\"1.5\"/><text x=\"8\" y=\"195\" font-size=\"14\">A</text><text x=\"222\" y=\"195\" font-size=\"14\">B</text><text x=\"172\" y=\"36\" font-size=\"14\">C</text><text x=\"78\" y=\"36\" font-size=\"14\">D</text><text x=\"124\" y=\"74\" font-size=\"12\">O</text><text x=\"124\" y=\"58\" font-size=\"13\" text-anchor=\"middle\">4</text><text x=\"122\" y=\"155\" font-size=\"13\" text-anchor=\"middle\">25</text></svg>",
+    "guide": [
+      {
+        "ask": "Triangles DOC and BOA are the same shape. 4 = 2 × 2 and 25 = 5 × 5. If OD is 2 parts long, how many parts is OB?",
+        "answer": "5",
+        "accept": [
+          "five"
+        ],
+        "nudge": "Side lengths scale by the square root of the area ratio."
+      },
+      {
+        "ask": "Triangles AOD and AOB have the same height from A, with bases OD and OB. What is the area of AOD, in cm²?",
+        "answer": "10",
+        "accept": [
+          "ten"
+        ],
+        "nudge": "Same height, so area follows the base: 2/5 of 25."
+      },
+      {
+        "ask": "Triangles ABD and ABC share base AB and have the same height. Are their areas equal? (yes or no)",
+        "answer": "yes",
+        "accept": [
+          "y",
+          "yep",
+          "yes it is",
+          "true"
+        ],
+        "nudge": "Both tips sit on the top side DC. Is their height the same?"
+      },
+      {
+        "ask": "Take triangle AOB away from both. What is the area of BOC, in cm²?",
+        "answer": "10",
+        "accept": [
+          "ten"
+        ],
+        "nudge": "Equal areas minus the same piece."
+      }
+    ]
   },
   {
     "id": "w01-mb-06",
@@ -157,7 +332,33 @@
       "Explained that a score above the current mean raises the mean"
     ],
     "funFact": "One very high or very low score can pull a mean a lot but barely moves the median, which is why house prices are usually reported using medians.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "What was her **total** score after 4 quizzes?",
+        "answer": "328",
+        "accept": [],
+        "nudge": "Total = mean × number of quizzes."
+      },
+      {
+        "ask": "What was her total after 5 quizzes?",
+        "answer": "420",
+        "accept": [],
+        "nudge": "5 × 84."
+      },
+      {
+        "ask": "What did she score on quiz 5?",
+        "answer": "92",
+        "accept": [],
+        "nudge": "New total minus old total."
+      },
+      {
+        "ask": "What was her total after 6 quizzes?",
+        "answer": "510",
+        "accept": [],
+        "nudge": "6 × 85."
+      }
+    ]
   },
   {
     "id": "w01-mb-07",
@@ -185,7 +386,42 @@
       "Computed 30 ÷ 150 = 20%"
     ],
     "funFact": "Starting a bar graph's axis above zero is one of the most common ways graphs mislead, which is why bar graphs are normally drawn starting at zero.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "The axis starts at 120. How tall does the January bar *look* on the picture?",
+        "answer": "30",
+        "accept": [
+          "thirty"
+        ],
+        "nudge": "150 − 120."
+      },
+      {
+        "ask": "How tall does the February bar look?",
+        "answer": "60",
+        "accept": [
+          "sixty"
+        ],
+        "nudge": "180 − 120."
+      },
+      {
+        "ask": "How many **more** pizzas were really sold in February than in January?",
+        "answer": "30",
+        "accept": [
+          "thirty"
+        ],
+        "nudge": "Use the real numbers, 150 and 180."
+      },
+      {
+        "ask": "To find the percent increase, you divide the increase by which month's sales: January or February?",
+        "answer": "January",
+        "accept": [
+          "jan",
+          "january's"
+        ],
+        "nudge": "Percent change compares to where you **started**."
+      }
+    ]
   },
   {
     "id": "w01-mb-08",
@@ -211,7 +447,53 @@
       "Listed all 3 sets"
     ],
     "funFact": "The word 'median' comes from the Latin word medianus, meaning 'in the middle'.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Five numbers have a mean of 6. What is their total?",
+        "answer": "30",
+        "accept": [
+          "thirty"
+        ],
+        "nudge": "Total = mean × how many numbers."
+      },
+      {
+        "ask": "Put them in order a ≤ b ≤ c ≤ d ≤ e. What must c be?",
+        "answer": "7",
+        "accept": [
+          "seven"
+        ],
+        "nudge": "c is the middle number. What is the median?"
+      },
+      {
+        "ask": "8 must appear at least twice, and a and b are at most 7. So what are d and e?",
+        "answer": "8",
+        "accept": [
+          "eight",
+          "8 and 8"
+        ],
+        "nudge": "Where can the two 8s go?"
+      },
+      {
+        "ask": "So what must a + b equal?",
+        "answer": "7",
+        "accept": [
+          "seven"
+        ],
+        "nudge": "Total minus c, d and e."
+      },
+      {
+        "ask": "Can a equal b? (yes or no)",
+        "answer": "no",
+        "accept": [
+          "n",
+          "nope",
+          "no it is not",
+          "false"
+        ],
+        "nudge": "If a = b, how many times would that number appear? Would 8 still be the only mode?"
+      }
+    ]
   },
   {
     "id": "w01-mb-09",
@@ -237,7 +519,45 @@
       "Explained that experimental results vary from theoretical"
     ],
     "funFact": "7 is the most likely sum with two dice: it comes up about 1 time in every 6 rolls.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many equally likely outcomes do two dice have?",
+        "answer": "36",
+        "accept": [],
+        "nudge": "6 choices for the first die, 6 for the second."
+      },
+      {
+        "ask": "How many prime numbers are there from 2 to 12?",
+        "answer": "5",
+        "accept": [
+          "five"
+        ],
+        "nudge": "List them: 2, 3, …"
+      },
+      {
+        "ask": "How many ways can the two dice make a sum of 7?",
+        "answer": "6",
+        "accept": [
+          "six"
+        ],
+        "nudge": "List pairs like (1, 6), (2, 5)…"
+      },
+      {
+        "ask": "How many outcomes give a prime sum altogether?",
+        "answer": "15",
+        "accept": [
+          "fifteen"
+        ],
+        "nudge": "Count ways for each prime sum, then add."
+      },
+      {
+        "ask": "What is 15/36 in lowest terms?",
+        "answer": "5/12",
+        "accept": [],
+        "nudge": "Divide top and bottom by 3."
+      }
+    ]
   },
   {
     "id": "w01-mb-10",
@@ -266,7 +586,42 @@
       "Concluded the probability is 1/4"
     ],
     "funFact": "On a standard die, opposite faces always add up to 7.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "What is the chance she wins on the very **first** roll?",
+        "answer": "1/6",
+        "accept": [],
+        "nudge": "How many faces show 6?"
+      },
+      {
+        "ask": "When she rolls a 2 or 4, does anything about the game change? (yes or no)",
+        "answer": "no",
+        "accept": [
+          "n",
+          "nope",
+          "no it is not",
+          "false"
+        ],
+        "nudge": "After a 2 or 4, is she in a different spot than at the start?"
+      },
+      {
+        "ask": "How many different numbers **end** the game?",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "Count the winning number and the losing numbers."
+      },
+      {
+        "ask": "Of those game-ending numbers, how many are wins?",
+        "answer": "1",
+        "accept": [
+          "one"
+        ],
+        "nudge": "Which numbers make her win?"
+      }
+    ]
   },
   {
     "id": "w01-mb-11",
@@ -291,7 +646,41 @@
       "Listed all three codes"
     ],
     "funFact": "The ancient Babylonians counted in groups of 60, which is why there are 60 minutes in an hour and 60 seconds in a minute.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "For the code to divide by 5, the last digit is 0 or what?",
+        "answer": "5",
+        "accept": [
+          "five"
+        ],
+        "nudge": "What do multiples of 5 end in?"
+      },
+      {
+        "ask": "Divisible by 4 means it must be even. So which last digit is left?",
+        "answer": "0",
+        "accept": [
+          "zero"
+        ],
+        "nudge": "Which of the two choices is even?"
+      },
+      {
+        "ask": "The digit sum is 6 + a + 4 + 0 = 10 + a, and it must divide evenly by three. What is the **smallest** digit a that works?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Which multiple of three comes just after 10?"
+      },
+      {
+        "ask": "What is the **largest** digit a that works?",
+        "answer": "8",
+        "accept": [
+          "eight"
+        ],
+        "nudge": "a is at most 9. Which multiple of three is at most 19?"
+      }
+    ]
   },
   {
     "id": "w01-mb-12",
@@ -316,7 +705,32 @@
       "Subtracted 1, checked 59, and explained that the next option (119) is too big"
     ],
     "funFact": "Remainder puzzles like this appear in the Chinese book Sunzi Suanjing, written more than 1,500 years ago.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Each leftover is one less than the box size. If she baked 1 more cookie, how many would be left over in boxes of 4?",
+        "answer": "0",
+        "accept": [
+          "zero",
+          "none"
+        ],
+        "nudge": "3 left over plus 1 more makes how many?"
+      },
+      {
+        "ask": "So (cookies + 1) is a common multiple of 4, 5 and 6. What is their **least** common multiple?",
+        "answer": "60",
+        "accept": [
+          "sixty"
+        ],
+        "nudge": "Find the smallest number that 4, 5 and 6 all divide."
+      },
+      {
+        "ask": "What is the **next** common multiple of 4, 5 and 6?",
+        "answer": "120",
+        "accept": [],
+        "nudge": "Double the least common multiple."
+      }
+    ]
   },
   {
     "id": "w01-mb-13",
@@ -341,7 +755,39 @@
       "Explained why 48 is the smallest (compared 512, 48, 80, 162 or checked smaller numbers)"
     ],
     "funFact": "48 is a 'highly composite number': it has more factors than any smaller positive whole number.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "6 cookies can be arranged 4 ways. How many factors does 6 have?",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "List: 1, 2, 3, 6."
+      },
+      {
+        "ask": "How many factors does 2⁴ = 16 have?",
+        "answer": "5",
+        "accept": [
+          "five"
+        ],
+        "nudge": "List them: 1, 2, 4, …"
+      },
+      {
+        "ask": "If n = 2ᵃ × 3ᵇ, it has (a + 1)(b + 1) factors. Write 10 = 2 × ?. What is the missing number?",
+        "answer": "5",
+        "accept": [
+          "five"
+        ],
+        "nudge": "10 ÷ 2."
+      },
+      {
+        "ask": "With only one prime, which power of 2 has exactly 10 factors? Give the number.",
+        "answer": "512",
+        "accept": [],
+        "nudge": "2ᵃ has a + 1 factors. Which a gives 10?"
+      }
+    ]
   },
   {
     "id": "w01-mb-14",
@@ -366,7 +812,41 @@
       "Corrected for the all-three moments being counted three times"
     ],
     "funFact": "The Sambro Island Lighthouse near Halifax, first lit in 1758, is the oldest surviving lighthouse in the Americas.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "North flashes every 12 s and East every 18 s. Every how many seconds do they flash together?",
+        "answer": "36",
+        "accept": [],
+        "nudge": "Find the least common multiple of 12 and 18."
+      },
+      {
+        "ask": "Counting both 8:00:00 and 9:00:00 (3,600 s), at how many moments do North and East flash together?",
+        "answer": "101",
+        "accept": [],
+        "nudge": "3600 ÷ 36, plus 1 for time 0."
+      },
+      {
+        "ask": "Every how many seconds do all **three** flash together?",
+        "answer": "180",
+        "accept": [],
+        "nudge": "Least common multiple of 12, 18 and 30."
+      },
+      {
+        "ask": "At how many moments in the hour (both ends included) do all three flash together?",
+        "answer": "21",
+        "accept": [],
+        "nudge": "3600 ÷ 180, plus 1."
+      },
+      {
+        "ask": "An all-three moment shows up in all three pair lists. How many **extra** times is it counted?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Counted 3 times, but should be counted once."
+      }
+    ]
   },
   {
     "id": "w01-mb-15",
@@ -391,7 +871,39 @@
       "Used digit limits to show a = 1, c = 8, b = 9 is forced (uniqueness)"
     ],
     "funFact": "Every number whose digits add up to a multiple of 9 is itself a multiple of 9, and 198 (digit sum 18) is one of them.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "With digits a, b, c, set 100a + 10b + c equal to 11a + 11b + 11c and simplify to 89a = b + ?c. What is the missing number?",
+        "answer": "10",
+        "accept": [
+          "ten"
+        ],
+        "nudge": "Take 11a + 10b + c away from both sides."
+      },
+      {
+        "ask": "What is the **largest** value b + 10c can have, if b and c are digits?",
+        "answer": "99",
+        "accept": [],
+        "nudge": "Use the biggest digit for both."
+      },
+      {
+        "ask": "So what must a be?",
+        "answer": "1",
+        "accept": [
+          "one"
+        ],
+        "nudge": "89 × 2 is already too big."
+      },
+      {
+        "ask": "Then b + 10c = 89. What digit is c?",
+        "answer": "8",
+        "accept": [
+          "eight"
+        ],
+        "nudge": "Which multiple of 10 is between 80 and 89?"
+      }
+    ]
   },
   {
     "id": "w01-mb-16",
@@ -416,7 +928,33 @@
       "Multiplied all choices to get 96"
     ],
     "funFact": "With 10 yes-or-no toppings there would be 2¹⁰ = 1024 topping combinations.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many bread-and-filling combinations are there?",
+        "answer": "12",
+        "accept": [
+          "twelve"
+        ],
+        "nudge": "3 breads, each with 4 fillings."
+      },
+      {
+        "ask": "For lettuce alone, how many choices do you have?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Yes or no."
+      },
+      {
+        "ask": "How many ways can you choose the extras? ('None' counts!)",
+        "answer": "8",
+        "accept": [
+          "eight"
+        ],
+        "nudge": "Yes or no for each of 3 extras: multiply."
+      }
+    ]
   },
   {
     "id": "w01-mb-17",
@@ -441,7 +979,42 @@
       "Explained that every pair of the 12 players greets exactly once"
     ],
     "funFact": "A tournament where every team plays every other team exactly once is called a 'round robin'.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many handshakes are there between the two teams?",
+        "answer": "36",
+        "accept": [],
+        "nudge": "Each of 6 players shakes 6 hands."
+      },
+      {
+        "ask": "On one team, 6 players each bump 5 teammates, which counts each bump twice. How many fist bumps is that on one team?",
+        "answer": "15",
+        "accept": [
+          "fifteen"
+        ],
+        "nudge": "6 × 5, then halve."
+      },
+      {
+        "ask": "How many fist bumps on both teams together?",
+        "answer": "30",
+        "accept": [
+          "thirty"
+        ],
+        "nudge": "Two teams."
+      },
+      {
+        "ask": "Does every pair of the 12 players greet **exactly once**? (yes or no)",
+        "answer": "yes",
+        "accept": [
+          "y",
+          "yep",
+          "yes it is",
+          "true"
+        ],
+        "nudge": "Two players are either teammates or opponents."
+      }
+    ]
   },
   {
     "id": "w01-mb-18",
@@ -466,7 +1039,45 @@
       "Got 17 and checked it"
     ],
     "funFact": "The numbers that appear when you count grid routes like this are the numbers in Pascal's triangle.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many ways are there to reach a corner on the bottom row or left column?",
+        "answer": "1",
+        "accept": [
+          "one"
+        ],
+        "nudge": "You can only go straight along the edge."
+      },
+      {
+        "ask": "How many ways are there to reach corner (1, 1)?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Add the number from the west and from the south."
+      },
+      {
+        "ask": "The lava corner (2, 1) counts 0. How many ways are there to reach (2, 2)?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Add (1, 2) and (2, 1)."
+      },
+      {
+        "ask": "With **no** lava, how many routes go from (0, 0) to (4, 3)?",
+        "answer": "35",
+        "accept": [],
+        "nudge": "Choose which 3 of the 7 steps go north."
+      },
+      {
+        "ask": "How many routes would pass through the lava corner (2, 1)?",
+        "answer": "18",
+        "accept": [],
+        "nudge": "Ways to reach (2, 1) times ways from (2, 1) to (4, 3)."
+      }
+    ]
   },
   {
     "id": "w01-mb-19",
@@ -491,7 +1102,47 @@
       "Found 14, 8 and 5 for the single-sport regions and added them"
     ],
     "funFact": "Overlapping-circle diagrams are named after John Venn, an English logician who popularized them in 1880.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many play hockey and soccer but **not** basketball?",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "Take the all-three students away from 6."
+      },
+      {
+        "ask": "How many play hockey and basketball only?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "4 − 2."
+      },
+      {
+        "ask": "How many play soccer and basketball only?",
+        "answer": "1",
+        "accept": [
+          "one"
+        ],
+        "nudge": "3 − 2."
+      },
+      {
+        "ask": "How many play hockey only?",
+        "answer": "14",
+        "accept": [],
+        "nudge": "From 22, take away every hockey region that overlaps."
+      },
+      {
+        "ask": "How many play soccer only?",
+        "answer": "8",
+        "accept": [
+          "eight"
+        ],
+        "nudge": "From 15, take away the overlap regions."
+      }
+    ]
   },
   {
     "id": "w01-mb-20",
@@ -516,7 +1167,33 @@
       "Explained the swap/symmetry argument for dividing by 2"
     ],
     "funFact": "5 people can sit in a row in 120 ways, but 10 people can sit in 3,628,800 ways.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "With no rules, how many ways can 5 friends sit in 5 seats?",
+        "answer": "120",
+        "accept": [],
+        "nudge": "5 × 4 × 3 × 2 × 1."
+      },
+      {
+        "ask": "Glue Arash and Bita into one block. How many ways can you arrange the 4 things?",
+        "answer": "24",
+        "accept": [],
+        "nudge": "4 × 3 × 2 × 1."
+      },
+      {
+        "ask": "Inside the block they can sit AB or BA. How many arrangements have them side by side?",
+        "answer": "48",
+        "accept": [],
+        "nudge": "Double it."
+      },
+      {
+        "ask": "How many arrangements keep Arash and Bita **apart**?",
+        "answer": "72",
+        "accept": [],
+        "nudge": "All arrangements minus the side-by-side ones."
+      }
+    ]
   },
   {
     "id": "w01-mb-21",
@@ -544,7 +1221,42 @@
       "Used clue 2 to give Parisa the cat, leaving the parrot for Liam"
     ],
     "funFact": "Halifax, the capital of Nova Scotia, has one of the deepest natural harbours in the world.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Parisa isn't in Ottawa or Calgary, and clue 3 takes Halifax. Which city does Parisa live in?",
+        "answer": "Toronto",
+        "accept": [
+          "toronto"
+        ],
+        "nudge": "Which city is left?"
+      },
+      {
+        "ask": "The dog owner lives in Ottawa. Parisa is in Toronto and Sara has the turtle. Who owns the dog?",
+        "answer": "Noah",
+        "accept": [
+          "noah"
+        ],
+        "nudge": "Who is left that isn't in Toronto or Halifax?"
+      },
+      {
+        "ask": "Which city is left for Sara?",
+        "answer": "Calgary",
+        "accept": [
+          "calgary"
+        ],
+        "nudge": "Toronto, Halifax and Ottawa are taken."
+      },
+      {
+        "ask": "Parisa doesn't own the parrot. Which pet does Parisa own?",
+        "answer": "cat",
+        "accept": [
+          "the cat",
+          "a cat"
+        ],
+        "nudge": "Dog and turtle are taken. What's left?"
+      }
+    ]
   },
   {
     "id": "w01-mb-22",
@@ -574,7 +1286,48 @@
       "Checked every statement in the working case: only Darya tells the truth"
     ],
     "funFact": "Puzzles about truth-tellers and liars were made famous by the American logician and magician Raymond Smullyan.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "Suppose the first speaker is a **liar**. Then is Ben a truth-teller or a liar?",
+        "answer": "truth-teller",
+        "accept": [
+          "truth teller",
+          "truthteller",
+          "a truth-teller",
+          "truth"
+        ],
+        "nudge": "A liar's statement is false. What is the opposite of 'Ben is a liar'?"
+      },
+      {
+        "ask": "Then Ben tells the truth, so Cyrus is a liar. But Cyrus says 'Ben is a truth-teller'. Is that statement true or false?",
+        "answer": "true",
+        "accept": [
+          "it is true",
+          "true statement"
+        ],
+        "nudge": "In this case, is Ben a truth-teller?"
+      },
+      {
+        "ask": "Can a liar say something true? (yes or no)",
+        "answer": "no",
+        "accept": [
+          "n",
+          "nope",
+          "no it is not",
+          "false"
+        ],
+        "nudge": "What does 'always lies' mean?"
+      },
+      {
+        "ask": "Now suppose the first speaker tells the **truth**, so Ben is a liar. Is Cyrus a truth-teller or a liar?",
+        "answer": "liar",
+        "accept": [
+          "a liar"
+        ],
+        "nudge": "Cyrus says Ben tells the truth. Is that true here?"
+      }
+    ]
   },
   {
     "id": "w01-mb-23",
@@ -599,7 +1352,36 @@
       "Explained why more than 27 is impossible (only 27 result patterns)"
     ],
     "funFact": "With 4 weighings, the same method can find a lighter fake among as many as 81 gems.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many different results can one weighing show?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Left lighter, right lighter, or …?"
+      },
+      {
+        "ask": "With just **one** weighing, what is the most gems you can always solve?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Put one gem on each pan and one aside."
+      },
+      {
+        "ask": "With **two** weighings, what is the most gems you can always solve?",
+        "answer": "9",
+        "accept": [
+          "nine"
+        ],
+        "nudge": "Split into 3 groups so one weighing leaves a group you can finish in one more."
+      },
+      {
+        "ask": "Think: after the first weighing, the fake is in one of 3 groups. What goes wrong if any group has more gems than 2 weighings can handle?"
+      }
+    ]
   },
   {
     "id": "w01-mb-24",
@@ -624,7 +1406,32 @@
       "Counted 19 moves and explained why the order doesn't matter"
     ],
     "funFact": "Legend says young Carl Friedrich Gauss added 1 to 100 in moments by pairing numbers (1 + 100, 2 + 99, …) to get 5050.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "What is 1 + 2 + … + 20?",
+        "answer": "210",
+        "accept": [],
+        "nudge": "Pair 1 with 20, 2 with 19, … How many pairs?"
+      },
+      {
+        "ask": "A move removes a and b and writes a + b − 1. By how much does the total of the board go down?",
+        "answer": "1",
+        "accept": [
+          "one",
+          "by 1"
+        ],
+        "nudge": "Compare a + b with a + b − 1."
+      },
+      {
+        "ask": "Each move turns two numbers into one. How many moves until one number is left?",
+        "answer": "19",
+        "accept": [
+          "nineteen"
+        ],
+        "nudge": "Each move makes the count go down by 1."
+      }
+    ]
   },
   {
     "id": "w01-mb-25",
@@ -650,7 +1457,55 @@
       "Counted 16 multiples of 3 up to 50"
     ],
     "funFact": "In any two-player game with no luck, no hidden information and no draws that must end, one of the players always has a perfect winning strategy.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "With 3 stones, can the player who moves first win? (yes or no)",
+        "answer": "no",
+        "accept": [
+          "n",
+          "nope",
+          "no it is not",
+          "false"
+        ],
+        "nudge": "Try taking 1 and taking 2. What does the other player do?"
+      },
+      {
+        "ask": "With 5 stones, how many should the first player take to win?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Leave the other player in the 3-stone trap."
+      },
+      {
+        "ask": "With 6 stones, can the player who moves first win? (yes or no)",
+        "answer": "no",
+        "accept": [
+          "n",
+          "nope",
+          "no it is not",
+          "false"
+        ],
+        "nudge": "Taking 1, 2 or 4 leaves 5, 4 or 2. Can the other player win from each?"
+      },
+      {
+        "ask": "The losing piles 3, 6, … are multiples of what number?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "What do 3 and 6 have in common?"
+      },
+      {
+        "ask": "What is the largest multiple of 3 that is at most 50?",
+        "answer": "48",
+        "accept": [
+          "forty-eight"
+        ],
+        "nudge": "Count down from 50 until you reach a multiple of 3."
+      }
+    ]
   },
   {
     "id": "w01-mb-26",
@@ -676,7 +1531,41 @@
       "Combined to get 16 + 18 + 12 + 4 = 50"
     ],
     "funFact": "On an n × n grid of dots, the total number of squares (tilted ones included) is always (n⁴ − n²) ÷ 12; for n = 5 that's (625 − 25) ÷ 12 = 50.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "How many straight 1 × 1 squares fit on the 5 × 5 dot grid?",
+        "answer": "16",
+        "accept": [
+          "sixteen"
+        ],
+        "nudge": "There are 4 gaps across and 4 gaps down."
+      },
+      {
+        "ask": "A straight 'frame' of side 2 is a 2 × 2 square. How many of those fit on the grid?",
+        "answer": "9",
+        "accept": [
+          "nine"
+        ],
+        "nudge": "3 positions across, 3 down."
+      },
+      {
+        "ask": "A frame of side k holds k squares (one straight, the rest tilted). How many squares are in all the side-2 frames together?",
+        "answer": "18",
+        "accept": [
+          "eighteen"
+        ],
+        "nudge": "Each side-2 frame holds 2 squares."
+      },
+      {
+        "ask": "How many squares are in all the side-3 frames together?",
+        "answer": "12",
+        "accept": [
+          "twelve"
+        ],
+        "nudge": "How many side-3 frames fit? Each holds 3."
+      }
+    ]
   },
   {
     "id": "w01-mb-27",
@@ -702,6 +1591,40 @@
       "Checked 648 ÷ 2 = 18² and 648 ÷ 3 = 6³"
     ],
     "funFact": "648 = 2 × 18² = 3 × 6³, and the same exponent trick can build a number that is simultaneously 2 times a square, 3 times a cube and 5 times a fifth power.",
-    "diagramSvg": ""
+    "diagramSvg": "",
+    "guide": [
+      {
+        "ask": "A number is a perfect square when every prime exponent is even or odd?",
+        "answer": "even",
+        "accept": [
+          "even numbers"
+        ],
+        "nudge": "Think of 36 = 2² × 3²."
+      },
+      {
+        "ask": "A perfect cube has every prime exponent a multiple of what?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Think of 8 = 2³."
+      },
+      {
+        "ask": "Write N = 2ˣ × 3ʸ. N ÷ 2 a square means x − 1 is even; N ÷ 3 a cube means x is a multiple of 3. What is the smallest x?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "x must be odd and a multiple of 3."
+      },
+      {
+        "ask": "y must be even, and y − 1 must be a multiple of 3. What is the smallest y?",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "Try y = 1, 2, 3, 4 …"
+      }
+    ]
   }
 ]

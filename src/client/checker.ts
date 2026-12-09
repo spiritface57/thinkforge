@@ -1,7 +1,7 @@
 // Answer checking for number/short answers, and the self-check score.
 import { checkVisual } from "./visual/check";
 import type { VisualAnswer } from "./types";
-import type { Problem } from "./types";
+import type { GuideStep, Problem } from "./types";
 
 type Checkable = Pick<Problem, "finalAnswer" | "answerType" | "accept"> & { tolerance?: number };
 
@@ -76,31 +76,15 @@ export function checkAnswer(pr: Problem, a: { final: string; vis?: VisualAnswer 
   return checkFinal(pr, a.final);
 }
 
-/**
- * Solution split into guided steps. The last step (which usually states the answer) is withheld, and the final
- * answer is masked in the steps that are shown, so the student always has to finish the problem themselves.
- */
-export function guidedSteps(pr: Pick<Problem, "solution" | "finalAnswer" | "accept" | "answerType">): string[] {
-  const lines = String(pr.solution || "").replace(/\r/g, "").split("\n");
-  const chunks: string[] = []; let cur: string[] = [];
-  const flush = () => { const t = cur.join("\n").trim(); if (t) chunks.push(t); cur = []; };
-  const isItem = (l: string) => /^\s*(\d+[.)]|[-*•])\s+/.test(l);
-  for (const l of lines) {
-    if (!l.trim()) { flush(); continue; }
-    if (cur.length && (/^\s*\d+[.)]\s+/.test(l) || (isItem(l) && !isItem(cur[cur.length - 1]!)))) flush();
-    cur.push(l);
+/** Checks the student's answer to one guide step: numbers in any equivalent form, or the same words. */
+export function checkGuide(step: GuideStep, given: string): boolean {
+  if (!step.answer) return true;
+  const g = String(given || "").trim(); if (!g) return false;
+  const gn = parseNum(g);
+  for (const t of [step.answer, ...(step.accept || [])]) {
+    const tn = parseNum(t);
+    if (gn !== null && tn !== null && numMatch(g, gn, t, tn)) return true;
+    if (normText(t) && normText(t) === normText(g)) return true;
   }
-  flush();
-  const shown = chunks.slice(0, Math.max(0, chunks.length - 1));
-  const answers = [pr.finalAnswer, ...pr.accept].map((x) => String(x || "").trim()).filter((x) => x.length >= 2 || /^\d$/.test(x));
-  if (pr.answerType === "explain" || pr.answerType === "writing" || !answers.length) return shown;
-  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  // Numbers match with or without thousands separators (501379, 501,379, 501 379).
-  const pat = (x: string) => {
-    const plain = x.replace(/[,\s  ]/g, "");
-    if (/^[-−]?\d+(\.\d+)?$/.test(plain)) return plain.split("").map((ch) => (/\d/.test(ch) ? ch : esc(ch))).join("[,\\s\\u00a0\\u202f]?");
-    return esc(x);
-  };
-  const re = new RegExp("(^|[^\\w.,])(" + answers.sort((a, b) => b.length - a.length).map(pat).join("|") + ")(?![\\w]|[.,]\\d)", "gi");
-  return shown.map((c) => c.replace(re, "$1▢"));
+  return false;
 }
