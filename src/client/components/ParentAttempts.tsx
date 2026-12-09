@@ -1,37 +1,52 @@
-import { useState } from "react";
 import { override } from "../actions";
 import { BANK } from "../bank";
 import { COACH } from "../coach";
 import { SK, SKILLS } from "../content";
 import { inline } from "../format";
 import { S } from "../store";
-import type { Attempt, Subject } from "../types";
+import { byDate, byNumber, matchesQuery, stableSort, thenBy, type Cmp } from "../listutil";
+import type { Attempt } from "../types";
+import { SUBJECT_OPTS, scoreOf as score } from "./History";
 import { Prompt } from "./Html";
+import { ListTools, NoMatch, ShowMore, useListState, withAll, type Options } from "./ListTools";
 import { AttemptNotes, SendNote } from "./Messages";
 
-type Result = "all" | "solved" | "wrong" | "stuck" | "review" | "helped";
-type Kind = "all" | "number" | "written" | "visual";
-const RESULTS: [Result, string][] = [["all", "All results"], ["solved", "Solved correctly"], ["wrong", "Low score (under 60)"], ["stuck", "Saved for later (stuck)"], ["review", "Needs your review"], ["helped", "Used hints or steps"]];
-const KINDS: [Kind, string][] = [["all", "All types"], ["number", "Number / short answer"], ["written", "Explain / writing"], ["visual", "Visual tools"]];
-const score = (a: Attempt) => a.parentScore ?? a.score;
+const RESULTS: Options = [["all", "All results"], ["solved", "Solved correctly"], ["wrong", "Low score (under 60)"], ["stuck", "Saved for later (stuck)"], ["review", "Needs your review"], ["helped", "Used hints or steps"]];
+const KINDS: Options = [["all", "All types"], ["number", "Number / short answer"], ["written", "Explain / writing"], ["visual", "Visual tools"]];
+const PERIODS: Options = [["7", "Last 7 days"], ["30", "Last 30 days"], ["all", "All time"]];
+const newest: Cmp<Attempt> = byDate((a) => a.ts);
+const SORTS: [string, string, Cmp<Attempt>][] = [
+  ["new", "Newest first", newest],
+  ["old", "Oldest first", byDate((a) => a.ts, "asc")],
+  ["scoreUp", "Score: low to high", thenBy(byNumber(score), newest)],
+  ["scoreDown", "Score: high to low", thenBy(byNumber(score, "desc"), newest)],
+  ["diff", "Hardest first", thenBy(byNumber((a) => a.diff, "desc"), newest)],
+  ["help", "Most help used", thenBy(byNumber((a) => (a.hints || 0) + (a.guideDone || 0), "desc"), newest)],
+];
 
 /** Parent dashboard: every attempt with the correct answer and the full solution, with filters. */
 export function ParentAttempts() {
-  const [subj, setSubj] = useState<Subject | "all">("all");
-  const [skill, setSkill] = useState("all");
-  const [res, setRes] = useState<Result>("all");
-  const [kind, setKind] = useState<Kind>("all");
-  const [days, setDays] = useState<"7" | "30" | "all">("30");
-  const [text, setText] = useState("");
-  const [n, setN] = useState(20);
+  const L = useListState("parent-attempts", { q: "", sort: "new", subj: "all", skill: "all", res: "all", kind: "all", days: "30" }, {
+    page: 20,
+    // Topics follow the chosen subject; a topic from another subject falls back to "All topics".
+    filters: (cur) => [
+      { id: "subj", label: "Subject", options: SUBJECT_OPTS },
+      { id: "skill", label: "Topic", options: withAll("All topics", SKILLS.filter((s) => cur.subj === "all" || s.s === cur.subj).map((s) => [s.id, s.name] as const)) },
+      { id: "res", label: "Result", options: RESULTS },
+      { id: "kind", label: "Question type", options: KINDS },
+      { id: "days", label: "Period", options: PERIODS },
+    ],
+    sort: SORTS.map(([v, l]) => [v, l] as const),
+  });
+  const { subj, skill, res, kind, days, q } = L.s;
   const now = Date.now();
 
-  const list = S.attempts.filter((a) => {
+  const list = stableSort(S.attempts.filter((a) => {
     const pr = BANK.byId[a.problemId];
     if (subj !== "all" && a.subj !== subj) return false;
     if (skill !== "all" && a.skillId !== skill) return false;
     if (days !== "all" && now - a.ts > Number(days) * 864e5) return false;
-    if (text.trim() && !(a.title + " " + (pr?.prompt || "")).toLowerCase().includes(text.trim().toLowerCase())) return false;
+    if (!matchesQuery([a.title, pr?.prompt], q)) return false;
     const t = pr?.answerType;
     if (kind === "number" && !(t === "number" || t === "short")) return false;
     if (kind === "written" && !(t === "explain" || t === "writing")) return false;
@@ -44,24 +59,13 @@ export function ParentAttempts() {
       case "helped": return (a.hints || 0) > 0 || (a.steps || 0) > 0;
       default: return true;
     }
-  });
-  const skills = SKILLS.filter((s) => subj === "all" || s.s === subj);
+  }), (SORTS.find(([v]) => v === L.s.sort) || SORTS[0]!)[2]);
 
   return (
     <section className="card stack"><h3>All attempts, with answers and solutions</h3>
       <p className="small muted">Only you see the correct answers and full solutions. Your child gets hints and guided steps instead, and sees another way to solve a problem only after solving it.</p>
-      <div className="filters">
-        <select aria-label="Subject" value={subj} onChange={(e) => { setSubj(e.target.value as Subject | "all"); setSkill("all"); setN(20); }}>
-          <option value="all">All subjects</option><option value="math">Math</option><option value="science">Science</option><option value="english">English</option></select>
-        <select aria-label="Topic" value={skill} onChange={(e) => { setSkill(e.target.value); setN(20); }}>
-          <option value="all">All topics</option>{skills.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
-        <select aria-label="Result" value={res} onChange={(e) => { setRes(e.target.value as Result); setN(20); }}>{RESULTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-        <select aria-label="Question type" value={kind} onChange={(e) => { setKind(e.target.value as Kind); setN(20); }}>{KINDS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-        <select aria-label="Period" value={days} onChange={(e) => { setDays(e.target.value as "7" | "30" | "all"); setN(20); }}><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all">All time</option></select>
-        <input type="search" aria-label="Search" placeholder="Search a title or word" value={text} onChange={(e) => { setText(e.target.value); setN(20); }} />
-      </div>
-      <p className="small muted">{list.length} attempt{list.length === 1 ? "" : "s"}</p>
-      {list.slice(0, n).map((a) => {
+      <ListTools state={L} label="Attempts" search="Search a title or word" shown={list.length} total={S.attempts.length} />
+      {list.slice(0, L.limit).map((a) => {
         const pr = BANK.byId[a.problemId], sc = score(a);
         return (
           <details key={a.id} className="att"><summary><span className={`chip ${a.subj}`}>{SK[a.skillId]?.name || a.skillId}</span><span>{a.title}</span>{a.parked ? <span className="chip warn">stuck</span> : null}<span className="spacer"></span><span className={`chip ${sc >= 85 ? "ok" : sc >= 50 ? "warn" : "bad"} mono`}>{sc}</span><span className="small muted mono">{a.day}</span></summary>
@@ -91,8 +95,8 @@ export function ParentAttempts() {
             </div></details>
         );
       })}
-      {!list.length ? <p className="muted">No attempts match these filters.</p> : null}
-      {list.length > n ? <div className="row"><button className="btn" onClick={() => setN(n + 20)}>Show more</button></div> : null}
+      {!list.length ? S.attempts.length ? <NoMatch state={L} card={false} /> : <p className="muted">No attempts yet.</p> : null}
+      <ShowMore state={L} shown={list.length} />
     </section>
   );
 }

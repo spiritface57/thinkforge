@@ -3,7 +3,11 @@ import { FAM, deleteItem, memberName, myId, saveItem } from "../family";
 import { checkStump, stumpData, stumpStatus, validateStump, type StumpForm } from "../familylogic";
 import { ask, toast } from "../store";
 import type { FamilyItem, StumpAnswer, StumpData } from "../types";
+import { byDate, matchesQuery, stableSort } from "../listutil";
 import { Prompt } from "./Html";
+import { ListTools, NoMatch, useListState, withAll, type Options } from "./ListTools";
+
+const NEWEST: Options = [["new", "Newest first"], ["old", "Oldest first"]];
 
 const blank = (): StumpForm => ({ title: "", text: "", type: "number", answer: "", hints: ["", "", ""], explain: "" });
 
@@ -13,6 +17,16 @@ export function StumpStudent() {
   const [editId, setEditId] = useState<string | null>(null);
   const [err, setErr] = useState("");
   const me = myId(), mine = FAM.stumps.filter((s) => s.owner === me);
+  const L = useListState("stumps-mine", { q: "", sort: "new", status: "all" }, {
+    off: mine.length < 2,
+    filters: [{ id: "status", label: "Status", options: withAll("Any status", [["nottried", "Not tried yet"], ["tried", "They're working on it"], ["stumped", "You stumped them"], ["solved", "Solved by your parent"]]) }],
+    sort: NEWEST,
+  });
+  const shown = stableSort(mine.filter((x) => {
+    const st = stumpStatus(x.data), f = L.s.status;
+    const state = st.stumped ? "stumped" : st.solved ? "solved" : st.tried ? "tried" : "nottried";
+    return (f === "all" || f === state) && matchesQuery([x.data.title, x.data.text], L.s.q);
+  }), byDate((x) => x.created, L.s.sort === "old" ? "asc" : "desc"));
 
   const save = async () => {
     if (!form) return;
@@ -49,7 +63,9 @@ export function StumpStudent() {
         )}
       </div>
       {mine.length ? <h3>Your challenges</h3> : null}
-      {mine.map((s) => {
+      {mine.length > 1 ? <ListTools state={L} label="Your challenges" search="Search your problems" shown={shown.length} total={mine.length} /> : null}
+      {mine.length && !shown.length ? <NoMatch state={L} /> : null}
+      {shown.map((s) => {
         const st = stumpStatus(s.data);
         return (
           <article key={s.id} className="card stack">
@@ -120,9 +136,17 @@ export function ParentStumps() {
   const [open, setOpen] = useState<string | null>(null);
   const [showDone, setShowDone] = useState(false);
   const me = myId();
+  const L = useListState("stumps-parent", { q: "", sort: "new", status: "all" }, {
+    off: FAM.stumps.length < 2,
+    filters: [{ id: "status", label: "Status", options: withAll("Open, then finished", [["open", "Open"], ["solved", "Solved"], ["gaveup", "Gave up"]]) }],
+    sort: NEWEST,
+  });
   if (!FAM.stumps.length) return null;
-  const rows = FAM.stumps.map((s) => ({ s, st: stumpStatus(s.data, me) }));
-  const openOnes = rows.filter((x) => !x.st.done || x.s.id === open), done = rows.filter((x) => x.st.done && x.s.id !== open);
+  const f = L.s.status;
+  const rows = stableSort(FAM.stumps.map((s) => ({ s, st: stumpStatus(s.data, me) })), byDate((x) => x.s.created, L.s.sort === "old" ? "asc" : "desc"));
+  const pickd = rows.filter(({ s, st }) => s.id === open || f === "all" || (f === "open" ? !st.done : f === "solved" ? st.solved : st.gaveUp));
+  // "Open, then finished" (the default) lists open ones and keeps finished ones behind a button, as before.
+  const openOnes = f === "all" ? pickd.filter((x) => !x.st.done || x.s.id === open) : pickd, done = f === "all" ? pickd.filter((x) => x.st.done && x.s.id !== open) : [];
   const item = ({ s, st }: (typeof rows)[number]) => (
     <div key={s.id} className="stump-row stack">
       <div className="row"><span className="chip">{memberName(s.owner) || "Your child"}</span><strong>{s.data.title}</strong><span className="spacer" />
@@ -135,7 +159,8 @@ export function ParentStumps() {
     <section className="card stack">
       <h3>Your child challenges you!</h3>
       <p className="small muted">They wrote these problems for you. Trying one gives them a little XP boost.</p>
-      {openOnes.length ? openOnes.map(item) : <p className="small muted">You've done them all. Nice!</p>}
+      {FAM.stumps.length > 1 ? <ListTools state={L} label="Challenges from your child" shown={pickd.length} total={FAM.stumps.length} /> : null}
+      {openOnes.length ? openOnes.map(item) : f === "all" ? <p className="small muted">You've done them all. Nice!</p> : <NoMatch state={L} card={false} />}
       {done.length ? <div><button className="btn small ghost" aria-expanded={showDone} onClick={() => setShowDone(!showDone)}>{showDone ? "Hide" : "Show"} finished ({done.length})</button></div> : null}
       {showDone ? done.map(item) : null}
     </section>

@@ -9,6 +9,8 @@ import type { FamilyItem } from "../../types";
 import { ChessBoard } from "../ChessBoard";
 import { MoveList, NavButtons } from "./MoveList";
 import { playLine, sideName } from "./util";
+import { byDate, stableSort } from "../../listutil";
+import { ListTools, NoMatch, useListState, withAll } from "../ListTools";
 
 const ago = (t: number): string => {
   const m = Math.round((Date.now() - t) / 60000);
@@ -53,17 +55,36 @@ export function FamilyGames() {
     const t = setInterval(() => { if (document.visibilityState === "visible") void refreshGames(); }, 20_000);
     return () => clearInterval(t);
   }, []);
+  const me = myId(), others = S.family.filter((m) => m.id !== me);
+  const L = useListState("family-games", { q: "", sort: "turn", status: "all", opp: "all" }, {
+    filters: [
+      { id: "status", label: "Status", options: withAll("All games", [["turn", "Your move"], ["waiting", "Waiting"], ["finished", "Finished"]]) },
+      { id: "opp", label: "Player", options: withAll("Everyone", others.map((m) => [m.id, m.display] as const)) },
+    ],
+    sort: [["turn", "Your move first"], ["recent", "Most recent move"], ["oldest", "Oldest move"]],
+    off: FAM.games.length < 2,
+  });
   const g = open ? FAM.games.find((x) => x.id === open) : undefined;
   if (g) return <GameView key={g.id} g={g} onBack={() => setOpen(null)} />;
-  const me = myId(), list = sorted(), others = S.family.filter((m) => m.id !== me);
+  const { s } = L, last = (d: GameData) => d.endedAt || d.lastMoveAt;
+  const all = sorted();
+  const filtered = all.filter(({ data: d }) => {
+    if (s.status === "turn" && !isMyTurn(d, me)) return false;
+    if (s.status === "waiting" && (d.status !== "active" || isMyTurn(d, me))) return false;
+    if (s.status === "finished" && d.status === "active") return false;
+    return s.opp === "all" || d.white === s.opp || d.black === s.opp;
+  });
+  const list = s.sort === "turn" ? filtered : stableSort(filtered, byDate((g) => last(g.data), s.sort === "oldest" ? "asc" : "desc"));
   return (
     <section className="stack">
       <div className="row"><h2>Family games</h2><span className="spacer" />{!making && others.length ? <button className="btn primary" onClick={() => setMaking(true)}>New game</button> : null}</div>
       <p className="muted">Play chess with your family, one move at a time. Make your move whenever you're ready; the other player answers when they can.</p>
       {making ? <NewGame onDone={(id) => { setMaking(false); if (id) setOpen(id); }} /> : null}
       {!others.length ? <div className="status info">Nobody else is in your family yet. Once a parent or brother or sister has an account, you can play them here.</div> : null}
+      {all.length > 1 ? <ListTools state={L} label="Family games" shown={list.length} total={all.length} /> : null}
+      {all.length && !list.length ? <NoMatch state={L} /> : null}
       {list.length ? <div className="grid g2">{list.map((x) => <GameCard key={x.id} g={x} onOpen={() => setOpen(x.id)} />)}</div>
-        : others.length && !making ? <section className="card stack"><h3>No games yet</h3><p className="muted">Challenge someone in your family. You can take as long as you like for each move.</p></section> : null}
+        : !all.length && others.length && !making ? <section className="card stack"><h3>No games yet</h3><p className="muted">Challenge someone in your family. You can take as long as you like for each move.</p></section> : null}
     </section>
   );
 }

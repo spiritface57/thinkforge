@@ -4,7 +4,9 @@ import { SK, SKILLS } from "../content";
 import { Check, IcBack, IcChess, IcFwd, IcLearn } from "../icons";
 import { LEARN, loadLearn } from "../learn";
 import { S, prof, render, saveProfileSoon, toast } from "../store";
-import type { Lesson } from "../types";
+import { byNumber, byText, matchesQuery, stableSort, thenBy, type Cmp } from "../listutil";
+import type { Lesson, SkillDef } from "../types";
+import { ListTools, NoMatch, useListState, withAll } from "./ListTools";
 import { UnitView } from "./chess/Course";
 import { EndgameView } from "./chess/Endgame";
 import { ClassicPuzzle, ChessHub, RatedView, TipView } from "./chess/Hub";
@@ -45,26 +47,53 @@ export function Learn() {
 }
 
 /* ---------------- lessons ---------------- */
+interface LessonRow { l: Lesson; s: SkillDef; order: number }
+const byCourse: Cmp<LessonRow> = byNumber((r) => r.order);
+const LESSON_SORTS: [string, string, Cmp<LessonRow>][] = [
+  ["order", "Course order", byCourse],
+  ["az", "A–Z", thenBy(byText((r) => r.l.title), byCourse)],
+  ["short", "Shortest first", thenBy(byNumber((r) => r.l.minutes), byCourse)],
+];
+
+function LessonCard({ l, subj, learned, topic }: { l: Lesson; subj: string; learned: boolean; topic?: string }) {
+  return (
+    <button className="card lesson-card" onClick={() => go({ lesson: l.id })}>
+      <div className="row"><span className={`chip ${l.level === "advanced" ? "warn" : subj}`}>{l.level === "advanced" ? "Advanced" : "Core"}</span><span className="small muted">{l.minutes} min</span>
+        <span className="spacer" />{learned ? <span className="done-tick"><Check />Learned</span> : null}</div>
+      <h3>{l.title}</h3>{topic ? <span className="small">{topic}</span> : null}<span className="small muted">{l.summary}</span>
+    </button>
+  );
+}
+
 function LessonList({ subj }: { subj: Exclude<Tab, "chess" | "stump"> }) {
   const learned = prof().learned || {};
   const skills = SKILLS.filter((s) => s.s === subj);
+  const L = useListState("lessons-" + subj, { q: "", sort: "order", level: "all", learned: "all" }, {
+    filters: [
+      { id: "level", label: "Level", options: withAll("Core and advanced", [["core", "Core"], ["advanced", "Advanced"]]) },
+      { id: "learned", label: "Learned", options: withAll("Learned or not", [["yes", "Learned"], ["no", "Not learned yet"]]) },
+    ],
+    sort: LESSON_SORTS.map(([v, l]) => [v, l] as const),
+  });
   if (!LEARN.lessons.length) return <div className="card"><h3>No lessons yet.</h3><p className="muted">Lessons arrive with the next update.</p></div>;
+  const { s } = L;
+  let order = 0;
+  const rows: LessonRow[] = skills.flatMap((sk) => (LEARN.bySkill[sk.id] || []).map((l) => ({ l, s: sk, order: order++ })));
+  const shown = stableSort(rows.filter(({ l, s: sk }) => (s.level === "all" || l.level === s.level) && (s.learned === "all" || (s.learned === "yes") === !!learned[l.id])
+    && matchesQuery([l.title, l.summary, sk.name], s.q)), (LESSON_SORTS.find(([v]) => v === s.sort) || LESSON_SORTS[0]!)[2]);
   return (
-    <>{skills.map((s) => {
-      const ls = LEARN.bySkill[s.id] || []; if (!ls.length) return null;
-      return (
-        <section key={s.id} className="stack">
-          <div className="row"><h2>{s.name}</h2>{s.stretch ? <span className="chip">stretch</span> : null}</div>
-          <div className="grid g2">{ls.map((l) => (
-            <button key={l.id} className="card lesson-card" onClick={() => go({ lesson: l.id })}>
-              <div className="row"><span className={`chip ${l.level === "advanced" ? "warn" : subj}`}>{l.level === "advanced" ? "Advanced" : "Core"}</span><span className="small muted">{l.minutes} min</span>
-                <span className="spacer" />{learned[l.id] ? <span className="done-tick"><Check />Learned</span> : null}</div>
-              <h3>{l.title}</h3><span className="small muted">{l.summary}</span>
-            </button>
-          ))}</div>
-        </section>
-      );
-    })}</>
+    <>
+      <ListTools state={L} label="Lessons" search="Search lessons and topics" shown={shown.length} total={rows.length} />
+      {!shown.length ? <NoMatch state={L} /> : s.sort === "order" ? skills.map((sk) => {
+        const ls = shown.filter((r) => r.s.id === sk.id); if (!ls.length) return null;
+        return (
+          <section key={sk.id} className="stack">
+            <div className="row"><h2>{sk.name}</h2>{sk.stretch ? <span className="chip">stretch</span> : null}</div>
+            <div className="grid g2">{ls.map(({ l }) => <LessonCard key={l.id} l={l} subj={subj} learned={!!learned[l.id]} />)}</div>
+          </section>
+        );
+      }) : <div className="grid g2">{shown.map(({ l, s: sk }) => <LessonCard key={l.id} l={l} subj={subj} learned={!!learned[l.id]} topic={sk.name} />)}</div>}
+    </>
   );
 }
 

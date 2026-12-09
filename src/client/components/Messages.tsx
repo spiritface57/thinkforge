@@ -1,7 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FAM, deleteItem, markRead, memberName, myId, saveItem } from "../family";
 import { NOTE_MAX, STICKERS, talkPicks } from "../familylogic";
+import { students } from "../actions";
+import { byDate, matchesQuery, stableSort } from "../listutil";
 import { S, ask, toast } from "../store";
+import { ListTools, NoMatch, useListState, withAll } from "./ListTools";
 import type { FamilyItem, NoteData } from "../types";
 
 const when = (t: number) => new Date(t).toLocaleDateString("en-CA", { month: "short", day: "numeric" });
@@ -49,21 +52,37 @@ export function AttemptNotes({ attemptId }: { attemptId: string }) {
   ))}</div>;
 }
 
+/**
+ * Ids that were unread at some point while this view was open. Notes are marked read right after they show,
+ * so this keeps their "New" chip (and the "unread" filter) until the next visit, even when they arrive after the first render.
+ */
+export function useSeen(unreadIds: string[]): Set<string> {
+  const seen = useRef<Set<string>>(new Set());
+  for (const id of unreadIds) seen.current.add(id);
+  return seen.current;
+}
+
 /* ---------------- student: "From home" in Coach notes ---------------- */
-export function FromHome() {
+/** Notes from home for the signed-in student, plus the ones that were new when the page opened. Marks them read. */
+export function useHomeInbox(on: boolean): { inbox: FamilyItem<NoteData>[]; fresh: Set<string> } {
   const me = myId();
   // Remember what was new when the page opened, so the "New" chips stay until the next visit.
-  const [fresh] = useState(() => new Set(FAM.notes.filter((n) => n.data.to === me && !n.data.readAt).map((n) => n.id)));
-  const [replyTo, setReplyTo] = useState<string | null>(null);
-  const unread = FAM.notes.filter((n) => n.data.to === me && !n.data.readAt).map((n) => n.id).join(",");
+  const fresh = useSeen(on ? FAM.notes.filter((n) => n.data.to === me && !n.data.readAt).map((n) => n.id) : []);
+  const unread = on ? FAM.notes.filter((n) => n.data.to === me && !n.data.readAt).map((n) => n.id).join(",") : "";
   useEffect(() => { if (unread) markRead(unread.split(",")); }, [unread]);
-  const inbox = FAM.notes.filter((n) => n.data.to === me);
-  if (!inbox.length) return null;
+  return { inbox: on ? FAM.notes.filter((n) => n.data.to === me) : [], fresh };
+}
+
+/** The "From home" section of Coach notes (the list is already filtered and sorted). */
+export function FromHome({ list, fresh }: { list: FamilyItem<NoteData>[]; fresh: Set<string> }) {
+  const me = myId();
+  const [replyTo, setReplyTo] = useState<string | null>(null);
+  if (!list.length) return null;
   const replies = (id: string) => FAM.notes.filter((n) => n.owner === me && n.data.replyTo === id);
   return (
     <section className="stack">
       <h2>From home</h2>
-      {inbox.map((n) => {
+      {list.map((n) => {
         const a = n.data.attemptId ? S.attempts.find((x) => x.id === n.data.attemptId) : undefined;
         return (
           <article key={n.id} className="card stack home-card" style={fresh.has(n.id) ? { borderColor: "var(--accent)" } : undefined}>
@@ -83,23 +102,42 @@ export function FromHome() {
 /* ---------------- parent: messages list ---------------- */
 export function ParentMessages() {
   const kid = S.as || "", me = myId(), name = memberName(kid) || "your child";
-  const thread = FAM.notes.filter((n) => n.data.to === kid || n.owner === kid);
-  const [fresh] = useState(() => new Set(FAM.notes.filter((n) => n.data.to === me && !n.data.readAt).map((n) => n.id)));
+  const kids = students();
+  const fresh = useSeen(FAM.notes.filter((n) => n.data.to === me && !n.data.readAt).map((n) => n.id));
+  const L = useListState("parent-messages", { q: "", sort: "new", who: "current", unread: "all", about: "all" }, {
+    page: 8, step: 10,
+    filters: [
+      { id: "who", label: "Child", options: kids.length > 1 ? [["current", `With ${name}`], ["all", "All children"]] : [["current", `With ${name}`]] },
+      { id: "unread", label: "Unread", options: [["all", "Read and unread"], ["unread", "Unread replies"]] },
+      { id: "about", label: "About", options: withAll("Any topic", [["attempt", "About a problem"], ["general", "General"]]) },
+    ],
+    sort: [["new", "Newest first"], ["old", "Oldest first"]],
+  });
+  const { s } = L;
+  const ids = new Set(s.who === "all" ? kids.map((k) => k.id) : [kid]);
+  const thread = FAM.notes.filter((n) => ids.has(n.data.to) || ids.has(n.owner));
   const unread = thread.filter((n) => n.data.to === me && !n.data.readAt).map((n) => n.id).join(",");
   useEffect(() => { if (unread) markRead(unread.split(",")); }, [unread]);
-  const [n, setN] = useState(8);
-  const del = (x: FamilyItem<NoteData>) => ask({ title: "Delete this note?", text: `${name} won't see it any more.`, ok: "Delete", onOk: () => void deleteItem("note", x.id) });
+  const list = stableSort(thread.filter((x) => {
+    if (s.unread === "unread" && !(ids.has(x.owner) && fresh.has(x.id))) return false;
+    const aboutProblem = !!(x.data.attemptId || x.data.problemTitle);
+    if (s.about !== "all" && (s.about === "attempt") !== aboutProblem) return false;
+    return matchesQuery([x.data.text, x.data.problemTitle, x.data.from, memberName(x.owner)], s.q);
+  }), byDate((x) => x.created, s.sort === "old" ? "asc" : "desc"));
+  const del = (x: FamilyItem<NoteData>) => ask({ title: "Delete this note?", text: `${memberName(x.data.to) || name} won't see it any more.`, ok: "Delete", onOk: () => void deleteItem("note", x.id) });
   if (!kid) return null;
   return (
     <section className="card stack">
       <h3>Messages with {name}</h3>
       <SendNote to={kid} label={`Message ${name}`} />
-      {thread.length ? <div className="stack" style={{ gap: 8 }}>{thread.slice(0, n).map((x) => {
-        const mine = x.owner === me, fromKid = x.owner === kid;
+      {thread.length > 1 || L.dirty ? <ListTools state={L} label="Messages" search="Search messages" shown={list.length} total={thread.length} /> : null}
+      {list.length ? <div className="stack" style={{ gap: 8 }}>{list.slice(0, L.limit).map((x) => {
+        const mine = x.owner === me, fromKid = ids.has(x.owner);
         return (
           <div key={x.id} className={`msg-row ${fromKid ? "kid" : ""}`}>
             <div className="row small" style={{ gap: 8 }}>
-              <strong>{fromKid ? name : x.data.from || memberName(x.owner)}</strong>
+              <strong>{fromKid ? memberName(x.owner) || name : x.data.from || memberName(x.owner)}</strong>
+              {s.who === "all" && !fromKid ? <span className="muted">to {memberName(x.data.to)}</span> : null}
               {x.data.problemTitle ? <span className="muted">on "{x.data.problemTitle}"</span> : x.data.replyTo ? <span className="muted">replied</span> : null}
               <span className="spacer" />
               {fromKid && fresh.has(x.id) ? <span className="chip warn">New</span> : null}
@@ -110,8 +148,8 @@ export function ParentMessages() {
             <NoteBody n={x} />
           </div>
         );
-      })}</div> : <p className="small muted">No messages yet. A short note after a tough problem goes a long way.</p>}
-      {thread.length > n ? <div><button className="btn small" onClick={() => setN(n + 10)}>Show more</button></div> : null}
+      })}</div> : thread.length ? <NoMatch state={L} card={false} /> : <p className="small muted">No messages yet. A short note after a tough problem goes a long way.</p>}
+      {list.length > L.limit ? <div><button className="btn small" onClick={L.more}>Show more</button></div> : null}
     </section>
   );
 }

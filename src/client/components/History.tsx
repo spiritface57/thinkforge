@@ -1,19 +1,31 @@
-import { useState } from "react";
 import { BANK } from "../bank";
 import { SK, SUBJ } from "../content";
 import { openProblems, openSession, practice } from "../logic";
 import { S } from "../store";
-import type { Attempt, Subject } from "../types";
+import type { Attempt } from "../types";
 import { Prompt } from "./Html";
+import { byDate, byNumber, byText, matchesQuery, stableSort, thenBy, type Cmp } from "../listutil";
 import { AttemptNotes } from "./Messages";
+import { ListTools, NoMatch, ShowMore, useListState, withAll, type Options } from "./ListTools";
 
-const FILTERS: { id: Subject | "all"; label: string }[] = [
-  { id: "all", label: "All" }, { id: "math", label: "Math" }, { id: "science", label: "Science" }, { id: "english", label: "English" },
+export const SUBJECT_OPTS: Options = withAll("All subjects", [["math", "Math"], ["science", "Science"], ["english", "English"]]);
+const RESULT_OPTS: Options = withAll("All results", [["solved", "Solved"], ["notyet", "Not solved yet"], ["parked", "Saved for later"], ["practice", "Practice"]]);
+const newest: Cmp<Attempt> = byDate((a) => a.ts);
+export const scoreOf = (a: Attempt): number => a.parentScore ?? a.score;
+const SORTS: [string, string, Cmp<Attempt>][] = [
+  ["new", "Newest first", newest],
+  ["old", "Oldest first", byDate((a) => a.ts, "asc")],
+  ["scoreUp", "Score: low to high", thenBy(byNumber(scoreOf), newest)],
+  ["scoreDown", "Score: high to low", thenBy(byNumber(scoreOf, "desc"), newest)],
+  ["title", "Title A–Z", thenBy(byText((a) => a.title), newest)],
+  ["diff", "Hardest first", thenBy(byNumber((a) => a.diff, "desc"), newest)],
 ];
 const PAGE = 40;
+/** A right answer, or a strong self-checked one, and not saved for later. */
+export const isSolved = (a: Attempt): boolean => !a.parked && (a.correct === true || (a.correct === null && scoreOf(a) >= 85));
 
 /** Has the student ever solved this problem themselves (right answer, or a strong self-checked answer)? */
-const solvedIt = (problemId: string) => S.attempts.some((x) => x.problemId === problemId && !x.parked && (x.correct === true || (x.correct === null && (x.parentScore ?? x.score) >= 85)));
+const solvedIt = (problemId: string) => S.attempts.some((x) => x.problemId === problemId && isSolved(x));
 
 export function AttemptCard({ a }: { a: Attempt }) {
   const pr = BANK.byId[a.problemId];
@@ -48,10 +60,22 @@ export function AttemptCard({ a }: { a: Attempt }) {
 }
 
 export function History() {
-  const [f, setF] = useState<Subject | "all">("all");
-  const [n, setN] = useState(PAGE);
+  const L = useListState("history", { q: "", sort: "new", subj: "all", res: "all" }, {
+    page: PAGE,
+    filters: [{ id: "subj", label: "Subject", options: SUBJECT_OPTS }, { id: "res", label: "Result", options: RESULT_OPTS }],
+    sort: SORTS.map(([v, l]) => [v, l] as const),
+  });
+  const { s } = L;
   const open = openProblems();
-  const list = S.attempts.filter((a) => a.problemId && (f === "all" || a.subj === f)).sort((x, y) => y.ts - x.ts);
+  const all = S.attempts.filter((a) => a.problemId);
+  const list = stableSort(all.filter((a) => {
+    if (s.subj !== "all" && a.subj !== s.subj) return false;
+    if (s.res === "solved" && !isSolved(a)) return false;
+    if (s.res === "notyet" && (a.parked || isSolved(a))) return false;
+    if (s.res === "parked" && !a.parked) return false;
+    if (s.res === "practice" && !a.practice) return false;
+    return matchesQuery([a.title, BANK.byId[a.problemId]?.prompt], s.q);
+  }), (SORTS.find(([v]) => v === s.sort) || SORTS[0]!)[2]);
   return (
     <main>
       <div className="stack"><h1>My problems</h1><p className="muted">Every problem you've worked on. Open one to see the question, your answer and the solution, or try it again.</p></div>
@@ -66,12 +90,11 @@ export function History() {
           ))}
         </section>
       ) : null}
-      <div className="row" role="group" aria-label="Filter by subject">
-        {FILTERS.map((x) => <button key={x.id} className={`btn small ${f === x.id ? "primary" : "ghost"}`} aria-pressed={f === x.id} onClick={() => { setF(x.id); setN(PAGE); }}>{x.label}</button>)}
-      </div>
-      {list.length ? list.slice(0, n).map((a) => <AttemptCard key={a.id} a={a} />)
-        : <div className="card"><h3>Nothing here yet.</h3><p className="muted">Problems you finish show up here, so you can look at them again.</p></div>}
-      {list.length > n ? <div className="row"><button className="btn" onClick={() => setN(n + PAGE)}>Show more</button></div> : null}
+      {all.length ? <ListTools state={L} label="My problems" search="Search titles and questions" shown={list.length} total={all.length} /> : null}
+      {list.length ? list.slice(0, L.limit).map((a) => <AttemptCard key={a.id} a={a} />)
+        : all.length ? <NoMatch state={L} />
+          : <div className="card"><h3>Nothing here yet.</h3><p className="muted">Problems you finish show up here, so you can look at them again.</p></div>}
+      <ShowMore state={L} shown={list.length} />
     </main>
   );
 }

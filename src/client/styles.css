@@ -540,3 +540,30 @@ details.sol[open] summary{margin-bottom:8px}
 .board-wrap.bt-green .sq.l{background:#EEEED2}.board-wrap.bt-green .sq.d{background:#769656}
 .board-wrap.bt-ice .sq.l{background:#EEF6FB}.board-wrap.bt-ice .sq.d{background:#94BED6}
 .board-wrap.bt-night .sq.l{background:#A9B3D1}.board-wrap.bt-night .sq.d{background:#55608A}
+
+/* List toolbar (components/ListTools.tsx): search, compact filter selects, sort, count and reset. Wraps on narrow screens. */
+.list-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.list-tools input[type=search],.list-tools select{min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px;min-width:0;max-width:100%}
+.list-tools input[type=search]{flex:1 1 200px;padding:6px 12px}
+.list-tools select{width:auto;flex:0 1 auto;text-overflow:ellipsis}
+.list-tools select.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.list-tools .lt-sort{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.list-tools .lt-meta{display:inline-flex;align-items:center;gap:12px;margin-left:auto;white-space:nowrap}
+.list-tools .linkbtn{min-height:32px}
+.lt-empty{justify-content:space-between}
+.lt-empty.row:not(.card){padding:4px 0}
+/* Sortable table headers (league standings, family scoreboard). */
+.sort-head{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.sort-btn{background:none;border:1px solid transparent;border-radius:8px;padding:4px 8px;min-height:32px;font:inherit;font-size:.75rem;font-weight:700;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:4px;letter-spacing:.06em;text-transform:uppercase}
+.sort-btn:hover{border-color:var(--line);color:var(--ink)}
+[aria-sort="ascending"]>.sort-btn,[aria-sort="descending"]>.sort-btn{color:var(--accent);border-color:var(--line);background:var(--card)}
+.sort-btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sort-btn .arrow{font-size:.7rem;opacity:.8}
+.lg-row.lg-head{background:none;padding-top:0;padding-bottom:0;font-weight:400}
+.lg-head .sort-btn{padding:4px 4px}
+.lg-head .lg-place .sort-btn{padding:4px 0;min-width:28px;justify-content:center}
+.lg-head .lg-num{justify-self:end}
+.score-table{display:grid;gap:6px}
+.score-row .score-cells{display:flex;flex-wrap:wrap;gap:0 6px}
+.score-row .score-cells [role="cell"]:not(:empty)+[role="cell"]:not(:empty)::before{content:"·";margin-right:6px}
+@media (max-width:520px){.list-tools input[type=search]{flex-basis:100%}}

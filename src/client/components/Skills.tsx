@@ -5,29 +5,73 @@ import { IcFwd } from "../icons";
 import { LEARN, loadLearn } from "../learn";
 import { practiseSkill } from "../logic";
 import { S, prof, render } from "../store";
-import type { Attempt, Subject } from "../types";
-import { AttemptCard } from "./History";
+import { byDate, byNumber, byText, matchesQuery, stableSort, thenBy, type Cmp } from "../listutil";
+import type { Attempt, SkillDef, Subject } from "../types";
+import { AttemptCard, scoreOf } from "./History";
 import { cvar } from "./Html";
+import { ListTools, NoMatch, useListState, withAll } from "./ListTools";
 import { WorldMap } from "./WorldMap";
 
-type Filter = "all" | "wrong" | "notyet";
 let lastSubj: Subject = "math";
+
+interface TopicRow {
+  s: SkillDef; level: number; order: number;
+  /** Best attempt per problem, newest first. */
+  best: Attempt[];
+  done: number; total: number; waiting: number; mastered: number; wrong: number;
+  status: "notstarted" | "progress" | "mastered";
+}
+const STATUS_OPTS = withAll("Any status", [["fix", "To fix"], ["notstarted", "Not started"], ["progress", "In progress"], ["mastered", "Mastered"]]);
+const byOrder: Cmp<TopicRow> = byNumber((r) => r.order);
+const TOPIC_SORTS: [string, string, Cmp<TopicRow>][] = [
+  ["order", "Course order", byOrder],
+  ["weak", "Weakest first", thenBy(byNumber((r) => r.level), byOrder)],
+  ["strong", "Strongest first", thenBy(byNumber((r) => r.level, "desc"), byOrder)],
+  ["waiting", "Most questions waiting", thenBy(byNumber((r) => r.waiting, "desc"), byOrder)],
+  ["az", "A–Z", byText((r) => r.s.name)],
+];
+const Q_SORTS: [string, string, Cmp<Attempt>][] = [
+  ["new", "Newest first", byDate((a) => a.ts)],
+  ["scoreUp", "Score: low to high", thenBy(byNumber(scoreOf), byDate((a) => a.ts))],
+  ["scoreDown", "Score: high to low", thenBy(byNumber(scoreOf, "desc"), byDate((a) => a.ts))],
+];
+const pick = <T,>(xs: [string, string, Cmp<T>][], v: string): Cmp<T> => (xs.find(([k]) => k === v) || xs[0]!)[2];
+const opts = <T,>(xs: [string, string, Cmp<T>][]) => xs.map(([v, l]) => [v, l] as const);
+
+function topicRow(s: SkillDef, order: number, level: number, atts: Attempt[]): TopicRow {
+  // Best result per problem (not counting practice rounds for "done").
+  const best: Record<string, Attempt> = {};
+  for (const a of atts) { const cur = best[a.problemId]; if (!cur || scoreOf(a) > scoreOf(cur)) best[a.problemId] = a; }
+  const doneIds = new Set(atts.filter((a) => !a.practice).map((a) => a.problemId));
+  const bank = BANK.all.filter((x) => x.skillId === s.id && !x.boss);
+  const waiting = bank.filter((x) => !doneIds.has(x.id)).length;
+  const bs = stableSort(Object.values(best), byDate((a) => a.ts));
+  const mastered = bs.filter((a) => scoreOf(a) >= 85).length, wrong = bs.filter((a) => scoreOf(a) < 60).length;
+  // Mastered: every question in the bank done, and every best result at 85 or more.
+  const status = !bs.length ? "notstarted" : !waiting && mastered === bs.length ? "mastered" : "progress";
+  return { s, level, order, best: bs, done: doneIds.size, total: bank.length, waiting, mastered, wrong, status };
+}
 
 /** Topics: every subject and skill with its level, lessons and every question done so far, for review. */
 export function Skills() {
   const p = prof();
   const [subj, setSubj] = useState<Subject>(lastSubj);
-  const [sort, setSort] = useState<"order" | "weak">("order");
-  const [filter, setFilter] = useState<Filter>("all");
   const [open, setOpen] = useState<string | null>(null);
+  const L = useListState("topics", { q: "", sort: "order", status: "all" }, {
+    filters: [{ id: "status", label: "Status", options: STATUS_OPTS }], sort: opts(TOPIC_SORTS),
+  });
+  const QL = useListState("topic-questions", { q: "", sort: "new", show: "all" }, {
+    filters: [{ id: "show", label: "Show", options: [["all", "All questions"], ["notyet", "Not mastered"], ["wrong", "Got wrong"]] }], sort: opts(Q_SORTS),
+  });
   const [, setReady] = useState(LEARN.loaded);
   useEffect(() => { if (!LEARN.loaded) void loadLearn().then(() => setReady(true)); }, []);
   lastSubj = subj;
 
   const bySkill: Record<string, Attempt[]> = {};
   for (const a of S.attempts) if (a.problemId) (bySkill[a.skillId] ||= []).push(a);
-  const skills = SKILLS.filter((s) => s.s === subj).slice();
-  if (sort === "weak") skills.sort((a, b) => p.skills[a.id]!.level - p.skills[b.id]!.level);
+  const rows = SKILLS.filter((s) => s.s === subj).map((s, i) => topicRow(s, i, p.skills[s.id]!.level, bySkill[s.id] || []));
+  const st = L.s.status;
+  const shownRows = stableSort(rows.filter((r) => (st === "all" || (st === "fix" ? r.wrong > 0 : r.status === st)) && matchesQuery([r.s.name, r.s.d], L.s.q)), pick(TOPIC_SORTS, L.s.sort));
 
   const practise = (skill: string) => practiseSkill(skill);
   const lesson = (id: string) => { S.view = "learn"; S.learn = { tab: subj, lesson: id }; render(); window.scrollTo(0, 0); };
@@ -37,37 +81,25 @@ export function Skills() {
       <div className="stack"><h1>Topics</h1><p className="muted">Every topic, from the basics to contest level, as a world to explore. Win medals on the map, or open a topic below to review its lessons and every question you've done. Levels go from 1 (Grade 6 core) to 5 (Olympiad).</p></div>
       <WorldMap />
       <h2 style={{ marginTop: 8 }}>All topics</h2>
-      <div className="row">
-        <div className="subtabs" role="group" aria-label="Subject">{(["math", "science", "english"] as const).map((s) => (
-          <button key={s} aria-pressed={subj === s} onClick={() => { setSubj(s); setOpen(null); }}>{SUBJ[s].short}</button>
-        ))}</div>
-        <span className="spacer" />
-        <label className="small row" style={{ gap: 6 }}>Sort
-          <select value={sort} onChange={(e) => setSort(e.target.value as "order" | "weak")}><option value="order">Course order</option><option value="weak">Weakest first</option></select></label>
-      </div>
-      <div className="stack">{skills.map((s) => {
-        const k = p.skills[s.id]!;
-        const atts = (bySkill[s.id] || []).slice().sort((a, b) => b.ts - a.ts);
-        // Best result per problem (not counting practice rounds for "done").
-        const best: Record<string, Attempt> = {};
-        for (const a of atts) { const cur = best[a.problemId]; const sc = a.parentScore ?? a.score; if (!cur || sc > (cur.parentScore ?? cur.score)) best[a.problemId] = a; }
-        const doneIds = new Set(atts.filter((a) => !a.practice).map((a) => a.problemId));
-        const total = BANK.all.filter((x) => x.skillId === s.id && !x.boss).length;
-        const waiting = BANK.all.filter((x) => x.skillId === s.id && !x.boss && !doneIds.has(x.id)).length;
-        const mastered = Object.values(best).filter((a) => (a.parentScore ?? a.score) >= 85).length;
-        const wrong = Object.values(best).filter((a) => (a.parentScore ?? a.score) < 60).length;
+      <div className="subtabs" role="group" aria-label="Subject">{(["math", "science", "english"] as const).map((s) => (
+        <button key={s} aria-pressed={subj === s} onClick={() => { setSubj(s); setOpen(null); }}>{SUBJ[s].short}</button>
+      ))}</div>
+      <ListTools state={L} label="Topics" search="Search topics" shown={shownRows.length} total={rows.length} />
+      {!shownRows.length ? <NoMatch state={L} /> : null}
+      <div className="stack">{shownRows.map(({ s, level, best, done, total, waiting, mastered, wrong }) => {
         const lessons = LEARN.bySkill[s.id] || [];
         const isOpen = open === s.id;
-        const shown = Object.values(best).filter((a) => { const sc = a.parentScore ?? a.score; return filter === "all" || (filter === "wrong" ? sc < 60 : sc < 85); }).sort((a, b) => b.ts - a.ts);
+        const qf = QL.s.show;
+        const shown = stableSort(best.filter((a) => qf === "all" || (qf === "wrong" ? scoreOf(a) < 60 : scoreOf(a) < 85)), pick(Q_SORTS, QL.s.sort));
         return (
           <section key={s.id} className="card stack" style={cvar(SUBJ[subj].c)}>
             <button className="topic-head" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : s.id)}>
               <div style={{ minWidth: 0, flex: 1, textAlign: "left" }}>
                 <div className="row" style={{ gap: 8 }}><strong>{s.name}</strong>{s.stretch ? <span className="chip">stretch</span> : null}{wrong ? <span className="chip bad">{wrong} to fix</span> : null}</div>
-                <div className="small muted">{LEVEL_NAME[Math.round(k.level)]} · {doneIds.size} done · {mastered} mastered · {waiting} waiting</div>
+                <div className="small muted">{LEVEL_NAME[Math.round(level)]} · {done} done · {mastered} mastered · {waiting} waiting</div>
               </div>
-              <span className="meter" title={`Level ${k.level.toFixed(1)} of 5`}><i style={{ width: ((k.level - 1) / 4) * 100 + "%" }}></i></span>
-              <span className="mono small">{k.level.toFixed(1)}/5</span>
+              <span className="meter" title={`Level ${level.toFixed(1)} of 5`}><i style={{ width: ((level - 1) / 4) * 100 + "%" }}></i></span>
+              <span className="mono small">{level.toFixed(1)}/5</span>
               <span className={`chev ${isOpen ? "open" : ""}`} aria-hidden="true">▾</span>
             </button>
             {isOpen ? (
@@ -77,14 +109,10 @@ export function Skills() {
                   {lessons.map((l) => <button key={l.id} className="btn small" onClick={() => lesson(l.id)}>{l.level === "advanced" ? "Advanced lesson" : "Core lesson"} <IcFwd /></button>)}
                   <button className="btn small primary" onClick={() => practise(s.id)} disabled={!waiting}>{waiting ? "New question" : "All done this week"}</button>
                 </div>
-                {Object.keys(best).length ? (
+                {best.length ? (
                   <>
-                    <div className="row" role="group" aria-label="Show">
-                      {([["all", "All"], ["notyet", "Not mastered"], ["wrong", "Got wrong"]] as const).map(([id, label]) => (
-                        <button key={id} className={`btn small ${filter === id ? "primary" : "ghost"}`} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
-                      ))}
-                    </div>
-                    {shown.length ? shown.map((a) => <AttemptCard key={a.id} a={a} />) : <p className="small muted">Nothing here with this filter.</p>}
+                    <ListTools state={QL} label={`${s.name} questions`} shown={shown.length} total={best.length} />
+                    {shown.length ? shown.map((a) => <AttemptCard key={a.id} a={a} />) : <NoMatch state={QL} card={false} />}
                   </>
                 ) : <p className="small muted">No questions done in this topic yet. Read the core lesson, then try a new question.</p>}
               </div>

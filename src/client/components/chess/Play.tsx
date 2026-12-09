@@ -6,6 +6,8 @@ import { saveProfileSoon } from "../../store";
 import type { ChessGame } from "../../types";
 import { ChessBoard } from "../ChessBoard";
 import { MoveList, NavButtons } from "./MoveList";
+import { byDate, byNumber, stableSort, thenBy, type Cmp } from "../../listutil";
+import { ListTools, NoMatch, ShowMore, useListState, withAll } from "../ListTools";
 import { arrow, chessProg, go, playLine, sanOf, sideName, uci } from "./util";
 
 const START = new Chess().fen();
@@ -19,6 +21,39 @@ function resultText(g: Chess, me: "w" | "b", resigned: boolean): { r: ChessGame[
   if (g.isThreefoldRepetition()) return { r: "draw", text: "Draw by repetition." };
   if (g.isInsufficientMaterial()) return { r: "draw", text: "Draw: not enough pieces left to mate." };
   return { r: "draw", text: "Draw (50-move rule)." };
+}
+
+const GAME_SORTS: [string, string, Cmp<ChessGame>][] = [
+  ["new", "Newest first", byDate((g) => g.ts)],
+  ["old", "Oldest first", byDate((g) => g.ts, "asc")],
+  ["acc", "Best accuracy", thenBy(byNumber((g) => g.accuracy, "desc"), byDate((g) => g.ts))],
+];
+
+/** Setup screen: the last games against the computer (up to 20 are kept). */
+function RecentGames({ games }: { games: ChessGame[] }) {
+  const L = useListState("chess-recent", { q: "", sort: "new", result: "all", level: "all" }, {
+    page: 8, off: games.length < 2,
+    filters: [
+      { id: "result", label: "Result", options: withAll("All results", [["win", "Wins"], ["loss", "Losses"], ["draw", "Draws"]]) },
+      { id: "level", label: "Level", options: withAll("All levels", LEVELS.filter((l) => games.some((g) => g.level === l.n)).map((l) => [String(l.n), `Level ${l.n}`] as const)) },
+    ],
+    sort: GAME_SORTS.map(([v, l]) => [v, l] as const),
+  });
+  const { s } = L;
+  const list = stableSort(games.filter((g) => (s.result === "all" || g.result === s.result) && (s.level === "all" || String(g.level) === s.level)),
+    (GAME_SORTS.find(([v]) => v === s.sort) || GAME_SORTS[0]!)[2]);
+  return (
+    <section className="card stack"><h3>Recent games</h3>
+      {games.length > 1 ? <ListTools state={L} label="Recent games" shown={list.length} total={games.length} /> : null}
+      {!list.length ? <NoMatch state={L} card={false} /> : null}
+      {list.slice(0, L.limit).map((g) => (
+        <div key={g.ts} className="row small"><span className={`chip ${g.result === "win" ? "ok" : g.result === "loss" ? "bad" : ""}`}>{g.result}</span>
+          <span>Level {g.level} · you played {sideName(g.color)} · {g.moves} moves</span>{g.accuracy != null ? <span className="muted">accuracy {g.accuracy}%</span> : null}
+          <span className="spacer" /><span className="muted">{new Date(g.ts).toLocaleDateString("en-CA", { month: "short", day: "numeric" })}</span></div>
+      ))}
+      <ShowMore state={L} shown={list.length} />
+    </section>
+  );
 }
 
 export function PlayView() {
@@ -103,15 +138,7 @@ export function PlayView() {
           </div>
           <div className="row"><button className="btn primary" onClick={start}>Start game</button></div>
         </section>
-        {recent.length ? (
-          <section className="card stack"><h3>Recent games</h3>
-            {recent.slice(0, 8).map((g) => (
-              <div key={g.ts} className="row small"><span className={`chip ${g.result === "win" ? "ok" : g.result === "loss" ? "bad" : ""}`}>{g.result}</span>
-                <span>Level {g.level} · you played {sideName(g.color)} · {g.moves} moves</span>{g.accuracy != null ? <span className="muted">accuracy {g.accuracy}%</span> : null}
-                <span className="spacer" /><span className="muted">{new Date(g.ts).toLocaleDateString("en-CA", { month: "short", day: "numeric" })}</span></div>
-            ))}
-          </section>
-        ) : null}
+        {recent.length ? <RecentGames games={recent} /> : null}
       </main>
     );
   }

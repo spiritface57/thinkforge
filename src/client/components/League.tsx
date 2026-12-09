@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { leagueNudge } from "../../worker/leagues";
-import { createLeague, getLeagues, joinLeague, leaveLeague, type League } from "../league";
+import { createLeague, getLeagues, joinLeague, leaveLeague, type League, type Standing } from "../league";
+import { byNumber, byText, stableSort, thenBy, type Cmp, type Dir } from "../listutil";
+import { SortHeader, useTableSort, type SortCol } from "./ListTools";
 import { S, ask, toast } from "../store";
 import { avatarOf } from "../progress";
 import { Avatar, Initial } from "./AvatarArt";
@@ -12,20 +14,36 @@ function useLeagues(): [League[] | null, () => void] {
   return [ls, refresh];
 }
 
-/** This week's table: place, name, XP and problems. Only display names and the two numbers ever reach the client. */
+const LEAGUE_COLS: SortCol[] = [
+  { id: "place", label: "Place", short: "#", className: "lg-place" },
+  { id: "name", label: "Name", className: "lg-name" },
+  { id: "xp", label: "XP", first: "desc", className: "lg-num" },
+  { id: "solved", label: "Solved", first: "desc", className: "lg-num small" },
+];
+const LEAGUE_SORT: Record<string, (d: Dir) => Cmp<Standing>> = {
+  place: (d) => byNumber((r) => r.place, d),
+  name: (d) => byText((r) => r.display, d),
+  xp: (d) => byNumber((r) => r.xp, d),
+  solved: (d) => byNumber((r) => r.solved, d),
+};
+
+/** This week's table: place, name, XP and problems. Only display names and the two numbers ever reach the client. Column headers sort it. */
 function Table({ l }: { l: League }) {
+  const sort = useTableSort("place");
   if (!l.standings.length) return <p className="small muted">No students in this league yet.</p>;
+  const rows = stableSort(l.standings, thenBy(LEAGUE_SORT[sort.col]!(sort.dir), byNumber((r) => r.place)));
   return (
-    <ol className="league-table" aria-label={`${l.name} standings`}>
-      {l.standings.map((r, i) => (
-        <li key={i} className={`lg-row ${r.me ? "me" : r.mine ? "mine" : ""}`}>
-          <span className="lg-place mono">{r.place}</span>
-          <span className="lg-name">{r.me && S.role === "kid" && S.profile ? <Avatar a={avatarOf(S.profile)} size={24} /> : <Initial name={r.display} size={24} />}<span>{r.display}{r.me ? " (you)" : ""}</span></span>
-          <span className="lg-num mono">{r.xp} XP</span>
-          <span className="lg-num small muted">{r.solved} solved</span>
-        </li>
+    <div className="league-table" role="table" aria-label={`${l.name} standings`}>
+      {l.standings.length > 1 ? <SortHeader cols={LEAGUE_COLS} sort={sort} className="lg-row lg-head" /> : null}
+      {rows.map((r, i) => (
+        <div key={i} role="row" className={`lg-row ${r.me ? "me" : r.mine ? "mine" : ""}`}>
+          <span role="cell" className="lg-place mono">{r.place}</span>
+          <span role="cell" className="lg-name">{r.me && S.role === "kid" && S.profile ? <Avatar a={avatarOf(S.profile)} size={24} /> : <Initial name={r.display} size={24} />}<span>{r.display}{r.me ? " (you)" : ""}</span></span>
+          <span role="cell" className="lg-num mono">{r.xp} XP</span>
+          <span role="cell" className="lg-num small muted">{r.solved} solved</span>
+        </div>
       ))}
-    </ol>
+    </div>
   );
 }
 

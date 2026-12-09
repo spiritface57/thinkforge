@@ -3,7 +3,16 @@ import { students } from "../actions";
 import { FAM, deleteItem, myId, saveItem } from "../family";
 import { REWARD_GOALS, REWARD_ICONS, goalText, rewardFor, rewardProgress } from "../familylogic";
 import { S, ask, prof, toast } from "../store";
+import { byDate, byNumber, byText, stableSort, thenBy, type Cmp } from "../listutil";
 import type { FamilyItem, RewardData, RewardGoal } from "../types";
+import { ListTools, NoMatch, useListState, withAll } from "./ListTools";
+
+type RewardRow = { r: FamilyItem<RewardData>; pr: ReturnType<typeof rewardProgress> | null };
+const RANK = { earned: 0, progress: 1, given: 2 } as const;
+const newestReward: Cmp<RewardRow> = byDate((x) => x.r.created);
+/** Earned (waiting to be given) first, then the nearest goals, then the ones already given. */
+const closest: Cmp<RewardRow> = thenBy(byNumber((x) => (x.pr ? RANK[x.pr.state] : null)), byNumber((x) => x.pr?.frac, "desc"), newestReward);
+const STATE_OPTS = withAll("Any status", [["progress", "In progress"], ["earned", "Earned"], ["given", "Given"]]);
 
 function Bar({ frac, done }: { frac: number; done?: boolean }) {
   return <span className={`rw-bar ${done ? "done" : ""}`} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(frac * 100)}><i style={{ width: Math.round(frac * 100) + "%" }} /></span>;
@@ -30,6 +39,12 @@ export function StudentRewards() {
   const me = myId(), p = prof();
   const mine = FAM.rewards.filter((r) => rewardFor(r.data, me));
   const rows = mine.map((r) => ({ r, pr: rewardProgress(r.data, me, p) }));
+  const L = useListState("rewards", { q: "", sort: "closest", state: "all" }, {
+    off: rows.length < 3,
+    filters: [{ id: "state", label: "Status", options: STATE_OPTS }],
+    sort: [["closest", "Closest to earning"], ["new", "Newest first"]],
+  });
+  const shown = stableSort(rows.filter((x) => L.s.state === "all" || x.pr.state === L.s.state), L.s.sort === "new" ? newestReward : closest);
   const earnedIds = rows.filter((x) => x.pr.state === "earned").map((x) => x.r.id).join(",");
   useEffect(() => {
     if (!earnedIds) return;
@@ -47,7 +62,9 @@ export function StudentRewards() {
     <section className="card stack rewards-card">
       {party ? <Confetti /> : null}
       <span className="label">Your rewards</span>
-      {rows.map(({ r, pr }) => (
+      {rows.length >= 3 ? <ListTools state={L} label="Your rewards" shown={shown.length} total={rows.length} /> : null}
+      {!shown.length ? <NoMatch state={L} card={false} /> : null}
+      {shown.map(({ r, pr }) => (
         <div key={r.id} className="rw-row">
           <span className="rw-icon" aria-hidden="true">{r.data.icon}</span>
           <div className="stack" style={{ gap: 4, minWidth: 0, flex: 1 }}>
@@ -73,6 +90,17 @@ export function ParentRewards() {
   const kids = students(), kid = S.as || "", p = S.profile;
   const kidName = (id: string) => kids.find((k) => k.id === id)?.display || "your child";
   const list = FAM.rewards;
+  const L = useListState("rewards-parent", { q: "", sort: "new", kid: "all", state: "all" }, {
+    off: list.length < 2,
+    filters: [
+      { id: "kid", label: "Child", options: kids.length > 1 ? withAll("All children", kids.map((k) => [k.id, `For ${k.display}`] as const)) : [["all", "All children"]] },
+      { id: "state", label: "Status", options: withAll("Any status", [["earned", "Earned — give it"], ["progress", "In progress"], ["given", "Given"]]) },
+    ],
+    sort: [["new", "Newest first"], ["closest", "Closest to earning"], ["az", "A–Z"]],
+  });
+  const rows: RewardRow[] = list.map((r) => ({ r, pr: kid && p && rewardFor(r.data, kid) ? rewardProgress(r.data, kid, p) : null }));
+  const shown = stableSort(rows.filter(({ r, pr }) => (L.s.kid === "all" || r.data.for === "all" || r.data.for === L.s.kid) && (L.s.state === "all" || pr?.state === L.s.state)),
+    L.s.sort === "closest" ? closest : L.s.sort === "az" ? thenBy(byText((x) => x.r.data.title), newestReward) : newestReward);
 
   const edit = (r: FamilyItem<RewardData>) => { setEditId(r.id); setErr(""); setForm({ title: r.data.title, icon: r.data.icon, goal: r.data.goal, target: String(r.data.target), for: r.data.for }); };
   const save = async () => {
@@ -114,8 +142,9 @@ export function ParentRewards() {
           <div className="row"><button className="btn primary" onClick={() => void save()}>{editId ? "Save changes" : "Add reward"}</button><button className="btn ghost" onClick={() => { setForm(null); setEditId(null); }}>Cancel</button></div>
         </div>
       ) : null}
-      {list.length ? list.map((r) => {
-        const applies = !!kid && rewardFor(r.data, kid), pr = applies && p ? rewardProgress(r.data, kid, p) : null;
+      {list.length > 1 ? <ListTools state={L} label="Rewards" shown={shown.length} total={list.length} /> : null}
+      {list.length && !shown.length ? <NoMatch state={L} card={false} /> : null}
+      {list.length ? shown.map(({ r, pr }) => {
         return (
           <div key={r.id} className="rw-row">
             <span className="rw-icon" aria-hidden="true">{r.data.icon}</span>
