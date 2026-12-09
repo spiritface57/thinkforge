@@ -15,6 +15,34 @@
    "How many eighths are in 3/4?",
    "Write 3/4 as eighths, add the 1/8, then count that many eighth-steps from 0 on the line."
   ],
+  "guide": [
+   {
+    "ask": "How many eighths are in one quarter?",
+    "answer": "2",
+    "accept": [
+     "two",
+     "2/8"
+    ],
+    "nudge": "Cut a quarter of a pizza in half. How many pieces?"
+   },
+   {
+    "ask": "So how many eighths are in 3/4?",
+    "answer": "6",
+    "accept": [
+     "six",
+     "6/8"
+    ],
+    "nudge": "Three quarters, each made of the eighths you just found."
+   },
+   {
+    "ask": "On this line, how many steps are there between 0 and 1?",
+    "answer": "8",
+    "accept": [
+     "eight"
+    ],
+    "nudge": "Each step is 1/8. How many fit into one whole?"
+   }
+  ],
   "solution": "Step 1: To add fractions, the pieces must be the same size. 3/4 = 6/8, because 4 × 2 = 8 and 3 × 2 = 6.\n\nStep 2: 6/8 + 1/8 = **7/8**.\n\nStep 3: The line goes from 0 to 2 with a tick every 1/8. Count 7 ticks from 0: the marker lands just one step before 1.\n\n**Check:** 7/8 is less than 1 whole pizza, which makes sense because 3/4 + 1/4 would be exactly 1 and 1/8 is less than 1/4.\n\n**Common mistake:** adding tops and bottoms (3/4 + 1/8 = 4/12). That would be *less* than 3/4, which can't be right after eating more pizza.",
   "rubric": [
    "Renames 3/4 as 6/8 (a common denominator) before adding",
@@ -54,6 +82,35 @@
    "The gap from 2 1/3 to 3 is 2/3. What is half of that gap?",
    "Start at 2 1/3 and add half of the gap, then find that spot by counting sixths."
   ],
+  "guide": [
+   {
+    "ask": "What is the gap from 2 1/3 to 3?",
+    "answer": "2/3",
+    "accept": [
+     "4/6",
+     "two thirds"
+    ],
+    "nudge": "How much do you add to 2 1/3 to reach 3?"
+   },
+   {
+    "ask": "What is half of that gap?",
+    "answer": "1/3",
+    "accept": [
+     "2/6",
+     "one third"
+    ],
+    "nudge": "Halve the fraction: half of 2 thirds."
+   },
+   {
+    "ask": "How many sixths are in that half-gap?",
+    "answer": "2",
+    "accept": [
+     "two",
+     "2/6"
+    ],
+    "nudge": "One third is the same as how many sixths?"
+   }
+  ],
   "solution": "Step 1: Find the gap: 3 − 2 1/3 = 2/3.\n\nStep 2: Half of the gap: 2/3 = 4/6, and half of 4/6 is 2/6 = 1/3.\n\nStep 3: Add it to the smaller number: 2 1/3 + 1/3 = **2 2/3**.\n\nAnother way: average the two numbers. (7/3 + 9/3) ÷ 2 = 16/3 ÷ 2 = 8/3 = 2 2/3.\n\nOn the line, each whole is cut into 6 sixths. 2 2/3 = 2 4/6, so go to 2 and count 4 sixths more.\n\n**Common mistake:** answering 2 1/2 because it 'sounds' halfway. 2 1/2 is halfway between 2 and 3, not between 2 1/3 and 3.",
   "rubric": [
    "Finds the gap (2/3) and halves it, or averages the two numbers",
@@ -92,6 +149,42 @@
    "Line up the decimal places: 1.75 − 0.40.",
    "Subtract the hundredths, then the tenths, then the ones.",
    "Each tick is 0.05. Find 1.3 first, then go one more small tick."
+  ],
+  "guide": [
+   {
+    "ask": "In 0.4, which place is the 4 in: tenths or hundredths?",
+    "answer": "tenths",
+    "accept": [
+     "tenth",
+     "the tenths"
+    ],
+    "nudge": "The first digit after the decimal point is tenths."
+   },
+   {
+    "ask": "What digit is in the tenths place of 1.75?",
+    "answer": "7",
+    "accept": [
+     "seven"
+    ],
+    "nudge": "Look at the first digit after the decimal point."
+   },
+   {
+    "ask": "7 tenths take away 4 tenths leaves how many tenths?",
+    "answer": "3",
+    "accept": [
+     "three",
+     "0.3"
+    ],
+    "nudge": "Just subtract 4 from 7."
+   },
+   {
+    "ask": "On this line, how much is each small step worth?",
+    "answer": "0.05",
+    "accept": [
+     "1/20"
+    ],
+    "nudge": "Two small steps make one label jump of 0.1."
+   }
   ],
   "solution": "Step 1: Write both numbers with the same number of decimal places: 1.75 − 0.40.\n\nStep 2: 5 − 0 = 5 hundredths; 7 − 4 = 3 tenths; 1 − 0 = 1 one. So 1.75 − 0.40 = **1.35**.\n\nStep 3: On the line, the labels go up by 0.1 and each small step is 0.05. 1.35 is halfway between 1.3 and 1.4.\n\n**Check:** 1.35 + 0.4 = 1.75 ✔\n\n**Common mistake:** lining up the 4 under the 5 (doing 1.75 − 0.04 = 1.71). The 4 in 0.4 is in the tenths place.",
   "rubric": [
@@ -138,6 +231,34 @@
    "−4 − 7 = −11. Now what does 'rose 3' do?",
    "From your 9 a.m. temperature, move 3 to the right."
   ],
+  "guide": [
+   {
+    "ask": "Does 'dropped 7 degrees' move you left or right on the line?",
+    "answer": "left",
+    "accept": [
+     "to the left"
+    ],
+    "nudge": "Dropping means getting colder: smaller numbers."
+   },
+   {
+    "ask": "Where are you at 9 a.m., after dropping 7 from −4?",
+    "answer": "-11",
+    "accept": [
+     "−11",
+     "-11 °c",
+     "minus 11"
+    ],
+    "nudge": "Start at −4 and count 7 steps to the left."
+   },
+   {
+    "ask": "Does 'rose 3 degrees' move you left or right?",
+    "answer": "right",
+    "accept": [
+     "to the right"
+    ],
+    "nudge": "Rising means getting warmer: bigger numbers."
+   }
+  ],
   "solution": "Step 1: Start at −4.\n\nStep 2: Dropping 7 degrees means moving 7 to the left: −4 − 7 = −11.\n\nStep 3: Rising 3 degrees means moving 3 to the right: −11 + 3 = **−8 °C**.\n\nShortcut: the net change is −7 + 3 = −4, and −4 + (−4) = −8.\n\n**Common mistake:** treating −4 − 7 as −3 (moving right because 7 is 'bigger'). Going down from a cold temperature makes it even colder, so the number gets further below zero.",
   "rubric": [
    "Moves left 7 then right 3 (or finds the net change of −4)",
@@ -183,6 +304,41 @@
    "Simplify 350/1000 by dividing top and bottom by 10.",
    "Percent means 'out of 100'. Write the fraction out of 100, then find that spot: each label is 0.1 and each small step is 0.05."
   ],
+  "guide": [
+   {
+    "ask": "The class has raised $350 out of how many dollars?",
+    "answer": "1000",
+    "accept": [
+     "1,000",
+     "$1000"
+    ],
+    "nudge": "What is the goal?"
+   },
+   {
+    "ask": "Divide both 350 and 1000 by 10. What does 1000 become?",
+    "answer": "100",
+    "accept": [
+     "one hundred"
+    ],
+    "nudge": "What is 1000 ÷ 10?"
+   },
+   {
+    "ask": "What is 3/10 of $1000?",
+    "answer": "300",
+    "accept": [
+     "$300"
+    ],
+    "nudge": "Find 1/10 of 1000 first, then multiply by 3."
+   },
+   {
+    "ask": "On this line, how much is each small step worth?",
+    "answer": "0.05",
+    "accept": [
+     "1/20"
+    ],
+    "nudge": "Two small steps make one label jump of 0.1."
+   }
+  ],
   "solution": "Step 1: Fraction raised = 350/1000.\n\nStep 2: Divide top and bottom by 10: 35/100 = 0.35 = **35%**.\n\nStep 3: On the line, 0.35 is halfway between the 0.3 and 0.4 labels.\n\n**Check:** 10% of 1000 is 100, so 35% is 350 ✔\n\n**Common mistake:** placing the marker at 0.0350 or at 3.5 by moving the decimal the wrong way. 350 out of 1000 is a bit more than one third of the way, so the marker should be a little past 1/3.",
   "rubric": [
    "Writes 350/1000 as 35/100 = 0.35 = 35%",
@@ -227,6 +383,39 @@
    "First solve 2x − 3 = 8, as if it were an equation.",
    "Undo the − 3 first, then undo the × 2.",
    "Add 3 to both sides, then divide both sides by 2. Then test a number bigger and a number smaller than your boundary."
+  ],
+  "guide": [
+   {
+    "ask": "To solve 2x − 3 = 8, which do you undo first: the − 3 or the × 2?",
+    "answer": "the − 3",
+    "accept": [
+     "-3",
+     "− 3",
+     "minus 3",
+     "subtract 3",
+     "the -3",
+     "the minus 3",
+     "subtraction",
+     "the - 3"
+    ],
+    "nudge": "Undo in reverse order: the × 2 was done first, so it is undone last."
+   },
+   {
+    "ask": "After adding 3 to both sides, what does 2x equal?",
+    "answer": "11",
+    "accept": [
+     "eleven"
+    ],
+    "nudge": "What is 8 + 3?"
+   },
+   {
+    "ask": "Test x = 6: what is 2(6) − 3?",
+    "answer": "9",
+    "accept": [
+     "nine"
+    ],
+    "nudge": "Multiply first, then subtract."
+   }
   ],
   "solution": "Step 1: Find the boundary by solving 2x − 3 = 8.\n\nStep 2: Add 3 to both sides: 2x = 11.\n\nStep 3: Divide by 2: x = **5.5**.\n\nStep 4: Test each side. x = 6: 2(6) − 3 = 9 > 8 ✔. x = 5: 2(5) − 3 = 7, not > 8 ✘. So the solutions are all numbers **greater than 5.5**. The boundary itself gives exactly 8, which is not *greater* than 8, so 5.5 is **not** a solution (an open circle on a number line).\n\n**Common mistake:** dividing first (x − 3 = 4, x = 7). The −3 must be undone before the ×2, because order of operations did the ×2 first.",
   "rubric": [
@@ -274,6 +463,44 @@
    "'Distance from the x-axis' tells you how far up or down the point is, so it is about the y-coordinate.",
    "P: x is negative and y is positive, each 4 away from 0. Q: right means positive x, below means negative y."
   ],
+  "guide": [
+   {
+    "ask": "In Quadrant II, is the x-coordinate positive or negative?",
+    "answer": "negative",
+    "accept": [
+     "neg",
+     "-"
+    ],
+    "nudge": "Quadrant II is the top-left. Left of the y-axis means..."
+   },
+   {
+    "ask": "'4 units from the x-axis' tells you about which coordinate: x or y?",
+    "answer": "y",
+    "accept": [
+     "the y-coordinate",
+     "y-coordinate"
+    ],
+    "nudge": "Distance from the x-axis is how far up or down you are."
+   },
+   {
+    "ask": "Does 'to the right of the y-axis' make x positive or negative?",
+    "answer": "positive",
+    "accept": [
+     "pos",
+     "+"
+    ],
+    "nudge": "Right of the y-axis is where x is bigger than 0."
+   },
+   {
+    "ask": "Does 'below the x-axis' make y positive or negative?",
+    "answer": "negative",
+    "accept": [
+     "neg",
+     "-"
+    ],
+    "nudge": "Below the x-axis is where y is less than 0."
+   }
+  ],
   "solution": "Step 1: Quadrant II is the top-left: x is negative, y is positive. Being 4 from both axes means |x| = 4 and |y| = 4, so **P = (−4, 4)**.\n\nStep 2: Q is 2 right of the y-axis, so x = 2. It is 5 below the x-axis, so y = −5. **Q = (2, −5)**, which is in **Quadrant IV** (bottom-right).\n\n**Common mistake:** mixing up which axis a distance is measured from. 'Below the x-axis' changes y, not x. Another mistake is numbering the quadrants clockwise; they go counterclockwise starting at the top-right.",
   "rubric": [
    "Uses the signs of x and y in each quadrant correctly",
@@ -315,6 +542,39 @@
    "The y-axis is the vertical line in the middle. Each image point is the same distance from it, on the other side.",
    "When you reflect in the y-axis, which coordinate stays the same: x or y?",
    "Keep each y-coordinate and change the sign of each x-coordinate."
+  ],
+  "guide": [
+   {
+    "ask": "When you reflect in the y-axis, which coordinate stays the same: x or y?",
+    "answer": "y",
+    "accept": [
+     "the y-coordinate",
+     "y-coordinate"
+    ],
+    "nudge": "The y-axis is a vertical mirror. Does a point move up or down in it?"
+   },
+   {
+    "ask": "How many units is A(1, 1) from the y-axis?",
+    "answer": "1",
+    "accept": [
+     "one"
+    ],
+    "nudge": "Count the steps from A straight across to the vertical axis."
+   },
+   {
+    "ask": "What happens to the sign of each x-coordinate: does it stay or flip?",
+    "answer": "flip",
+    "accept": [
+     "flips",
+     "it flips",
+     "changes",
+     "it changes",
+     "opposite",
+     "becomes negative",
+     "flipped"
+    ],
+    "nudge": "The image lands on the other side of the y-axis."
+   }
   ],
   "solution": "Step 1: Reflecting in the y-axis flips the shape left ↔ right. Each point stays at the same height (same y) and the same distance from the y-axis, just on the other side.\n\nStep 2: So (x, y) → (−x, y):\n\n- A(1, 1) → A′(−1, 1)\n- B(4, 1) → B′(−4, 1)\n- C(2, 4) → C′(−2, 4)\n\nStep 3: Check: the image is the same size and shape, but 'facing' the other way (the orientation is reversed).\n\n**Common mistake:** changing the y-coordinate instead (that is a reflection in the x-axis), or changing both signs (that is a 180° rotation).",
   "rubric": [
@@ -383,6 +643,40 @@
    "Right and left change the x-coordinate; up and down change the y-coordinate.",
    "Moving right 6 means add 6 to x. What does moving down 7 do to y?",
    "Use the rule (x, y) → (x + 6, y − 7) on each vertex. Watch your negatives!"
+  ],
+  "guide": [
+   {
+    "ask": "Moving 6 units right changes which coordinate: x or y?",
+    "answer": "x",
+    "accept": [
+     "the x-coordinate",
+     "x-coordinate"
+    ],
+    "nudge": "Right and left move along the horizontal axis."
+   },
+   {
+    "ask": "Moving 7 units down: do you add 7 to y or subtract 7 from y?",
+    "answer": "subtract",
+    "accept": [
+     "subtract 7",
+     "minus 7",
+     "take away 7",
+     "-7",
+     "subtracting"
+    ],
+    "nudge": "Down means the y-value gets smaller."
+   },
+   {
+    "ask": "Practise the rule on the origin: where does (0, 0) go?",
+    "answer": "(6, -7)",
+    "accept": [
+     "6, -7",
+     "(6,-7)",
+     "(6, −7)",
+     "6,-7"
+    ],
+    "nudge": "Move 6 right and 7 down from (0, 0)."
+   }
   ],
   "solution": "Step 1: The rule is (x, y) → (x + 6, y − 7).\n\nStep 2:\n\n- A(−5, 3) → (−5 + 6, 3 − 7) = **(1, −4)**\n- B(−2, 3) → (4, −4)\n- C(−4, 5) → (2, −2)\n\nStep 3: Check: every point moved the same amount, so the image is the same size, shape and orientation. Side AB was horizontal and 3 units long, and A′B′ is too.\n\n**Common mistake:** with −5 + 6, getting −11 or −1. Think of it on a number line: start at −5 and go 6 to the right, which passes 0 and lands at 1.",
   "rubric": [
@@ -453,6 +747,42 @@
    "A point 1 right and 2 up turns into a point 2 left and 1 up. Can you see why?",
    "For a 90° counterclockwise turn, (x, y) → (−y, x): swap the coordinates, then make the new first one its opposite."
   ],
+  "guide": [
+   {
+    "ask": "A 90° counterclockwise turn moves Quadrant I points into which quadrant?",
+    "answer": "II",
+    "accept": [
+     "2",
+     "quadrant ii",
+     "quadrant 2",
+     "two",
+     "second",
+     "the second"
+    ],
+    "nudge": "Turn a quarter to the left from the top-right corner."
+   },
+   {
+    "ask": "Practise on (1, 0), one step right of the origin. After a quarter turn to the left, where is it?",
+    "answer": "(0, 1)",
+    "accept": [
+     "0, 1",
+     "(0,1)",
+     "0,1"
+    ],
+    "nudge": "'Right' turns into 'up'."
+   },
+   {
+    "ask": "Practise on (0, 1), one step up. After a quarter turn to the left, where is it?",
+    "answer": "(-1, 0)",
+    "accept": [
+     "-1, 0",
+     "(-1,0)",
+     "(−1, 0)",
+     "-1,0"
+    ],
+    "nudge": "'Up' turns into 'left'."
+   }
+  ],
   "solution": "Step 1: A quarter turn counterclockwise moves Quadrant I points into Quadrant II.\n\nStep 2: Think about A(1, 2): 'right 1, up 2'. After turning the whole picture 90° to the left, 'right' becomes 'up' and 'up' becomes 'left'. So A′ is 'up 1, left 2' = (−2, 1).\n\nStep 3: The rule is (x, y) → (−y, x):\n\n- A(1, 2) → (−2, 1)\n- B(4, 2) → (−2, 4)\n- C(4, 4) → (−4, 4)\n\nStep 4: Check: AB was horizontal (length 3), so A′B′ should be vertical (length 3). A′(−2, 1) to B′(−2, 4) is vertical, length 3 ✔\n\n**Common mistake:** just swapping the coordinates to (2, 1). That is a reflection in the line y = x, not a rotation. Another mistake is turning clockwise, which gives (2, −1).",
   "rubric": [
    "Uses (x, y) → (−y, x) or turns each point a quarter turn left",
@@ -520,6 +850,50 @@
    "A half turn sends each point through the origin to the opposite side.",
    "The origin is exactly halfway between a point and its image after a 180° turn.",
    "For 180°, (x, y) → (−x, −y): change the sign of both coordinates."
+  ],
+  "guide": [
+   {
+    "ask": "After a half turn, which point is exactly halfway between a point and its image?",
+    "answer": "origin",
+    "accept": [
+     "the origin",
+     "(0, 0)",
+     "0,0",
+     "(0,0)"
+    ],
+    "nudge": "What point are you turning around?"
+   },
+   {
+    "ask": "Practise: where does (1, 0) go after a 180° turn?",
+    "answer": "(-1, 0)",
+    "accept": [
+     "-1, 0",
+     "(-1,0)",
+     "(−1, 0)",
+     "-1,0"
+    ],
+    "nudge": "Go straight through the origin to the same distance on the other side."
+   },
+   {
+    "ask": "Practise: where does (0, 3) go after a 180° turn?",
+    "answer": "(0, -3)",
+    "accept": [
+     "0, -3",
+     "(0,-3)",
+     "(0, −3)",
+     "0,-3"
+    ],
+    "nudge": "Straight down through the origin, the same distance."
+   },
+   {
+    "ask": "Do a half turn clockwise and a half turn counterclockwise end in the same place? (yes/no)",
+    "answer": "yes",
+    "accept": [
+     "yeah",
+     "yep"
+    ],
+    "nudge": "Halfway around a circle, either way, is the same spot."
+   }
   ],
   "solution": "Step 1: A 180° rotation about the origin sends each point straight through the origin to the same distance on the other side. The rule is (x, y) → (−x, −y).\n\nStep 2:\n\n- A(2, 1) → (−2, −1)\n- B(5, 1) → (−5, −1)\n- C(5, 3) → (−5, −3)\n\nStep 3: The image is in Quadrant III, the opposite corner from Quadrant I.\n\nDirection does not matter: half a turn clockwise and half a turn counterclockwise end in the same place.\n\n**Common mistake:** only changing one sign. Changing only x is a reflection in the y-axis; changing only y is a reflection in the x-axis. A half turn changes both.",
   "rubric": [
@@ -589,6 +963,34 @@
    "How do you get from B to A? (How many units left or right, up or down?)",
    "Make the same move starting from C: D is reached from C exactly the way A is reached from B."
   ],
+  "guide": [
+   {
+    "ask": "Going from B(2, −2) to A(−3, −2), how many units left do you move?",
+    "answer": "5",
+    "accept": [
+     "five"
+    ],
+    "nudge": "Count from x = 2 to x = −3."
+   },
+   {
+    "ask": "And how many units up or down?",
+    "answer": "0",
+    "accept": [
+     "zero",
+     "none"
+    ],
+    "nudge": "Compare the y-coordinates of A and B."
+   },
+   {
+    "ask": "Side CD must match side BA. From which point do you make the same move to reach D?",
+    "answer": "c",
+    "accept": [
+     "point c",
+     "from c"
+    ],
+    "nudge": "D sits next to both C and A."
+   }
+  ],
   "solution": "Step 1: In a parallelogram, opposite sides are parallel and the same length. Going around in order A → B → C → D, side BA matches side CD.\n\nStep 2: From B(2, −2) to A(−3, −2) is **5 left, 0 up**.\n\nStep 3: Do the same from C(4, 2): 5 left → **D(−1, 2)**.\n\nStep 4: Check the other pair: from A to D is 2 right and 4 up, and from B to C is also 2 right and 4 up ✔\n\n**Common mistake:** putting D at (−3, 2) to make a rectangle-like shape, or at (9, 2) by going the wrong way. The order ABCD matters: D must sit next to both A and C.",
   "rubric": [
    "Uses equal and parallel opposite sides (same 'move' from B to A as from C to D)",
@@ -649,6 +1051,50 @@
    "Area of a triangle = base × height ÷ 2. What height gives an area of 12?",
    "Points that are the same distance from A and B lie on the vertical line straight through the middle of AB. Go up from the midpoint by the height you found."
   ],
+  "guide": [
+   {
+    "ask": "How long is base AB?",
+    "answer": "6",
+    "accept": [
+     "six",
+     "6 units"
+    ],
+    "nudge": "Count from x = −4 to x = 2."
+   },
+   {
+    "ask": "Area = base × height ÷ 2. What height gives an area of 12?",
+    "answer": "4",
+    "accept": [
+     "four",
+     "4 units"
+    ],
+    "nudge": "Half of base × height must be 12."
+   },
+   {
+    "ask": "The base lies on the line y = ?",
+    "answer": "-2",
+    "accept": [
+     "−2",
+     "y = -2",
+     "minus 2"
+    ],
+    "nudge": "Look at the y-coordinates of A and B."
+   },
+   {
+    "ask": "Points the same distance from A and B lie on a vertical line through which point of AB?",
+    "answer": "midpoint",
+    "accept": [
+     "the midpoint",
+     "middle",
+     "the middle",
+     "centre",
+     "center",
+     "the centre",
+     "the center"
+    ],
+    "nudge": "Think of a seesaw balanced exactly between A and B."
+   }
+  ],
   "solution": "Step 1: AB is horizontal from x = −4 to x = 2, so the base is 6 units.\n\nStep 2: Area = base × height ÷ 2, so 12 = 6 × h ÷ 2, which gives 6h = 24 and **h = 4**.\n\nStep 3: C must be 4 units above the line y = −2, so its y-coordinate is −2 + 4 = 2.\n\nStep 4: To be the same distance from A and B, C must be above the midpoint of AB. The midpoint's x is (−4 + 2) ÷ 2 = −1. So **C = (−1, 2)** (an isosceles triangle).\n\n**Common mistake:** forgetting to divide by 2 and using a height of 2, which gives area 6. Another mistake is counting the height from y = 0 instead of from the base at y = −2, which would put C at (−1, 4).",
   "rubric": [
    "Finds the base (6) and uses area = base × height ÷ 2 to get height 4",
@@ -704,6 +1150,36 @@
    "The midpoint is exactly halfway, so the trip from A to M is the same as the trip from M to B.",
    "How many units right and how many units down do you move to go from A to M?",
    "Make the same move again, starting at M."
+  ],
+  "guide": [
+   {
+    "ask": "From A(−5, 4) to M(−1, 1), how many units right do you move?",
+    "answer": "4",
+    "accept": [
+     "four"
+    ],
+    "nudge": "Count from x = −5 to x = −1."
+   },
+   {
+    "ask": "And how many units down?",
+    "answer": "3",
+    "accept": [
+     "three"
+    ],
+    "nudge": "Count from y = 4 to y = 1."
+   },
+   {
+    "ask": "Is B on the same side of M as A, or on the other side?",
+    "answer": "other side",
+    "accept": [
+     "the other side",
+     "other",
+     "opposite",
+     "the opposite side",
+     "opposite side"
+    ],
+    "nudge": "M is in the middle of A and B."
+   }
   ],
   "solution": "Step 1: From A(−5, 4) to M(−1, 1): x goes from −5 to −1 (**4 right**), y goes from 4 to 1 (**3 down**).\n\nStep 2: B is the same move again from M: −1 + 4 = 3 and 1 − 3 = −2. So **B = (3, −2)**.\n\nStep 3: Check: the midpoint of (−5, 4) and (3, −2) is ((−5 + 3) ÷ 2, (4 + (−2)) ÷ 2) = (−1, 1) ✔\n\n**Common mistake:** finding the midpoint of A and M, (−3, 2.5), instead of extending past M. M is in the middle, so B must be on the other side of M from A.",
   "rubric": [
@@ -761,6 +1237,33 @@
    "40% means 40 out of 100. Can you write that as a simpler fraction?",
    "40% = 2/5. Find 1/5 of the grid first, then double it."
   ],
+  "guide": [
+   {
+    "ask": "How many squares are in the whole grid?",
+    "answer": "25",
+    "accept": [
+     "twenty-five"
+    ],
+    "nudge": "Multiply rows by columns."
+   },
+   {
+    "ask": "40% = 40/100. How many fifths is that?",
+    "answer": "2",
+    "accept": [
+     "two",
+     "2/5"
+    ],
+    "nudge": "Simplify 40/100 by dividing top and bottom by 20."
+   },
+   {
+    "ask": "What is 1/5 of the grid, in squares?",
+    "answer": "5",
+    "accept": [
+     "five"
+    ],
+    "nudge": "Split the squares into 5 equal groups."
+   }
+  ],
   "solution": "Step 1: The grid has 5 × 5 = 25 squares.\n\nStep 2: 40% = 40/100 = 2/5.\n\nStep 3: 1/5 of 25 = 5, so 2/5 of 25 = **10 squares**.\n\nNeat check: 2 of the 5 rows is exactly 2/5 of the grid, so shading 2 full rows works.\n\n**Common mistake:** shading 40 squares or 4 squares. Percent is 'out of 100', but this grid has 25 squares, so you must scale: 40 out of 100 is the same as 10 out of 25.",
   "rubric": [
    "Counts 25 squares and converts 40% to 2/5 (or 10 out of 25)",
@@ -790,6 +1293,32 @@
    "A ratio of 3 : 5 compares the shaded part to the unshaded part, not to the whole.",
    "If 3 parts are shaded and 5 parts are not, how many parts make up the whole grid?",
    "There are 3 + 5 = 8 equal parts. Find how many squares are in one part."
+  ],
+  "guide": [
+   {
+    "ask": "How many squares are in the grid?",
+    "answer": "32",
+    "accept": [
+     "thirty-two"
+    ],
+    "nudge": "Multiply rows by columns."
+   },
+   {
+    "ask": "With shaded : unshaded = 3 : 5, how many equal parts make up the whole grid?",
+    "answer": "8",
+    "accept": [
+     "eight"
+    ],
+    "nudge": "Add the shaded parts and the unshaded parts."
+   },
+   {
+    "ask": "How many squares are in one part?",
+    "answer": "4",
+    "accept": [
+     "four"
+    ],
+    "nudge": "Share all the squares equally among the parts."
+   }
   ],
   "solution": "Step 1: The grid has 4 × 8 = 32 squares.\n\nStep 2: Shaded : unshaded = 3 : 5, so the whole is 3 + 5 = 8 parts.\n\nStep 3: One part = 32 ÷ 8 = 4 squares.\n\nStep 4: Shaded = 3 parts = **12 squares**, unshaded = 5 parts = 20 squares. Check: 12 : 20 = 3 : 5 (divide both by 4) ✔\n\n**Common mistake:** treating 3 : 5 as 3/5 of the grid and shading 3/5 × 32 = 19.2 squares (not even a whole number!). 3 : 5 shaded-to-unshaded means 3/8 of the whole is shaded.",
   "rubric": [
@@ -822,6 +1351,32 @@
    "Now take 2/3 of that many squares.",
    "'Of' means multiply: 2/3 × 3/4. Multiply the numerators and the denominators, then simplify."
   ],
+  "guide": [
+   {
+    "ask": "How many squares are in the grid?",
+    "answer": "24",
+    "accept": [
+     "twenty-four"
+    ],
+    "nudge": "Multiply rows by columns."
+   },
+   {
+    "ask": "What is 3/4 of the grid, in squares?",
+    "answer": "18",
+    "accept": [
+     "eighteen"
+    ],
+    "nudge": "Find 1/4 of the grid first, then take 3 of those."
+   },
+   {
+    "ask": "Split those squares into 3 equal groups. How many are in each group?",
+    "answer": "6",
+    "accept": [
+     "six"
+    ],
+    "nudge": "Divide the squares you found by 3."
+   }
+  ],
   "solution": "Step 1: The grid has 4 × 6 = 24 squares.\n\nStep 2: 3/4 of 24 = 18 squares (3 of the 4 rows).\n\nStep 3: 2/3 of 18 = 12 squares.\n\nStep 4: As one fraction: 2/3 × 3/4 = 6/12 = **1/2** of the grid, and 1/2 of 24 = 12 ✔\n\n**Common mistake:** adding the fractions (2/3 + 3/4) or shading 2/3 of the grid and 3/4 of the grid separately. 'Of' means you take a part of a part, so the answer is smaller than both fractions.",
   "rubric": [
    "Finds 3/4 of the grid (18) and then 2/3 of that (12), or multiplies 2/3 × 3/4",
@@ -851,6 +1406,40 @@
    "How many squares are on the whole banner?",
    "Find 3/8 of the banner and 15% of the banner separately, as numbers of squares.",
    "3/8 of 40 and 15/100 of 40: add the two counts."
+  ],
+  "guide": [
+   {
+    "ask": "How many squares are on the whole banner?",
+    "answer": "40",
+    "accept": [
+     "forty"
+    ],
+    "nudge": "Multiply rows by columns."
+   },
+   {
+    "ask": "What is 3/8 of the banner, in squares?",
+    "answer": "15",
+    "accept": [
+     "fifteen"
+    ],
+    "nudge": "Find 1/8 of the banner first, then take 3 of those."
+   },
+   {
+    "ask": "What is 10% of the banner, in squares?",
+    "answer": "4",
+    "accept": [
+     "four"
+    ],
+    "nudge": "10% means divide by 10."
+   },
+   {
+    "ask": "What is 5% of the banner, in squares?",
+    "answer": "2",
+    "accept": [
+     "two"
+    ],
+    "nudge": "5% is half of 10%."
+   }
   ],
   "solution": "Step 1: The banner has 5 × 8 = 40 squares.\n\nStep 2: Grade 6: 3/8 of 40 = 40 ÷ 8 × 3 = **15 squares**.\n\nStep 3: Grade 5: 15% of 40 = 0.15 × 40 = **6 squares** (10% is 4, 5% is 2).\n\nStep 4: Total painted = 15 + 6 = **21 squares**.\n\nAnother way: 3/8 = 37.5%, and 37.5% + 15% = 52.5% of 40 = 21.\n\n**Common mistake:** adding 3/8 and 15% as if 15% were 15/8 or 1/15. Change both to squares (or both to percents) before adding.",
   "rubric": [
@@ -882,6 +1471,40 @@
    "How many squares is 1/3 of the grid? How many is 2/5?",
    "1/3 of 60 is 20 and 2/5 of 60 is 24. Can you shade exactly 20 or exactly 24?",
    "'Greater than' and 'less than' leave out the end values. List the whole numbers strictly between your two counts."
+  ],
+  "guide": [
+   {
+    "ask": "How many squares are in the grid?",
+    "answer": "60",
+    "accept": [
+     "sixty"
+    ],
+    "nudge": "Multiply rows by columns."
+   },
+   {
+    "ask": "What is 1/3 of the grid, in squares?",
+    "answer": "20",
+    "accept": [
+     "twenty"
+    ],
+    "nudge": "Divide the total by 3."
+   },
+   {
+    "ask": "What is 2/5 of the grid, in squares?",
+    "answer": "24",
+    "accept": [
+     "twenty-four"
+    ],
+    "nudge": "Find 1/5 first, then double it."
+   },
+   {
+    "ask": "Can you shade exactly the 1/3 amount and still be 'greater than 1/3'? (yes/no)",
+    "answer": "no",
+    "accept": [
+     "nope"
+    ],
+    "nudge": "Is a number greater than itself?"
+   }
   ],
   "solution": "Step 1: The grid has 6 × 10 = 60 squares.\n\nStep 2: 1/3 of 60 = 20 and 2/5 of 60 = 24.\n\nStep 3: The shaded count must be **more than 20** and **less than 24**, so it can be **21, 22 or 23**.\n\nStep 4: Check one: 22/60 ≈ 0.367, which is between 1/3 ≈ 0.333 and 2/5 = 0.4 ✔\n\n**Common mistake:** including 20 or 24. Those make the fraction *equal* to 1/3 or 2/5, and the question asks for strictly between.",
   "rubric": [
@@ -916,6 +1539,37 @@
    "If the mean of 6 days is 5.5 hours, what was the total for all 6 days?",
    "Add up Monday to Friday from the graph.",
    "Saturday = (6 × 5.5) − (the Monday-to-Friday total)."
+  ],
+  "guide": [
+   {
+    "ask": "If the mean of 6 days is 5.5 hours, what is the total for all 6 days?",
+    "answer": "33",
+    "accept": [
+     "33 h",
+     "thirty-three"
+    ],
+    "nudge": "Mean × number of days = total."
+   },
+   {
+    "ask": "What is the total for Monday to Friday?",
+    "answer": "25.5",
+    "accept": [
+     "25.5 h"
+    ],
+    "nudge": "Add the five bars carefully."
+   },
+   {
+    "ask": "Will Saturday's bar be above or below 5.5 hours?",
+    "answer": "above",
+    "accept": [
+     "above 5.5",
+     "higher",
+     "more",
+     "over",
+     "greater"
+    ],
+    "nudge": "The other days average less than 5.5. What must Saturday do to the mean?"
+   }
   ],
   "solution": "Step 1: Mean = total ÷ number of days, so total = 5.5 × 6 = **33 hours**.\n\nStep 2: Monday to Friday: 4 + 6.5 + 3 + 7 + 5 = **25.5 hours**.\n\nStep 3: Saturday = 33 − 25.5 = **7.5 hours**.\n\nCheck: (25.5 + 7.5) ÷ 6 = 33 ÷ 6 = 5.5 ✔\n\n**Common mistake:** setting Saturday to 5.5 because 'the mean is 5.5'. The mean is the *balance point* of all the days, not the value of the missing one. Since the other days average only 5.1, Saturday has to be above 5.5 to pull the mean up.",
   "rubric": [
@@ -966,6 +1620,41 @@
    "Sort the four known scores: 7, 9, 12, 15. Where could the new score go in this list?",
    "If the new score is below 9, the middle value is 9. If it is above 12, the middle value is 12. What if it is between 9 and 12?"
   ],
+  "guide": [
+   {
+    "ask": "With 5 games sorted from least to greatest, which position is the median? (number)",
+    "answer": "3",
+    "accept": [
+     "3rd",
+     "third"
+    ],
+    "nudge": "The middle of 5 has 2 on each side."
+   },
+   {
+    "ask": "Sort the four known scores. What is the second smallest?",
+    "answer": "9",
+    "accept": [
+     "nine"
+    ],
+    "nudge": "Put 12, 7, 15, 9 in order."
+   },
+   {
+    "ask": "And what is the third smallest of the four?",
+    "answer": "12",
+    "accept": [
+     "twelve"
+    ],
+    "nudge": "Keep going along your sorted list."
+   },
+   {
+    "ask": "If Game 3 were below 9, what would the median of all five games be?",
+    "answer": "9",
+    "accept": [
+     "nine"
+    ],
+    "nudge": "Add a small number to the start of your list. What is in the middle now?"
+   }
+  ],
   "solution": "Step 1: Sort the known games: 7, 9, 12, 15.\n\nStep 2: With five games, the median is the 3rd value in order.\n\n- If Game 3 ≤ 9, the order is ?, 7, 9 … and the 3rd value is **9**.\n- If Game 3 ≥ 12, the 3rd value is **12**.\n- If Game 3 is between 9 and 12, it *is* the middle value.\n\nStep 3: To make the median 10, Game 3 must be **10 goals**: 7, 9, **10**, 12, 15.\n\n**Common mistake:** finding the mean instead, or choosing a value so the *total* works out. The median only cares about the middle position, not the size of the other numbers.",
   "rubric": [
    "Sorts the data and uses the 3rd value as the median",
@@ -1012,6 +1701,43 @@
    "Use the mean first: what must Tuesday + Thursday add up to?",
    "The total is 4 × 6 = 24, so Tuesday + Thursday = 11. Now try some pairs and find each range.",
    "Make a table of pairs that add to 11 (Tuesday bigger): 6 + 5, 7 + 4, 8 + 3, 9 + 2, … For each, find greatest − least of all four days."
+  ],
+  "guide": [
+   {
+    "ask": "The mean of the four days is 6 km. What is the total for all four days?",
+    "answer": "24",
+    "accept": [
+     "24 km"
+    ],
+    "nudge": "Mean × number of days = total."
+   },
+   {
+    "ask": "Take away Monday and Wednesday. What must Tuesday + Thursday add up to?",
+    "answer": "11",
+    "accept": [
+     "11 km"
+    ],
+    "nudge": "Subtract 5 and 8 from the total."
+   },
+   {
+    "ask": "Try Tuesday 8 and Thursday 3. What is the range of all four days?",
+    "answer": "5",
+    "accept": [
+     "5 km"
+    ],
+    "nudge": "Range = greatest minus least, using all four days."
+   },
+   {
+    "ask": "As Tuesday gets bigger and Thursday smaller, does the range get bigger or smaller?",
+    "answer": "bigger",
+    "accept": [
+     "larger",
+     "it gets bigger",
+     "greater",
+     "bigger range"
+    ],
+    "nudge": "The ends of the data spread farther apart."
+   }
   ],
   "solution": "Step 1: Mean 6 km over 4 days → total 24 km. Tuesday + Thursday = 24 − 5 − 8 = **11 km**.\n\nStep 2: Test pairs with Tuesday > Thursday:\n\n| Tue | Thu | Range |\n| 6 | 5 | 8 − 5 = 3 |\n| 7 | 4 | 8 − 4 = 4 |\n| 8 | 3 | 8 − 3 = 5 |\n| 9 | 2 | 9 − 2 = **7** |\n| 10 | 1 | 10 − 1 = 9 |\n| 11 | 0 | 11 − 0 = 11 |\n\nStep 3: Only **Tuesday = 9 km, Thursday = 2 km** gives a range of 7.\n\n**Common mistake:** using only the two missing days to find the range (9 − 2 looks right here, but for 8 and 3 you must remember Monday's 5 and Wednesday's 8 too). The range uses *all* the data.",
   "rubric": [
@@ -1060,6 +1786,43 @@
    "How far does Ana ride in 1 hour if she rides 45 km in 3 hours?",
    "Divide distance by time for each cyclist. Chloé's answer is not a whole number."
   ],
+  "guide": [
+   {
+    "ask": "A unit rate tells you the distance for how many hours?",
+    "answer": "1",
+    "accept": [
+     "one",
+     "1 hour"
+    ],
+    "nudge": "'Unit' means one."
+   },
+   {
+    "ask": "Chloé rides 54 km in 4 h. How many km would she ride in 2 h?",
+    "answer": "27",
+    "accept": [
+     "27 km"
+    ],
+    "nudge": "Half the time means half the distance."
+   },
+   {
+    "ask": "To find a unit rate, do you multiply or divide the distance by the time?",
+    "answer": "divide",
+    "accept": [
+     "division",
+     "dividing",
+     "divide it"
+    ],
+    "nudge": "You are sharing the distance equally among the hours."
+   },
+   {
+    "ask": "Does riding the farthest distance always mean you were the fastest? (yes/no)",
+    "answer": "no",
+    "accept": [
+     "nope"
+    ],
+    "nudge": "What if you also rode for the longest time?"
+   }
+  ],
   "solution": "Step 1: Unit rate = distance ÷ time.\n\nStep 2: Ana: 45 ÷ 3 = **15 km/h**.\n\nStep 3: Chloé: 54 ÷ 4 = **13.5 km/h** (4 × 13 = 52, and the extra 2 km ÷ 4 = 0.5).\n\nStep 4: Compare 15 > 13.5 > 12, so **Ana** was fastest even though Chloé rode the farthest.\n\n**Common mistake:** deciding Chloé was fastest because 54 km is the biggest distance. She also rode the longest time, so you have to compare the rate for the same time (1 hour).",
   "rubric": [
    "Divides distance by time to get each unit rate",
@@ -1103,6 +1866,38 @@
    "The range is the greatest value minus the least value.",
    "Right now the greatest is 18 and the least is 9, a range of 9. To make the range bigger, Wednesday must become a new greatest or a new least.",
    "Wednesday was not the best day, so it can't be the new greatest. What least value gives 18 − least = 12?"
+  ],
+  "guide": [
+   {
+    "ask": "Right now, what is the greatest of the four known values?",
+    "answer": "18",
+    "accept": [
+     "eighteen"
+    ],
+    "nudge": "Look for the tallest bar."
+   },
+   {
+    "ask": "And what is the least of the four known values?",
+    "answer": "9",
+    "accept": [
+     "nine"
+    ],
+    "nudge": "Look for the shortest bar."
+   },
+   {
+    "ask": "To make the range 12, must Wednesday be a new greatest or a new least?",
+    "answer": "least",
+    "accept": [
+     "new least",
+     "a new least",
+     "lowest",
+     "smallest",
+     "the least",
+     "new lowest",
+     "the lowest"
+    ],
+    "nudge": "Wednesday was not the best day. Which end can it change?"
+   }
   ],
   "solution": "Step 1: The known values are 9, 11, 14, 18, with range 18 − 9 = 9.\n\nStep 2: To get a range of 12, Wednesday must be a new extreme:\n\n- a new least: 18 − W = 12 → W = **6**, or\n- a new greatest: W − 9 = 12 → W = 21.\n\nStep 3: Wednesday was not the best day, so 21 is ruled out. **Wednesday = 6 dozen.**\n\nCheck: values 6, 9, 11, 14, 18 → range 18 − 6 = 12 ✔\n\n**Common mistake:** choosing a value between 9 and 18, which never changes the range. Another is forgetting the 'not the best day' clue and picking 21.",
   "rubric": [

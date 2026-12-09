@@ -15,6 +15,42 @@
       "Look closely at three things: what Lena draws, what she takes from the cubby, and what she writes on her calendar.",
       "Notice HOW the passage describes Lena's shrug and the colour of her marker. Would someone who truly didn't care act this way? Why might a person pretend?"
     ],
+    "guide": [
+      {
+        "ask": "How many times does Lena draw the stick-figure picture?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Reread the second paragraph."
+      },
+      {
+        "ask": "What does Lena secretly take from Priya's cubby?",
+        "answer": "name label",
+        "accept": [
+          "the name label",
+          "label",
+          "her name label",
+          "priya's name label",
+          "the label",
+          "name tag",
+          "nametag"
+        ],
+        "nudge": "Look at what she peels off after the bell."
+      },
+      {
+        "ask": "What colour marker does Lena use on her calendar?",
+        "answer": "green",
+        "accept": [
+          "green marker",
+          "a green marker"
+        ],
+        "nudge": "Read the very last sentence."
+      },
+      {
+        "ask": "Would someone who truly didn't care do these things? Why might Lena pretend not to care?"
+      }
+    ],
     "solution": "Lena is actually heartbroken that Priya is moving, and she pretends not to care so she won't have to show how much it hurts. Even her shrug looks forced: she shrugs \"so hard her shoulders almost touched her ears,\" which shows she is trying too hard to seem casual. In class she draws \"two stick figures sharing one long scarf,\" a picture of two friends who are connected, and then erases it \"so hard the paper tore a little,\" as if she is angry at her own feelings. After school she secretly takes Priya's name label and \"folded it carefully into a tiny square\" so she can keep it like a treasure. Finally, although she tells Priya \"Maybe\" about video calls, she has already written the calls on her calendar in green, \"the colour she saved for things that mattered most.\" Lena probably hides her feelings because admitting how much she will miss Priya would make the goodbye feel real, and she might cry in front of everyone.",
     "rubric": [
       "States that Lena is sad or will deeply miss Priya, even though she says she doesn't care",
@@ -40,6 +76,49 @@
       "What kind of creature could make holes from ABOVE without lifting the net?",
       "Sort the clues into two groups: clues that rule out Kian, and clues that point to the real thief.",
       "Think about the shape of the holes in the strawberry and the colour and sound of the visitor on Saturday. What has a pointed beak and a loud call?"
+    ],
+    "guide": [
+      {
+        "ask": "Before what time does Kian never wake up on summer holidays?",
+        "answer": "ten",
+        "accept": [
+          "10",
+          "ten o'clock",
+          "10 o'clock",
+          "10:00",
+          "10 am",
+          "ten am"
+        ],
+        "nudge": "Reread the second paragraph."
+      },
+      {
+        "ask": "Were Kian's sneakers clean or muddy?",
+        "answer": "clean",
+        "accept": [
+          "perfectly clean"
+        ],
+        "nudge": "Look at the sentence about the back door."
+      },
+      {
+        "ask": "Where were the tears in the net: top, side or bottom?",
+        "answer": "top",
+        "accept": [
+          "the top",
+          "very top",
+          "the very top",
+          "on top",
+          "in the top"
+        ],
+        "nudge": "Reread the third paragraph."
+      },
+      {
+        "ask": "What colour was the visitor on Saturday morning?",
+        "answer": "blue",
+        "accept": [
+          "bright blue"
+        ],
+        "nudge": "Look at what landed on the fence."
+      }
     ],
     "solution": "The strawberry thief is a bird, most likely a blue jay, and Kian is innocent. The timing clears Kian: the berries vanish \"between sunrise and breakfast,\" but Kian \"never woke up before ten o'clock on summer holidays.\" His shoes also prove he was not in the garden, because they were \"perfectly clean\" even though the garden was muddy. The clues about the net point to something that comes from above: the net \"had not been lifted at all,\" yet there were \"small tears in the very top of it,\" which a flying animal could make but a boy reaching under the net would not. The strawberry with \"three neat, triangular holes\" looks like it was pecked by a pointed beak. Finally, on Saturday Nasrin sees \"A flash of bright blue\" that lets out \"a loud, harsh scream,\" which matches a blue jay. That is why she can cross Kian's name off her list.",
     "rubric": [
@@ -67,6 +146,48 @@
       "Compare what Mamma does with the envelope at the beginning with what she does on the train.",
       "Why would the officer bother to fix a doll? Think about what that small act might mean to a nervous family arriving in a new country."
     ],
+    "guide": [
+      {
+        "ask": "What does Mamma keep touching at the beginning?",
+        "answer": "envelope",
+        "accept": [
+          "the envelope",
+          "an envelope",
+          "envelope in her pocket",
+          "papa's address",
+          "the envelope with papa's address",
+          "her pocket"
+        ],
+        "nudge": "Reread the first paragraph."
+      },
+      {
+        "ask": "How many times does she touch it on the train that night?",
+        "answer": "0",
+        "accept": [
+          "none",
+          "zero",
+          "not once",
+          "never",
+          "no times"
+        ],
+        "nudge": "Read the last sentence carefully."
+      },
+      {
+        "ask": "What did the officer use to fix Rosa's arm?",
+        "answer": "tape",
+        "accept": [
+          "white tape",
+          "a roll of white tape",
+          "roll of tape",
+          "the tape",
+          "white tape roll"
+        ],
+        "nudge": "Look at what the woman brought back."
+      },
+      {
+        "ask": "Why would an officer bother to fix a nervous girl's doll? What might that small act tell the family?"
+      }
+    ],
     "solution": "At the beginning, Mamma is deeply anxious about arriving in Canada and reaching Papà. She \"kept touching the envelope in her pocket\" with his address, \"as if it might fly away,\" which shows she is afraid of losing the one thing connecting them to him. Each time a name is said wrong, she \"flinched as though he had stepped on her foot,\" so she is tense and worried about being misunderstood or turned away. By the end, her fear is gone: she \"let out a breath she must have been holding since Naples,\" meaning she had been worried for the entire journey, and on the train \"she did not touch the envelope once,\" which shows she now feels safe and trusts they will reach Papà. The officer seems kind underneath his serious, official job. He notices the narrator's broken doll and \"wrapped her shoulder twice, and handed her back with a small nod,\" a quiet act of care that tells the family they are welcome. This small kindness is probably part of what finally lets Mamma relax.",
     "rubric": [
       "Explains that Mamma changes from anxious or afraid to relieved or calm",
@@ -92,6 +213,44 @@
       "Is it really a different barn the second time? How can you tell?",
       "Look at what Uncle Farid says and HOW he says it. Does he ever admit anything directly?",
       "What was Shirin probably about to say? Why would Ayla want to stop her, and what does that tell you about Ayla's feelings toward her uncle?"
+    ],
+    "guide": [
+      {
+        "ask": "Both barns have the same object with a bird's nest in it. What is it?",
+        "answer": "tractor",
+        "accept": [
+          "rusty tractor",
+          "the tractor",
+          "the rusty tractor",
+          "a tractor",
+          "a rusty tractor"
+        ],
+        "nudge": "Reread the third paragraph."
+      },
+      {
+        "ask": "So are they really passing a different barn the second time? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Could two barns have the exact same sign, tractor and nest?"
+      },
+      {
+        "ask": "What does Uncle Farid do right after saying there are lots of barns?",
+        "answer": "turns up the radio",
+        "accept": [
+          "turned the radio up",
+          "turns the radio up",
+          "radio",
+          "turn up the radio",
+          "turned up the radio",
+          "the radio"
+        ],
+        "nudge": "Read the end of that same paragraph."
+      },
+      {
+        "ask": "What was Shirin probably about to say, and why would Ayla want to stop her?"
+      }
     ],
     "solution": "They are lost and driving in a circle, but Uncle Farid is too proud to admit it. The \"same rusty tractor with a bird's nest in the seat\" proves the second barn is actually the first barn, so the \"Shortcut\" has led them back where they started. Uncle Farid covers his mistake: he says there are lots of barns \"a little too loudly\" and turns up the radio, which shows he is embarrassed and wants to stop the conversation. When he finally asks for the phone, he pretends it is not because he needs help: \"I am only asking,\" he says, \"so that you can see how close we are.\" This is funny because he once said machines \"cannot replace this,\" and now he needs one. Ayla kicks Shirin because Shirin was probably about to point out that they had passed the same barn twice. Ayla understands that her uncle is embarrassed, and she cares about him enough to protect his pride.",
     "rubric": [
@@ -119,6 +278,36 @@
       "Look for places where the narrator explains away something that sounds bad for him. Why would someone need so many excuses?",
       "Compare the phrase Mr. Haddad used for the narrator with the phrase the narrator uses for Tara near the end. Then think about who the checkers rule is REALLY protecting."
     ],
+    "guide": [
+      {
+        "ask": "Does the narrator ever say who won the games against Tara? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Look closely at how he describes each game."
+      },
+      {
+        "ask": "Who won the school tournament in December?",
+        "answer": "tara",
+        "accept": [
+          "tara did"
+        ],
+        "nudge": "Read the paragraph about December."
+      },
+      {
+        "ask": "Which phrase did Mr. Haddad use for the narrator that comes back at the end about Tara?",
+        "answer": "very confident style",
+        "accept": [
+          "confident style",
+          "a very confident style"
+        ],
+        "nudge": "Compare paragraph 2 with the second-last paragraph."
+      },
+      {
+        "ask": "Who is the checkers rule really protecting? Why might the narrator need so many excuses?"
+      }
+    ],
     "solution": "The narrator is unreliable: he really quit because Tara, a younger player, kept beating him, and he was too embarrassed to admit it. He never says he lost, but his excuses give him away. He describes their first game as one that \"went in an unusual direction, mostly because I was being generous,\" which is a vague way of hiding a loss. He keeps replaying her \"to be fair to her,\" which suggests he was trying to win back his pride. His reason for quitting, to organize his hockey cards, is obviously not more \"serious\" than chess, so readers can tell it is an excuse. The author also uses irony: the narrator says he heard Tara \"played a very confident style,\" the exact praise Mr. Haddad once gave him, which shows that Tara has taken his place as the best player. Finally, banning Grade 4s from checkers \"for their own safety\" is really about protecting himself from losing again. He tells the story this way because admitting that a quiet Grade 4 student beat him would hurt his pride, so he rewrites the events to make himself look generous and superior.",
     "rubric": [
       "States that the narrator quit because Tara beat him (not because chess was easy)",
@@ -144,6 +333,46 @@
       "If you had to explain this whole passage to a friend in one breath, what would you say the V shape does for geese?",
       "Which paragraphs explain HOW the V saves energy? Those are your key details. Which sentences are 'extra' interesting facts?",
       "A key detail supports the central idea directly; a minor detail could be removed and the main point would still make sense. Test the pelicans and the honking."
+    ],
+    "guide": [
+      {
+        "ask": "How many sentences must your summary have?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Check part 2 of the task."
+      },
+      {
+        "ask": "What does a goose flying just behind and to the side of a wingtip get for free?",
+        "answer": "lift",
+        "accept": [
+          "a small lift",
+          "small lift",
+          "free lift",
+          "rising air",
+          "upward air",
+          "a lift"
+        ],
+        "nudge": "Reread the second paragraph."
+      },
+      {
+        "ask": "What do the birds do so that no single bird leads for the whole trip?",
+        "answer": "take turns",
+        "accept": [
+          "they take turns",
+          "turns",
+          "take turns leading",
+          "switch",
+          "swap",
+          "rotate",
+          "take turns at the front"
+        ],
+        "nudge": "Reread the third paragraph."
+      },
+      {
+        "ask": "Test the honking and the pelicans: if you removed them, would the main point about saving energy change?"
+      }
     ],
     "solution": "**Central idea:** Canada geese fly in a V because the formation lets them share the work and save energy on their long migration.\n\n**Summary:** Canada geese fly in a V because each bird can ride on rising air from the wingtip of the bird ahead, so it uses less energy. Since the leader gets no help and tires faster, the birds take turns at the front. The shape may also help the birds see one another and stay together on their long journey. (59 words)\n\n**Minor detail:** I left out the honking, because the passage says scientists are still studying what the calls mean, and removing it does not change how the V saves energy. (The pelican heart rates are also minor, because they are about a different bird and only add an interesting example.)",
     "rubric": [
@@ -171,6 +400,39 @@
       "For the summary, think beginning, middle, turning point, end: the abandonment, the rescue, Sam's change of heart, the reunion.",
       "A central message is a lesson about people, not a list of events. Try finishing this sentence: 'This story shows that...'. For minor details, look at descriptions that add colour but do not move the plot."
     ],
+    "guide": [
+      {
+        "ask": "What colour was the baby's hair?",
+        "answer": "white",
+        "accept": [
+          "white hair"
+        ],
+        "nudge": "Reread the first paragraph."
+      },
+      {
+        "ask": "Who rescued and raised the baby?",
+        "answer": "simorgh",
+        "accept": [
+          "the simorgh",
+          "a bird",
+          "the bird",
+          "simorg",
+          "the simorg"
+        ],
+        "nudge": "Read the third paragraph."
+      },
+      {
+        "ask": "How many sentences must your summary have?",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "Check part 2 of the task."
+      },
+      {
+        "ask": "Finish this sentence: 'This story shows that...'. Is your ending a lesson about people, not just a list of events?"
+      }
+    ],
     "solution": "**Central message:** Love and acceptance matter far more than appearance, and it is never too late to regret a cruel choice and try to make it right.\n\n**Summary:** When the warrior Sam's son was born with white hair, Sam was ashamed and abandoned the baby on Mount Alborz. The wise Simorgh rescued the child, named him Zal, and raised him. Years later, Sam's dreams turned his shame into sorrow, so he returned and begged for his son. The Simorgh gave Zal back with a magic feather to call her in danger, and Zal became a great hero. (69 words)\n\n**Minor details:** I left out that the wind \"howled through the rocks\" and that the Simorgh's wings \"could shade an entire valley.\" These descriptions create atmosphere and show the bird is enormous, but the plot and the message stay the same without them.",
     "rubric": [
       "Central message is a lesson (such as acceptance, love over appearance, or making up for mistakes), not just a topic",
@@ -196,6 +458,35 @@
       "Is this passage mostly about the day the railway was finished, or about something else?",
       "Track the passage's movement: the celebration, the hidden workers, the unfair treatment afterward, the apology. What connects all four?",
       "Look at the first sentence of paragraph 2. How does the photograph connect to the idea of who gets left out of history?"
+    ],
+    "guide": [
+      {
+        "ask": "About how many workers from China helped build the railway in British Columbia?",
+        "answer": "15000",
+        "accept": [
+          "15,000",
+          "about 15000",
+          "about 15,000"
+        ],
+        "nudge": "Reread the second paragraph."
+      },
+      {
+        "ask": "In what year did the Prime Minister formally apologize for the head tax?",
+        "answer": "2006",
+        "accept": [],
+        "nudge": "Look at the last paragraph."
+      },
+      {
+        "ask": "Does the famous photograph show the Chinese workers? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Read the first sentence of paragraph 2."
+      },
+      {
+        "ask": "What connects all four parts: the photograph, the hidden workers, the unfair treatment and the apology?"
+      }
     ],
     "solution": "**Central idea:** Chinese workers did some of the most dangerous work building the Canadian Pacific Railway, yet they were treated unfairly and left out of its story for more than a century.\n\n**Summary:** The Canadian Pacific Railway was completed in 1885, but the celebration photograph does not show the roughly 15,000 Chinese workers who did much of its most dangerous work. These workers were paid less than white workers, and at least 600 died. Afterward, instead of thanking them, the government charged a head tax on Chinese immigrants and later blocked most Chinese immigration. In 2006, the government finally apologized for the head tax. (71 words)\n\n**Why the photograph is key:** The photograph is not just a decoration; it is a symbol of the central idea. It shows who was given credit for the railway, while the passage says it \"leaves out many of the people who made that moment possible.\" The rest of the passage fills in the people missing from that picture.",
     "rubric": [
@@ -223,6 +514,51 @@
       "The passage has two big findings, one about TIME and one about the TYPE of food. Both belong in your summary.",
       "Details such as the name of the university, the exact number of tests, or the carpet surprise are true but could be removed without changing the main point. Which two will you choose?"
     ],
+    "guide": [
+      {
+        "ask": "How quickly did bacteria move onto the food?",
+        "answer": "less than one second",
+        "accept": [
+          "less than a second",
+          "under a second",
+          "under one second",
+          "less than 1 second",
+          "instantly",
+          "in less than one second",
+          "under 1 second"
+        ],
+        "nudge": "Reread the third paragraph."
+      },
+      {
+        "ask": "Which food collected the most bacteria?",
+        "answer": "watermelon",
+        "accept": [
+          "the watermelon"
+        ],
+        "nudge": "Reread the fourth paragraph."
+      },
+      {
+        "ask": "Which mattered more: the type of food or the time?",
+        "answer": "type of food",
+        "accept": [
+          "the type of food",
+          "type",
+          "food type",
+          "the food",
+          "food",
+          "the type"
+        ],
+        "nudge": "Look at the first sentence of paragraph 4."
+      },
+      {
+        "ask": "How many sentences must your summary have?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Check part 2 of the task."
+      }
+    ],
     "solution": "**Central idea:** Scientific testing shows that the five-second rule is a myth, because bacteria move onto dropped food almost instantly, especially onto wet food.\n\n**Summary:** In 2016, scientists tested the five-second rule by dropping different foods on surfaces covered with bacteria for different amounts of time. They found that bacteria moved onto food in less than one second, and longer contact only made it worse. Wet foods such as watermelon picked up the most bacteria, so the type of food mattered more than the time. (60 words)\n\n**Non-essential details:** (1) The exact number of tests, \"more than 2,500,\" shows the study was careful, but the result would be the same without the number. (2) The carpet passing fewer bacteria is a surprising side finding, but it is about the surface, not the main question of whether five seconds keeps food safe.",
     "rubric": [
       "Central idea states that the five-second rule is a myth or false, based on evidence",
@@ -248,6 +584,43 @@
       "The lamp will work perfectly. So why does the ending feel sad?",
       "What can Elias do that the grey box cannot? Look at what he 'did not mention'.",
       "Think about the word 'watching' in the last sentence. Is the lamp really watching? What has been lost now that a person is no longer there?"
+    ],
+    "guide": [
+      {
+        "ask": "For how many years did Elias climb the steps?",
+        "answer": "31",
+        "accept": [
+          "thirty-one",
+          "thirty one"
+        ],
+        "nudge": "Read the first sentence."
+      },
+      {
+        "ask": "What did the government men bring to replace him?",
+        "answer": "box",
+        "accept": [
+          "a grey metal box",
+          "metal box",
+          "grey metal box",
+          "a box",
+          "the box",
+          "sensors",
+          "a machine",
+          "machine"
+        ],
+        "nudge": "Reread the second paragraph."
+      },
+      {
+        "ask": "In the last sentence, what is the lamp 'watching'?",
+        "answer": "nothing",
+        "accept": [
+          "nothing at all"
+        ],
+        "nudge": "Read the final three words."
+      },
+      {
+        "ask": "What has been lost now that a person no longer watches the sea? Turn that into a lesson about life."
+      }
     ],
     "solution": "**Central idea:** Machines can do a job more efficiently, but they cannot replace the human care, attention and judgment that people bring to their work.\n\n**Summary:** After thirty-one years, lighthouse keeper Elias Thorne is replaced by an automatic box that switches on the lamp. He silently remembers rescuing fishermen and watching over boats, things the box cannot do. He writes a final logbook entry and leaves as the lamp turns on perfectly but watches no one. (50 words)\n\n**Key details:** The logbook is key because it shows that Elias did more than turn on a lamp; he paid close attention to the sea every night and wrote \"a single line about the sea,\" something no sensor would ever do. When he sets it \"where no one would need to read it,\" the author shows that this kind of care is no longer valued. The final sentence is key because it states the theme through irony: the lamp shines \"exactly on time,\" yet it is \"watching nothing at all.\" It is perfectly efficient, but no one is truly watching over the sailors anymore.",
     "rubric": [
@@ -275,6 +648,52 @@
       "Look for verbs and body parts: what does the plow do with snow, and what comes out of it?",
       "In the last stanza, think about who is asleep while the 'dragon' works. Is it really a scary beast after all?"
     ],
+    "guide": [
+      {
+        "ask": "What does the plow gulp the snow with?",
+        "answer": "iron teeth",
+        "accept": [
+          "teeth",
+          "its iron teeth"
+        ],
+        "nudge": "Read the last line of stanza 1."
+      },
+      {
+        "ask": "What does the 'dragon' breathe in stanza 4?",
+        "answer": "smoke",
+        "accept": [
+          "silver smoke",
+          "a cloud of silver smoke",
+          "cloud of silver smoke",
+          "a cloud of smoke",
+          "cloud",
+          "a cloud"
+        ],
+        "nudge": "Read the first line of stanza 4."
+      },
+      {
+        "ask": "Which animal melts into the dark, afraid?",
+        "answer": "fox",
+        "accept": [
+          "a fox",
+          "the fox"
+        ],
+        "nudge": "Read stanza 3."
+      },
+      {
+        "ask": "In the last stanza, who thanks the beast?",
+        "answer": "no one",
+        "accept": [
+          "nobody",
+          "none",
+          "noone",
+          "no-one",
+          "0",
+          "zero"
+        ],
+        "nudge": "Read the second-last line of the poem."
+      }
+    ],
     "solution": "The poet extends the dragon metaphor throughout the poem. The plow \"gulps the snow with iron teeth,\" which makes me picture a huge creature hungrily eating snow and turns the metal blade into a monster's mouth. It also \"breathes a cloud of silver smoke,\" like a dragon breathing fire, except this is exhaust glowing in the cold air. The poet probably chose a dragon because a snowplow at 3 a.m. really is loud, enormous and a little frightening; even the fox \"melts into the dark, afraid.\" A gentle animal would not capture its noise and power. But the last stanza changes my feelings. The dragon is \"gone without a trace\" by morning, and \"no one thanks the beast unseen.\" Suddenly the scary creature seems like a hard-working, unappreciated guardian that clears the roads while everyone sleeps, so I feel a little grateful and even sorry for it.",
     "rubric": [
       "Quotes two dragon-related phrases from the poem (such as 'iron teeth' or 'silver smoke')",
@@ -300,6 +719,47 @@
       "Who calls people 'the tall one' and 'the small one' and gets biscuits at drive-throughs?",
       "Where are they really going? Think about who 'Dr. Mehta' might be and what a building full of nervous cats could be.",
       "When a narrator misunderstands something that the reader understands, it creates a special effect. Is it funny, sad, or both? Why?"
+    ],
+    "guide": [
+      {
+        "ask": "What does the narrator get from the window lady at the drive-through?",
+        "answer": "biscuit",
+        "accept": [
+          "a biscuit",
+          "biscuits",
+          "treat",
+          "a treat"
+        ],
+        "nudge": "Reread the second paragraph."
+      },
+      {
+        "ask": "What kind of animal is telling this story?",
+        "answer": "dog",
+        "accept": [
+          "a dog",
+          "puppy",
+          "the dog",
+          "a puppy"
+        ],
+        "nudge": "Who gets biscuits and is called 'best boy'?"
+      },
+      {
+        "ask": "Who is Dr. Mehta most likely to be?",
+        "answer": "vet",
+        "accept": [
+          "a vet",
+          "the vet",
+          "veterinarian",
+          "a veterinarian",
+          "animal doctor",
+          "an animal doctor",
+          "the veterinarian"
+        ],
+        "nudge": "What kind of doctor works in a building full of nervous cats?"
+      },
+      {
+        "ask": "Is it funny, sad, or both that the narrator misunderstands? What does that do for the reader?"
+      }
     ],
     "solution": "The narrator is a dog. He calls his owners \"The tall one\" and \"the small one,\" says yes to every ride, and is thrilled by \"a biscuit\" from the drive-through window. The reader understands what the dog does not: they are taking him to the veterinarian. The dog thinks Dr. Mehta \"must be wonderful, because the humans have said her name in whispers all week,\" but readers realize the whispering means the owners are hiding the visit from him. The building smells of \"soap, nervous cats and something sharp,\" which describes a vet clinic, but the dog only knows he does not like it. The author chose a dog's point of view to create dramatic irony, where the reader knows more than the narrator. This makes the story funny, especially when his legs \"suddenly stopped working\" and he decides the trip \"was clearly a mistake.\" It also makes us feel sympathy for him, because we see how confusing and scary the world can be for a pet.",
     "rubric": [
@@ -327,6 +787,37 @@
       "Notice the paragraph that is only five words long. Why give it a paragraph all to itself?",
       "Look at the sentence fragments in paragraph 4 and the repeated 'We did not...' in the last paragraph. Then look at how long the very last sentence is. What feeling does each create?"
     ],
+    "guide": [
+      {
+        "ask": "How many sentences make up the whole first paragraph?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Count the full stops in paragraph 1."
+      },
+      {
+        "ask": "Which short sentence stands alone as its own paragraph right after the calm opening?",
+        "answer": "then the wind changed",
+        "accept": [
+          "the wind changed",
+          "then the wind changed."
+        ],
+        "nudge": "Look at paragraph 2."
+      },
+      {
+        "ask": "Which three words begin two sentences in a row in the last paragraph?",
+        "answer": "we did not",
+        "accept": [
+          "we didnt",
+          "we did not..."
+        ],
+        "nudge": "Read the start of the last paragraph slowly."
+      },
+      {
+        "ask": "Read paragraph 1 and paragraph 4 aloud. How does your breathing change, and why would the author want that?"
+      }
+    ],
     "solution": "The author uses sentence length like a speedometer to shift the mood from calm to terror to relief. The first paragraph ends with one very long sentence joined by \"and\" again and again, including \"a slow, sleepy rhythm,\" so the reader drifts along as lazily as the canoe; the long sentence creates a peaceful, dreamy mood. Next, \"Then the wind changed.\" stands alone as its own paragraph. This short sentence is a sudden turning point, and the white space around it makes the reader pause, the way the characters must have frozen. As the storm hits, the sentences become short and choppy: \"Then another.\" and \"Thunder muttered.\" are fragments or tiny sentences that hit like waves, speeding up the reading and building panic. In the last paragraph, the repetition \"We did not talk. We did not look back.\" shows the characters' total focus, and the countdown \"two hundred metres away, then one hundred, then fifty\" builds suspense. Finally, the last sentence is long again, which shows the danger has passed and the characters can finally breathe. The author made these choices so that readers do not just read about the storm, but feel it.",
     "rubric": [
       "Analyzes at least three specific choices about sentence length or structure",
@@ -352,6 +843,42 @@
       "What happens to reeds in a river? What happens to a mountain in a storm?",
       "Find the description of Rakhsh's colour and eyes. What kind of creature do those images suggest: an ordinary animal or something special?",
       "Why would a horse that cannot be bought with gold be worth 'the land of Iran'? What is Rostam really being asked to do?"
+    ],
+    "guide": [
+      {
+        "ask": "What do the other horses bend beneath Rostam's hand like?",
+        "answer": "reeds",
+        "accept": [
+          "reeds in a river",
+          "like reeds in a river",
+          "reed",
+          "like reeds"
+        ],
+        "nudge": "Reread the end of paragraph 1."
+      },
+      {
+        "ask": "What does Rakhsh stand as firm as, in the last sentence?",
+        "answer": "a mountain",
+        "accept": [
+          "mountain",
+          "as a mountain"
+        ],
+        "nudge": "Read the final sentence."
+      },
+      {
+        "ask": "What are Rakhsh's eyes compared to?",
+        "answer": "lamps",
+        "accept": [
+          "two small lamps",
+          "small lamps",
+          "burning lamps",
+          "lamp"
+        ],
+        "nudge": "Reread paragraph 3."
+      },
+      {
+        "ask": "Why would a horse that gold cannot buy be worth 'the land of Iran'? What is Rostam really being asked to do?"
+      }
     ],
     "solution": "The other horses bend beneath Rostam's hand \"like reeds in a river,\" which suggests they are weak and easily pushed over, no matter how fine they look. Rakhsh, however, \"stood firm as a mountain.\" Reeds sway and bend, but a mountain cannot be moved, so the contrast shows that Rakhsh is the only horse strong enough to be Rostam's equal. Another strong word choice is that Rakhsh has \"eyes that burned like two small lamps.\" This simile makes him seem fiery, alert and almost magical, not like an ordinary animal. The image \"petals scattered on saffron\" uses rich Persian imagery to make him seem rare and beautiful. The herdsman's answer, \"The land of Iran itself,\" shows that Rakhsh is not a possession to be bought but a partner in a great duty: Rostam must use him to defend his country. The author saves this for near the end so that it feels like a revelation, turning a simple horse-shopping scene into the beginning of a hero's mission, and then the final test of strength confirms it.",
     "rubric": [
@@ -379,6 +906,43 @@
       "Look for cheerful words attached to bad things, such as a 'cheerful siren' or 'Dark days of boredom'. What is the author doing with those pairings?",
       "Look closely at the 'satisfied user' quotation and the slogan at the end. What did the user lose? What does 'real life can wait' really admit?"
     ],
+    "guide": [
+      {
+        "ask": "How often does NightWatch mode wake you up? (minutes)",
+        "answer": "45",
+        "accept": [
+          "forty-five",
+          "45 minutes"
+        ],
+        "nudge": "Reread the third paragraph."
+      },
+      {
+        "ask": "What one word describes the siren that plays after thirty seconds?",
+        "answer": "cheerful",
+        "accept": [
+          "a cheerful siren",
+          "cheerful siren"
+        ],
+        "nudge": "Reread the second paragraph."
+      },
+      {
+        "ask": "What is one thing the twelve-year-old user used to do before BlinkBand?",
+        "answer": "read books",
+        "accept": [
+          "build forts",
+          "reading",
+          "reading books",
+          "building forts",
+          "read",
+          "forts",
+          "books"
+        ],
+        "nudge": "Read the 'satisfied user' quotation."
+      },
+      {
+        "ask": "What does the slogan 'real life can wait' really admit, and why might satire hit harder than a plain warning?"
+      }
+    ],
     "solution": "The author's real message is that constant notifications and screens can take over our lives, stealing sleep, hobbies and real connection with the people around us. The company presents a \"cheerful siren\" that plays \"until you look\" as a nice feature, but pairing \"cheerful\" with a siren is ironic; the author is showing that devices are designed to pressure us. NightWatch mode supposedly helps with sleep, but it \"wakes you every forty-five minutes,\" which is the opposite of helping, so the author is mocking how phones interrupt rest. The boast that users are \"300% more informed about what their friends had for breakfast\" sounds impressive but is about something completely unimportant. The \"satisfied user\" happily says, \"I used to read books and build forts outside,\" which shows a twelve-year-old has lost creative, healthy activities without even noticing. FaceGlow means \"nobody at the table will need to look at anyone else,\" which presents the loss of family conversation as a convenience. Finally, the slogan \"because real life can wait\" accidentally admits the truth: the product puts real life second. Satire is more powerful than a simple warning because it makes readers laugh first and then realize that some of these 'features' are not far from how real apps already work, so they recognize the problem in their own lives.",
     "rubric": [
       "States the author's real message about screens or notifications taking over life",
@@ -405,6 +969,36 @@
       "Often a writer gives clues by adding examples right after a colon or the word 'that'. Look for those examples.",
       "For 'dilapidated', list everything wrong with the cabin. For 'meticulous', list everything Ms. Bouchard does. What single idea connects each list?"
     ],
+    "guide": [
+      {
+        "ask": "What did even a soggy cheese sandwich look like to Yasmin?",
+        "answer": "feast",
+        "accept": [
+          "a feast"
+        ],
+        "nudge": "Read the first sentence."
+      },
+      {
+        "ask": "How many minutes did Owen stand at the edge of the bridge?",
+        "answer": "10",
+        "accept": [
+          "ten"
+        ],
+        "nudge": "Reread the sentence about Owen."
+      },
+      {
+        "ask": "How many times did Ms. Bouchard check every buckle?",
+        "answer": "2",
+        "accept": [
+          "twice",
+          "two"
+        ],
+        "nudge": "Read the list after the colon."
+      },
+      {
+        "ask": "List everything wrong with the cabin. What single idea connects the sagging roof, missing steps and tree in the floor?"
+      }
+    ],
     "solution": "1. **famished**: extremely hungry. Clue: \"even her brother's soggy cheese sandwich looked like a feast.\" My sentence: *After skipping lunch, I was so famished that I ate three bowls of rice.*\n2. **reluctant**: unwilling or hesitant to do something. Clue: \"he stood at the edge for ten full minutes, gripping the post.\" My sentence: *Darya was reluctant to jump into the cold lake, so she tested the water with one toe.*\n3. **meticulous**: extremely careful about every small detail. Clue: \"she checked every buckle twice, counted everyone three times.\" My sentence: *The meticulous baker weighed every gram of flour.*\n4. **dilapidated**: old, broken down and falling apart from neglect. Clue: \"the roof sagged, the porch steps were missing.\" My sentence: *The dilapidated bike had a rusty chain and a flat tire.*",
     "rubric": [
       "Gives an accurate meaning for all four words in their own words",
@@ -429,6 +1023,44 @@
       "What does each small word part at the start or end of the word mean on its own?",
       "Some words have both a prefix AND a suffix. 'Unbreakable' and 'disagreement' each have three parts.",
       "Helpful meanings: un- and dis- often mean 'not' or 'the opposite of'; re- means 'again'; pre- means 'before'; mis- means 'wrongly'; -less means 'without'; -able means 'can be'; -ment turns a verb into a noun."
+    ],
+    "guide": [
+      {
+        "ask": "How many parts (prefix, base word, suffix) does 'unbreakable' have?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Split it: un + ... + ..."
+      },
+      {
+        "ask": "What does the prefix re- mean?",
+        "answer": "again",
+        "accept": [
+          "do again",
+          "once more"
+        ],
+        "nudge": "Think of reread, redo, replay."
+      },
+      {
+        "ask": "What does the suffix -less mean?",
+        "answer": "without",
+        "accept": [
+          "with no",
+          "no"
+        ],
+        "nudge": "Think of hopeless, homeless, fearless."
+      },
+      {
+        "ask": "What does the prefix pre- mean?",
+        "answer": "before",
+        "accept": [
+          "ahead",
+          "ahead of time",
+          "beforehand"
+        ],
+        "nudge": "Think of preheat and preschool."
+      }
     ],
     "solution": "1. **un + break + able**: un- = not, break, -able = can be. Meaning: cannot be broken.\n2. **mis + understood**: mis- = wrongly. Meaning: understood in the wrong way.\n3. **re + heat**: re- = again. Meaning: to heat again.\n4. **care + less**: -less = without. Meaning: without care; not paying attention.\n5. **pre + view**: pre- = before. Meaning: to see something before it is shown to everyone (or a look ahead of time).\n6. **dis + agree + ment**: dis- = not or the opposite of, agree, -ment = the act or result of. Meaning: the state of not agreeing; an argument.\n\n**My sentence:** *Before the trip, Arman had to repack his suitcase because he had mislabelled the bags.* (re- + pack, mis- + labelled)",
     "rubric": [
@@ -456,6 +1088,42 @@
       "Put the meanings together in an order that makes sense: a 'telescope' is something that lets you ___ at things that are ___.",
       "For your invented word, think of something that does not have a name yet: maybe a gadget, a job or a feeling. Which roots describe it?"
     ],
+    "guide": [
+      {
+        "ask": "Telescope = tele + scope. Fill the blank: an instrument for looking at things that are ___?",
+        "answer": "far",
+        "accept": [
+          "far away",
+          "faraway",
+          "far off",
+          "distant"
+        ],
+        "nudge": "Look at the meaning of tele in the list."
+      },
+      {
+        "ask": "Which root does 'autobiography' add to 'biography'?",
+        "answer": "auto",
+        "accept": [],
+        "nudge": "Compare the two words letter by letter."
+      },
+      {
+        "ask": "What does that added root mean?",
+        "answer": "self",
+        "accept": [
+          "yourself",
+          "oneself",
+          "the self",
+          "themselves",
+          "by yourself",
+          "himself",
+          "herself"
+        ],
+        "nudge": "Check the root list."
+      },
+      {
+        "ask": "Think of a gadget, job or feeling with no name yet. Which two roots could describe it?"
+      }
+    ],
     "solution": "1. **telescope** = tele (far) + scope (look at): an instrument for looking at faraway things. **biography** = bio (life) + graph (write): a written account of someone's life. **microphone** = micro (small) + phon (sound): a device that picks up small sounds and makes them louder. **photograph** = photo (light) + graph (record): a picture recorded using light.\n2. **autobiography** adds auto (self): it is the story of a person's life written by **that person themselves**, while a biography is written by someone else.\n3. **Invented word: biophonograph** (bio + phon + graph): a device that records the sounds made by living things. *Sentence:* The scientist left her biophonograph in the forest overnight, and by morning it had recorded owls, frogs and the crunch of a deer's footsteps.",
     "rubric": [
       "Explains all four words correctly using their roots",
@@ -482,6 +1150,35 @@
       "In Part B, look at the clue words in each sentence: 'tiny bites', 'starving', 'ten minutes'. Which eating word matches each?",
       "'Content' means quietly satisfied; 'ecstatic' means bursting with joy. Think of a situation where those two feelings would be very different."
     ],
+    "guide": [
+      {
+        "ask": "In the toddler sentence, which two-word clue tells you how she eats?",
+        "answer": "tiny bites",
+        "accept": [
+          "taking tiny bites"
+        ],
+        "nudge": "Look at the end of that sentence."
+      },
+      {
+        "ask": "In the hockey sentence, which word tells you how hungry the players are?",
+        "answer": "starving",
+        "accept": [
+          "the starving"
+        ],
+        "nudge": "Look just before 'players'."
+      },
+      {
+        "ask": "How many minutes did the players take to finish six pizzas?",
+        "answer": "10",
+        "accept": [
+          "ten"
+        ],
+        "nudge": "Read the end of that sentence."
+      },
+      {
+        "ask": "Picture a scale from 1 to 10. In set 1, which word feels like a 1 and which like a 10?"
+      }
+    ],
     "solution": "**Part A:**\n1. annoyed, angry, furious\n2. content, happy, ecstatic\n3. nibble, eat, gobble, devour\n4. cool, cold, frigid\n\n**Part B:** The toddler **nibbled** at the edge of the cracker, because \"tiny bites\" shows small, careful eating; \"gobbled\" or \"devoured\" would mean eating fast and greedily, which contradicts the clue. The starving players **devoured** six large pizzas, because \"starving\" and \"ten minutes\" show extremely hungry, fast eating; \"ate\" is too plain and \"nibbled\" means the opposite.\n\n**Part C:** *When Ms. Rossi announced a surprise snow day, Parisa was ecstatic.* If I wrote \"content,\" it would sound as if Parisa just felt calmly okay about it, but \"ecstatic\" shows she was overjoyed, maybe even cheering and jumping around.",
     "rubric": [
       "Ranks all four sets correctly from least to most intense",
@@ -506,6 +1203,29 @@
       "All three 'feeling' words share 'path'. What does the beginning of each word add?",
       "Feeling 'with' someone is different from feeling 'in' (inside) someone's situation. Which is deeper? What about feeling nothing at all?",
       "'Diction' has to do with saying something. Then ask: is it a 'good saying' or a 'bad saying'? For invented words, try combining phil or phob with another root."
+    ],
+    "guide": [
+      {
+        "ask": "Which root do sympathy, empathy and apathy all share?",
+        "answer": "path",
+        "accept": [],
+        "nudge": "Find the part that is the same in all three words."
+      },
+      {
+        "ask": "Which beginning means 'without': sym, em or a?",
+        "answer": "a",
+        "accept": [],
+        "nudge": "Check the root list."
+      },
+      {
+        "ask": "Benediction and malediction share which root that means 'say'?",
+        "answer": "dict",
+        "accept": [],
+        "nudge": "Find the part that is the same at the end of both words."
+      },
+      {
+        "ask": "Try joining phil or phob with another root. What would your new word mean?"
+      }
     ],
     "solution": "1. **Sympathy** (sym = with + path = feeling) means feeling sorry *for* someone or sharing their sadness from the outside. **Empathy** (em = in + path = feeling) goes deeper: it means imagining yourself *inside* the other person's situation and understanding how it feels. **Apathy** (a = without + path = feeling) means having no feeling or interest at all. *Sentence:* When Omid's cat died, I felt sympathy and gave him a card, but my sister felt empathy because she remembered exactly how empty the house felt when our own dog died.\n2. **Benediction** = bene (good) + dict (say): a blessing, or speaking good words over someone. **Malediction** = male (bad) + dict (say): a curse, or speaking evil words. They are opposites because only the first root changes, from 'good' to 'bad'.\n3. **Invented words:** (a) *dictophobia* (dict + phob): the fear of speaking in front of others. (b) *benephile* (bene + phil): a person who loves doing good deeds. *Sentence:* Ms. Tehrani is a true benephile: she volunteers at the food bank, shovels her neighbours' driveways and knits hats for newborn babies.",
     "rubric": [
@@ -533,6 +1253,42 @@
       "Check: Is there a full subject and verb? Do the subject and verb match? Are two complete sentences jammed together? Is a comma missing after an opening phrase?",
       "In sentence 1, try expanding the first word into 'It is'. Does it make sense? In sentence 3, ask: because the bus broke down... then what happened?"
     ],
+    "guide": [
+      {
+        "ask": "In sentence 1, expand 'Its' into two words. Does 'It is going to rain' make sense? (yes/no)",
+        "answer": "yes",
+        "accept": [
+          "yeah",
+          "yep"
+        ],
+        "nudge": "Read it aloud as 'It is going to rain'."
+      },
+      {
+        "ask": "In sentence 2, is the subject 'My brother and his friends' singular or plural?",
+        "answer": "plural",
+        "accept": [],
+        "nudge": "How many people does it name?"
+      },
+      {
+        "ask": "Sentence 3 starts with 'Because'. Can it stand alone as a complete sentence? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Because the bus broke down... then what happened?"
+      },
+      {
+        "ask": "In sentence 5, after which word is a comma missing?",
+        "answer": "ended",
+        "accept": [
+          "ended,",
+          "after ended",
+          "game ended",
+          "after the game ended"
+        ],
+        "nudge": "Find where the opening phrase ends and the main sentence begins."
+      }
+    ],
     "solution": "1. **It's** going to rain tomorrow, so bring your umbrella. **Error: its/it's** (\"it's\" means \"it is\").\n2. My brother and his friends **were** late for the movie. **Error: subject-verb agreement** (a compound subject joined by \"and\" is plural).\n3. **We were late for school because** the bus broke down on the highway. **Error: sentence fragment** (a \"because\" clause cannot stand alone).\n4. Arezoo loves to paint**, and** she wants to be an artist. (Or: Arezoo loves to paint. She wants to be an artist.) **Error: run-on sentence.**\n5. After the game ended**,** the team celebrated on the field. **Error: missing comma after an introductory clause.**",
     "rubric": [
       "Rewrites all five sentences correctly",
@@ -558,6 +1314,38 @@
       "Sentence 3 has a word that could point to two different people. Sentence 4 has two complete sentences joined only by a comma.",
       "Look closely at items in a list in sentence 2, and at the very last word of sentence 5. Is it 'to', 'too' or 'two'?"
     ],
+    "guide": [
+      {
+        "ask": "In sentence 1, how many people are doing the going?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Count the people named before the verb."
+      },
+      {
+        "ask": "In sentence 2, how many items are in the list?",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "Count the foods they buy."
+      },
+      {
+        "ask": "In sentence 3, how many different people could 'she' refer to?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Look at every female person named in that sentence."
+      },
+      {
+        "ask": "In sentence 5, which spelling means 'also': to, too or two?",
+        "answer": "too",
+        "accept": [],
+        "nudge": "Which one could you replace with 'as well'?"
+      }
+    ],
     "solution": "**Corrected paragraph:** On Saturday, my mom and my sister **go** to the farmers' market on King Street. They buy apples, maple syrup**,** fresh bread and honey. **While the assistant was cutting bread, my mom talked to her.** Last week, the honey seller gave us a free sample**. It** tasted like flowers. Next time, I want to come **too**.\n\n1. **Subject-verb agreement:** \"my mom and my sister\" is plural, so \"goes\" becomes \"go.\"\n2. **Comma in a series:** a comma is needed between \"maple syrup\" and \"fresh bread\" to separate the list items.\n3. **Unclear pronoun:** \"she\" could mean the mom or the assistant, so I reworded the sentence to make it clear the assistant was cutting bread.\n4. **Comma splice (run-on):** two complete sentences were joined with only a comma, so I split them into two sentences.\n5. **Wrong word (to/too):** \"too\" means \"also.\"",
     "rubric": [
       "Rewrites the paragraph with all five errors fixed",
@@ -582,6 +1370,38 @@
       "Find the true subject of each sentence. Ignore phrases like 'of old photographs' or 'of the students' that sit between the subject and the verb.",
       "With 'neither...nor', the verb matches the subject closest to it. Also check every there/their/they're.",
       "In sentence 4, ask: who was running? Can a backpack run? In sentence 5, test the pronoun by removing 'and Kian': would you say 'Me went'?"
+    ],
+    "guide": [
+      {
+        "ask": "In sentence 2, what is the true subject: 'box' or 'photographs'?",
+        "answer": "box",
+        "accept": [
+          "the box"
+        ],
+        "nudge": "Cover up 'of old photographs'. What is sitting in the attic?"
+      },
+      {
+        "ask": "In sentence 3, is 'each' singular or plural?",
+        "answer": "singular",
+        "accept": [],
+        "nudge": "'Each' means each one, taken one at a time."
+      },
+      {
+        "ask": "In sentence 4, can a backpack run? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Who was really running to catch the bus?"
+      },
+      {
+        "ask": "In sentence 5, remove 'and Kian'. Would you say 'Me went'? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Read it aloud without Kian."
+      }
     ],
     "solution": "1. Neither the coach nor the players **were** happy with **their** performance. **Errors:** subject-verb agreement (with \"neither...nor,\" the verb agrees with the nearer subject, \"players\"); there/their (possessive).\n2. The box of old photographs **was** sitting in the attic**; it** was covered in dust. **Errors:** subject-verb agreement (the subject is \"box,\" not \"photographs\"); comma splice.\n3. Each of the students **has** to bring **their** permission form by Friday. **Errors:** subject-verb agreement (\"each\" is singular); they're/their.\n4. Running to catch the bus**, I dropped my backpack** into a puddle. **Errors:** missing comma after an introductory phrase; dangling modifier (the backpack was not running, so the sentence needs \"I\" as its subject).\n5. **Kian and I** went to the science centre**, and** we saw a real dinosaur skeleton. **Errors:** pronoun case (\"I,\" not \"me,\" is a subject, and it is polite to name the other person first); comma splice.",
     "rubric": [
@@ -609,6 +1429,41 @@
       "Two sentences use a comma to join two complete thoughts. One sentence uses a present-tense verb in a story told in the past.",
       "The last sentence has TWO errors. Try reading 'it's' as 'it is'. Does that make sense?"
     ],
+    "guide": [
+      {
+        "ask": "How many errors are in the last sentence?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Hint 3 tells you. Look at the comma and at 'it's'."
+      },
+      {
+        "ask": "Read 'it's' as 'it is'. Does 'it is goal' make sense? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Say it aloud in the sentence."
+      },
+      {
+        "ask": "Which verb is in the present tense even though the story is told in the past?",
+        "answer": "run",
+        "accept": [
+          "he run",
+          "run about"
+        ],
+        "nudge": "Look at the sentence about 42 kilometres."
+      },
+      {
+        "ask": "Is 'Starting in St. John's, Newfoundland.' a complete sentence? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Does it have a subject that does something?"
+      }
+    ],
     "solution": "**Corrected paragraph:** In 1980, Terry Fox began running across Canada to raise money for cancer research. He had lost his right leg to cancer, **so** he ran on an artificial leg. **He started** in St. John's, Newfoundland. Every day he **ran** about 42 kilometres, which is almost the length of a marathon. Terry and his team **were** determined to reach the Pacific Ocean. Sadly, near Thunder Bay, Ontario, the cancer spread to his lungs, and he had to stop. Today, millions of people take part in the Terry Fox Run**. Its** goal is to keep his dream alive.\n\n1. \"He had lost his right leg to cancer, he ran...\" **Comma splice**; fixed by adding \"so.\"\n2. \"Starting in St. John's, Newfoundland.\" **Sentence fragment**; fixed by adding a subject and verb (\"He started\").\n3. \"he run\" **Verb tense**; changed to the past tense \"ran.\"\n4. \"Terry and his team was\" **Subject-verb agreement**; a compound subject needs \"were.\"\n5. \"Terry Fox Run, it's goal\" **Comma splice**; split into two sentences.\n6. \"it's goal\" **its/it's**; the possessive is \"its.\"",
     "rubric": [
       "Rewrites the paragraph with all six errors corrected",
@@ -633,6 +1488,45 @@
       "Try removing extra words to test each sentence. For example, in sentence 1, remove 'Ms. Rahimi and'. Does it still sound right?",
       "Sentence 2: are all three activities in the same grammatical form? Sentence 3: whose essay? Sentence 4: did they ALMOST eat, or did they eat ALMOST all of it?",
       "Sentence 5: a 'which' clause in the middle of a sentence needs commas on BOTH sides. Sentence 6: which punctuation mark introduces a list after a complete sentence?"
+    ],
+    "guide": [
+      {
+        "ask": "Remove 'Ms. Rahimi and' from sentence 1. Would you say 'explained it to I'? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Read it aloud with only the pronoun."
+      },
+      {
+        "ask": "In sentence 2, which item in the list is not an -ing word?",
+        "answer": "to ride bikes",
+        "accept": [
+          "to ride",
+          "ride bikes",
+          "to ride bikes,"
+        ],
+        "nudge": "Compare the form of all three activities."
+      },
+      {
+        "ask": "A 'which' clause in the middle of a sentence needs commas on how many sides?",
+        "answer": "2",
+        "accept": [
+          "two",
+          "both",
+          "both sides"
+        ],
+        "nudge": "Hint 3 explains this. Count the commas around 'which opened in 1913'."
+      },
+      {
+        "ask": "In sentence 6, which punctuation mark introduces a list after a complete sentence?",
+        "answer": "colon",
+        "accept": [
+          "a colon",
+          "the colon"
+        ],
+        "nudge": "It looks like two dots, one above the other."
+      }
     ],
     "solution": "1. The scientist explained the experiment to Ms. Rahimi and **me**. **Error: pronoun case.** \"Me\" is the object of the preposition \"to\"; you would say \"explained it to me,\" not \"to I.\"\n2. Hiking, swimming, and **riding bikes** are my favourite summer activities. **Error: faulty parallel structure.** Items in a list should have the same form, so all three should be -ing words.\n3. The teacher told Sara, **\"Your essay won the contest.\"** (or: The teacher told Sara that **Sara's** essay had won the contest.) **Error: unclear pronoun reference.** \"Her\" could mean the teacher's essay or Sara's essay.\n4. We ate **almost** the entire pizza in five minutes. **Error: misplaced modifier.** \"Almost ate\" means they never actually ate it; the writer means they ate nearly all of it.\n5. The museum, which opened in 1913**,** has more than a million objects. **Error: missing comma.** A non-essential \"which\" clause in the middle of a sentence must be closed with a second comma.\n6. I have three goals this year**:** to read twenty books, learn to skate backwards, and visit my grandmother in Tabriz. **Error: semicolon used instead of a colon.** A colon introduces a list after a complete sentence; a semicolon joins two complete sentences.",
     "rubric": [
@@ -660,6 +1554,31 @@
       "Think about learning, feelings, responsibility, cost, allergies and holidays. Pick your two best reasons.",
       "For your counterargument, imagine the strongest thing the other side would say. Then explain why it doesn't change your mind, or how the problem could be solved."
     ],
+    "guide": [
+      {
+        "ask": "How many reasons does the checklist ask for?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Read the second checklist item."
+      },
+      {
+        "ask": "Which phrase should start your counterargument?",
+        "answer": "some people argue",
+        "accept": [
+          "some people argue that",
+          "some people argue..."
+        ],
+        "nudge": "Read the third checklist item."
+      },
+      {
+        "ask": "Pick your side. Which two reasons have the strongest real-life examples: learning, responsibility, allergies, holidays or cost?"
+      },
+      {
+        "ask": "What is the strongest thing the other side would say, and how will you answer it?"
+      }
+    ],
     "solution": "Every Grade 6 classroom should have a class pet because it teaches responsibility and makes school a calmer place. First, caring for an animal gives students real jobs that matter. For example, if students take turns feeding a guinea pig, cleaning its cage and recording its weight on a chart, they learn that a living creature depends on them every single day. Second, animals can help students feel calm. Watching fish glide around a tank or gently holding a guinea pig can slow down a busy mind before a test or after a stressful recess. Some people argue that class pets are a bad idea because some students have allergies and pets still need care on weekends and holidays. However, a class can choose an animal that rarely causes allergies, such as fish, and families can sign up to take the pet home during breaks, which gives even more students a chance to be responsible. In the end, a class pet is more than a cute visitor; it is a living lesson in caring for others.\n\n*Why it's strong:* Each reason has a concrete example, and the rebuttal solves the other side's problems instead of ignoring them.",
     "rubric": [
       "States a clear claim in the first sentence",
@@ -685,6 +1604,31 @@
       "How do you and your classmates feel in the first hour of school?",
       "Think about sleep, learning, breakfast, after-school activities, buses and parents' jobs.",
       "Strong evidence can be a specific example (what happens in first period) or a fact (how much sleep kids your age need: about 9 to 12 hours a night, according to sleep experts)."
+    ],
+    "guide": [
+      {
+        "ask": "According to the hint, at least how many hours of sleep a night do kids your age need?",
+        "answer": "9",
+        "accept": [
+          "nine",
+          "9 hours"
+        ],
+        "nudge": "Read hint 3: what is the lower number?"
+      },
+      {
+        "ask": "What is the most sentences your paragraph should have?",
+        "answer": "10",
+        "accept": [
+          "ten"
+        ],
+        "nudge": "Read the checklist heading."
+      },
+      {
+        "ask": "Pick your side. Which two reasons have the best evidence: sleep, learning, breakfast, buses or after-school activities?"
+      },
+      {
+        "ask": "Who would disagree with you, and what will your rebuttal say to them?"
+      }
     ],
     "solution": "Middle schools should start at 9:30 a.m. because students would be better rested and ready to learn. First, kids aged 6 to 12 need about 9 to 12 hours of sleep a night, according to sleep experts, but many students go to bed late after homework, sports and chores. An extra hour in the morning would help them actually reach that amount. Second, well-rested students learn more. When students are tired in first period, they yawn through math lessons and forget the instructions, but a student who has had enough sleep can focus and take part. Some people argue that a later start would cause problems for parents who leave for work early and for after-school sports that would end later. However, schools could open their doors early for a supervised breakfast or reading club, and teams could still practise because the day would end only one hour later. A later bell is a small change in schedule that could make a big change in how students think, feel and learn.\n\n*Why it's strong:* It uses a real fact about sleep and a vivid classroom example, and the rebuttal offers practical solutions.",
     "rubric": [
@@ -712,6 +1656,34 @@
       "Think about motivation, effort, fairness, pressure, and how kids feel after a game.",
       "A strong rebuttal does not just say the other side is wrong; it shows why their concern is smaller than your reason, or how it can be fixed (for example, by how coaches and parents behave)."
     ],
+    "guide": [
+      {
+        "ask": "At least how many specific examples from sports must your evidence include?",
+        "answer": "1",
+        "accept": [
+          "one"
+        ],
+        "nudge": "Read the sentence before the checklist."
+      },
+      {
+        "ask": "What should your first sentence contain?",
+        "answer": "a clear claim",
+        "accept": [
+          "claim",
+          "clear claim",
+          "the claim",
+          "my claim",
+          "a claim"
+        ],
+        "nudge": "Read the first checklist item."
+      },
+      {
+        "ask": "What do kids learn from winning and losing, and what might they lose if nobody keeps score? Which side will you take?"
+      },
+      {
+        "ask": "How will your rebuttal show the other side's worry is smaller than your reason, or can be fixed?"
+      }
+    ],
     "solution": "Youth sports should keep score for kids under 12, because scores teach players to handle both success and disappointment. First, keeping score gives players a reason to improve. For example, a soccer team that loses 4 to 1 can look at what went wrong, practise passing all week, and feel proud when they lose by only one goal the next game. Second, kids already know the score even when adults pretend not to keep it. On teams I have watched, players count every goal out loud, so refusing to keep an official score does not protect anyone; it just makes the game feel less real. Some people argue that scores put too much pressure on young children and make the losing team feel terrible. That concern is fair, but the pressure usually comes from adults yelling from the sidelines, not from the scoreboard itself, so leagues should set rules for respectful coaching and cheering instead of hiding the score. Learning to lose gracefully at age nine is much easier than learning it for the first time at fifteen. Keeping score, when adults model good sportsmanship, prepares kids for both sports and life.\n\n*Why it's strong:* It uses specific examples, admits the other side has a fair point, and then shows the real problem lies somewhere else.",
     "rubric": [
       "States a clear claim in the first sentence",
@@ -737,6 +1709,33 @@
       "What happens when you or someone you know has no limit on a game or video app?",
       "Think about sleep, homework, family time, exercise and learning self-control.",
       "If you argue for parent limits, the other side might say kids need to learn self-control. If you argue against limits, the other side might mention the Canadian guideline. Plan your rebuttal to that point."
+    ],
+    "guide": [
+      {
+        "ask": "At most, how many hours of recreational screen time per day do Canada's guidelines recommend?",
+        "answer": "2",
+        "accept": [
+          "two",
+          "2 hours"
+        ],
+        "nudge": "Read the useful fact in brackets."
+      },
+      {
+        "ask": "Your evidence needs at least one fact and one what?",
+        "answer": "example",
+        "accept": [
+          "an example",
+          "one example",
+          "examples"
+        ],
+        "nudge": "Read the sentence before the checklist."
+      },
+      {
+        "ask": "Pick your side. What happens when someone has no limit on a game or video app?"
+      },
+      {
+        "ask": "What will the other side say, and how will your rebuttal answer it?"
+      }
     ],
     "solution": "Parents should set daily screen-time limits for 11- and 12-year-olds, at least until kids show they can manage screens on their own. First, many apps and games are designed to keep us watching, which makes it very hard for a kid to stop alone. For example, video apps automatically start the next video, so \"just one more\" can easily turn into an hour. Second, limits protect the things kids need most. Canada's 24-Hour Movement Guidelines recommend no more than two hours of recreational screen time a day, because time on screens can replace sleep, exercise and homework. Some people argue that kids will never learn self-control if their parents make all the rules. However, a limit can be a training tool rather than a prison: parents and kids can agree on rules together and give the child more freedom as they show they can follow them. Just as we learn to ride a bike with training wheels before riding alone, kids can learn to manage screens with limits first and independence later.\n\n*Why it's strong:* It combines a real Canadian guideline with a relatable example, and the rebuttal turns the opposing point into part of the solution.",
     "rubric": [
@@ -764,6 +1763,39 @@
       "Think about conservation, education, animal welfare, space and which animals do well or poorly in captivity.",
       "A concession is stronger when it gives the other side a REAL point, not a weak one. Then show how your condition (the 'only if' part) answers it."
     ],
+    "guide": [
+      {
+        "ask": "About how many Vancouver Island marmots were left in the wild in the early 2000s?",
+        "answer": "30",
+        "accept": [
+          "thirty",
+          "about 30"
+        ],
+        "nudge": "Read the useful facts."
+      },
+      {
+        "ask": "How many elephants did Toronto Zoo send to a sanctuary in 2013?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Read the second useful fact."
+      },
+      {
+        "ask": "Which phrase does the checklist suggest for starting a concession?",
+        "answer": "it is true that",
+        "accept": [
+          "it is true",
+          "it's true that",
+          "its true that",
+          "it's true"
+        ],
+        "nudge": "Read the concession checklist item."
+      },
+      {
+        "ask": "Finish your claim: 'Zoos should exist only if...'. What condition answers the other side's best point?"
+      }
+    ],
     "solution": "Zoos should exist only if their main purpose is protecting endangered species, not simply entertaining visitors. First, some animals might disappear without zoos. For example, the Vancouver Island marmot's wild population dropped to only about 30 animals in the early 2000s, and breeding programs at the Toronto Zoo and Calgary Zoo helped raise young marmots that were released into the wild. Second, zoos can turn curiosity into care: a child who watches a real snow leopard is more likely to care about saving its mountains than a child who only sees one on a screen. It is true that some animals suffer in captivity, especially huge, intelligent animals like elephants that walk many kilometres a day in the wild. In fact, the Toronto Zoo itself sent its three elephants to a large sanctuary in California in 2013 because of concerns about space. However, this example actually supports my position: good zoos should stop keeping animals they cannot properly care for and focus their space and money on species they can truly help. If zoos become rescue centres first and attractions second, they deserve a place in our future.\n\n*Why it's strong:* The qualified claim is precise, and the writer turns the other side's best evidence into support for that condition.",
     "rubric": [
       "States a qualified claim with a clear condition in the first sentence",
@@ -789,6 +1821,28 @@
       "What is the strangest single sentence you could start with that would still make sense later?",
       "Hooks can start in the middle of the action, with a weird fact, or with a line of dialogue. Try writing three different first sentences and choose the best.",
       "Make the object in the box very specific and personal. 'A toy' is boring; 'the blue mitten I lost when I was four, still smelling of my grandmother's kitchen' is a hook."
+    ],
+    "guide": [
+      {
+        "ask": "What is the most sentences your story opening should have?",
+        "answer": "7",
+        "accept": [
+          "seven"
+        ],
+        "nudge": "Read the prompt's sentence range."
+      },
+      {
+        "ask": "What do we call a first sentence that makes readers curious?",
+        "answer": "hook",
+        "accept": [
+          "a hook",
+          "the hook"
+        ],
+        "nudge": "Read the first checklist item."
+      },
+      {
+        "ask": "What one specific, personal object could appear in the box, with a detail only you would think of?"
+      }
     ],
     "solution": "The lost-and-found box at Westview Public School had never returned anything I'd lost, but on Tuesday it gave me something I had only wished for. I was digging for my gym shorts in the cardboard box outside the office, past the usual single mittens and crusty water bottles, when my fingers closed around something smooth and cold. It was a silver whistle, exactly like the one my grandfather Baba Hossein used to blow when he called me in from the park in Tabriz. I had not seen that whistle since the day he died, three years and two countries ago. Taped to it was a yellow sticky note in handwriting I knew better than my own: *For Darya. Use it when you need me.* I looked up and down the empty hallway. Then, very slowly, I lifted the whistle to my lips.\n\n*Why it's strong:* The first sentence sets up a mystery, the whistle is a specific and personal detail, and the last sentence stops just before something important happens.",
     "rubric": [
@@ -816,6 +1870,32 @@
       "Instead of saying 'she played well,' show what the music sounded like or what the audience did.",
       "Show the change in Mina from the beginning to the end by changing her body: tight and shaky at the start, loose and light at the end."
     ],
+    "guide": [
+      {
+        "ask": "What is one of the four words you are not allowed to use?",
+        "answer": "nervous",
+        "accept": [
+          "scared",
+          "proud",
+          "happy"
+        ],
+        "nudge": "Read the first checklist item."
+      },
+      {
+        "ask": "A comparison that uses 'like' or 'as' is called a what?",
+        "answer": "simile",
+        "accept": [
+          "a simile"
+        ],
+        "nudge": "It starts with the same letters as 'similar'."
+      },
+      {
+        "ask": "What could Mina's hands, stomach and breathing do at the start to show her feelings without naming them?"
+      },
+      {
+        "ask": "How will Mina's body change from the start of the recital to the end?"
+      }
+    ],
     "solution": "Mina wiped her palms on her dress for the fifth time, but they kept turning damp again. From backstage, she could hear the boy before her stumble through his song, and every wrong note made her stomach twist like a wrung-out towel. When the teacher called her name, her legs carried her to the piano as if they belonged to someone else. The keys looked brighter and whiter than they ever had at home. She took one shaky breath, placed her fingers on the first chord, and began. Slowly, the music pulled her in, and her hands stopped trembling as the melody rose and fell like waves on a calm lake. When the last note faded, there was a silence, and then the whole room burst into applause. Mina stood, bowed, and grinned so widely that her cheeks ached all the way back to her seat.\n\n*Why it's strong:* Every feeling is shown through physical details (damp palms, a twisting stomach, aching cheeks), so the reader experiences Mina's change instead of being told about it.",
     "rubric": [
       "Does not use the words nervous, scared, proud or happy",
@@ -841,6 +1921,33 @@
       "How does a guilty person talk differently from an innocent one? Think about over-explaining, changing the subject, or being too quiet.",
       "Give each sibling a 'voice': one might use short sentences and the other might talk a lot. What would a protective sibling say? What about a dramatic one?",
       "Plant one small clue that gives the truth away, such as a detail only the guilty person would know."
+    ],
+    "guide": [
+      {
+        "ask": "At least how many lines of dialogue should your scene have?",
+        "answer": "10",
+        "accept": [
+          "ten"
+        ],
+        "nudge": "Read the prompt."
+      },
+      {
+        "ask": "Each time a new speaker talks, what do you start?",
+        "answer": "a new paragraph",
+        "accept": [
+          "new paragraph",
+          "paragraph",
+          "a new line",
+          "new line"
+        ],
+        "nudge": "Read the first checklist item."
+      },
+      {
+        "ask": "Decide who broke the lamp. How might a guilty person talk: over-explaining, changing the subject, or staying too quiet?"
+      },
+      {
+        "ask": "What one small clue could slip out that only the guilty sibling would know?"
+      }
     ],
     "solution": "“Who did this?” Mom asked, holding up the lampshade with its long crack.\n\n“Not me,” Kaveh said quickly. “I was in my room the whole time. Doing homework. Math homework. Very hard math homework.”\n\nLeila raised an eyebrow. “You don't have math homework on Fridays.”\n\n“Well, I was doing extra.” Kaveh stared at his socks. “Anyway, lamps are old. Maybe it just fell. Lamps fall all the time, especially when a soccer ball doesn't even hit them that hard.”\n\n“A soccer ball?” Mom said slowly.\n\n“I said *maybe*.”\n\nLeila stepped in front of her brother. “Mom, it's my fault too. I'm the one who told him the hallway was a good goal.”\n\n“Leila,” Kaveh whispered, “you were at Grandma's.”\n\n“I told him *last week*,” Leila said firmly, still facing Mom. “So we should both pay for it out of our allowance.”\n\nKaveh let out a long breath. “Okay. Fine. It was me. But it was an amazing shot.”\n\n*Why it's strong:* Kaveh's over-explaining and his slip about the soccer ball reveal his guilt, while Leila's sharp questions show she is clever and her willingness to share the blame shows she is protective, all without the narrator saying so.",
     "rubric": [
@@ -868,6 +1975,28 @@
       "Taste and touch are the hardest senses. What could you eat or drink there? What is cold, sticky, rough or warm?",
       "Swap any weak word for a precise one: not 'food' but 'a bowl of ruby pomegranate seeds'; not 'loud' but 'the scrape and crack of skates on fresh ice'."
     ],
+    "guide": [
+      {
+        "ask": "How many senses must you use?",
+        "answer": "5",
+        "accept": [
+          "five",
+          "all five"
+        ],
+        "nudge": "Read the first checklist item."
+      },
+      {
+        "ask": "At least how many similes or metaphors must you include?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Read the second checklist item."
+      },
+      {
+        "ask": "Choose A, B or C and a mood. What could you taste and touch there?"
+      }
+    ],
     "solution": "*(Setting B: Yalda night)*\nOn Yalda night, my grandmother's living room glows like the inside of a lantern, with candles flickering on every shelf. On the cloth in the middle of the floor sits a feast: a watermelon split open like a red smile, bowls of pomegranate seeds shining like tiny rubies, and mountains of pistachios and dried figs. The air smells of cardamom tea, warm saffron rice and the sharp, sweet scent of oranges being peeled. Everyone talks at once, and laughter bounces off the walls until my uncle taps his glass and the room falls silent. He opens a worn book of Hafez's poems, and his voice rises and falls like a slow river as he reads a fortune for each of us. I press my cold toes into the thick wool of the Persian carpet, which feels soft and scratchy at the same time. When I bite into a slice of watermelon, cool, sugary juice runs down my chin, and my cousin hands me a napkin without even looking. Outside, the longest night of the year presses black against the windows, but inside, it feels as if winter cannot reach us.\n\n*Why it's strong:* Every sense is included with precise details, the similes are fresh, and the cozy, joyful mood stays consistent to the final sentence.",
     "rubric": [
       "Includes all five senses, with at least one clear detail for each",
@@ -894,6 +2023,30 @@
       "Choose your twist first, then work backwards: what details could be true for BOTH what the reader thinks AND what is really happening?",
       "Words like 'test', 'first day' or 'home' can mean different things to different people. Use details that fit both meanings so the twist feels fair, not random."
     ],
+    "guide": [
+      {
+        "ask": "Exactly how many sentences must your story have?",
+        "answer": "8",
+        "accept": [
+          "eight"
+        ],
+        "nudge": "Read the first checklist item."
+      },
+      {
+        "ask": "At least how many clues should appear before the twist?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Read the third checklist item."
+      },
+      {
+        "ask": "What will the reader assume at the start? Choose a twist that flips that assumption."
+      },
+      {
+        "ask": "Which details could be true both for what the reader thinks and for what is really happening?"
+      }
+    ],
     "solution": "Nika had been awake since five o'clock, going over everything one last time. Her stomach flipped as she imagined thirty faces staring at her, waiting to see if she knew what she was doing. She packed her bag carefully: sharpened pencils, a thick stack of paper and a brand-new red pen she had bought just for today. On the bus, she whispered the instructions to herself so she would not forget a single word. When she reached Room 12, her hands shook so badly that she nearly spilled her coffee. She took a deep breath, pushed open the door, and saw the students already in their seats, looking just as nervous as she felt. Nika set the stack of tests on the desk, picked up a piece of chalk, and wrote MS. KARIMI on the board in big, careful letters. “Good morning, class,” she said, smiling at her very first group of students.\n\n**Clues:** The *red pen* seems like any school supply, but teachers use red pens to mark work. *Whispering the instructions* sounds like a student memorizing answers, but a teacher gives instructions. The *coffee* is a hint that she is an adult.\n\n*Why it's strong:* The reader assumes Nika is a student facing a test, but every clue also fits a new teacher on her first day, so the twist feels surprising and fair.",
     "rubric": [
       "Story is exactly 8 sentences",
@@ -919,6 +2072,45 @@
       "Who could have known Roya since she was a baby, has stairs and walls, and has strangers 'walking through' it?",
       "Look at the strangers' comments, the boxes and the mattresses on the floor. What event is this? Then look at how Roya's mother smiles and what Roya chooses to write.",
       "Think about what this narrator has seen that no person could: every morning, every year, every room. For the last line, consider what a house does after a family leaves, and whether the line sounds sad, loyal, or both."
+    ],
+    "guide": [
+      {
+        "ask": "What do the strangers knock on?",
+        "answer": "walls",
+        "accept": [
+          "my walls",
+          "the walls"
+        ],
+        "nudge": "Reread the third paragraph."
+      },
+      {
+        "ask": "How many pencil lines are on the pantry door frame?",
+        "answer": "11",
+        "accept": [
+          "eleven"
+        ],
+        "nudge": "Reread the second paragraph."
+      },
+      {
+        "ask": "Roya's mother smiles at the strangers with her what only?",
+        "answer": "mouth",
+        "accept": [
+          "her mouth",
+          "mouth only"
+        ],
+        "nudge": "Read the end of the third paragraph."
+      },
+      {
+        "ask": "How many small words does Roya write on the door frame, counting her initial?",
+        "answer": "4",
+        "accept": [
+          "four"
+        ],
+        "nudge": "Count every word in her message, including the letter at the end."
+      },
+      {
+        "ask": "What does a house do after a family leaves? Does 'I will. I have nothing else to do.' sound sad, loyal, or both?"
+      }
     ],
     "solution": "**1. The narrator** is the family's house. It describes Roya \"crawling across my kitchen floor\" and the sound of her feet \"on my stairs,\" so the kitchen and stairs belong to the narrator. The strangers have \"been walking through me\" and \"knock on my walls,\" which only makes sense if the narrator is a building. Even the buyers' comment \"good bones\" is a phrase people use about the structure of a house.\n\n**2. What is happening:** The family is selling the house and moving out. Strangers are inspecting it, the narrator says \"Yesterday, boxes. Today, more boxes.\" and the family is sleeping \"on mattresses on my bare floor\" because the furniture is packed. Roya's father tries to comfort her by saying \"It's just a building,\" and that \"Home is wherever we are together,\" but Roya \"did not answer him,\" which suggests she does not agree. Her mother also seems sad underneath: she \"smiles at them with her mouth only,\" meaning her smile is polite but not real. Roya is heartbroken about leaving. She does not measure herself this time, as if her growing up in this house is over, and instead writes \"Please remember us\" where \"only someone kneeling would ever find it.\" This shows she believes the house is more than a building and holds her family's memories.\n\n**3. Author's craft:** The author chose the house as narrator because the house has witnessed Roya's whole childhood, every morning at 7:15 and all eleven pencil lines, so it can show the years of memories a family leaves behind in a way that no single moment from Roya's point of view could. It also lets readers see Roya's secret message, which no one else in the family knows about. The final line, \"I will. I have nothing else to do,\" is both touching and heartbreaking. \"I will\" answers Roya's request with loyalty, as if the house loves her too. But \"I have nothing else to do\" adds a quiet, lonely tone: once the family leaves, the house will be empty, and remembering them is all it has left. The plain, short sentences make the ending hit harder.",
     "rubric": [

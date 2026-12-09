@@ -15,6 +15,48 @@
       "A testable question often looks like \"How does ___ affect ___?\", and the thing you measure needs a tool and a unit.",
       "List everything else that affects how a plant grows. Then imagine one of the seeds was simply a weak seed: what would that do to a one-plant test?"
     ],
+    "guide": [
+      {
+        "ask": "What one thing will Darius change on purpose between his two groups of plants?",
+        "answer": "music",
+        "accept": [
+          "the music",
+          "playing music",
+          "music or no music",
+          "whether they hear music",
+          "sound",
+          "the speaker"
+        ],
+        "nudge": "Which thing does the speaker give some plants but not others?"
+      },
+      {
+        "ask": "What could he measure with a ruler to see how well each plant grows?",
+        "answer": "height",
+        "accept": [
+          "plant height",
+          "the height",
+          "how tall",
+          "how tall they are",
+          "height in cm",
+          "tallness",
+          "length"
+        ],
+        "nudge": "Think about what a ruler measures on a growing stem."
+      },
+      {
+        "ask": "Light is one thing to keep the same for both groups. Which two other things that a bean plant needs must he also keep equal?"
+      },
+      {
+        "ask": "With only 1 plant per group, if one seed was weak, could he tell whether the music or the weak seed caused the difference? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope",
+          "not really",
+          "no he couldnt"
+        ],
+        "nudge": "With one plant each, the weak seed and the music are mixed together. Could you separate them?"
+      }
+    ],
     "solution": "1. A testable question: *\"Does playing music for 3 hours a day change how tall bean plants grow in 3 weeks?\"* It names what is changed (music or no music) and what is measured (height after 3 weeks).\n\n2. - **Independent variable:** whether the plants hear music (music vs. no music).\n   - **Dependent variable:** plant growth, measured as height in cm with a ruler (or mass in grams at the end).\n   - **Controlled variables (any three):** same kind of bean seed, same soil, same pot size, same amount of water at the same times, same amount of light, same temperature, same planting date. Because the music group needs to be in a different room (so the other plants don't hear it), he must make sure both rooms have the same light and temperature.\n\n3. Individual plants vary naturally: one seed might be weak or damaged, so with only one plant per group a difference could be pure chance. Using several plants (for example 6 per group) and comparing the **averages** makes the result much more trustworthy. This is the same idea as doing repeated trials.",
     "rubric": [
       "Writes a testable question naming what is changed and what is measured",
@@ -40,6 +82,48 @@
       "Is there one number that doesn't fit with the others in its row?",
       "Think about the person holding the stopwatch: can anyone press a button at exactly the right instant?",
       "For improvements, think about how to make the error a smaller part of the total time, and how to make the timing less dependent on a human finger."
+    ],
+    "guide": [
+      {
+        "ask": "Which single time in the table is far from the others in its row? (seconds)",
+        "answer": "1.12",
+        "accept": [
+          "1.12 s"
+        ],
+        "nudge": "Compare each 10 cm trial with the other three 10 cm trials."
+      },
+      {
+        "ask": "What is the sum of the four 6 cm times?",
+        "answer": "5.78",
+        "accept": [
+          "5.78 s"
+        ],
+        "nudge": "Line up the decimal points and add the four numbers again."
+      },
+      {
+        "ask": "Leaving out the odd one, what is the average of the other three 10 cm times, to 2 decimal places?",
+        "answer": "1.99",
+        "accept": [
+          "5.98/3",
+          "1.993"
+        ],
+        "nudge": "Add the three normal 10 cm times, then divide by 3, not 4."
+      },
+      {
+        "ask": "Who starts and stops the stopwatch: a person or a machine?",
+        "answer": "a person",
+        "accept": [
+          "person",
+          "human",
+          "a human",
+          "people",
+          "the person",
+          "mina or owen",
+          "mina",
+          "owen"
+        ],
+        "nudge": "Read the first sentence again: who holds the phone stopwatch?"
+      }
     ],
     "solution": "1. **1.12 s** for the 10 cm helicopter is an outlier: it is far below the other three (about 2.0 s) and even faster than the shorter-rotor helicopter. Possible causes: the helicopter didn't start spinning and dropped like a stone, it was released from lower than 2.0 m, or the stopwatch was stopped too early. They should **repeat that trial** and leave the outlier out of the average (and note that they did so).\n\n2. The main source of error is **human reaction time** in starting and stopping the stopwatch (also: slightly different release heights or a breeze). Ways to reduce it:\n   - Drop from higher (e.g. 4 m down a stairwell) so the reaction-time error is a smaller fraction of the total time.\n   - Do more trials and average them.\n   - Film the drop (slow-motion video with a timer in view) instead of using a finger on a stopwatch.\n   - Have the same person time every trial, and use a fixed release mark.\n\n3. Averages: 6 cm → (1.42 + 1.51 + 1.38 + 1.47) ÷ 4 ≈ **1.45 s**. 10 cm (without the outlier) → (1.95 + 2.04 + 1.99) ÷ 3 ≈ **1.99 s**. The longer-rotor helicopter falls more slowly (takes about 0.5 s longer), so **longer rotors increase fall time**. The difference (0.5 s) is much bigger than the trial-to-trial spread (0.1 s), so the result is believable.",
     "rubric": [
@@ -67,6 +151,41 @@
       "Look at where each group of pots was placed. Would a plant in the hallway get the same conditions?",
       "Can you find big and small seeds that are otherwise the same kind of plant? How could you measure \"big\" exactly?"
     ],
+    "guide": [
+      {
+        "ask": "Are the big seeds and the small seeds from the same kind of plant? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Read again: what kind of seed is big, and what kind is small?"
+      },
+      {
+        "ask": "Where were the small seeds' pots placed?",
+        "answer": "hallway",
+        "accept": [
+          "the hallway",
+          "in the hallway",
+          "a hallway",
+          "shelf in the hallway",
+          "on a shelf in the hallway",
+          "hall",
+          "a shelf in the hallway"
+        ],
+        "nudge": "Find the sentence about where the radish pots sat."
+      },
+      {
+        "ask": "Counting seed size, how many variables were different between her two groups? (number)",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Count seed size, then add each extra difference you just found."
+      },
+      {
+        "ask": "To test only size, where could she find big and small seeds of the same kind, and how could she measure 'big' exactly?"
+      }
+    ],
     "solution": "1. Two other variables changed:\n   - **Type of plant (species):** beans and radishes grow differently. Bean plants naturally grow tall stems, while radishes put much of their energy into a fat root and stay low.\n   - **Location:** the beans got sunlight on the windowsill; the radishes were in a dimmer hallway (possibly different temperature too).\n\n2. When more than one variable changes at once, the variables are **confounded**: the beans might be taller because of their size, their species, or the extra light, and there is no way to tell which. So the result says nothing reliable about seed size.\n\n3. Better design: take seeds from **one packet of one variety** (e.g. kidney beans), weigh them, and pick the 10 heaviest and the 10 lightest. Plant them in identical pots with the same soil, the same water and the same spot (mixed together randomly on one windowsill). After 3 weeks, measure the heights and compare the averages. Repeat if possible.",
     "rubric": [
       "Identifies plant species/type as a second changed variable",
@@ -92,6 +211,43 @@
       "What else changed between Monday and Friday besides the tape?",
       "Could knowing that you have the \"special\" tape change how hard you try or how confident you feel?",
       "Real medical tests use a trick so that nobody knows who got the real treatment. How could you make two tapes look identical, and how could you stop 'the day' from mattering?"
+    ],
+    "guide": [
+      {
+        "ask": "How many days pass between Monday's test and Friday's test?",
+        "answer": "4",
+        "accept": [
+          "four",
+          "4 days"
+        ],
+        "nudge": "Count forward from Monday: Tuesday is 1 day later."
+      },
+      {
+        "ask": "What did the team do every day between the two tests?",
+        "answer": "practise",
+        "accept": [
+          "practice",
+          "practised",
+          "practiced",
+          "practising",
+          "practicing",
+          "they practised",
+          "they practiced"
+        ],
+        "nudge": "Read the middle bullet point again."
+      },
+      {
+        "ask": "On Friday, did the players know they were using the new tape? (yes/no)",
+        "answer": "yes",
+        "accept": [
+          "yeah",
+          "yep"
+        ],
+        "nudge": "Reread how the players felt about trying SnipeGrip."
+      },
+      {
+        "ask": "How could you make both tapes look identical and test them on the same day, so neither practice nor excitement can explain a difference?"
+      }
     ],
     "solution": "1. Reasons the result may not be due to the tape:\n   - **Practice effect:** the players practised all week, so they may simply have improved.\n   - **Expectation (placebo) effect:** the players knew they had the new tape and were excited, so they may have concentrated harder or felt more confident.\n   - **Different conditions:** Monday and Friday could have different ice quality, tiredness, pucks or lighting.\n   - **Chance:** one session each is a small sample; accuracy goes up and down naturally from day to day.\n\n2. Better design:\n   - Test **both tapes on the same day** under the same conditions (same target, distance, pucks, ice).\n   - **Blind the players:** have a helper tape sticks with tapes that look identical (same colour, labels removed), so players don't know which tape they have. Ideally the person counting hits doesn't know either (**double-blind**).\n   - **Counterbalance / randomize:** half the players use SnipeGrip first and half use the old tape first (or alternate sticks in random order), so warming up or getting tired doesn't favour one tape.\n   - Use **many shots** and repeat over several sessions, then compare average accuracy. Only a consistent difference much bigger than the normal day-to-day variation would support the claim.",
     "rubric": [
@@ -119,6 +275,46 @@
       "Think about what a bat's body is covered with and how it feeds its babies. Then do the same for a penguin.",
       "Remember that insects fly too. Does that make them birds?"
     ],
+    "guide": [
+      {
+        "ask": "What one ability is Nima using to sort the animals?",
+        "answer": "flying",
+        "accept": [
+          "fly",
+          "flight",
+          "can fly",
+          "whether they fly",
+          "flying ability",
+          "if they can fly"
+        ],
+        "nudge": "Both of his claims mention the same action. Which one?"
+      },
+      {
+        "ask": "Insects fly too. Does that make insects birds? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Is a bee a bird? What does that say about using flying to sort?"
+      },
+      {
+        "ask": "What covers a bat's body: fur or feathers?",
+        "answer": "fur",
+        "accept": [
+          "hair",
+          "fur or hair"
+        ],
+        "nudge": "Picture a bat up close. Is it fuzzy or feathery?"
+      },
+      {
+        "ask": "What covers a penguin's body: fur or feathers?",
+        "answer": "feathers",
+        "accept": [
+          "feather"
+        ],
+        "nudge": "Penguins look smooth, but what are those tiny overlapping pieces?"
+      }
+    ],
     "solution": "1. Nima is classifying by **one ability (flying)**. Scientists classify living things by **many shared body features**, which reflect which groups are related. Flying has evolved separately in several unrelated groups (insects, birds, bats, and the extinct pterosaurs), so it's a poor way to group animals. A bat's wing is actually skin stretched over very long finger bones, built differently from a bird's feathered wing.\n\n2. - **Bat = mammal:** it has fur (hair); it gives birth to live young and feeds them milk; it has teeth.\n   - **Penguin = bird:** it has feathers; it has a beak with no teeth; it lays hard-shelled eggs; its wings are just changed into flippers for \"flying\" underwater.",
     "rubric": [
       "States that classification uses many shared physical features, not a single ability like flying",
@@ -143,6 +339,51 @@
       "Start at the bottom of the food chain: what happens to the phytoplankton when billions of mussels are filtering?",
       "Follow the energy up the chain one step at a time. Who depended on the thing that got removed?",
       "Plants and algae need light to grow. Back home in Europe, what kept these mussels in check that the Great Lakes might not have?"
+    ],
+    "guide": [
+      {
+        "ask": "What do the mussels eat?",
+        "answer": "phytoplankton",
+        "accept": [
+          "algae",
+          "tiny algae",
+          "floating algae",
+          "plankton",
+          "the phytoplankton",
+          "tiny floating algae"
+        ],
+        "nudge": "Read the first paragraph: what does each mussel filter out of the water?"
+      },
+      {
+        "ask": "In the food chain, which living thing eats phytoplankton?",
+        "answer": "zooplankton",
+        "accept": [
+          "tiny animals",
+          "the zooplankton"
+        ],
+        "nudge": "Look at the arrow right after phytoplankton."
+      },
+      {
+        "ask": "If zooplankton numbers drop, which animals in the chain lose their food next?",
+        "answer": "small fish",
+        "accept": [
+          "the small fish",
+          "young fish",
+          "small fish and young fish",
+          "little fish"
+        ],
+        "nudge": "Follow the arrow one more step along the chain."
+      },
+      {
+        "ask": "Algae and plants need light. With clearer water, will more or fewer of them grow on the lake bottom?",
+        "answer": "more",
+        "accept": [
+          "more of them",
+          "more algae",
+          "more plants"
+        ],
+        "nudge": "Clearer water lets sunlight reach deeper. What does light do for algae?"
+      }
     ],
     "solution": "1. The mussels remove huge amounts of phytoplankton. With less phytoplankton, there is **less food for zooplankton**, so zooplankton numbers drop. Young fish and small fish that eat zooplankton then have **less food**, so fewer survive. That means fewer small fish for large fish like walleye to eat. The mussels affect fish through the food web, even though they never eat a fish. So clearer water does **not** mean a healthier lake: the water is clear partly because the base of the food chain has been stripped out.\n\n2. Sunlight now reaches deeper, so **more algae and plants grow on the lake bottom** (for example, thick mats of bottom algae that can wash up and rot on beaches).\n\n3. In a new ecosystem the invader has **no natural predators, parasites or competitors** that evolved to control it, and these mussels **reproduce very fast** (a female can release up to about a million eggs a year) and can attach to almost any hard surface, including boats that move them to new lakes.",
     "rubric": [
@@ -170,6 +411,57 @@
       "Does the length of the day in October change when the climate gets warmer?",
       "Not every hare moults on exactly the same date. Which hares would be more likely to survive and have babies?"
     ],
+    "guide": [
+      {
+        "ask": "What is one predator that hunts snowshoe hares?",
+        "answer": "lynx",
+        "accept": [
+          "fox",
+          "foxes",
+          "coyote",
+          "coyotes",
+          "owl",
+          "owls",
+          "hawk",
+          "wolf"
+        ],
+        "nudge": "Think of a wild cat, a wild dog or a bird of prey in northern Ontario."
+      },
+      {
+        "ask": "What mainly triggers the hare's moult: day length or snow?",
+        "answer": "day length",
+        "accept": [
+          "length of day",
+          "daylength",
+          "daylight",
+          "the day length",
+          "hours of daylight",
+          "length of the day"
+        ],
+        "nudge": "Read the sentence about what scientists found."
+      },
+      {
+        "ask": "Does the day length in October change when the climate gets warmer? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Day length comes from Earth's tilt and orbit. Does warm weather change those?"
+      },
+      {
+        "ask": "Hares vary: some moult earlier, some later. In years with late snow, which hares are more likely to survive: early or late moulters?",
+        "answer": "late",
+        "accept": [
+          "later",
+          "late moulters",
+          "later moulters",
+          "the late ones",
+          "late ones",
+          "the later ones"
+        ],
+        "nudge": "Which hares would still be brown while the ground is still brown?"
+      }
+    ],
     "solution": "1. White fur is **camouflage** against snow. Predators such as lynx, foxes, coyotes, owls and hawks have a harder time spotting a white hare on white snow, so more hares survive.\n\n2. A white hare on brown ground **stands out**, so it is more likely to be spotted and eaten. The problem is that day length in the fall and spring stays the same every year, but the snow is arriving later and melting earlier. The hare's \"calendar\" (day length) no longer matches the real conditions, so it changes colour at the wrong time.\n\n3. Hares naturally **vary** in when they moult; some change a little later or earlier than others. In years with late snow, hares whose timing better matches the snow are less likely to be eaten, so they survive and have more young, passing on their timing to their offspring. Over many generations the population could shift toward a later fall moult and earlier spring moult (**natural selection**). Individual hares don't choose to change; the population changes because of who survives. If the climate changes faster than this can happen, hare numbers may drop.",
     "rubric": [
       "Explains white fur as camouflage that hides hares from predators",
@@ -195,6 +487,48 @@
       "Find the year where each column is at its highest.",
       "Lynx eat mostly hares. Can a lynx population grow instantly when food becomes plentiful, or does it take time to raise kittens?",
       "Hundreds of hares eating all winter: what might they run short of?"
+    ],
+    "guide": [
+      {
+        "ask": "In which year do the hares reach their highest count?",
+        "answer": "4",
+        "accept": [
+          "year 4",
+          "four"
+        ],
+        "nudge": "Find the biggest number in the hares column."
+      },
+      {
+        "ask": "In which year do the lynx reach their highest count?",
+        "answer": "5",
+        "accept": [
+          "year 5",
+          "five"
+        ],
+        "nudge": "Find the biggest number in the lynx column."
+      },
+      {
+        "ask": "How many years after the hare peak does the lynx peak come?",
+        "answer": "1",
+        "accept": [
+          "one",
+          "1 year"
+        ],
+        "nudge": "Subtract the hare peak year from the lynx peak year."
+      },
+      {
+        "ask": "In winter, hares eat twigs and bark. When there are huge numbers of hares, what might they run short of?",
+        "answer": "food",
+        "accept": [
+          "twigs",
+          "bark",
+          "plants",
+          "shrubs",
+          "food supply",
+          "twigs and bark"
+        ],
+        "nudge": "Hundreds of hares are eating all winter. What gets used up?"
+      }
     ],
     "solution": "1. Both populations rise and fall in a cycle. Hares peak in **year 4** (110); lynx peak in **year 5** (20), about **one year later**. Hares also start recovering first (year 9 to 10) while lynx are still low.\n\n2. When hares are plentiful, lynx have lots of food: more lynx kittens survive and more adults breed. But lynx can only raise young once a year, so their numbers **lag** behind the hare numbers. By the time many lynx are around, they eat so many hares that the hare population crashes. Then the large lynx population has too little food: fewer kittens survive and some adults starve or leave, so lynx numbers fall a year or so after the hares. With few lynx left, hares can increase again, and the cycle repeats.\n\n3. Other causes of the hare crash: **running out of food** (in winter hares eat twigs and bark of shrubs, and a huge population can strip them), **other predators** (coyotes, owls, goshawks), disease, or stress from constant danger lowering how many babies hares have. Scientists have found that food supply and predators together drive the cycle.",
     "rubric": [
@@ -222,6 +556,38 @@
       "What do balanced forces do to an object that is already moving?",
       "When something speeds up, the force pushing it forward must compare to the force holding it back in what way?"
     ],
+    "guide": [
+      {
+        "ask": "During the steady cruise, is the plane's speed changing? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Read that part of the problem again and picture it carefully."
+      },
+      {
+        "ask": "Is the plane's height changing during the cruise? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Read that part of the problem again and picture it carefully."
+      },
+      {
+        "ask": "If thrust were bigger than drag, what would the plane do: speed up, slow down or stay steady?",
+        "answer": "speed up",
+        "accept": [
+          "speeds up",
+          "accelerate",
+          "accelerates",
+          "go faster",
+          "faster",
+          "it speeds up",
+          "it would speed up"
+        ],
+        "nudge": "An unbalanced forward push changes speed. Which way?"
+      }
+    ],
     "solution": "1. Kian thinks a moving object needs an unbalanced force to keep moving. Actually, **balanced forces keep an object moving at a constant speed in a straight line**; they don't make it stop. Since the jet's speed and height are not changing:\n   - **thrust = drag** (forward and backward forces balance, so the speed stays steady)\n   - **lift = weight** (up and down forces balance, so the height stays steady)\n\n   If thrust were bigger than drag, the plane would speed up. If lift were bigger than weight, it would climb.\n\n2. On the takeoff run, **thrust is bigger than drag**, so the forces along the runway are unbalanced and the plane speeds up. (At first lift is smaller than weight; once the plane is fast enough, the wings make enough lift to raise it off the ground.)",
     "rubric": [
       "States thrust = drag and lift = weight during steady, level flight",
@@ -246,6 +612,45 @@
       "Is there any law of nature that says two bits of air that split apart must meet again?",
       "Think about a paper airplane with perfectly flat wings, or a stunt plane flying upside down.",
       "Look at the air *behind* a wing: which way has it been pushed? Then remember: for every push there is an equal push back."
+    ],
+    "guide": [
+      {
+        "ask": "Is there any law of nature that says two bits of air that split at the front must meet again at the back? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Could the air on top simply arrive first? Nothing forces them to meet."
+      },
+      {
+        "ask": "On a paper airplane with perfectly flat wings, are the top and bottom paths the same length? (yes/no)",
+        "answer": "yes",
+        "accept": [
+          "yeah",
+          "yep"
+        ],
+        "nudge": "A flat sheet has no curve. Compare its top and bottom surfaces."
+      },
+      {
+        "ask": "Can stunt planes fly upside down, with the curved side facing the ground? (yes/no)",
+        "answer": "yes",
+        "accept": [
+          "yeah",
+          "yep"
+        ],
+        "nudge": "Think of air shows: have you seen planes fly inverted?"
+      },
+      {
+        "ask": "Behind a wing, which way has the air been pushed: up or down?",
+        "answer": "down",
+        "accept": [
+          "downward",
+          "downwards",
+          "pushed down",
+          "down behind the wing"
+        ],
+        "nudge": "The wing is tilted slightly up at the front. Which way does it turn the air?"
+      }
     ],
     "solution": "1. Evidence against the \"catch-up\" idea (any two):\n   - Nothing forces the two streams of air to meet again. Wind-tunnel experiments with smoke show the air over the top actually reaches the back edge **much earlier** than the air underneath.\n   - **Flat wings** (like many paper airplanes, or a flat sheet of balsa) make lift even though both paths are the same length.\n   - Planes can **fly upside down**, with the curved side facing the ground.\n   - If you calculate the speed difference from the small difference in path length, the lift would be far too small to hold up a real plane.\n\n2. A wing meets the air tilted slightly upward (the **angle of attack**), and its curved shape guides the air. Together these **turn the airflow downward** behind the wing (downwash). The wing pushes air down, so the air pushes the wing **up** (Newton's third law). Another way to describe the same thing: the air pressure on top of the wing becomes **lower** than the pressure underneath, and that pressure difference pushes the wing upward. The air over the top really does move faster, but not because it has to \"catch up\".",
     "rubric": [
@@ -275,6 +680,34 @@
       "Each metre of height \"buys\" a certain forward distance. How many metres of height does Farah have to spend?",
       "Find the distance in metres first, then remember that 1 km = 1,000 m."
     ],
+    "guide": [
+      {
+        "ask": "How many metres forward does the glider travel for each 1 m it sinks?",
+        "answer": "35",
+        "accept": [
+          "35 m"
+        ],
+        "nudge": "The first number in the glide ratio tells you."
+      },
+      {
+        "ask": "How many metres of height does Farah have to spend before she reaches the ground?",
+        "answer": "1200",
+        "accept": [
+          "1,200",
+          "1200 m"
+        ],
+        "nudge": "How high above the farmland is she?"
+      },
+      {
+        "ask": "How many metres are in 1 km?",
+        "answer": "1000",
+        "accept": [
+          "1,000",
+          "1000 m"
+        ],
+        "nudge": "Kilo means thousand."
+      }
+    ],
     "solution": "Each metre of height lets the glider travel 35 m forward.\n\nDistance = 1,200 m × 35 = **42,000 m = 42 km**.\n\nSo if the airstrip were 50 km away, Farah could **not** reach it without finding rising air. A glider keeps moving by trading height (gravitational potential energy) for forward motion: gravity pulls it along a gently sloping path, which acts like its \"thrust\". A headwind would not change the distance through the air, but the air itself would be moving backward, so she would cover **less ground**.",
     "rubric": [
       "Multiplies height by the glide ratio: 1,200 × 35 = 42,000 m",
@@ -299,6 +732,47 @@
       "How do air particles behave when they are hotter? And how much air is piled above you at a high-altitude place compared with near sea level?",
       "A wing makes lift by pushing air downward. If there are fewer air particles in each cubic metre, what must the plane do to push the same amount of air?",
       "Jet engines also take in air and shove it backward. What happens to their push if each gulp of air contains fewer particles?"
+    ],
+    "guide": [
+      {
+        "ask": "When air particles get hotter, do they move faster or slower?",
+        "answer": "faster",
+        "accept": [
+          "more quickly",
+          "quicker"
+        ],
+        "nudge": "Think of heating as giving the particles more energy."
+      },
+      {
+        "ask": "Do hotter particles spread farther apart or crowd closer together?",
+        "answer": "farther apart",
+        "accept": [
+          "apart",
+          "further apart",
+          "farther",
+          "further",
+          "spread out",
+          "more spread out"
+        ],
+        "nudge": "Faster particles bump harder and push each other away."
+      },
+      {
+        "ask": "Which airport has more air piled above it, pressing down: Calgary or Toronto?",
+        "answer": "toronto",
+        "accept": [
+          "toronto pearson",
+          "pearson"
+        ],
+        "nudge": "Which airport is closer to sea level, with more atmosphere above it?"
+      },
+      {
+        "ask": "In thinner air, does a wing make more or less lift at the same speed?",
+        "answer": "less",
+        "accept": [
+          "less lift"
+        ],
+        "nudge": "Fewer particles pass over the wing each second. Can it push as much air down?"
+      }
     ],
     "solution": "1. Hot air particles move faster and spread farther apart, so hot air is **less dense** (fewer particles in each cubic metre). At a high altitude there is less air above pressing down, so the air is also thinner. Hot + high = much **less dense air** in Calgary than in cold, low Toronto.\n\n2. **Lift:** a wing makes lift by deflecting air downward. In thin air, fewer particles pass over the wing each second at a given speed, so the wing makes **less lift at the same speed**. The plane must reach a **higher speed** before lift equals its weight, so it needs more runway.\n   **Engines:** jet engines take in air, use it to burn fuel and push it backward. Less dense air means less air per gulp, so the engines make **less thrust**. With less thrust the plane **speeds up more slowly**, so it takes even more runway to reach that higher takeoff speed.\n\n3. Possible strategies: carry less weight (fewer passengers, less cargo or fuel), take off in the cool early morning, use more flap to increase lift at low speed, or use a longer runway.",
     "rubric": [
@@ -326,6 +800,45 @@
       "A dim bulb is different from an off bulb. What does \"dim\" say about how much current is flowing?",
       "Which part of the screwdriver does the electrician's hand touch, and where would the current go if it could?"
     ],
+    "guide": [
+      {
+        "ask": "How many objects made the bulb light brightly?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Count the rows that say 'Bright'."
+      },
+      {
+        "ask": "How many objects left the bulb completely off?",
+        "answer": "3",
+        "accept": [
+          "three"
+        ],
+        "nudge": "Count the rows that say 'Off'."
+      },
+      {
+        "ask": "A dim glow is different from off. During a dim glow, is no current flowing, or some current?",
+        "answer": "some",
+        "accept": [
+          "some current",
+          "some current is flowing",
+          "a little",
+          "a little current",
+          "less current",
+          "a small current"
+        ],
+        "nudge": "If no current flowed, would the bulb glow at all?"
+      },
+      {
+        "ask": "Is the plastic ruler a conductor or an insulator?",
+        "answer": "insulator",
+        "accept": [
+          "an insulator"
+        ],
+        "nudge": "Did the bulb light when the ruler completed the gap?"
+      }
+    ],
     "solution": "1. **Conductors:** steel paper clip, aluminum foil, pencil graphite. **Insulators:** plastic ruler, wooden stick, rubber eraser. The bulb lights only when the object completes the circuit by letting electric current flow through it; an insulator blocks the current, leaving a break in the circuit.\n\n2. Graphite **does conduct electricity**, even though it's not a metal, but it **resists** the current more than the metals do, so less current flows and the bulb glows dimly. Materials aren't just \"conductors\" or \"insulators\"; they range from very good to poor conductors. (Pencil \"lead\" is graphite mixed with clay.)\n\n3. Plastic and rubber are insulators. If the metal tip touches a live wire, the handle stops current from flowing through the electrician's hand and body, protecting them from a shock.",
     "rubric": [
       "Correctly sorts the metals and graphite as conductors and the plastic, wood and rubber as insulators",
@@ -352,6 +865,45 @@
       "In A, the battery's \"push\" has to get current through two bulbs in a row. In B, does each bulb get the battery's full push?",
       "Brighter bulbs use energy faster. Add up how much energy per second each circuit's bulbs are using."
     ],
+    "guide": [
+      {
+        "ask": "In circuit A, how many paths can the current take?",
+        "answer": "1",
+        "accept": [
+          "one"
+        ],
+        "nudge": "Series means one after another in a single loop."
+      },
+      {
+        "ask": "In circuit B, how many paths can the current take?",
+        "answer": "2",
+        "accept": [
+          "two"
+        ],
+        "nudge": "Each bulb has its own separate branch. Count the branches."
+      },
+      {
+        "ask": "If you unscrew a bulb in A, is there still a complete path for the current? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "With only one loop, what happens when there is a gap anywhere in it?"
+      },
+      {
+        "ask": "In B, does each bulb get the battery's full push, or is the push shared between them?",
+        "answer": "full",
+        "accept": [
+          "full push",
+          "the full push",
+          "full voltage",
+          "each gets the full push",
+          "its own full push",
+          "the full voltage"
+        ],
+        "nudge": "Each bulb is connected straight across the battery. Is anything else in its branch?"
+      }
+    ],
     "solution": "1. - **A (series):** both bulbs are **dimmer** than C. The battery's push (voltage) is shared between the two bulbs, and the current must pass through both one after another, so less current flows.\n   - **B (parallel):** each bulb is about **as bright as C**. Each bulb is connected directly across the battery, so each gets the full voltage and its own current. (Real batteries make them very slightly dimmer.)\n\n2. - **A:** the other bulb **goes out**. There is only one path, so unscrewing a bulb breaks the whole loop and no current flows.\n   - **B:** the other bulb **stays lit** at the same brightness, because its branch is still a complete path to the battery.\n\n3. **B's battery runs down first.** Its two bulbs each draw as much current as the single bulb in C, so the battery supplies about twice the current of C and delivers energy fastest. A's battery supplies the least current (even less than C), so it lasts longest. Energy is conserved: brighter light for longer needs more stored energy.",
     "rubric": [
       "Predicts series bulbs dimmer and parallel bulbs about as bright as a single bulb, with reasons",
@@ -376,6 +928,46 @@
       "When two materials rub together, which tiny charged particles can move from one to the other?",
       "Cold winter air holds very little water vapour, and heating it indoors makes it feel even drier. How might a thin film of moisture on surfaces affect built-up charge?",
       "Static means \"staying still\". Does the charge stay still during the zap itself?"
+    ],
+    "guide": [
+      {
+        "ask": "When two materials rub together, which tiny charged particles can move from one to the other?",
+        "answer": "electrons",
+        "accept": [
+          "electron"
+        ],
+        "nudge": "They are the tiny negative particles in atoms."
+      },
+      {
+        "ask": "Is a metal doorknob a conductor or an insulator?",
+        "answer": "conductor",
+        "accept": [
+          "a conductor"
+        ],
+        "nudge": "Do metals let charge flow easily?"
+      },
+      {
+        "ask": "Does cold winter air hold more or less water vapour than humid summer air?",
+        "answer": "less",
+        "accept": [
+          "less water vapour",
+          "less water"
+        ],
+        "nudge": "Think about how dry your skin and lips feel in winter."
+      },
+      {
+        "ask": "During the zap itself, is the charge staying still or moving?",
+        "answer": "moving",
+        "accept": [
+          "it is moving",
+          "flowing",
+          "it moves",
+          "moves",
+          "it flows",
+          "flows"
+        ],
+        "nudge": "A spark jumps across a gap. Does anything travel?"
+      }
     ],
     "solution": "1. (a) Rubbing the socks on the carpet moves **electrons** from one material to the other, so Arman's body ends up with an **imbalance of charge** (more or fewer electrons than protons). The charge stays on him because the socks, carpet and dry air are insulators. (b) The metal doorknob is a **conductor**. When his hand gets very close, the charge suddenly **jumps across the small air gap** as a spark, flowing until the imbalance is gone. That quick flow is the shock.\n\n2. Cold winter air holds very little water vapour, and when it's heated indoors it becomes **very dry**. In humid summer air, a thin film of moisture on skin and surfaces lets extra charge **leak away gradually**, so it never builds up enough to spark. In dry winter air the charge can't leak away, so it builds up.\n\n3. Both! The **build-up** of charge on Arman's body is **static electricity**: charge collected in one place, not flowing. The spark is a very brief **current** as that charge rushes to the doorknob. **Current electricity** usually means a steady, continuous flow of charge around a complete circuit, like in a flashlight.",
     "rubric": [
@@ -403,6 +995,50 @@
       "When the bulb is lit, energy is leaving the circuit every second as light and heat. Where must that energy come from?",
       "Old bulbs get very hot. In every energy change, does all of the energy end up where you want it?"
     ],
+    "guide": [
+      {
+        "ask": "With the switch open, is any current flowing? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "An open switch leaves a gap. Is the circuit complete?"
+      },
+      {
+        "ask": "With the switch closed, the bulb gives off energy every second as light and as what else?",
+        "answer": "heat",
+        "accept": [
+          "thermal energy",
+          "heat energy",
+          "warmth"
+        ],
+        "nudge": "What would you feel if you touched an old bulb that had been on?"
+      },
+      {
+        "ask": "Where does all that energy come from in the end: the bulb, the wires, or Sina's muscles?",
+        "answer": "sina's muscles",
+        "accept": [
+          "sina",
+          "muscles",
+          "his muscles",
+          "sinas muscles",
+          "him",
+          "his arm",
+          "cranking",
+          "sina's work"
+        ],
+        "nudge": "Energy can't be created. Who is doing work to keep things going?"
+      },
+      {
+        "ask": "In a motor and generator loop, is some energy turned into heat and sound at every step? (yes/no)",
+        "answer": "yes",
+        "accept": [
+          "yeah",
+          "yep"
+        ],
+        "nudge": "Think about friction in gears and resistance in wires."
+      }
+    ],
     "solution": "1. The generator changes the **kinetic energy** of the turning crank (supplied by Sina's muscles) into **electrical energy**. With the switch open there is no complete circuit, so **no current flows** and no electrical energy is delivered; Sina only has to overcome a little friction. With the switch closed, current flows and the bulb gives off energy as light and heat every second. Energy can't be created, so that energy must come from **Sina's work**: the generator pushes back against the crank (a magnetic force), and he has to push harder.\n\n2. An incandescent bulb wastes most of its electrical energy (about 90%) as **heat**. An LED turns a much bigger share into **light**. For the same light, the LED needs much less electrical energy per second, so Sina does less work per second and the crank is easier.\n\n3. In every step (motor, generator, gears, wires) some energy is **lost as heat and sound** because of friction and resistance. The generator always produces less energy than the motor needs to turn it, so the system would slow down and stop. A machine can't give out more energy than is put in: a \"perpetual motion machine\" breaks the law of conservation of energy.",
     "rubric": [
       "Explains no current flows with the switch open, so no electrical energy is delivered and cranking is easy",
@@ -429,6 +1065,53 @@
       "To be inside Earth's shadow, would the Moon need to be on the same side of Earth as the Sun, or the opposite side?",
       "A crescent Moon is seen in the sky not far from the Sun (near sunset or sunrise). Which way is Earth's shadow pointing then?"
     ],
+    "guide": [
+      {
+        "ask": "What fraction of the Moon is lit by the Sun at any moment?",
+        "answer": "1/2",
+        "accept": [
+          "half",
+          "one half",
+          "0.5",
+          "a half"
+        ],
+        "nudge": "The Sun lights whichever side of a ball faces it."
+      },
+      {
+        "ask": "Earth's shadow points away from the Sun. To be inside it, would the Moon be on the same side of Earth as the Sun, or the opposite side?",
+        "answer": "opposite",
+        "accept": [
+          "the opposite side",
+          "opposite side",
+          "other side",
+          "the other side"
+        ],
+        "nudge": "Picture a lamp, a ball, and the ball's shadow on the far side."
+      },
+      {
+        "ask": "When the Moon is on the opposite side of Earth from the Sun, which phase do we see?",
+        "answer": "full moon",
+        "accept": [
+          "full",
+          "a full moon",
+          "the full moon"
+        ],
+        "nudge": "From there, we look at the Moon's lit side face-on."
+      },
+      {
+        "ask": "Where in the sky is a crescent Moon seen: near the Sun's direction or far from it?",
+        "answer": "near",
+        "accept": [
+          "near the sun",
+          "close",
+          "close to the sun",
+          "near it",
+          "nearby",
+          "near the suns direction"
+        ],
+        "nudge": "Crescents are seen around sunset or sunrise, not at midnight."
+      }
+    ],
     "solution": "1. The Sun always lights **half** of the Moon. As the Moon orbits Earth (one cycle of phases takes about 29.5 days), we see that lit half from different angles. When the Moon is between Earth and the Sun we see its dark side (new moon); when it is on the far side of Earth from the Sun we see the whole lit half (full moon); in between we see part of the lit half (crescents, quarters, gibbous).\n\n2. Earth's shadow points away from the Sun, so to be in it the Moon would have to be on the **opposite side of Earth from the Sun**, which is exactly where the Moon is at **full moon**, when we see it fully lit. A crescent Moon appears in the sky close to the Sun's direction, while Earth's shadow points the other way into space. So Earth's shadow can't be what darkens a crescent.\n\n3. Earth's shadow falls on the Moon only during a **lunar eclipse**, which can only happen at **full moon**, when the Sun, Earth and Moon line up almost exactly. (Usually the Moon passes a little above or below the shadow, so it doesn't happen every month.)",
     "rubric": [
       "States that half the Moon is always lit and phases come from seeing that half from different angles as the Moon orbits",
@@ -453,6 +1136,46 @@
       "How big is a 5-million-km change compared with 150 million km?",
       "In January, is the northern half of Earth tilted toward the Sun or away from it? How high does the Sun get at noon, and how long are the days?",
       "Think about what month it is summer in Australia."
+    ],
+    "guide": [
+      {
+        "ask": "The distance changes from 147 to 152 million km. How many million km is that change?",
+        "answer": "5",
+        "accept": [
+          "five",
+          "5 million"
+        ],
+        "nudge": "Subtract the smaller distance from the bigger one."
+      },
+      {
+        "ask": "About what percent of 150 million km is that change? (round to a whole number)",
+        "answer": "3",
+        "accept": [
+          "3.3",
+          "3.33",
+          "10/3",
+          "3%"
+        ],
+        "nudge": "Divide the change by 150, then multiply by 100."
+      },
+      {
+        "ask": "In January, is the Northern Hemisphere tilted toward the Sun or away from it?",
+        "answer": "away",
+        "accept": [
+          "away from the sun",
+          "away from it",
+          "away from"
+        ],
+        "nudge": "January is winter in Canada. Is the Sun high or low at noon?"
+      },
+      {
+        "ask": "In January, which season is it in Australia?",
+        "answer": "summer",
+        "accept": [
+          "summertime"
+        ],
+        "nudge": "Australia is in the Southern Hemisphere, tilted the other way."
+      }
     ],
     "solution": "1. Earth's axis is tilted about **23.5°**. In January the Northern Hemisphere is tilted **away** from the Sun, so:\n   - the Sun is **low in the sky**, and its light hits the ground at a slant, spreading the same energy over a bigger area (less heating per square metre);\n   - the **days are short**, so there are fewer hours of heating and longer nights to cool off.\n\n   The distance change is only about 3% (5 out of 150 million km), changing the sunlight's strength by only about 7%, much less than the effect of the tilt.\n\n2. When it's winter in Canada (January), it is **summer in Australia, Argentina and South Africa**. If distance caused the seasons, the whole Earth would have summer at the same time.\n\n3. With no tilt, there would be almost **no seasons**: every place would have about 12 hours of daylight every day and the Sun would reach the same noon height all year. Places near the equator would always be hot, and places near the poles always cold. (The small distance change would cause only a tiny yearly variation.)",
     "rubric": [
@@ -480,6 +1203,45 @@
       "Earth must turn a little extra to \"catch up\" with the Moon. How long does it take Earth to turn 12° if it turns 15° each hour?",
       "Count how many days there are from Monday to Thursday, and add the delay once for each day."
     ],
+    "guide": [
+      {
+        "ask": "Each day, how many degrees farther along its orbit does the Moon move?",
+        "answer": "12",
+        "accept": [
+          "12 degrees",
+          "12°"
+        ],
+        "nudge": "Read the third bullet point."
+      },
+      {
+        "ask": "Earth turns 15° per hour. How many hours does it take to turn those extra degrees? (decimal)",
+        "answer": "0.8",
+        "accept": [
+          "4/5",
+          "0.8 h",
+          "0.8 hours"
+        ],
+        "nudge": "Divide the extra degrees by 15."
+      },
+      {
+        "ask": "How many minutes is that?",
+        "answer": "48",
+        "accept": [
+          "48 min",
+          "48 minutes"
+        ],
+        "nudge": "Multiply the hours by 60."
+      },
+      {
+        "ask": "How many days are there from Monday to Thursday?",
+        "answer": "3",
+        "accept": [
+          "three",
+          "3 days"
+        ],
+        "nudge": "Count forward: Monday to Tuesday is 1 day."
+      }
+    ],
     "solution": "1. After 24 hours, Earth has spun back to the same position relative to the Sun, but the Moon has moved about **12°** farther along its orbit in the same direction. So Earth has to turn an **extra 12°** to bring the Bay of Fundy back to the same position relative to the Moon. Earth turns 15° per hour, so 12° takes 12 ÷ 15 = 0.8 hours ≈ **48 minutes**, about 50 minutes. That's why the tides (and moonrise) come roughly 50 minutes later each day.\n\n2. Monday → Thursday is 3 days: 3 × 50 min = 150 min = 2 h 30 min later. Thursday morning's high tide ≈ 9:00 + 2:30 = **about 11:30 a.m.**",
     "rubric": [
       "Explains that the Moon moves along its orbit, so Earth must rotate extra to catch up",
@@ -505,6 +1267,44 @@
       "Work out the ratio (6,400 ÷ distance from the centre) and then square it.",
       "Imagine an elevator whose cable snaps: you and the elevator fall together. Now imagine also moving sideways extremely fast."
     ],
+    "guide": [
+      {
+        "ask": "How far is the ISS from Earth's centre, in km?",
+        "answer": "6800",
+        "accept": [
+          "6,800",
+          "6800 km"
+        ],
+        "nudge": "Add Earth's radius to the ISS's height above the surface."
+      },
+      {
+        "ask": "What is 6,400 ÷ 6,800 as a decimal, rounded to two places?",
+        "answer": "0.94",
+        "accept": [
+          "16/17"
+        ],
+        "nudge": "Simplify 6400/6800 first, then divide."
+      },
+      {
+        "ask": "Square that number. About what do you get, to two decimal places?",
+        "answer": "0.89",
+        "accept": [
+          "256/289",
+          "0.88",
+          "0.885",
+          "0.886"
+        ],
+        "nudge": "Multiply the decimal by itself."
+      },
+      {
+        "ask": "If the station and the astronauts fall together, does the floor push up on the astronauts? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Picture an elevator whose cable snaps: you and the floor fall together."
+      }
+    ],
     "solution": "1. Distance from Earth's centre: 6,400 + 400 = **6,800 km**. Gravity fraction = (6,400 ÷ 6,800)² ≈ (0.94)² ≈ **0.89**. So gravity on the ISS is about **89–90%** as strong as on the ground. Liam is wrong: there is plenty of gravity.\n\n2. The ISS and everything inside it are **falling together** (free fall). Because the astronauts and the station fall with the same acceleration, the floor doesn't push up on the astronauts, so they feel weightless and float relative to the station. It's like the moment at the top of a drop ride when you lift off your seat.\n\n3. The ISS is also moving **sideways** extremely fast (about 28,000 km/h). As it falls toward Earth, Earth's curved surface curves away beneath it, so it keeps **falling around** Earth without hitting it. That's what an orbit is. If there really were no gravity, the ISS would fly off in a straight line into space.",
     "rubric": [
       "Uses 6,800 km from the centre and gets about 89–90% of surface gravity",
@@ -529,6 +1329,43 @@
       "What happens to how fast gas particles move when they get colder?",
       "Do the particles themselves get smaller, or does something else change? Was anything able to get in or out of the tied balloon?",
       "The air outside the bottle keeps pushing on it. What happens if the air inside pushes back less?"
+    ],
+    "guide": [
+      {
+        "ask": "When gas particles get colder, do they move faster or slower?",
+        "answer": "slower",
+        "accept": [
+          "more slowly"
+        ],
+        "nudge": "Cooling takes energy away from the particles."
+      },
+      {
+        "ask": "Do the particles themselves shrink? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Particles don't change size. What else could change?"
+      },
+      {
+        "ask": "Could any air get in or out of the tied balloon? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "It is tied shut. Is there a way in or out?"
+      },
+      {
+        "ask": "If the air inside the bottle pushes out less, which push wins: the air inside or the air outside?",
+        "answer": "outside",
+        "accept": [
+          "the air outside",
+          "air outside",
+          "the outside air",
+          "outside air"
+        ],
+        "nudge": "Two pushes act on the plastic. Which one is now stronger?"
+      }
     ],
     "solution": "1. Air is made of tiny particles that are always moving and bumping into the inside of the balloon. When the air cools, the particles **slow down**, so they hit the balloon wall **less often and less hard**. The outside air and the stretchy rubber now push in more than the inside air pushes out, so the balloon shrinks until the pushes balance. The particles themselves don't shrink; the **spaces between them** get smaller. Warming them inside speeds them up again, and the balloon expands.\n\n2. **No.** The balloon is tied, so the same particles are still inside; none were added or removed. Only their speed and spacing changed, not their mass.\n\n3. The bottle would **dent or crumple inward**. The air inside cools, its particles slow down and push less on the walls, so the outside air pushes the bottle's sides in.",
     "rubric": [
@@ -556,6 +1393,45 @@
       "Look at the list: did the sap already have the colour and flavour before boiling? What do new colours and smells sometimes mean?",
       "Is there a way to remove water from sap *without* heating it to boiling? Compare that to the boiled version."
     ],
+    "guide": [
+      {
+        "ask": "When water boils away, is the steam still water? (yes/no)",
+        "answer": "yes",
+        "accept": [
+          "yeah",
+          "yep"
+        ],
+        "nudge": "If steam cools on a cold window, what does it turn back into?"
+      },
+      {
+        "ask": "What colour was the sap before boiling?",
+        "answer": "clear",
+        "accept": [
+          "clear like water",
+          "colourless",
+          "colorless",
+          "no colour",
+          "none",
+          "see-through"
+        ],
+        "nudge": "Read the first bullet point."
+      },
+      {
+        "ask": "What colour is the syrup?",
+        "answer": "golden-brown",
+        "accept": [
+          "golden brown",
+          "brown",
+          "golden",
+          "goldenbrown",
+          "amber"
+        ],
+        "nudge": "Read the second bullet point."
+      },
+      {
+        "ask": "How could you remove the water from sap without boiling it, so you could compare that with the boiled syrup?"
+      }
+    ],
     "solution": "1. Boiling off the water **is a physical change**: the water turns to steam but is still water, and the sugar that stays behind is still sugar. Making the syrup more concentrated by removing water doesn't create new substances.\n\n2. The syrup has a **new colour** (golden-brown) and a **new flavour and smell** that the sap didn't have, even though sap is just sugar and water with tiny amounts of other substances. These suggest **new substances** have formed. When sugars (and small amounts of other natural compounds in the sap) are heated for a long time, they react to form brown, flavourful compounds, the same kind of reaction as caramelizing sugar or browning toast. So making syrup involves **both** physical and chemical changes. (A colour change alone isn't always proof of a chemical change, which is why a test is useful.)\n\n3. Test: take two equal samples of the same sap. **Boil** one down. Let the other lose its water **without heating**, for example in a shallow dish left in a warm room for many days (or by freezing and removing the ice). Compare colour, smell and taste. If only the boiled sample turns brown and maple-flavoured, the heating caused a chemical change. Keep everything else the same (same sap, same amount, same container type).",
     "rubric": [
       "States that evaporating water is a physical change (water and sugar are not changed into new substances)",
@@ -582,6 +1458,42 @@
       "When sugar dissolves, the volume of the drink hardly changes. What happens to the mass?",
       "Does adding lots of salt make water more or less dense?"
     ],
+    "guide": [
+      {
+        "ask": "Density means mass divided by what?",
+        "answer": "volume",
+        "accept": [
+          "the volume"
+        ],
+        "nudge": "Density compares how much matter there is with how much space it takes up."
+      },
+      {
+        "ask": "Do the two cans have the same volume? (yes/no)",
+        "answer": "yes",
+        "accept": [
+          "yeah",
+          "yep"
+        ],
+        "nudge": "Reread: what does the problem say about their size?"
+      },
+      {
+        "ask": "How many grams of sugar are dissolved in the regular cola?",
+        "answer": "39",
+        "accept": [
+          "39 g"
+        ],
+        "nudge": "Look at part 2 of the question."
+      },
+      {
+        "ask": "Does adding lots of salt make water more or less dense?",
+        "answer": "more",
+        "accept": [
+          "denser",
+          "more dense"
+        ],
+        "nudge": "Salt adds mass but barely changes the volume."
+      }
+    ],
     "solution": "1. An object floats if its overall density (mass ÷ volume) is **less than** the liquid's density, and sinks if it is **greater**. Water's density is about 1 g/cm³. The whole diet can (drink + aluminum + the small air space at the top) is **slightly less dense** than water, so it floats. The whole regular can is **slightly denser** than water, so it sinks.\n\n2. Both cans have the **same volume**. Dissolving 39 g of sugar adds a lot of **mass** but barely changes the volume, because the sugar particles spread out between the water particles. More mass in the same volume means **higher density**, enough to push the regular can just over the density of water. Diet cola's sweetener is so strong that only a tiny mass is needed, so it hardly changes the density.\n\n3. The regular can would probably **float**. Dissolving lots of salt makes water **denser** (very salty water can be about 1.2 g/cm³), so the can's density would now be **less than** the liquid's density.",
     "rubric": [
       "Compares the density of each whole can with the density of water (less dense floats, denser sinks)",
@@ -606,6 +1518,45 @@
       "In A, where could some of the matter have gone?",
       "In B nothing could get in or out. What does that tell you about the atoms in a reaction?",
       "Why does a helium balloon float up? An inflated balloon of any gas pushes aside the surrounding air. Does the air push back on it?"
+    ],
+    "guide": [
+      {
+        "ask": "In setup A, by how many grams did the reading drop?",
+        "answer": "2.3",
+        "accept": [
+          "2.3 g"
+        ],
+        "nudge": "Subtract the 'after' mass from the 'before' mass."
+      },
+      {
+        "ask": "In setup B, by how many grams did the reading change?",
+        "answer": "0",
+        "accept": [
+          "zero",
+          "none",
+          "0 g",
+          "0.0"
+        ],
+        "nudge": "Compare B's two numbers."
+      },
+      {
+        "ask": "At 1.2 g per litre, what is the mass of 1.3 litres of air?",
+        "answer": "1.56",
+        "accept": [
+          "1.6",
+          "1.56 g"
+        ],
+        "nudge": "Multiply the litres by the grams per litre."
+      },
+      {
+        "ask": "Does the surrounding air push up on the inflated balloon, the way water pushes up on a boat? (yes/no)",
+        "answer": "yes",
+        "accept": [
+          "yeah",
+          "yep"
+        ],
+        "nudge": "Why does a helium balloon rise? Something pushes it up."
+      }
     ],
     "solution": "1. **A:** the carbon dioxide gas escaped into the room. The products still exist, but about 2.3 g of gas left the beaker, so the balance reads less.\n\n2. **B:** in a closed container nothing could escape, and the mass stayed exactly the same. This shows the **law of conservation of mass**: in a chemical reaction, atoms are rearranged into new substances, but none are created or destroyed, so the total mass stays the same.\n\n3. **C:** the inflated balloon **pushes aside about 1.3 L of the surrounding air**. Just like water pushes up on a boat, the air pushes up on the balloon with a **buoyant force** equal to the weight of the air it pushed aside: about 1.3 L × 1.2 g/L ≈ **1.6 g**. That upward push makes the balance read about 1.5 g less, even though the **mass inside is still 300.0 g**. A balance actually measures how hard something presses down, not its mass directly, and buoyancy from the air reduces that push. (The small difference between 1.6 g and 1.5 g is within measuring error.)",
     "rubric": [
@@ -633,6 +1584,47 @@
       "Could he ever have more energy than he started with, if nobody pushes him?",
       "When you rub your hands together they get warm. What is rubbing on the toboggan?"
     ],
+    "guide": [
+      {
+        "ask": "At which point (A, B, C or D) is Mehdi highest?",
+        "answer": "a",
+        "accept": [
+          "point a",
+          "at a"
+        ],
+        "nudge": "Potential energy depends on height."
+      },
+      {
+        "ask": "At which point is he fastest?",
+        "answer": "b",
+        "accept": [
+          "point b",
+          "at b"
+        ],
+        "nudge": "He speeds up all the way down the hill. Where does the hill end?"
+      },
+      {
+        "ask": "Starting from rest, can he ever have more energy than he had at the top, if nobody pushes him? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Can energy be created from nothing?"
+      },
+      {
+        "ask": "On the flat part, what is rubbing against the toboggan and slowing it down?",
+        "answer": "snow",
+        "accept": [
+          "the snow",
+          "friction",
+          "air",
+          "snow and air",
+          "the ground",
+          "ground"
+        ],
+        "nudge": "What is the toboggan sliding on?"
+      }
+    ],
     "solution": "1. **Most potential energy at A** (the highest point). **Most kinetic energy at B** (the lowest point, where he's fastest). From A to B, potential energy changes into kinetic energy. Going up the bump C, some kinetic energy changes back into potential energy, so he slows; coming down the far side he speeds up again. On the flat D, his kinetic energy is gradually changed into heat and sound.\n\n2. **No.** Starting from rest, all of his energy comes from the potential energy he had at the top of A. To get over a bump taller than A, he would need **more** potential energy than he started with, and energy can't be created. Even on perfect, frictionless snow he could only reach the height of A; with real friction he can't even get that high. (Only an extra push at the start would give him more energy.)\n\n3. **Friction** between the toboggan and the snow (and air resistance) changed his kinetic energy into **thermal energy** (slightly warming the snow, toboggan and air) and some **sound**. The energy wasn't destroyed; it was transformed and spread out.",
     "rubric": [
       "Identifies most potential energy at the top (A) and most kinetic energy at the bottom (B), with potential changing into kinetic",
@@ -657,6 +1649,47 @@
       "How much energy does the box gain by being raised 1.0 m, whatever route it takes?",
       "If she must supply the same energy, but spreads it over 4.0 m of pushing instead of 1.0 m of lifting, what happens to the force?",
       "Friction always works against motion. Where does the energy used against friction end up?"
+    ],
+    "guide": [
+      {
+        "ask": "Using work = force × distance, how many joules does it take to lift the box straight up 1.0 m with 600 N?",
+        "answer": "600",
+        "accept": [
+          "600 j"
+        ],
+        "nudge": "Multiply the force by the distance."
+      },
+      {
+        "ask": "How many times farther does she push along the ramp than she would lift straight up?",
+        "answer": "4",
+        "accept": [
+          "four",
+          "4 times"
+        ],
+        "nudge": "Compare the ramp's length with the truck bed's height."
+      },
+      {
+        "ask": "On a frictionless ramp, does the box gain the same, more or less energy than when lifted straight up?",
+        "answer": "same",
+        "accept": [
+          "the same",
+          "equal",
+          "same energy",
+          "the same energy"
+        ],
+        "nudge": "The box ends at the same height either way."
+      },
+      {
+        "ask": "With friction, where does the extra energy end up?",
+        "answer": "heat",
+        "accept": [
+          "thermal energy",
+          "heat energy",
+          "as heat",
+          "warmth"
+        ],
+        "nudge": "Rub your hands together. What do you feel?"
+      }
     ],
     "solution": "1. Lifting straight up: work = 600 N × 1.0 m = **600 J**. That is the energy the box gains by being raised 1.0 m. With a frictionless ramp, Shirin must give the box the same 600 J, but she pushes over 4.0 m:\n   force × 4.0 m = 600 J → force = 600 ÷ 4.0 = **150 N**.\n\n2. **No.** The ramp **reduces the force** (150 N instead of 600 N) but **increases the distance** (4.0 m instead of 1.0 m). The energy needed stays the same: 600 J. A ramp makes the job **easier**, not less energy-costly. This trade of less force for more distance is true of all simple machines.\n\n3. With friction, she needs **more than 150 N**, and the total work is **more than 600 J**. The extra energy becomes **heat** (thermal energy) in the box and ramp. So a real ramp actually uses a bit **more** energy than lifting straight up, though it still needs a much smaller force.",
     "rubric": [
@@ -683,6 +1716,42 @@
       "After a whole night outside, what temperature would each bench end up at?",
       "Heat flows from warmer things to colder things. Does heat flow out of your body faster into some materials than others?",
       "Your skin doesn't measure an object's temperature directly. What does it really sense?"
+    ],
+    "guide": [
+      {
+        "ask": "After a whole night outside, what temperature in °C would each bench reach?",
+        "answer": "-5",
+        "accept": [
+          "−5",
+          "-5 °c",
+          "minus 5"
+        ],
+        "nudge": "Things left outside all night end up at the temperature of the air."
+      },
+      {
+        "ask": "Is metal a good or poor conductor of heat?",
+        "answer": "good",
+        "accept": [
+          "a good conductor",
+          "good conductor"
+        ],
+        "nudge": "Think of a metal spoon in hot soup."
+      },
+      {
+        "ask": "Is wood a good or poor conductor of heat?",
+        "answer": "poor",
+        "accept": [
+          "a poor conductor",
+          "poor conductor",
+          "bad",
+          "insulator",
+          "an insulator"
+        ],
+        "nudge": "Why do pots often have wooden handles?"
+      },
+      {
+        "ask": "Your skin doesn't read an object's temperature directly. What does it really sense when you touch something cold?"
+      }
     ],
     "solution": "1. **She's not right.** After a whole night outside, both benches are at the **same temperature** as the air: about **−5 °C**. A thermometer would show the same reading for both.\n\n2. Heat flows from Yasmin's warm body into the cold bench. **Metal is a good conductor**: it carries heat away from her skin very quickly and spreads it through the bench, so her skin cools down fast. **Wood is a poor conductor (an insulator)**: heat leaves her skin slowly and the thin layer of wood touching her warms up, so her skin stays warmer. Our skin senses how fast heat is leaving it (and how cold our skin gets), not the actual temperature of the object, so the metal feels colder.\n\n3. At 80 °C, a metal bench would conduct heat **into** your skin very quickly and could **burn** you, even though the wood and metal would be at the same temperature. Wood transfers heat slowly, so it just feels warm.",
     "rubric": [
@@ -713,6 +1782,35 @@
       "Work out how many times bigger the kinetic energy is at the higher speed, using speed × speed.",
       "The braking force is the same, so the stopping distance grows by the same factor as the energy that must be removed."
     ],
+    "guide": [
+      {
+        "ask": "How many times faster is 30 km/h than 10 km/h?",
+        "answer": "3",
+        "accept": [
+          "three",
+          "3 times"
+        ],
+        "nudge": "Divide the new speed by the old speed."
+      },
+      {
+        "ask": "Kinetic energy depends on speed × speed. If the speed is 3 times bigger, how many times bigger is the kinetic energy?",
+        "answer": "9",
+        "accept": [
+          "nine",
+          "9 times"
+        ],
+        "nudge": "Multiply the speed factor by itself."
+      },
+      {
+        "ask": "The braking force is the same. Does the stopping distance grow by the same factor as the energy? (yes/no)",
+        "answer": "yes",
+        "accept": [
+          "yeah",
+          "yep"
+        ],
+        "nudge": "Energy removed = force × distance. If force stays fixed, what must grow?"
+      }
+    ],
     "solution": "The speed goes from 10 km/h to 30 km/h: **3 times** faster.\n\nKinetic energy depends on speed squared, so it becomes 3 × 3 = **9 times** bigger.\n\nThe brakes remove energy at the same rate per metre (same force), so removing 9 times as much energy takes 9 times the distance:\n\nstopping distance = 9 × 2.0 m = **18 m**.\n\nThis is why speed limits near schools are so important: going a little faster makes stopping distance grow much more than you'd expect.",
     "rubric": [
       "States kinetic energy depends on speed squared, so tripling speed gives 9 times the energy",
@@ -737,6 +1835,40 @@
       "Subtract to find the temperature drop in each 2-minute interval.",
       "Is the cocoa cooling faster when it's much hotter than the room, or when it's only a little hotter?",
       "The curve is levelling off. Can the cocoa get colder than the air around it?"
+    ],
+    "guide": [
+      {
+        "ask": "How many degrees does the cocoa cool from 0 to 2 minutes?",
+        "answer": "12",
+        "accept": [
+          "12 °c"
+        ],
+        "nudge": "Subtract the 2-minute temperature from the starting temperature."
+      },
+      {
+        "ask": "How many degrees does it cool from 2 to 4 minutes?",
+        "answer": "10",
+        "accept": [
+          "10 °c"
+        ],
+        "nudge": "Subtract the 4-minute temperature from the 2-minute temperature."
+      },
+      {
+        "ask": "Can the cocoa ever get colder than the room? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Heat flows from warmer things to colder things. Where would heat come from?"
+      },
+      {
+        "ask": "What is the cocoa's temperature at 40 minutes, in °C?",
+        "answer": "22",
+        "accept": [
+          "22 °c"
+        ],
+        "nudge": "Read the last row of the table."
+      }
     ],
     "solution": "1. Temperature drops in each 2-minute interval: 12, 10, 7, 6, 5 °C. The **fastest** cooling is from **0 to 2 minutes** (12 °C). Heat flows faster when the **temperature difference** between the cocoa and the room is larger. At the start the cocoa is much hotter than the room, so it loses heat quickly; as it gets closer to room temperature, it cools more slowly. (Lots of steam/evaporation at the start also carries heat away.)\n\n2. The temperatures are levelling off just above 22 °C, so the room is about **21 °C** (about 21–22 °C). After 60 minutes the cocoa will be at about **room temperature, ~21 °C**. It cannot cool below the room's temperature, because heat only flows from warmer to colder things.\n\n3. **Slower.** A lid traps the warm air and steam, reducing heat loss by **evaporation** and **convection** (warm air rising away from the surface).",
     "rubric": [
@@ -764,6 +1896,50 @@
       "How many pucks fit along the length? Along the width? Watch your units: cm and m.",
       "Multiply the number per row by the number of rows. Then think about the bits of the rectangle the rounded corners cut off."
     ],
+    "guide": [
+      {
+        "ask": "How many metres is 7.6 cm?",
+        "answer": "0.076",
+        "accept": [
+          "0.076 m"
+        ],
+        "nudge": "There are 100 cm in 1 m, so divide by 100."
+      },
+      {
+        "ask": "About how many pucks fit along the 61 m length? (round to the nearest hundred)",
+        "answer": "800",
+        "accept": [
+          "803",
+          "802",
+          "802.6"
+        ],
+        "nudge": "Divide 61 by the puck width in metres."
+      },
+      {
+        "ask": "About how many pucks fit along the 26 m width? (round to the nearest ten)",
+        "answer": "340",
+        "accept": [
+          "342",
+          "342.1"
+        ],
+        "nudge": "Divide 26 by the puck width in metres."
+      },
+      {
+        "ask": "Do the rounded corners add ice or remove ice, compared with a full rectangle?",
+        "answer": "remove",
+        "accept": [
+          "removes",
+          "take away",
+          "less",
+          "less area",
+          "remove ice",
+          "removes ice",
+          "subtract",
+          "takes away"
+        ],
+        "nudge": "Picture the corners being cut off the rectangle."
+      }
+    ],
     "solution": "**Assumptions:** treat the rink as a 61 m × 26 m rectangle, and lay pucks in a simple square grid, so each puck takes up a 7.6 cm × 7.6 cm square (0.076 m × 0.076 m).\n\n- Pucks along the length: 61 ÷ 0.076 ≈ **800**\n- Pucks along the width: 26 ÷ 0.076 ≈ **340**\n- Total ≈ 800 × 340 ≈ **270,000 pucks**\n\n(Area method: rink ≈ 1,600 m²; each puck square ≈ 0.0058 m²; 1,600 ÷ 0.0058 ≈ 270,000.)\n\nSo the answer is **a few hundred thousand pucks** (anything from about 200,000 to 300,000 is a good estimate).\n\n**Corners:** the rounded corners mean the real rink has a bit **less** area than a full rectangle, so the true number is a little **lower** (a few percent). On the other hand, if you nested the pucks in a honeycomb pattern instead of a square grid, you could squeeze in about 15% more.",
     "rubric": [
       "Uses consistent units (converts 7.6 cm to 0.076 m or the rink to cm)",
@@ -789,6 +1965,42 @@
       "Measure the bars from 10 hours, not from 0. What does that do to a small difference?",
       "For the percent, divide the difference by ZapCell's time.",
       "Compare the difference between the two averages with how much the results jump around from trial to trial for the same brand."
+    ],
+    "guide": [
+      {
+        "ask": "What is the real difference in hours between 10.6 h and 10.3 h?",
+        "answer": "0.3",
+        "accept": [
+          "0.3 h"
+        ],
+        "nudge": "Subtract the smaller time from the bigger one."
+      },
+      {
+        "ask": "What is 0.3 ÷ 10.3 as a percent, rounded to a whole number?",
+        "answer": "3",
+        "accept": [
+          "2.9",
+          "2.91",
+          "3%"
+        ],
+        "nudge": "Divide, then multiply by 100."
+      },
+      {
+        "ask": "What is the total of PowerMax's five times in Kaveh's test?",
+        "answer": "52.2",
+        "accept": [
+          "52.2 h"
+        ],
+        "nudge": "Add the five PowerMax numbers carefully."
+      },
+      {
+        "ask": "What is the total of ZapCell's five times?",
+        "answer": "52.3",
+        "accept": [
+          "52.3 h"
+        ],
+        "nudge": "Add the five ZapCell numbers carefully."
+      }
     ],
     "solution": "1. Because the axis starts at 10 h, the bars only show the part above 10 h: 0.6 h vs 0.3 h, so one looks twice as tall. The real difference is only 10.6 − 10.3 = 0.3 h, and 0.3 ÷ 10.3 ≈ **3%** longer, nowhere near \"twice as long\".\n\n2. PowerMax average = (10.6 + 10.1 + 10.4 + 10.8 + 10.3) ÷ 5 = 52.2 ÷ 5 = **10.44 h**.\n   ZapCell average = (10.3 + 10.7 + 10.5 + 10.2 + 10.6) ÷ 5 = 52.3 ÷ 5 = **10.46 h**.\n   The averages are almost identical (0.02 h apart), and each brand's results vary by about 0.7 h from trial to trial. **There is no real difference** between the brands.\n\n3. Individual batteries vary. With one battery each, a 0.3 h difference could easily be luck: Kaveh's data shows the same brand ranging from 10.1 h to 10.8 h. You need **repeated trials** and averages to tell whether a difference is real.",
     "rubric": [
@@ -819,6 +2031,35 @@
       "Divide the real distance by the Sun's real diameter. Then multiply by the model Sun's size.",
       "Keep the units the same when dividing (km by km), and only switch to metres at the end."
     ],
+    "guide": [
+      {
+        "ask": "Divide the Earth–Sun distance by the Sun's diameter (both in km). About how many Sun-diameters is that, to the nearest whole number?",
+        "answer": "108",
+        "accept": [
+          "107.9",
+          "107.91"
+        ],
+        "nudge": "Cross off the same number of zeros from both numbers before dividing."
+      },
+      {
+        "ask": "In the model, how many metres is one Sun-diameter?",
+        "answer": "1.4",
+        "accept": [
+          "1.4 m"
+        ],
+        "nudge": "How wide is the beach ball?"
+      },
+      {
+        "ask": "To get the model distance, should you multiply or divide the number of Sun-diameters by the beach ball's size?",
+        "answer": "multiply",
+        "accept": [
+          "times",
+          "multiplication",
+          "multiply them"
+        ],
+        "nudge": "Each Sun-diameter becomes one beach ball width. Many of them laid end to end..."
+      }
+    ],
     "solution": "Use a ratio. The Earth–Sun distance compared with the Sun's diameter:\n\n150,000,000 km ÷ 1,390,000 km ≈ **108** Sun-diameters.\n\nIn the model, one Sun-diameter is 1.4 m, so:\n\ndistance ≈ 108 × 1.4 m ≈ **151 m → 150 m** (nearest 10 m).\n\nCheck the Earth's size too: 12,700 ÷ 1,390,000 × 1.4 m ≈ 0.013 m ≈ **1.3 cm**, about the size of a large blueberry. So the model is a beach ball and a blueberry about one and a half football fields apart, which shows how much empty space there is in the solar system.",
     "rubric": [
       "Sets up a consistent scale (e.g. distance ÷ Sun's diameter ≈ 108, or a shrink factor of about 1 billion)",
@@ -843,6 +2084,45 @@
       "Picture the Moon's orbit as a hoop slightly tipped compared with Earth's path. At most new moons, does the Moon pass exactly in front of the Sun?",
       "If one object is 400 times bigger but also 400 times farther away, how big does it look compared with the other?",
       "If the Moon gets farther away, does it look bigger or smaller in our sky? Could it still cover the whole Sun?"
+    ],
+    "guide": [
+      {
+        "ask": "At most new moons, does the Moon pass exactly in front of the Sun? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "The Moon's orbit is tipped 5°. Where does it usually pass?"
+      },
+      {
+        "ask": "The Sun is 400 times wider but also 400 times farther away. How many times bigger does it look than the Moon?",
+        "answer": "1",
+        "accept": [
+          "the same",
+          "same",
+          "same size",
+          "one",
+          "1 time"
+        ],
+        "nudge": "Being farther away makes things look smaller by the same factor."
+      },
+      {
+        "ask": "If the Moon moves farther away, will it look bigger or smaller in our sky?",
+        "answer": "smaller",
+        "accept": [
+          "it looks smaller",
+          "small"
+        ],
+        "nudge": "Think of a car driving away from you."
+      },
+      {
+        "ask": "Could a smaller-looking Moon still cover the whole Sun? (yes/no)",
+        "answer": "no",
+        "accept": [
+          "nope"
+        ],
+        "nudge": "Can a coin cover a plate held at the same distance?"
+      }
     ],
     "solution": "1. Because of the 5° tilt, at most new moons the Moon passes slightly **above or below** the Sun in our sky, so its shadow misses Earth. A solar eclipse can only happen when a new moon occurs **near one of the two points where the Moon's tilted orbit crosses the plane of Earth's orbit**. The Sun, Moon and Earth only line up there around two \"eclipse seasons\" a year, so solar eclipses happen only a few times a year at most (and each one is only seen from a narrow region).\n\n2. How big something looks depends on its **size compared with its distance**. The Sun is 400 times wider but also 400 times farther away, so the Sun and Moon **look almost exactly the same size** in our sky. That lets the Moon just barely cover the Sun's bright disk, while the Sun's faint outer atmosphere (the **corona**) still glows around the edge. It's a lucky coincidence: no rule of nature requires these ratios to match.\n\n3. As the Moon drifts farther away, it will **look smaller** in our sky. Eventually it will be too small to cover the whole Sun, so **total solar eclipses will no longer happen**; there will only be **annular (\"ring of fire\") eclipses**, with a bright ring of Sun showing around the Moon. (Even today, because the Moon's orbit is slightly oval, some eclipses are annular when the Moon is farther away.)",
     "rubric": [
@@ -872,6 +2152,34 @@
       "Start by finding the total energy in the cookie in joules.",
       "Only a quarter of that energy goes into lifting her body. How many joules is that?",
       "How many joules does it take to raise all 40 kg of Roya by 1 m? How many of those \"1-metre lifts\" can the useful energy pay for?"
+    ],
+    "guide": [
+      {
+        "ask": "How many joules are in the 200-Calorie cookie?",
+        "answer": "840000",
+        "accept": [
+          "840,000",
+          "840000 j"
+        ],
+        "nudge": "Multiply the Calories by 4,200."
+      },
+      {
+        "ask": "Only one quarter of that becomes climbing energy. How many joules is that?",
+        "answer": "210000",
+        "accept": [
+          "210,000",
+          "210000 j"
+        ],
+        "nudge": "Divide the total by 4."
+      },
+      {
+        "ask": "How many joules does it take to raise all 40 kg of Roya by 1 m?",
+        "answer": "400",
+        "accept": [
+          "400 j"
+        ],
+        "nudge": "Each kilogram needs 10 J per metre."
+      }
     ],
     "solution": "**Step 1: cookie energy.** 200 Calories × 4,200 J = **840,000 J**.\n\n**Step 2: useful energy for climbing.** 25% of 840,000 J = 840,000 ÷ 4 = **210,000 J**. The other 630,000 J becomes heat, which is why climbing makes you hot and sweaty.\n\n**Step 3: energy per metre.** Raising 40 kg by 1 m takes 40 × 10 J = **400 J**.\n\n**Step 4: height.** 210,000 J ÷ 400 J per metre = **525 m**.\n\nThat's almost the full height of the CN Tower (about 553 m), all for one cookie! Real bodies also use energy just to stay alive (breathing, heartbeat, keeping warm), so this is a simplified estimate.",
     "rubric": [

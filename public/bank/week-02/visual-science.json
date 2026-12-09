@@ -15,6 +15,41 @@
    "Electric current needs a closed path that starts at one end of the battery and returns to the other end.",
    "Connect the + end of the battery to one side of L1, and the other side of L1 back to the − end."
   ],
+  "guide": [
+   {
+    "ask": "How many connection points does a bulb have?",
+    "answer": "2",
+    "accept": [
+     "two"
+    ],
+    "nudge": "Look closely at L1: current goes in one side and out the other."
+   },
+   {
+    "ask": "Must the current leave one end of the battery and return to the other end in a closed loop? (yes/no)",
+    "answer": "yes",
+    "accept": [
+     "yeah",
+     "yep"
+    ],
+    "nudge": "Current can't flow into a dead end."
+   },
+   {
+    "ask": "How many wires do you need to make one loop with one battery and one bulb?",
+    "answer": "2",
+    "accept": [
+     "two"
+    ],
+    "nudge": "One wire out to the bulb, one wire back."
+   },
+   {
+    "ask": "If both bulb wires go to the same battery end, will L1 light? (yes/no)",
+    "answer": "no",
+    "accept": [
+     "nope"
+    ],
+    "nudge": "Is there a path from + to −?"
+   }
+  ],
   "solution": "Step 1: Electric current only flows in a **complete loop** (a closed circuit) from one battery terminal, through the device, and back to the other terminal.\n\nStep 2: Wire **B+ to L1's left terminal** and **L1's right terminal to B−**. Two wires make one loop.\n\nWhy it works: the bulb is part of the only path, so all the current goes through its filament and makes it glow.\n\n**Common mistake:** connecting both sides of the bulb to the same battery terminal, or wiring only one side. Then there is no loop, so no current flows.",
   "rubric": [
    "Describes a complete loop from one battery terminal through the bulb back to the other",
@@ -73,6 +108,42 @@
    "In a series circuit, there is only one path for the current.",
    "The current must go through one bulb and then the next before it returns to the battery.",
    "Connect B+ to L1, L1 to L2, and L2 back to B−."
+  ],
+  "guide": [
+   {
+    "ask": "In a series circuit, how many paths does the current have?",
+    "answer": "1",
+    "accept": [
+     "one"
+    ],
+    "nudge": "Series means one after another in a single loop."
+   },
+   {
+    "ask": "After leaving B+, how many bulbs must the current pass through before it returns to B−?",
+    "answer": "2",
+    "accept": [
+     "two",
+     "both"
+    ],
+    "nudge": "In one single path, every bulb is on the way."
+   },
+   {
+    "ask": "If you unscrew L1, is there still a complete path for L2? (yes/no)",
+    "answer": "no",
+    "accept": [
+     "nope"
+    ],
+    "nudge": "With only one loop, what does a gap do?"
+   },
+   {
+    "ask": "Will two bulbs in series be brighter or dimmer than one bulb alone?",
+    "answer": "dimmer",
+    "accept": [
+     "less bright",
+     "dim"
+    ],
+    "nudge": "The battery's push is shared between two bulbs."
+   }
   ],
   "solution": "Step 1: In **series**, components are connected one after another in a single loop.\n\nStep 2: Wire B+ → L1 (left), L1 (right) → L2 (left), L2 (right) → B−.\n\nStep 3: Both bulbs light, but **dimmer** than one bulb alone, because the battery's push is shared between two bulbs.\n\nStep 4: If you unscrew L1, the only path is broken, so **L2 goes out too**. That is how you know they are in series.\n\n**Common mistake:** connecting each bulb straight to both battery terminals. That makes two separate paths, which is a *parallel* circuit, not series.",
   "rubric": [
@@ -145,6 +216,50 @@
    "In a parallel circuit, the current splits into branches.",
    "Each bulb needs its own connection to the + side and to the − side of the battery.",
    "Wire both left terminals to B+ (B+ → L1, B+ → L2, or L1 → L2), and both right terminals to B−."
+  ],
+  "guide": [
+   {
+    "ask": "How many branches do you need for two bulbs in parallel?",
+    "answer": "2",
+    "accept": [
+     "two"
+    ],
+    "nudge": "Each bulb gets its own path."
+   },
+   {
+    "ask": "Each bulb connects to B+ and to which other terminal?",
+    "answer": "B−",
+    "accept": [
+     "b-",
+     "minus",
+     "negative",
+     "the negative end",
+     "b minus",
+     "-",
+     "negative terminal"
+    ],
+    "nudge": "A loop must return to the battery's other end."
+   },
+   {
+    "ask": "If you unscrew L1, does L2 still have a complete loop? (yes/no)",
+    "answer": "yes",
+    "accept": [
+     "yeah",
+     "yep"
+    ],
+    "nudge": "Trace L2's own branch from + to −."
+   },
+   {
+    "ask": "Does each parallel bulb get the battery's full push, or a shared push?",
+    "answer": "full",
+    "accept": [
+     "full push",
+     "the full push",
+     "its full push",
+     "full voltage"
+    ],
+    "nudge": "Is any other bulb on the same branch?"
+   }
   ],
   "solution": "Step 1: In **parallel**, each bulb is on its own branch between the two battery terminals.\n\nStep 2: Connect B+ to L1's left side and to L2's left side. Connect L1's right side and L2's right side to B−.\n\nStep 3: Unscrew L1: L2 still has a complete loop through its own branch, so it **stays lit**.\n\nStep 4: Each bulb gets the full push of the battery, so each one is **brighter** than the bulbs in a two-bulb series circuit (but the battery runs down faster).\n\n**Common mistake:** making a chain B+ → L1 → L2 → B−. Both bulbs light, but unscrewing one turns off the other, so it is series, not parallel.",
   "rubric": [
@@ -221,6 +336,48 @@
    "The switch must be on a part of the circuit that ALL the current passes through.",
    "Where does the current flow before it splits into the two branches?",
    "Put S1 between B+ and the point where the wire splits to L1 and L2. Then wire both bulbs back to B−."
+  ],
+  "guide": [
+   {
+    "ask": "For one switch to control both bulbs, must all of the current pass through it? (yes/no)",
+    "answer": "yes",
+    "accept": [
+     "yeah",
+     "yep"
+    ],
+    "nudge": "If some current could go around the switch, could it turn that off?"
+   },
+   {
+    "ask": "Where does all of the current flow: before the wire splits into branches, or inside one branch?",
+    "answer": "before the split",
+    "accept": [
+     "before",
+     "main wire",
+     "the main wire",
+     "main part",
+     "main line",
+     "next to the battery",
+     "before it splits"
+    ],
+    "nudge": "Branches each carry only part of the current."
+   },
+   {
+    "ask": "If S1 were on L1's branch only, which bulb would stay on when you opened it?",
+    "answer": "L2",
+    "accept": [
+     "l 2"
+    ],
+    "nudge": "Opening a branch switch only breaks that branch."
+   },
+   {
+    "ask": "Unscrewing L1 still leaves L2 lit. Which kind of circuit does that show?",
+    "answer": "parallel",
+    "accept": [
+     "a parallel circuit",
+     "parallel circuit"
+    ],
+    "nudge": "Each bulb has its own path."
+   }
   ],
   "solution": "Step 1: For a switch to control both bulbs, all the current must pass through it. That happens only in the **main (unbranched) part** of the circuit, next to the battery.\n\nStep 2: Wire B+ → S1, then from S1's other side to L1 **and** to L2 (the split). Wire L1 and L2 back to B−.\n\nStep 3: Close S1: both bulbs light. Open S1: the main path is broken, so both go out. Unscrewing L1 still leaves L2 lit, so the bulbs really are in parallel.\n\n**Common mistake:** putting S1 inside one bulb's branch. Then it only controls that bulb, and the other bulb stays on when the switch is opened.",
   "rubric": [
@@ -317,6 +474,34 @@
    "A switch controls whatever is on the same path as the switch.",
    "Give L1 its own branch straight from B+ to B−. Put S1 in series with L2 on the other branch."
   ],
+  "guide": [
+   {
+    "ask": "Which bulb must stay on no matter what S1 does?",
+    "answer": "L1",
+    "accept": [
+     "l 1"
+    ],
+    "nudge": "Read the prompt again."
+   },
+   {
+    "ask": "If S1 were in the main wire next to the battery, would L1 be on or off when S1 is opened?",
+    "answer": "off",
+    "accept": [
+     "it would go off",
+     "out"
+    ],
+    "nudge": "The main wire carries the current for every branch."
+   },
+   {
+    "ask": "Does L1 need its own complete branch from B+ to B− that does not pass through S1? (yes/no)",
+    "answer": "yes",
+    "accept": [
+     "yeah",
+     "yep"
+    ],
+    "nudge": "A switch controls whatever is on the same path."
+   }
+  ],
   "solution": "Step 1: In a parallel circuit, each bulb has its own branch. A switch on a branch controls only the things on that branch.\n\nStep 2: Wire L1 straight across the battery: B+ → L1 → B−.\n\nStep 3: Build L2's branch with the switch in it: B+ → S1 → L2 → B−.\n\nStep 4: Open S1: L2's branch is broken, so L2 goes out. L1's branch is still a complete loop, so L1 stays lit.\n\n**Common mistake:** putting S1 next to the battery, in the main line. Then opening S1 cuts off the current for both bulbs.",
   "rubric": [
    "Puts S1 in series with L2 only, on L2's own branch",
@@ -409,6 +594,43 @@
    "Series means one single path through everything.",
    "In a single loop, does it matter where the switch goes?",
    "Chain them: battery, switch, three bulbs one after another, back to the battery."
+  ],
+  "guide": [
+   {
+    "ask": "In a series circuit, how many paths are there?",
+    "answer": "1",
+    "accept": [
+     "one"
+    ],
+    "nudge": "Series means one single loop."
+   },
+   {
+    "ask": "In a single loop, does it matter where the switch goes? (yes/no)",
+    "answer": "no",
+    "accept": [
+     "nope"
+    ],
+    "nudge": "Wherever the switch is, opening it breaks the only loop."
+   },
+   {
+    "ask": "If you unscrew any one of the three bulbs, how many bulbs stay lit?",
+    "answer": "0",
+    "accept": [
+     "none",
+     "zero",
+     "no bulbs"
+    ],
+    "nudge": "A gap anywhere breaks the one loop."
+   },
+   {
+    "ask": "Three bulbs share the battery's push. Compared with one bulb alone, will each be brighter or dimmer?",
+    "answer": "dimmer",
+    "accept": [
+     "less bright",
+     "dim"
+    ],
+    "nudge": "Sharing means each bulb gets less."
+   }
   ],
   "solution": "Step 1: Make one loop: B+ → S1 → L1 → L2 → L3 → B−.\n\nStep 2: In a series circuit there is only one path, so the switch can go **anywhere** in the loop and it will still control all three bulbs.\n\nStep 3: Unscrew any bulb and all of them go out: proof they are in series.\n\nStep 4: The three bulbs share the battery's push, so each glows **dimmer** than a single bulb would (about a third of the current in this model).\n\n**Common mistake:** wiring some bulbs straight back to the battery. Then those bulbs have their own branches and are no longer in series.",
   "rubric": [
@@ -512,6 +734,35 @@
    "'If one burns out, the others stay on' tells you how the lamps must be connected.",
    "Each lamp needs its own branch from B+ to B−. Which branch should the switch be on?",
    "Three branches: B+ → L1 → B−, B+ → L2 → B−, and B+ → S1 → L3 → B−."
+  ],
+  "guide": [
+   {
+    "ask": "'If one burns out, the others stay on.' Should the lamps be in series or in parallel?",
+    "answer": "parallel",
+    "accept": [
+     "in parallel"
+    ],
+    "nudge": "In which kind of circuit does each lamp have its own path?"
+   },
+   {
+    "ask": "How many branches do you need?",
+    "answer": "3",
+    "accept": [
+     "three"
+    ],
+    "nudge": "One branch for each lamp."
+   },
+   {
+    "ask": "If S1 were next to the battery, how many lamps would go out when it opens?",
+    "answer": "3",
+    "accept": [
+     "three",
+     "all",
+     "all of them",
+     "all three"
+    ],
+    "nudge": "The main wire feeds every branch."
+   }
   ],
   "solution": "Step 1: 'Each works on its own' means **parallel**: every lamp gets its own branch across the battery.\n\nStep 2: Branches 1 and 2: B+ → L1 → B− and B+ → L2 → B−.\n\nStep 3: Branch 3 has the switch in it: B+ → S1 → L3 → B−.\n\nStep 4: Test it: unscrew any lamp and the other two stay lit. Open S1 and only L3 goes out.\n\n**Common mistake:** putting S1 next to the battery (it would turn off every lamp) or chaining the lamps (one burnt-out lamp would turn off the rest).",
   "rubric": [
@@ -628,6 +879,41 @@
    "Run a test where only the mass changes (keep length and angle the same). Then run one where only the length changes.",
    "Compare: 50 cm with 100 g vs 50 cm with 300 g, and 50 cm with 100 g vs 100 cm with 100 g. Which pair has different times?"
   ],
+  "guide": [
+   {
+    "ask": "In a fair test, how many variables do you change at a time?",
+    "answer": "1",
+    "accept": [
+     "one"
+    ],
+    "nudge": "Change more than one and you can't tell which caused the result."
+   },
+   {
+    "ask": "Did Jaden keep the release angle the same in both trials? (yes/no)",
+    "answer": "yes",
+    "accept": [
+     "yeah",
+     "yep"
+    ],
+    "nudge": "Compare the Angle column for the two trials."
+   },
+   {
+    "ask": "In the lab, change only the mass (keep everything else as in trial 1). Does the time for 10 swings change much? (yes/no)",
+    "answer": "no",
+    "accept": [
+     "nope"
+    ],
+    "nudge": "Run 100 g and then 300 g and compare the times."
+   },
+   {
+    "ask": "So did the heavier bob cause the slower swings? (yes/no)",
+    "answer": "no",
+    "accept": [
+     "nope"
+    ],
+    "nudge": "When only the mass changed, did the time change?"
+   }
+  ],
   "solution": "Step 1: Jaden's test was **not fair** because he changed length and mass together, so he can't tell which one made the difference.\n\nStep 2: Test mass only: keep length 50 cm and angle 20°, try 100 g and 300 g. The times are the same (about 14.3 s), apart from tiny random differences.\n\nStep 3: Test length only: keep mass 100 g and angle 20°, try 50 cm and 100 cm. The time jumps from about 14.3 s to about 20.2 s.\n\nConclusion: the **length** caused the change. The mass of the bob makes no difference to the time.\n\n**Common mistake:** trusting one trial. Timing has small random errors, so a fair test repeats each setting and changes only one variable at a time (the others are kept the same as controlled variables).",
   "rubric": [
    "Changes only one variable at a time and keeps the others the same",
@@ -664,6 +950,48 @@
    "Keep the ramp height and the floor the same while you try different car masses.",
    "Try 100 g and 400 g at the same height on the same floor, three times each. Then try changing height, and then floor, the same way."
   ],
+  "guide": [
+   {
+    "ask": "In a fair test, how many variables do you change at a time?",
+    "answer": "1",
+    "accept": [
+     "one"
+    ],
+    "nudge": "Change more than one and you can't tell which caused the result."
+   },
+   {
+    "ask": "When you test a heavier car, which variable must you keep the same? (name one)",
+    "answer": "height",
+    "accept": [
+     "floor",
+     "ramp height",
+     "the floor",
+     "the height",
+     "floor type",
+     "the ramp height",
+     "surface"
+    ],
+    "nudge": "Look at the list of three variables in the question."
+   },
+   {
+    "ask": "In the lab, roll 100 g and 400 g cars from the same height on the same floor. Are the distances about the same? (yes/no)",
+    "answer": "yes",
+    "accept": [
+     "yeah",
+     "yep"
+    ],
+    "nudge": "Repeat each a few times and compare the averages."
+   },
+   {
+    "ask": "Now keep the car the same and raise the ramp. Does the distance change? (yes/no)",
+    "answer": "yes",
+    "accept": [
+     "yeah",
+     "yep"
+    ],
+    "nudge": "A higher start gives the car more energy."
+   }
+  ],
   "solution": "Step 1: **Change** only the car mass (independent variable). **Measure** the distance rolled (dependent variable). **Keep the same**: ramp height and floor (controlled variables).\n\nStep 2: For example, at 30 cm on wood: 100 g → about 96 cm, 400 g → about 96 cm. The small differences (a cm or two) are random and change from trial to trial.\n\nStep 3: Changing the height (e.g. 20 cm → 40 cm) or the floor (wood → carpet) clearly changes the distance.\n\nSo **car mass** makes no difference in this model. Height gives the car more energy; a rougher floor (more friction) takes it away faster.\n\n**Common mistake:** deciding from a single trial that 400 g 'won' by 1 cm. A difference that is smaller than the trial-to-trial wobble is not evidence.",
   "rubric": [
    "Names the changed variable (mass) and the controlled variables (height and floor)",
@@ -692,6 +1020,33 @@
    "Start with a guess, like 50 cm. Was the time too short or too long?",
    "A longer string makes a slower swing. Use that to decide which way to move.",
    "Try lengths between 80 cm and 120 cm, one step at a time, and look for the one whose time is closest to 20 s."
+  ],
+  "guide": [
+   {
+    "ask": "Does a longer string make the swing slower or faster?",
+    "answer": "slower",
+    "accept": [
+     "more slowly"
+    ],
+    "nudge": "Try 50 cm and then a longer string in the lab."
+   },
+   {
+    "ask": "At 25 cm, 10 swings take about 10 s. How many times longer is the time you want?",
+    "answer": "2",
+    "accept": [
+     "two",
+     "twice"
+    ],
+    "nudge": "Compare 20 s with 10 s."
+   },
+   {
+    "ask": "To make the swing time 2 times longer, the string must be how many times longer? (Hint: 2 × 2)",
+    "answer": "4",
+    "accept": [
+     "four"
+    ],
+    "nudge": "Time grows with the square root of the string, so square the time factor."
+   }
   ],
   "solution": "Step 1: Try 50 cm: about 14.2 s, too fast. A longer string swings more slowly, so go longer.\n\nStep 2: Try 150 cm: about 24.6 s, too slow. The answer is between 50 and 150 cm.\n\nStep 3: Narrow it down: 90 cm → about 19.1 s, **100 cm → about 20.1 s**, 110 cm → about 21.1 s.\n\nAnswer: **100 cm**.\n\nWhy: the time depends on the square root of the length, so to double the time you need **four times** the length. (25 cm would give about 10 s, and 100 cm gives about 20 s.)\n\n**Common mistake:** changing the mass to speed it up. Mass has no effect on a pendulum's timing, so it only wastes trials.",
   "rubric": [
@@ -723,6 +1078,34 @@
    "Does doubling the height double the distance?",
    "Find how many centimetres the car rolls for each 1 cm of height on carpet, then multiply by 40."
   ],
+  "guide": [
+   {
+    "ask": "In the lab, 20 cm on carpet rolls about 26 cm. How many cm of rolling for each 1 cm of height?",
+    "answer": "1.3",
+    "accept": [
+     "13/10"
+    ],
+    "nudge": "Divide the distance by the height."
+   },
+   {
+    "ask": "Does doubling the height double the distance? (yes/no)",
+    "answer": "yes",
+    "accept": [
+     "yeah",
+     "yep"
+    ],
+    "nudge": "Compare 20 cm and 60 cm runs: is the ratio the same?"
+   },
+   {
+    "ask": "How many times bigger is a 40 cm height than a 20 cm height?",
+    "answer": "2",
+    "accept": [
+     "two",
+     "twice"
+    ],
+    "nudge": "Divide 40 by 20."
+   }
+  ],
   "solution": "Step 1: On carpet, 20 cm → about 26 cm, and 60 cm → about 78 cm.\n\nStep 2: Pattern: the distance is about **1.3 times the height** (26 ÷ 20 = 1.3, 78 ÷ 60 = 1.3). Doubling the height doubles the distance.\n\nStep 3: Prediction for 40 cm: 40 × 1.3 = **52 cm**. Running the lab gives about 51–54 cm because each trial varies a little.\n\nWhy: a higher start gives the car more stored (gravitational potential) energy, which turns into energy of motion. Carpet has a lot of friction, so it turns that energy into heat quickly and the car stops sooner than on wood.\n\n**Common mistake:** using wood or sandpaper results. Each floor has its own pattern, so a fair prediction must use the same floor.",
   "rubric": [
    "Finds the pattern (distance ≈ 1.3 × height on carpet) from several trials",
@@ -752,6 +1135,38 @@
    "Is sandpaper rougher or smoother than wood? Will the car roll farther or less far from the same height?",
    "Run a few heights on sandpaper and record the distances. How much distance do you get per 1 cm of height?",
    "On sandpaper the distance is about 2 times the height. What height gives 80?"
+  ],
+  "guide": [
+   {
+    "ask": "Is sandpaper rougher or smoother than wood?",
+    "answer": "rougher",
+    "accept": [
+     "rough",
+     "more rough"
+    ],
+    "nudge": "Run your finger over each in your mind."
+   },
+   {
+    "ask": "From the same 25 cm, will the car roll farther or less far on sandpaper than on wood?",
+    "answer": "less far",
+    "accept": [
+     "less",
+     "shorter",
+     "not as far",
+     "less distance",
+     "a shorter distance",
+     "nearer"
+    ],
+    "nudge": "More friction takes energy away faster."
+   },
+   {
+    "ask": "In the lab, 30 cm on sandpaper rolls about 60 cm. How many cm of rolling for each 1 cm of height?",
+    "answer": "2",
+    "accept": [
+     "two"
+    ],
+    "nudge": "Divide the distance by the height."
+   }
   ],
   "solution": "Step 1: Sandpaper has more friction than wood, so from the same height the car stops sooner. You need **more height** (more energy) to reach 80 cm.\n\nStep 2: Trials on sandpaper: 30 cm → about 60 cm, 50 cm → about 100 cm. The distance is about **2 × the height**.\n\nStep 3: 80 ÷ 2 = **40 cm**. Check: 35 cm → about 70 cm and 45 cm → about 90 cm, so 40 cm is the only step that gives about 80 cm.\n\nWhy: on wood, each cm of height gives about 3.2 cm of rolling; on sandpaper only about 2 cm, because friction turns more of the car's energy into heat.\n\n**Common mistake:** keeping 25 cm because 'it worked on wood'. Changing the floor changes the result, so you must test again.",
   "rubric": [
