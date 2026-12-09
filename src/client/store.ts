@@ -1,8 +1,10 @@
 // App state: one mutable object plus a tiny signal so React re-renders after a change.
 // This mirrors the original app (mutate state, then render()), which keeps the logic port 1:1.
 import { useSyncExternalStore } from "react";
+import { validateAvatar, validateBoardTheme, validateUnlocks } from "./avatarmodel";
 import { DEFAULT_SETTINGS, SKILLS } from "./content";
-import type { Attempt, Day, Member, Mistake, Profile, Role, Session, StateResponse, View } from "./types";
+import { validateMapSeen } from "./mapmodel";
+import type { Attempt, Day, Member, Mistake, Profile, Role, Session, StateResponse, Subject, View } from "./types";
 import { clone, dayStr } from "./util";
 
 export interface Dictation {
@@ -138,6 +140,10 @@ export function normalizeProfile(input: Partial<Profile> | null | undefined): Pr
   p.settings = Object.assign(clone(DEFAULT_SETTINGS), p.settings || {}); p.settings.blocks = Object.assign(clone(DEFAULT_SETTINGS.blocks), p.settings.blocks || {});
   p.boss = p.boss || { day: "", done: false }; p.pin = p.pin || ""; p.createdAt = p.createdAt || Date.now();
   SKILLS.forEach((s) => { if (!p.skills[s.id]) p.skills[s.id] = { level: s.stretch ? 1.6 : 2, n: 0, good: 0, last: 0 }; });
+  // Adventure map and avatar: unknown values fall back to defaults.
+  p.avatar = validateAvatar(p.avatar); p.boardTheme = validateBoardTheme(p.boardTheme);
+  if (p.map !== undefined) p.map = validateMapSeen(p.map);
+  if (p.unlocks !== undefined) p.unlocks = validateUnlocks(p.unlocks);
   return p;
 }
 
@@ -146,6 +152,12 @@ export async function loadState(): Promise<void> {
   S.role = st.role;
   S.profile = st.profile ? normalizeProfile(st.profile) : null;
   S.days = st.days || {}; S.attempts = st.attempts || []; S.mistakes = st.mistakes || {};
+  // Region boss wins started being counted with the map; earlier wins are found in the history once.
+  if (S.profile && !S.profile.bossWins) {
+    const w: Partial<Record<Subject, number>> = {};
+    for (const a of S.attempts) if (a.boss && !a.practice && a.score >= 70) w[a.subj] = (w[a.subj] || 0) + 1;
+    S.profile.bossWins = w;
+  }
 }
 
 /** Today's day record (created on first use). */

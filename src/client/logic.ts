@@ -4,7 +4,7 @@ import { checkAnswer, checkGuide, scoreFor } from "./checker";
 import { visualSummary } from "./visual/check";
 import { BADGES, BLOCK_ORDER, BREAK_TIPS, RANKS, SKILLS, SK } from "./content";
 import { S, ask, hud, prof, render, saveProfileSoon, store, tick, toast, today } from "./store";
-import type { BlockId, Draft, Phase, Problem, Session, SkillDef } from "./types";
+import type { BlockId, Draft, Phase, Problem, Session, SkillDef, Subject } from "./types";
 import { addDays, clamp, dayStr, pick, uid } from "./util";
 
 /** The answer as text: the typed final answer, or a summary of what was built with a visual tool. */
@@ -65,7 +65,7 @@ export function recordResult(ss: Session, res: { score: number }): number {
   if (s >= 0.85 && h === 0 && pr.diff >= 3) { p.stats.nohint++; if (p.stats.nohint >= 10) award("nohint"); }
   if (pr.answerType === "writing" && s >= 0.8) { p.stats.writing++; if (p.stats.writing >= 5) award("writer"); }
   if (k.level >= 5) award("olympiad");
-  if (ss.boss && s >= 0.7) { p.boss = { day: dayStr(), done: true }; award("boss"); }
+  if (ss.boss && s >= 0.7) { p.boss = { day: dayStr(), done: true }; award("boss"); (p.bossWins ||= {})[pr.subj] = (p.bossWins[pr.subj] || 0) + 1; }
   const missed = pr.rubric.filter((_, i) => !(ss.ticks || [])[i]);
   const misconception = ss.correct === false ? "Wrong final answer" + (missed.length ? "; missed: " + missed[0] : "") : (missed.length && s < 0.85 ? "Missed: " + missed[0] : "");
   if (ss.mistakeId && S.mistakes[ss.mistakeId]) {
@@ -238,6 +238,27 @@ export function boss(): void {
   const c = unseen((x) => x.boss); if (!c.length) return;
   c.sort((a, b) => Math.abs(a.diff - (lvl(a.skillId) + 1)) - Math.abs(b.diff - (lvl(b.skillId) + 1)));
   beginProblem(c[0]!, { boss: true });
+}
+/** Region boss on the map: today's Boss Puzzle from that subject (in the review block). */
+export function regionBoss(subj: Subject): { ok: boolean; why: string } {
+  const p = prof();
+  if (p.boss.day === dayStr() && p.boss.done) return { ok: false, why: "You already beat today's Boss Puzzle. A new boss wakes up tomorrow!" };
+  const c = unseen((x) => x.boss && x.subj === subj);
+  if (!c.length) return { ok: false, why: "No Boss Puzzles left for this subject this week. Check back next week!" };
+  return { ok: true, why: "" };
+}
+export function startRegionBoss(subj: Subject): void {
+  const chk = regionBoss(subj); if (!chk.ok) { toast(chk.why); return; }
+  if (inProgress(S.sessions.review)) { toast("Finish your open problem first."); openSession("review"); return; }
+  const c = unseen((x) => x.boss && x.subj === subj);
+  c.sort((a, b) => Math.abs(a.diff - (lvl(a.skillId) + 1)) - Math.abs(b.diff - (lvl(b.skillId) + 1)));
+  startBlock("review"); beginProblem(c[0]!, { boss: true });
+}
+/** Practise one topic (as Topics does): never replaces an open problem. */
+export function practiseSkill(skillId: string): void {
+  const subj = SK[skillId]!.s;
+  if (inProgress(S.sessions[subj])) { toast("Finish your open problem first."); openSession(subj); return; }
+  startBlock(subj); chooseQuest(skillId);
 }
 export function review(id: string): void {
   const m = S.mistakes[id]; if (!m || !BANK.byId[m.problemId]) return;

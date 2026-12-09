@@ -67,7 +67,20 @@ export interface Profile {
   stumpBonus?: Record<string, number>;
   /** Unfinished problems, keyed by session key (block id or "practice"), so they survive reloads and devices. */
   drafts?: Record<string, Draft>;
+  /** Adventure map: story and medal keys already shown (see mapmodel.ts). */
+  map?: { seen: string[] };
+  /** Region Boss Puzzles beaten, per subject. */
+  bossWins?: Partial<Record<Subject, number>>;
+  /** Composed avatar (validated on load, see avatarmodel.ts). */
+  avatar?: AvatarConfig;
+  /** Chess board colour theme. */
+  boardTheme?: BoardTheme;
+  /** Avatar items already unlocked ("slot:id"), and the ones not yet looked at (the "New!" dot). */
+  unlocks?: { known: string[]; fresh: string[] };
 }
+
+export interface AvatarConfig { skin: string; hair: string; eyes: string; hat: string; bg: string; frame: string }
+export type BoardTheme = "blue" | "wood" | "green" | "ice" | "night";
 
 /** A saved, unfinished problem. */
 export interface Draft {
@@ -317,7 +330,7 @@ export interface ExportV1 {
   request: string;
 }
 
-export type View = "loading" | "login" | "onboard" | "today" | "session" | "break" | "done" | "skills" | "mistakes" | "notes" | "parent" | "history" | "learn" | "duel" | "games";
+export type View = "loading" | "login" | "onboard" | "today" | "session" | "break" | "done" | "skills" | "mistakes" | "notes" | "parent" | "history" | "learn" | "duel" | "games" | "avatar";
 
 export interface Lesson {
   id: string;

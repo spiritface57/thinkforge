@@ -1,5 +1,6 @@
 import { Chess, type Square } from "chess.js";
 import { useMemo, useState } from "react";
+import { S } from "../store";
 
 const FILES = "abcdefgh";
 // Solid glyphs for both colours (styled by CSS); U+FE0E keeps them as text, not emoji.
@@ -65,7 +66,7 @@ export function ChessBoard({ fen, orientation, interactive, lastMove, hint, flas
   const rows = orientation === "w" ? [0, 1, 2, 3, 4, 5, 6, 7] : [7, 6, 5, 4, 3, 2, 1, 0];
   const cols = orientation === "w" ? [0, 1, 2, 3, 4, 5, 6, 7] : [7, 6, 5, 4, 3, 2, 1, 0];
   return (
-    <div className={`board-wrap ${flash ? "flash-" + flash : ""}`}>
+    <div className={`board-wrap bt-${(S.role === "kid" && S.profile?.boardTheme) || "blue"} ${flash ? "flash-" + flash : ""}`}>
       <div className="board" role="grid" aria-label="Chess board">
         {rows.map((r, ri) => cols.map((c, ci) => {
           const sq = FILES[c]! + (8 - r);

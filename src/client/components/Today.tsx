@@ -11,6 +11,9 @@ import { unreadFamilyNotes } from "../family";
 import { DuelCard } from "./Duel";
 import { StudentLeague } from "./League";
 import { FamilyScoreboard } from "./Scoreboard";
+import { avatarOf } from "../progress";
+import { Avatar } from "./AvatarArt";
+import { MapNews } from "./WorldMap";
 
 function Ring({ frac, label, sub }: { frac: number; label: string; sub: string }) {
   const r = 46, c = 2 * Math.PI * r, off = c * (1 - clamp(frac, 0, 1));
@@ -36,6 +39,7 @@ export function Today() {
       {openProblems().map((ss) => (
         <div key={ss.key} className="notice row"><span>Unfinished {ss.practice ? "practice" : SUBJ[ss.block].name} problem: <strong>{ss.problem!.title}</strong></span><span className="spacer"></span><button className="btn primary" onClick={() => openSession(ss.key)}>Continue</button></div>
       ))}
+      <MapNews onOpen={() => nav("skills")} />
       {unread ? (
         <div className="notice row"><span>You have {unread} new coach note{unread > 1 ? "s" : ""}.</span><span className="spacer"></span><button className="btn primary" onClick={() => nav("notes")}>Read them</button></div>
       ) : null}
@@ -46,7 +50,12 @@ export function Today() {
         <Ring frac={done / total} label={Math.floor(done / 60) + "m"} sub={"of " + Math.round(total / 60) + " min"} />
         <div className="stack" style={{ flex: 1, minWidth: 220 }}>
           <span className="label">Today's mission · {new Date().toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" })}</span>
-          <h1>{greet}, {p.name}.</h1>
+          <div className="row greet" style={{ gap: 12, flexWrap: "nowrap" }}>
+            {S.role === "kid"
+              ? <button className="av-btn" onClick={() => nav("avatar")} title="Customize avatar"><Avatar a={avatarOf(p)} size={56} /><span className="sr-only">Customize your avatar</span></button>
+              : <Avatar a={avatarOf(p)} size={56} />}
+            <h1>{greet}, {p.name}.</h1>
+          </div>
           <p className="muted">{done >= total ? "Mission complete. Anything more today is bonus XP." : next ? <>Next up: <strong>{SUBJ[next].name}</strong>. Take the 5-minute break between blocks, your brain needs it.</> : ""}</p>
         </div>
         {next ? <button className="btn primary" onClick={() => startBlock(next)}>Start {SUBJ[next].short}</button> : null}

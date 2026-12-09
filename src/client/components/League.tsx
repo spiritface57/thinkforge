@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { leagueNudge } from "../../worker/leagues";
 import { createLeague, getLeagues, joinLeague, leaveLeague, type League } from "../league";
 import { S, ask, toast } from "../store";
+import { avatarOf } from "../progress";
+import { Avatar, Initial } from "./AvatarArt";
 
 function useLeagues(): [League[] | null, () => void] {
   const [ls, setLs] = useState<League[] | null>(null);
@@ -18,7 +20,7 @@ function Table({ l }: { l: League }) {
       {l.standings.map((r, i) => (
         <li key={i} className={`lg-row ${r.me ? "me" : r.mine ? "mine" : ""}`}>
           <span className="lg-place mono">{r.place}</span>
-          <span className="lg-name">{r.display}{r.me ? " (you)" : ""}</span>
+          <span className="lg-name">{r.me && S.role === "kid" && S.profile ? <Avatar a={avatarOf(S.profile)} size={24} /> : <Initial name={r.display} size={24} />}<span>{r.display}{r.me ? " (you)" : ""}</span></span>
           <span className="lg-num mono">{r.xp} XP</span>
           <span className="lg-num small muted">{r.solved} solved</span>
         </li>

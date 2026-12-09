@@ -1,4 +1,7 @@
+import { useEffect } from "react";
 import { dismissIdle } from "./activity";
+import { AvatarScreen } from "./components/AvatarScreen";
+import { checkProgress } from "./progress";
 import { Break, Done } from "./components/Break";
 import { ConfirmDialog } from "./components/Confirm";
 import { PasswordDialog } from "./components/PasswordDialog";
@@ -48,11 +51,14 @@ function Body() {
     case "learn": return <Learn />;
     case "duel": return <DuelView />;
     case "games": return <GamesPage />;
+    case "avatar": return <AvatarScreen />;
   }
 }
 
 export function App() {
   useRender();
+  // New medals and avatar unlocks are celebrated once, whatever screen earned them.
+  useEffect(() => { checkProgress(); });
   const bare = S.view === "onboard" || S.view === "loading" || S.view === "login";
   return (
     <>

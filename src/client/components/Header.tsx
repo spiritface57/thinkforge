@@ -3,11 +3,13 @@ import { logout, nav } from "../actions";
 import { unreadNotes } from "../coach";
 import { myTurnGames } from "../duel";
 import { unreadFamilyNotes } from "../family";
-import { Flame, IcChevron, IcLock, IcClock, IcFix, IcLearn, IcLogout, IcNotes, IcParent, IcProblems, IcSkills, IcToday, Logo } from "../icons";
+import { Flame, IcChevron, IcLock, IcSmile, IcClock, IcFix, IcLearn, IcLogout, IcNotes, IcParent, IcProblems, IcSkills, IcToday, Logo } from "../icons";
 import { missionMin, rank, todaySec } from "../logic";
 import { S, hud, prof, render } from "../store";
 import type { View } from "../types";
 import { ThemeSwitch } from "./ThemeSwitch";
+import { avatarOf, freshCount } from "../progress";
+import { Avatar, Initial } from "./AvatarArt";
 
 function HudMin() {
   hud.use();
@@ -31,18 +33,20 @@ function AccountMenu() {
   }, [open]);
   const p = prof(), r = rank(), pct = Math.round((p.xp - r.cur) / (r.next - r.cur) * 100);
   const go = (v: View) => { setOpen(false); nav(v); };
-  const me = S.user, isParent = S.role === "parent", initial = (me?.display || p.name || "?").slice(0, 1).toUpperCase();
+  const me = S.user, isParent = S.role === "parent", name = me?.display || p.name || "?", fresh = freshCount();
+  // Students see their own avatar; a parent keeps the initial (the profile on screen is their child's).
+  const face = (size: number) => (isParent ? <Initial name={name} size={size} /> : <Avatar a={avatarOf(p)} size={size} />);
   return (
     <div className="acct" ref={ref}>
       <button className="acct-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="avatar" aria-hidden="true">{initial}</span>
+        <span className="acct-face">{face(30)}{fresh ? <span className="new-dot" aria-hidden="true" /> : null}</span>
         <IcChevron />
-        <span className="sr-only">Account menu</span>
+        <span className="sr-only">Account menu{fresh ? " (new avatar items)" : ""}</span>
       </button>
       {open ? (
         <div className="menu" role="menu">
           <div className="menu-head">
-            <span className="avatar lg" aria-hidden="true">{initial}</span>
+            <span className="acct-face lg">{face(44)}</span>
             <div style={{ minWidth: 0 }}>
               <strong>{me?.display || p.name}</strong>{me ? <div className="small muted mono">@{me.username}{isParent ? " · parent" : ""}</div> : null}
               <div className="small muted">{isParent ? `Viewing ${p.name}: ` : ""}{r.name} · {p.xp} XP</div>
@@ -51,6 +55,7 @@ function AccountMenu() {
           </div>
           <div className="menu-sec"><span className="label">Theme</span><ThemeSwitch /></div>
           {isParent ? <button role="menuitem" className="menu-item" onClick={() => go("parent")}><IcParent />Parent dashboard</button> : null}
+          {isParent ? null : <button role="menuitem" className="menu-item" onClick={() => go("avatar")}><IcSmile />Customize avatar{fresh ? <span className="chip warn menu-new">New!</span> : null}</button>}
           <button role="menuitem" className="menu-item" onClick={() => { setOpen(false); S.pwDialog = true; render(); }}><IcLock />Change password</button>
           <button role="menuitem" className="menu-item danger" onClick={() => { setOpen(false); void logout(); }}><IcLogout />Sign out</button>
         </div>

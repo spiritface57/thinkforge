@@ -3,11 +3,12 @@ import { BANK } from "../bank";
 import { LEVEL_NAME, SKILLS, SUBJ } from "../content";
 import { IcFwd } from "../icons";
 import { LEARN, loadLearn } from "../learn";
-import { chooseQuest, inProgress, openSession, startBlock } from "../logic";
-import { S, prof, render, toast } from "../store";
+import { practiseSkill } from "../logic";
+import { S, prof, render } from "../store";
 import type { Attempt, Subject } from "../types";
 import { AttemptCard } from "./History";
 import { cvar } from "./Html";
+import { WorldMap } from "./WorldMap";
 
 type Filter = "all" | "wrong" | "notyet";
 let lastSubj: Subject = "math";
@@ -28,15 +29,14 @@ export function Skills() {
   const skills = SKILLS.filter((s) => s.s === subj).slice();
   if (sort === "weak") skills.sort((a, b) => p.skills[a.id]!.level - p.skills[b.id]!.level);
 
-  const practise = (skill: string) => {
-    if (inProgress(S.sessions[subj])) { toast("Finish your open problem first."); openSession(subj); return; }
-    startBlock(subj); chooseQuest(skill);
-  };
+  const practise = (skill: string) => practiseSkill(skill);
   const lesson = (id: string) => { S.view = "learn"; S.learn = { tab: subj, lesson: id }; render(); window.scrollTo(0, 0); };
 
   return (
     <main>
-      <div className="stack"><h1>Topics</h1><p className="muted">Every topic, from the basics to contest level. Open one to review its lessons and every question you've done. Levels go from 1 (Grade 6 core) to 5 (Olympiad).</p></div>
+      <div className="stack"><h1>Topics</h1><p className="muted">Every topic, from the basics to contest level, as a world to explore. Win medals on the map, or open a topic below to review its lessons and every question you've done. Levels go from 1 (Grade 6 core) to 5 (Olympiad).</p></div>
+      <WorldMap />
+      <h2 style={{ marginTop: 8 }}>All topics</h2>
       <div className="row">
         <div className="subtabs" role="group" aria-label="Subject">{(["math", "science", "english"] as const).map((s) => (
           <button key={s} aria-pressed={subj === s} onClick={() => { setSubj(s); setOpen(null); }}>{SUBJ[s].short}</button>
